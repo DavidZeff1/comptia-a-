@@ -12,14 +12,11 @@ Open `index.html` in a browser. Everything is in that one file.
 - Ports drill and the full acronym list
 - Practice questions per domain and mixed practice sets
 
-## Status
+## Contents
 
-| Part | Status |
-|---|---|
-| Core 1, domains 1.0–5.0 | Written |
-| Core 2, domains 1.0–3.0 | Written |
-| Core 2, domain 4.0 Operational procedures | Not written yet |
-| Practice questions (`quiz/*.json`) | Not written yet |
+- All 63 objectives: Core 1 domains 1.0–5.0 (27 objectives) and Core 2 domains 1.0–4.0 (36 objectives)
+- 182 practice questions with explanations, one set per domain
+- Ports drill and 200 acronyms
 
 ## Editing
 

@@ -119,6 +119,7 @@ table.plain td:first-child{font-weight:400}
 .score{font-weight:600;font-variant-numeric:tabular-nums}
 .q{padding:16px 0;border-bottom:1px solid var(--line)}
 .qt{font-weight:600}
+.qt,.opt,.ex{overflow-wrap:anywhere}
 .qt i{color:var(--muted);font-style:normal;margin-right:6px}
 .opts{display:grid;gap:8px}
 .opt{font:15.5px/1.4 Inter,sans-serif;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
@@ -134,7 +135,7 @@ table.plain td:first-child{font-weight:400}
 .pn a{padding:12px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
 #acrf{width:100%;max-width:420px;font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);margin:6px 0 12px}
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
-@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:13px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;overflow-wrap:anywhere}.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:13px}}
 </style>
 
 <header class="top"><button id="menu" aria-controls="side">Contents</button><b>A+ study guide</b></header>

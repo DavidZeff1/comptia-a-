@@ -18,23 +18,23 @@
 <div class="why"><b>Why VoIP uses UDP.</b> A lost packet in a phone call is a tiny glitch. If TCP paused the call to resend it, the delay would be worse than the glitch, because the resent audio would arrive too late to be useful.</div>
 
 <h3>The ports on the official list</h3>
-<div class="scroll"><table>
+<div class="scroll"><table class="stack">
 <thead><tr><th>Port</th><th>Protocol</th><th>Transport</th><th>What it does</th><th>Secure?</th></tr></thead>
 <tbody>
-<tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>File transfer. 21 carries commands and login, 20 carries data (active mode).</td><td>No: passwords in clear text. Use SFTP (22) or FTPS.</td></tr>
-<tr><td>22</td><td>SSH</td><td>TCP</td><td>Encrypted remote command line. SFTP and SCP file transfers also run over SSH on port 22.</td><td>Yes</td></tr>
-<tr><td>23</td><td>Telnet</td><td>TCP</td><td>Remote command line, unencrypted. Still used for old network gear.</td><td>No: replace with SSH.</td></tr>
-<tr><td>25</td><td>SMTP</td><td>TCP</td><td>Sending email from client to server and server to server.</td><td>Not by itself; encrypted with STARTTLS, often on 587.</td></tr>
-<tr><td>53</td><td>DNS</td><td>UDP and TCP</td><td>Turns names into IP addresses. UDP for normal lookups; TCP for zone transfers between DNS servers and large responses.</td><td>Not by itself</td></tr>
-<tr><td>67, 68</td><td>DHCP</td><td>UDP</td><td>Hands out IP addresses automatically. Server listens on 67, client on 68.</td><td>No</td></tr>
-<tr><td>80</td><td>HTTP</td><td>TCP</td><td>Web pages, unencrypted.</td><td>No</td></tr>
-<tr><td>110</td><td>POP3</td><td>TCP</td><td>Downloads mail to one device and usually deletes it from the server.</td><td>Not by itself; POP3S is 995.</td></tr>
-<tr><td>137–139</td><td>NetBIOS / NetBT</td><td>UDP and TCP</td><td>Legacy Windows naming and file sharing over TCP/IP. 137 name service, 138 datagram, 139 session.</td><td>No</td></tr>
-<tr><td>143</td><td>IMAP</td><td>TCP</td><td>Reads mail while keeping it on the server, so phone, laptop and webmail all see the same folders.</td><td>Not by itself; IMAPS is 993.</td></tr>
-<tr><td>389</td><td>LDAP</td><td>TCP and UDP</td><td>Looks up and changes entries in a directory such as Active Directory (users, groups, computers).</td><td>Not by itself; LDAPS is 636.</td></tr>
-<tr><td>443</td><td>HTTPS</td><td>TCP</td><td>Web pages encrypted with TLS. The padlock in the browser.</td><td>Yes</td></tr>
-<tr><td>445</td><td>SMB / CIFS</td><td>TCP</td><td>Windows file and printer sharing (mapped drives, \\server\share) directly over TCP, without NetBIOS.</td><td>SMB 3 supports encryption</td></tr>
-<tr><td>3389</td><td>RDP</td><td>TCP (and UDP)</td><td>Microsoft Remote Desktop: full graphical control of a remote Windows machine.</td><td>Encrypted, but never expose it directly to the internet.</td></tr>
+<tr><td data-l="Port">20, 21</td><td data-l="Protocol">FTP</td><td data-l="Transport">TCP</td><td data-l="Does">File transfer. 21 carries commands and login, 20 carries data (active mode).</td><td data-l="Secure?">No: passwords in clear text. Use SFTP (22) or FTPS.</td></tr>
+<tr><td data-l="Port">22</td><td data-l="Protocol">SSH</td><td data-l="Transport">TCP</td><td data-l="Does">Encrypted remote command line. SFTP and SCP file transfers also run over SSH on port 22.</td><td data-l="Secure?">Yes</td></tr>
+<tr><td data-l="Port">23</td><td data-l="Protocol">Telnet</td><td data-l="Transport">TCP</td><td data-l="Does">Remote command line, unencrypted. Still used for old network gear.</td><td data-l="Secure?">No: replace with SSH.</td></tr>
+<tr><td data-l="Port">25</td><td data-l="Protocol">SMTP</td><td data-l="Transport">TCP</td><td data-l="Does">Sending email from client to server and server to server.</td><td data-l="Secure?">Not by itself; encrypted with STARTTLS, often on 587.</td></tr>
+<tr><td data-l="Port">53</td><td data-l="Protocol">DNS</td><td data-l="Transport">UDP and TCP</td><td data-l="Does">Turns names into IP addresses. UDP for normal lookups; TCP for zone transfers between DNS servers and large responses.</td><td data-l="Secure?">Not by itself</td></tr>
+<tr><td data-l="Port">67, 68</td><td data-l="Protocol">DHCP</td><td data-l="Transport">UDP</td><td data-l="Does">Hands out IP addresses automatically. Server listens on 67, client on 68.</td><td data-l="Secure?">No</td></tr>
+<tr><td data-l="Port">80</td><td data-l="Protocol">HTTP</td><td data-l="Transport">TCP</td><td data-l="Does">Web pages, unencrypted.</td><td data-l="Secure?">No</td></tr>
+<tr><td data-l="Port">110</td><td data-l="Protocol">POP3</td><td data-l="Transport">TCP</td><td data-l="Does">Downloads mail to one device and usually deletes it from the server.</td><td data-l="Secure?">Not by itself; POP3S is 995.</td></tr>
+<tr><td data-l="Port">137–139</td><td data-l="Protocol">NetBIOS / NetBT</td><td data-l="Transport">UDP and TCP</td><td data-l="Does">Legacy Windows naming and file sharing over TCP/IP. 137 name service, 138 datagram, 139 session.</td><td data-l="Secure?">No</td></tr>
+<tr><td data-l="Port">143</td><td data-l="Protocol">IMAP</td><td data-l="Transport">TCP</td><td data-l="Does">Reads mail while keeping it on the server, so phone, laptop and webmail all see the same folders.</td><td data-l="Secure?">Not by itself; IMAPS is 993.</td></tr>
+<tr><td data-l="Port">389</td><td data-l="Protocol">LDAP</td><td data-l="Transport">TCP and UDP</td><td data-l="Does">Looks up and changes entries in a directory such as Active Directory (users, groups, computers).</td><td data-l="Secure?">Not by itself; LDAPS is 636.</td></tr>
+<tr><td data-l="Port">443</td><td data-l="Protocol">HTTPS</td><td data-l="Transport">TCP</td><td data-l="Does">Web pages encrypted with TLS. The padlock in the browser.</td><td data-l="Secure?">Yes</td></tr>
+<tr><td data-l="Port">445</td><td data-l="Protocol">SMB / CIFS</td><td data-l="Transport">TCP</td><td data-l="Does">Windows file and printer sharing (mapped drives, \\server\share) directly over TCP, without NetBIOS.</td><td data-l="Secure?">SMB 3 supports encryption</td></tr>
+<tr><td data-l="Port">3389</td><td data-l="Protocol">RDP</td><td data-l="Transport">TCP (and UDP)</td><td data-l="Does">Microsoft Remote Desktop: full graphical control of a remote Windows machine.</td><td data-l="Secure?">Encrypted, but never expose it directly to the internet.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>POP3 vs IMAP.</b> Someone who reads email on a phone and a laptop and complains that messages "disappear" from one device after being read on the other is using POP3. Switch the account to IMAP (or Exchange) so mail stays on the server.</div>
 <p>The <a href="#ports">ports drill</a> covers these plus the extra ports (SNMP 161/162, NTP 123, Kerberos 88, RADIUS 1812/1813, LDAPS 636, IMAPS 993, POP3S 995, syslog 514, TFTP 69) that appear in other objectives.</p>
