@@ -84,7 +84,7 @@
 <p class="goal">Official wording: given a scenario, implement workstation backup and recovery methods.</p>
 
 <h3>Backup types</h3>
-<!--PHOTOS:grsync-backup-->
+<!--PHOTOS:grsync-backup,rugged-portable-ssd-->
 <p>The types differ in what each backup copies, which changes how long the backup takes and how many pieces you need to restore. Files carry an <b>archive bit</b> that is set when they change; full and incremental backups clear it, differential backups don't.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Copies</th><th>Backup speed and size</th><th>To restore you need</th></tr></thead>
@@ -113,6 +113,7 @@
 <tr><td data-l="Scheme">3-2-1 backup rule</td><td data-l="Meaning"><b>3</b> copies of the data (the original plus two backups), on <b>2</b> different types of media, with <b>1</b> copy offsite. Many now add "1 offline or immutable copy" to resist ransomware, which encrypts any backup it can reach.</td></tr>
 </tbody></table></div>
 <p class="note">Built-in tools: Windows File History (personal files), Windows Backup (to OneDrive), System Image Backup (legacy), and macOS Time Machine.</p>
+<!--PHOTOS:lto-drive-mechanism-->
 </section>
 
 <section class="obj" id="c2-4-4">
@@ -215,7 +216,7 @@
 <p>A <b>non-disclosure agreement</b> legally binds one party not to share the other's confidential information; a technician working on a client's systems may sign one. A <b>mutual NDA</b> binds both parties, for example two companies discussing a partnership.</p>
 
 <h3>Regulated data</h3>
-<!--PHOTOS:privacy-filter-->
+<!--PHOTOS:privacy-filter,paper-shredder-blades-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Data type</th><th>Examples and rules</th></tr></thead>
 <tbody>
@@ -233,6 +234,7 @@
 <section class="obj" id="c2-4-7">
 <h2><span class="n">4.7</span>Communication and professionalism</h2>
 <p class="goal">Official wording: given a scenario, use proper communication techniques and professionalism.</p>
+<!--PHOTOS:helpdesk-phone-->
 <p>These questions describe a situation with a customer and ask for the most professional response. The right answer is almost always the one that is respectful, listens, keeps the customer informed, and protects their privacy.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Behaviour</th><th>What it looks like in practice</th></tr></thead>
@@ -257,7 +259,7 @@
 <p>A script is a plain-text file of commands that an interpreter runs in order, so a task you would otherwise click through on fifty PCs runs the same way, every time, unattended. The exam asks you to recognise script types by extension and to know what scripts are used for and what can go wrong. You won't be asked to write code.</p>
 
 <h3>Script file types</h3>
-<!--PHOTOS:linux-terminal-->
+<!--PHOTOS:linux-terminal,powershell-core-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Extension</th><th>Language</th><th>Runs on</th></tr></thead>
 <tbody>
@@ -303,7 +305,7 @@ Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></p
 </tbody></table></div>
 
 <h3>Third-party tools</h3>
-<!--PHOTOS:remote-client-->
+<!--PHOTOS:remote-client,vnc-desktop-session-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Examples and considerations</th></tr></thead>
 <tbody>

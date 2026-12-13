@@ -2397,5 +2397,255 @@
     "caption": "A large UPS can draw on a bank of batteries during a power interruption.",
     "width": 357,
     "height": 540
+  },
+  "windows-event-viewer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Event_Viewer.png",
+    "author": "בר (screenshot)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Windows Event Viewer with a list of recorded events and an event details pane",
+    "caption": "In Event Viewer, the list shows each event’s level, timestamp, source and ID. The lower pane explains the selected TPM error.",
+    "width": 1244,
+    "height": 745,
+    "kind": "screenshot"
+  },
+  "powershell-core": {
+    "source": "https://commons.wikimedia.org/wiki/File:PowerShell_7.4.0_Core_on_Windows_11%2C_23H2.png",
+    "author": "Microsoft Corporation (software), Paowee (screenshot)",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit/",
+    "alt": "PowerShell 7.4 running in Windows Terminal with command output above the prompt",
+    "caption": "PowerShell is the shell that interprets commands and .ps1 scripts. This example runs inside Windows Terminal.",
+    "width": 1115,
+    "height": 628,
+    "kind": "screenshot"
+  },
+  "vnc-desktop-session": {
+    "source": "https://commons.wikimedia.org/wiki/File:VNC_in_KDE.png",
+    "author": "Sven (screenshot) and the depicted open-source projects",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "VNC client window displaying a second KDE desktop with a document open",
+    "caption": "In this older KDE example, the VNC window shows the remote desktop while the surrounding panels belong to the local desktop.",
+    "width": 1024,
+    "height": 768,
+    "kind": "screenshot"
+  },
+  "freeotp-codes": {
+    "source": "https://commons.wikimedia.org/wiki/File:FreeOTP_Android_screenshot.png",
+    "author": "Nathaniel McCallum",
+    "license": "Apache 2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "alt": "FreeOTP for Android displaying one-time codes and account entries",
+    "caption": "An authenticator app can supply short-lived codes for a sign-in. The codes in this historical screenshot have expired.",
+    "width": 507,
+    "height": 900,
+    "kind": "screenshot"
+  },
+  "android-recovery-menu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Android_System_Recovery.jpg",
+    "author": "VampishBowl",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Phone displaying the Android system recovery menu",
+    "caption": "Android recovery can offer reboot and factory reset in the same menu. The exact options vary by device.",
+    "width": 1280,
+    "height": 715,
+    "kind": "screenshot"
+  },
+  "android-lock-screen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Android_11_Lock_Screen.png",
+    "author": "Android Open Source Project (software), Megamanfan3 (screenshot)",
+    "license": "Apache 2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "alt": "Android 11 lock screen on a Google Pixel 4a",
+    "caption": "The lock screen is the point where a device can require a PIN, password or biometric check before granting access.",
+    "width": 425,
+    "height": 920,
+    "kind": "screenshot"
+  },
+  "windows-recovery-menu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Boot_options_main_screen_in_Windows_8.1.jpg",
+    "author": "Joshua Salazar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Windows recovery menu showing Continue, Troubleshoot and Turn off your PC",
+    "caption": "In this Windows 8.1 example, Troubleshoot opens recovery tools. Menu options vary across Windows versions.",
+    "width": 1115,
+    "height": 714,
+    "kind": "screenshot"
+  },
+  "fido2-usb-key": {
+    "source": "https://commons.wikimedia.org/wiki/File:FIDO2_USB_token.png",
+    "author": "Yubinerd123",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Small YubiKey 5 NFC hardware security key with a USB plug",
+    "caption": "A FIDO2 security key is something you have. This example supports USB and NFC.",
+    "width": 700,
+    "height": 389
+  },
+  "secured-server-racks": {
+    "source": "https://commons.wikimedia.org/wiki/File:HP_server_racks_behind_glass_-_IMG_3670.jpg",
+    "author": "Jemimus",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Rows of server racks viewed through a glass server-room door",
+    "caption": "A locked room and locked equipment racks provide two layers of physical access control.",
+    "width": 700,
+    "height": 525
+  },
+  "security-entry-portal": {
+    "source": "https://commons.wikimedia.org/wiki/File:Security_Mantrap_Portal.jpg",
+    "author": "McGov1258",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A glass access-control portal at a building entrance",
+    "caption": "An access-control vestibule manages entry by controlling when its doors unlock, helping prevent tailgating.",
+    "width": 606,
+    "height": 540
+  },
+  "paper-shredder-blades": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cutting_head_of_a_paper_shredder.jpg",
+    "author": "wdwd",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Interlocking metal blades inside a cross-cut paper shredder",
+    "caption": "A cross-cut shredder cuts paper in two directions. Follow the organization’s retention and disposal procedures for sensitive printouts.",
+    "width": 700,
+    "height": 446
+  },
+  "rugged-portable-ssd": {
+    "source": "https://commons.wikimedia.org/wiki/File:SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg",
+    "author": "ITEagle Europe / Sebastiaan Broekhoven",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Portable SanDisk SSD beside a short detachable cable",
+    "caption": "A portable SSD can hold local backups. An offline copy stays disconnected between backup sessions.",
+    "width": 540,
+    "height": 540
+  },
+  "usb-pd-power-meter": {
+    "source": "https://commons.wikimedia.org/wiki/File:ACadapterJUP44100j5createPDCharger20210905TestPD.jpg",
+    "author": "OnionBulb",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Inline USB power meter attached to a USB-C charger and cable",
+    "caption": "An inline USB meter can help check which charging protocols an adapter supports. Charging speed also depends on the cable and device.",
+    "width": 700,
+    "height": 394
+  },
+  "write-protected-usb": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB_stick_with_write_protection_IMGP7832_wp.jpg",
+    "author": "Rainer Knäpper (smial)",
+    "license": "Free Art License",
+    "license_url": "https://artlibre.org/licence/lal/en/",
+    "alt": "USB flash drive with a physical write-protection slider",
+    "caption": "The physical write-protect switch is an extra safeguard when carrying files on a compatible flash drive.",
+    "width": 700,
+    "height": 465
+  },
+  "lto-drive-mechanism": {
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_a_LTO_tape_drive.jpg",
+    "author": "Perceval Hyrule",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Internal mechanism of an opened LTO-2 tape drive",
+    "caption": "An LTO tape drive contains the mechanism that reads and writes a cartridge. A tape library adds automated cartridge handling.",
+    "width": 405,
+    "height": 540
+  },
+  "outdoor-access-point": {
+    "source": "https://commons.wikimedia.org/wiki/File:Outdoors_Wireless_Access_Point.jpg",
+    "author": "Mbrickn",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Wireless access point installed on an exterior wall",
+    "caption": "An outdoor access point is built for exposed mounting locations. The installation still needs suitable cabling and weather protection.",
+    "width": 405,
+    "height": 540
+  },
+  "fiber-sfp-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:SFP-front-RX-TX.jpg",
+    "author": "Adamantios (original), Michael Frey (derivative)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Front of an optical SFP transceiver with separate RX and TX ports",
+    "caption": "The paired optical ports carry receive and transmit signals. Check the TX and RX markings when tracing a fibre connection.",
+    "width": 700,
+    "height": 525
+  },
+  "serial-console-cable": {
+    "source": "https://commons.wikimedia.org/wiki/File:CiscoConsoleCable.jpg",
+    "author": "Pries",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Light blue Cisco console cable with modular and DE-9 serial connectors",
+    "caption": "This older console cable connects a computer’s serial port to a network device’s console port for local management.",
+    "width": 700,
+    "height": 525
+  },
+  "modern-motherboard-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Close-up of a PC motherboard’s rear input and output ports",
+    "caption": "The rear I/O panel groups peripheral, display, network and audio connections. The exact mix depends on the motherboard.",
+    "width": 700,
+    "height": 292
+  },
+  "linux-htop": {
+    "source": "https://commons.wikimedia.org/wiki/File:Htop_3.0.1_screenshot.png",
+    "author": "htop development team (software), VulcanSphere (screenshot)",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "htop showing CPU and memory bars above a list of Linux processes",
+    "caption": "The htop process list shows per-process CPU and memory use alongside system totals.",
+    "width": 960,
+    "height": 438,
+    "kind": "screenshot"
+  },
+  "nextcloud-files": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nextcloud_30.0.13_-_Files_-_Wikimedia_CH.png",
+    "author": "Nextcloud (software), Valerio Bozzolan (screenshot)",
+    "license": "AGPL-3.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "alt": "Nextcloud Files interface with folders in the main panel",
+    "caption": "A cloud file workspace lets users browse shared folders and files in a browser.",
+    "width": 1280,
+    "height": 720,
+    "kind": "screenshot"
+  },
+  "gnome-boxes": {
+    "source": "https://commons.wikimedia.org/wiki/File:GNOME_Boxes_3.32_screenshot.png",
+    "author": "The GNOME Project (software), VulcanSphere (screenshot)",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "GNOME Boxes screen listing operating systems available to install in a virtual machine",
+    "caption": "This GNOME Boxes setup screen shows operating systems you can install as a virtual machine’s guest OS.",
+    "width": 1280,
+    "height": 703,
+    "kind": "screenshot"
+  },
+  "usb-cellular-modems": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lte-usb-sticks-de.jpg",
+    "author": "Tschäfer",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Four USB LTE cellular modem sticks laid out side by side",
+    "caption": "These LTE adapters give a computer a mobile broadband connection through USB.",
+    "width": 700,
+    "height": 525
+  },
+  "helpdesk-phone": {
+    "source": "https://commons.wikimedia.org/wiki/File:Aspect_Tel-set_telephone_call_centre.jpg",
+    "author": "Petiatil",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Call-centre desk phone with dedicated call controls and a wired pointing device beside it",
+    "caption": "A support phone with physical controls for hold, transfer and mute. Explain a hold or transfer to the caller before using it.",
+    "width": 700,
+    "height": 507
   }
 }
