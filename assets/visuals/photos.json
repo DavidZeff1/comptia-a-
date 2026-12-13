@@ -988,5 +988,447 @@
     "caption": "A laser printer fuser uses heat and pressure to bond toner to the page.",
     "width": 670,
     "height": 389
+  },
+  "zif-ribbon": {
+    "source": "https://commons.wikimedia.org/wiki/File:ZIF_connector_and_FFC.jpg",
+    "author": "Zeroping",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Two ZIF connectors beside a flat flexible ribbon cable",
+    "caption": "A zero-insertion-force connector uses a latch to retain the flat ribbon cable.",
+    "width": 700,
+    "height": 462
+  },
+  "faulty-display-connector": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_LCD_with_a_faulty_connector.jpg",
+    "author": "Atomicdragon136",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A laptop display showing visual artifacts from a faulty connector",
+    "caption": "A bad display connection can distort the picture. A known-good external display helps isolate the internal panel and cable.",
+    "width": 700,
+    "height": 446
+  },
+  "pga-processor": {
+    "source": "https://commons.wikimedia.org/wiki/File:AMD_Phenom_X4_9750_%28Underside%29.JPG",
+    "author": "Liam McSherry",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "The underside of an AMD Phenom processor covered with pins",
+    "caption": "On a PGA processor, the pins are on the processor package.",
+    "width": 700,
+    "height": 394
+  },
+  "lga-processor": {
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_core_i7-975_bottom_R7309730_wp.jpg",
+    "author": "Rainer Knäpper",
+    "license": "Free Art License",
+    "license_url": "https://artlibre.org/licence/lal/en/",
+    "alt": "The underside of an Intel LGA processor with flat contact pads",
+    "caption": "An LGA processor has flat contacts that mate with contacts in the socket.",
+    "width": 512,
+    "height": 540
+  },
+  "mini-itx-board": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mini-itx-motherboard.jpg",
+    "author": "A Meaden",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A square Mini-ITX motherboard with its integrated ports and expansion slot",
+    "caption": "A Mini-ITX motherboard designed for a compact build.",
+    "width": 700,
+    "height": 300
+  },
+  "ddr5-dimm": {
+    "source": "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_%28with_scale%29_IMGP6298_smial_wp.jpg",
+    "author": "Rainer Knäpper",
+    "license": "Free Art License",
+    "license_url": "https://artlibre.org/licence/lal/en/",
+    "alt": "A full-size DDR5 memory module photographed with a scale",
+    "caption": "A DDR5 DIMM. Use the board specifications and the module's notch to check compatibility.",
+    "width": 700,
+    "height": 348
+  },
+  "soldered-memory": {
+    "source": "https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg",
+    "author": "© Raimond Spekking / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Samsung memory chip soldered to a Motorola Xoom circuit board",
+    "caption": "This tablet's memory chip is soldered to the board without a removable memory slot.",
+    "width": 540,
+    "height": 540
+  },
+  "nvme-mounted": {
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg",
+    "author": "Ilya Plekhanov",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Samsung NVMe SSD installed flat on a motherboard in an M.2 slot",
+    "caption": "An M.2 SSD lies flat when seated and secured. Verify the slot's supported protocol and card length.",
+    "width": 700,
+    "height": 394
+  },
+  "post-display": {
+    "source": "https://commons.wikimedia.org/wiki/File:POST_%28%22port_80%22%29_displays_on_a_computer_motherboard.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A motherboard with built-in seven-segment POST code displays",
+    "caption": "A POST-code display reports the current startup stage or a diagnostic code. The board manual explains the codes.",
+    "width": 700,
+    "height": 525
+  },
+  "serial-de9": {
+    "source": "https://commons.wikimedia.org/wiki/File:Serial_interface_--_DE-9_plug.jpg",
+    "author": "Daniel Beardsmore",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A nine-pin DE-9 serial plug with two rows of pins",
+    "caption": "A DE-9 connector is commonly used for older RS-232 serial connections.",
+    "width": 700,
+    "height": 525
+  },
+  "mini-displayport": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mini_displayport.jpg",
+    "author": "Palthrow",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An Apple Mini DisplayPort connector",
+    "caption": "Mini DisplayPort is smaller than full-size DisplayPort. Thunderbolt 1 and 2 use this connector shape.",
+    "width": 686,
+    "height": 540
+  },
+  "thunderbolt-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:Thunderbolt_3_interface_USB-C_ports.jpg",
+    "author": "Amin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "USB-C ports marked for Thunderbolt 3",
+    "caption": "Thunderbolt 3 uses the USB-C connector shape. Check the device specifications for supported features.",
+    "width": 637,
+    "height": 540
+  },
+  "keystone-modules": {
+    "source": "https://commons.wikimedia.org/wiki/File:Assortment_of_keystone_modules.jpg",
+    "author": "Dmeranda",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Different connector modules built to fit keystone faceplates",
+    "caption": "Keystone describes the snap-in mounting format. Different modules can provide different connectors.",
+    "width": 700,
+    "height": 330
+  },
+  "dsl-modem-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:Adsl_connections.jpg",
+    "author": "Asim18",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "ADSL modem-router ports including the DSL line jack and Ethernet ports",
+    "caption": "The telephone line connects to DSL. Ethernet ports connect computers or other local equipment.",
+    "width": 700,
+    "height": 467
+  },
+  "flatbed-scanner": {
+    "source": "https://commons.wikimedia.org/wiki/File:Scanner.view.750pix.jpg",
+    "author": "Adrian Pingstone and Boffy b",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A flatbed scanner with its lid raised above the glass platen",
+    "caption": "The glass platen supports individual pages, bound material, and fragile documents.",
+    "width": 452,
+    "height": 540
+  },
+  "document-feeder": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dokumentenscanner.jpg",
+    "author": "Clemens Pfeiffer",
+    "license": "CC BY 1.0",
+    "license_url": "https://creativecommons.org/licenses/by/1.0/",
+    "alt": "A Fujitsu sheet-fed document scanner",
+    "caption": "A sheet-fed scanner pulls loose pages through its scanning mechanism.",
+    "width": 453,
+    "height": 540
+  },
+  "paper-jam": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paper_Jam_paper.jpg",
+    "author": "Connor.delaney6",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A crumpled sheet of paper removed after a printer jam",
+    "caption": "Paper removed after a jam. Repeated jams in the same spot can point to the tray, rollers, or paper path.",
+    "width": 700,
+    "height": 526
+  },
+  "centrifugal-fan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg",
+    "author": "Saud",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A laptop cooling assembly with a centrifugal fan, heat pipes, and a fin stack",
+    "caption": "A compact cooling fan pushes air through the fins while the heat pipes carry heat away from the chips.",
+    "width": 700,
+    "height": 467
+  },
+  "cracked-lcd": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cracked_Lcd_screen.jpg",
+    "author": "Gulraize1",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A small LCD module with a crack visible across part of the display",
+    "caption": "An internal LCD crack can distort part of the picture.",
+    "width": 700,
+    "height": 376
+  },
+  "psu-tester": {
+    "source": "https://commons.wikimedia.org/wiki/File:Power_supply_tester_with_LCD_display_readout.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A digital ATX power-supply tester showing a voltage readout",
+    "caption": "A power-supply tester shows basic readings such as rail voltages.",
+    "width": 700,
+    "height": 413
+  },
+  "cloud-datacenter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Energy_Efficient_Processors.jpg",
+    "author": "Intel Free Press",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Technicians at an equipment rack in a data center",
+    "caption": "A data center houses the equipment that delivers cloud services.",
+    "width": 700,
+    "height": 477
+  },
+  "destroyed-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hard_drive_destroyed_using_a_data_destroying_device.jpg",
+    "author": "Dimawik",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A hard drive damaged by a data-destruction device",
+    "caption": "An example of physical drive destruction. Organizations document and verify how retired drives are sanitized.",
+    "width": 463,
+    "height": 540
+  },
+  "computer-recycling": {
+    "source": "https://commons.wikimedia.org/wiki/File:Recycling_Computers.jpg",
+    "author": "U.S. Environmental Protection Agency",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Computer equipment collected for recycling",
+    "caption": "Retired computer equipment can go through an electronics recycling program.",
+    "width": 421,
+    "height": 540
+  },
+  "cable-trip-hazard": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cable_salad.jpg",
+    "author": "Achim Hering",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": "Loose and tangled cables on a floor",
+    "caption": "Unsecured cables across a walking path can become a trip hazard.",
+    "width": 700,
+    "height": 492
+  },
+  "thin-client": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_Wyse_3040_front_view.jpg",
+    "author": "Goovaeh8fot6yugh",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "The front of a compact Dell Wyse thin client",
+    "caption": "A thin client can provide access to a desktop session running on a remote server.",
+    "width": 700,
+    "height": 526
+  },
+  "swollen-battery": {
+    "source": "https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg",
+    "author": "sparti24",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "A swollen laptop battery with a deformed outer casing",
+    "caption": "A swollen battery can push against the case or lift the trackpad.",
+    "width": 700,
+    "height": 525
+  },
+  "privacy-filter": {
+    "source": "https://commons.wikimedia.org/wiki/File:3M_Black_Privacy_Filter_-_angle.jpg",
+    "author": "Andy: Life In Video",
+    "license": "CC BY 4.0",
+    "license_url": null,
+    "alt": "A display viewed from the side through a privacy filter",
+    "caption": "A privacy filter limits what someone can see when viewing the screen from the side.",
+    "width": 681,
+    "height": 540
+  },
+  "sata-drive-dock": {
+    "source": "https://commons.wikimedia.org/wiki/File:2008Computex_DnI_Award_SSI_SATA_HDD_Docking_Station_SI-series.jpg",
+    "author": "Rico Shen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An external dock that accepts a bare SATA hard drive",
+    "caption": "A SATA drive dock connects a compatible drive to a computer without installing the drive inside the case.",
+    "width": 700,
+    "height": 525
+  },
+  "repair-toolkit": {
+    "source": "https://commons.wikimedia.org/wiki/File:Electronics_%EF%BC%83lab_tooling_%EF%BC%83kit_diy_%EF%BC%83man-purse_tote_%282013-01-06_by_j_bizzie%29.jpg",
+    "author": "j bizzie",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "An electronics toolkit containing a digital multimeter and test leads",
+    "caption": "A digital multimeter is one of the tools used to check voltage and continuity.",
+    "width": 540,
+    "height": 540
+  },
+  "partition-editor": {
+    "source": "https://commons.wikimedia.org/wiki/File:GParted_1.0_screenshot.png",
+    "author": "GParted developers and VulcanSphere",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "GParted screenshot displaying a disk's partitions and file systems",
+    "caption": "GParted shows partition order and file-system types on a selected disk.",
+    "width": 1280,
+    "height": 539,
+    "kind": "screenshot"
+  },
+  "linux-permissions": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ls_--color%3Dauto_-ls_linux.png",
+    "author": "DGerman",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Linux terminal screenshot of an ls listing with permissions and ownership columns",
+    "caption": "In a long directory listing, the mode field at the left describes the file type and permissions.",
+    "width": 1120,
+    "height": 920,
+    "kind": "screenshot"
+  },
+  "virtualbox-manager": {
+    "source": "https://commons.wikimedia.org/wiki/File:VirtualBox_Manager_Home.PNG",
+    "author": "VirtualBox contributors and Seth Miller",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "The welcome screen in VirtualBox Manager 4.1",
+    "caption": "VirtualBox Manager 4.1. Its New button starts the process of creating a virtual machine.",
+    "width": 786,
+    "height": 588,
+    "kind": "screenshot"
+  },
+  "packet-list": {
+    "source": "https://commons.wikimedia.org/wiki/File:Wireshark_Network_Analyzer_Screen.png",
+    "author": "Laurachappell",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Wireshark screenshot with a packet list and protocol details",
+    "caption": "A packet analyzer lists each captured packet and its protocol. TCP and UDP are transport protocols visible in a capture.",
+    "width": 1149,
+    "height": 911,
+    "kind": "screenshot"
+  },
+  "firefox-certificate": {
+    "source": "https://commons.wikimedia.org/wiki/File:Page_Info_Security_window_on_Firefox_90_screenshot.png",
+    "author": "Mozilla contributors and VulcanSphere",
+    "license": "MPL 2.0",
+    "license_url": "https://www.mozilla.org/en-US/MPL/2.0/",
+    "alt": "Firefox 90 security information panel showing details about a site's certificate",
+    "caption": "Example from Firefox 90. The security panel shows the website identity and certificate issuer.",
+    "width": 834,
+    "height": 589,
+    "kind": "screenshot"
+  },
+  "linux-file-manager": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nautilus_screenshot.png",
+    "author": "The GNOME Project",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "GNOME Files screenshot showing a folder with files and navigation links",
+    "caption": "A graphical file manager lets you browse directories without using terminal commands.",
+    "width": 762,
+    "height": 583,
+    "kind": "screenshot"
+  },
+  "remote-client": {
+    "source": "https://commons.wikimedia.org/wiki/File:Remmina_setup.png",
+    "author": "Flidster",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Remmina remote desktop connection configuration window",
+    "caption": "A remote desktop client uses the selected protocol and host details to start a session.",
+    "width": 614,
+    "height": 703,
+    "kind": "screenshot"
+  },
+  "linux-terminal": {
+    "source": "https://commons.wikimedia.org/wiki/File:Linux_command-line._Bash._GNOME_Terminal._screenshot.png",
+    "author": "The GNOME Project",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "A Bash session in GNOME Terminal with command output",
+    "caption": "A Bash session showing commands and their output. Shell scripts use the same command language to automate tasks.",
+    "width": 1024,
+    "height": 768,
+    "kind": "screenshot"
+  },
+  "clonezilla-menu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Clonezilla_menu.png",
+    "author": "Steven Shiau",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Clonezilla boot menu with live startup options",
+    "caption": "Clonezilla Live is an example of bootable recovery media for disk imaging.",
+    "width": 640,
+    "height": 480,
+    "kind": "screenshot"
+  },
+  "android-permissions": {
+    "source": "https://commons.wikimedia.org/wiki/File:Android_App_Permissions.png",
+    "author": "Android Open Source Project and ViperSnake151",
+    "license": "Apache 2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "alt": "An Android 4.3 app installation screen listing requested permissions",
+    "caption": "Example from Android 4.3. Review whether an app's requested permissions fit its purpose.",
+    "width": 584,
+    "height": 920,
+    "kind": "screenshot"
+  },
+  "router-dashboard": {
+    "source": "https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png",
+    "author": "OpenWrt LuCI contributors",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "OpenWrt LuCI interface showing the Dynamic DNS view and router navigation",
+    "caption": "OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.",
+    "width": 1250,
+    "height": 920,
+    "kind": "screenshot"
+  },
+  "package-manager": {
+    "source": "https://commons.wikimedia.org/wiki/File:Synaptic_screenshot.png",
+    "author": "Alfredo Kojima, Gustavo Niemeyer, and Michael Vogt",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "Synaptic Package Manager displaying Linux packages and descriptions",
+    "caption": "Synaptic provides a graphical way to select packages from configured Linux repositories.",
+    "width": 929,
+    "height": 506,
+    "kind": "screenshot"
+  },
+  "standalone-cable-tester": {
+    "source": "https://commons.wikimedia.org/wiki/File:Network_Cable_Tester_%281%29.jpg",
+    "author": "Reise Reise",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A network cable tester and its detachable remote terminator",
+    "caption": "A two-piece cable tester can check a run from both ends when the jacks are in different rooms.",
+    "width": 540,
+    "height": 540
+  },
+  "lcd-image-retention": {
+    "source": "https://commons.wikimedia.org/wiki/File:Image_persistance_GW2765HT.jpg",
+    "author": "UkrainianSSR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A faint image from a previous screen still visible on an IPS display",
+    "caption": "An example of image persistence on an IPS LCD. A residual image can fade after the display content changes.",
+    "width": 700,
+    "height": 467
   }
 }

@@ -158,7 +158,7 @@
       ["radio", "Tone and probe", "Traces a cable run"],
       ["activity", "Wi-Fi analyzer", "Shows signal and channel overlap"]
     ],
-    "photos": ["network-tools", "tone-probe", "fiber-meter"]
+    "photos": ["network-tools", "standalone-cable-tester", "tone-probe", "fiber-meter"]
   },
   "c1-3-1": {
     "title": "How two common displays create an image",
@@ -273,7 +273,7 @@
       ["memory-stick", "No POST", "Check diagnostic codes and RAM seating"],
       ["hard-drive", "POST passes", "Check boot device and boot order"]
     ],
-    "photos": ["power-supply", "failed-capacitors"]
+    "photos": ["power-supply", "failed-capacitors", "post-display", "psu-tester", "repair-toolkit"]
   },
   "c1-5-2": {
     "title": "Protect the data when a drive starts failing",
@@ -284,7 +284,7 @@
       ["wrench", "Replace the drive", "Follow the array or system procedure"],
       ["circle-check", "Verify", "Check the rebuild or restore"]
     ],
-    "photos": ["hard-drive"]
+    "photos": ["hard-drive", "nas-bays"]
   },
   "c1-5-3": {
     "title": "Trace a blank screen from display to source",
@@ -295,7 +295,7 @@
       ["cable", "Cable and port", "Try known-good parts"],
       ["laptop", "Video output", "Check the computer or GPU"]
     ],
-    "photos": ["hdmi", "projector-ports"]
+    "photos": ["hdmi", "projector-ports", "faulty-display-connector", "cracked-lcd", "lcd-image-retention"]
   },
   "c1-5-4": {
     "title": "Separate typical mobile hardware symptoms",
@@ -305,7 +305,7 @@
       ["smartphone", "No touch response", "Check screen condition and digitizer"],
       ["flame", "Overheating", "Inspect cooling, workload and charging"]
     ],
-    "photos": ["phone-internals", "cracked-phone"]
+    "photos": ["phone-internals", "cracked-phone", "swollen-battery", "centrifugal-fan"]
   },
   "c1-5-5": {
     "title": "Test a network from nearest to farthest",
@@ -326,7 +326,7 @@
       ["file-text", "Looks correct", "Check the client queue, driver or network"],
       ["wrench", "Shows the fault", "Check supplies, paper path or print engine"]
     ],
-    "photos": ["multifunction"]
+    "photos": ["multifunction", "paper-jam"]
   },
   "c2-1-1": {
     "title": "Choose a file system for the intended device",
@@ -336,8 +336,7 @@
       ["laptop", "APFS", "Typical modern macOS system drive"],
       ["terminal", "ext4", "Common Linux file system"],
       ["hard-drive", "exFAT", "Removable drives shared across platforms"]
-    ],
-    "photos": ["nas-bays"]
+    ]
   },
   "c2-1-2": {
     "title": "Choose an installation path",

@@ -22,11 +22,22 @@ def photo_card(photo, key, root):
     license_name = escape(photo["license"])
     if photo["license_url"]:
         license_name = f'<a href="{escape(photo["license_url"])}">{license_name}</a>'
-    return (
-        '<figure class="study-photo">'
+    source = f"{root}assets/visuals/{key}.webp"
+    alt = escape(photo["alt"])
+    image = (
         f'<img width="{photo["width"]}" height="{photo["height"]}" '
-        f'loading="lazy" decoding="async" alt="{escape(photo["alt"])}" '
-        f'src="{root}assets/visuals/{key}.webp">'
+        f'loading="lazy" decoding="async" alt="{alt}" src="{source}">'
+    )
+    classes = "study-photo"
+    if photo.get("kind") == "screenshot":
+        classes += " study-screenshot"
+        image = (
+            f'<a class="study-image-zoom" href="{source}" '
+            f'aria-label="Open full-size screenshot. {alt}" title="Open full-size screenshot">'
+            f'{image}</a>'
+        )
+    return (
+        f'<figure class="{classes}">{image}'
         f'<figcaption>{escape(photo["caption"])}'
         f'<small>{credit} · {license_name}</small></figcaption></figure>'
     )

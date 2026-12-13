@@ -106,6 +106,10 @@ main{padding:clamp(22px,3vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) 8
 .study-photo:only-child img{height:auto;max-height:340px}
 .study-photo figcaption{padding:9px 11px;font-size:14px;line-height:1.4}
 .study-photo small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.study-photo.study-screenshot{grid-column:1/-1;max-width:850px}
+.study-photo.study-screenshot img{height:auto;max-height:520px}
+.study-image-zoom{display:block;cursor:zoom-in}
+.study-image-zoom:focus-visible{outline-offset:-4px}
 @media(max-width:600px){
   .study-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .study-photo:only-child{grid-column:1/-1}

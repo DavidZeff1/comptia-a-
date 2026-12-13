@@ -95,6 +95,7 @@
 <div class="tip"><b>Worked example.</b> Full backup Sunday, failure Thursday morning. With incrementals you restore Sunday + Mon + Tue + Wed (four sets). With differentials you restore Sunday + Wednesday (two sets).</div>
 
 <h3>Recovery</h3>
+<!--PHOTOS:clonezilla-menu-->
 <p><b>In-place / overwrite</b> restores files to their original location, replacing the current versions; quick, but whatever is there now is lost. <b>Alternative location</b> restores to a different folder or machine so you can compare versions or recover selected files without overwriting anything; safer when unsure.</p>
 
 <h3>Backup testing</h3>
@@ -132,7 +133,7 @@
 <p><b>Equipment grounding</b>: the ground pin on a plug gives fault current a safe path to earth instead of through a person. Never remove a ground pin or use a cheater plug. Unplug and wait before working inside a PC. Never open a power supply or CRT monitor: their capacitors store a lethal charge after unplugging. Never wear an ESD strap when working on high-voltage equipment, because it would ground you through your body.</p>
 
 <h3>Cable management</h3>
-<!--PHOTOS:rack-patch,switches-->
+<!--PHOTOS:rack-patch,switches,cable-trip-hazard-->
 <p>Route cables away from walkways, use cable covers or ties, label both ends. Prevents trip hazards, accidental disconnections and airflow blockage.</p>
 
 <h3>Personal safety</h3>
@@ -151,6 +152,7 @@
 <p class="goal">Official wording: summarize environmental impacts and local environment controls.</p>
 
 <h3>Safety data sheets and disposal</h3>
+<!--PHOTOS:computer-recycling-->
 <p>A <b>material safety data sheet</b> (MSDS, now called a safety data sheet or SDS) accompanies every hazardous product: toner, batteries, cleaning chemicals. It lists ingredients, hazards, safe handling, storage, protective equipment, first aid, spill response and disposal. Check it whenever handling, spilling or disposing of something unfamiliar.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Item</th><th>Proper disposal</th></tr></thead>
@@ -208,6 +210,7 @@
 <p>A <b>non-disclosure agreement</b> legally binds one party not to share the other's confidential information; a technician working on a client's systems may sign one. A <b>mutual NDA</b> binds both parties, for example two companies discussing a partnership.</p>
 
 <h3>Regulated data</h3>
+<!--PHOTOS:privacy-filter-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Data type</th><th>Examples and rules</th></tr></thead>
 <tbody>
@@ -249,6 +252,7 @@
 <p>A script is a plain-text file of commands that an interpreter runs in order, so a task you would otherwise click through on fifty PCs runs the same way, every time, unattended. The exam asks you to recognise script types by extension and to know what scripts are used for and what can go wrong. You won't be asked to write code.</p>
 
 <h3>Script file types</h3>
+<!--PHOTOS:linux-terminal-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Extension</th><th>Language</th><th>Runs on</th></tr></thead>
 <tbody>
@@ -294,6 +298,7 @@ Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></p
 </tbody></table></div>
 
 <h3>Third-party tools</h3>
+<!--PHOTOS:remote-client-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Examples and considerations</th></tr></thead>
 <tbody>

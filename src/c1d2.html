@@ -6,6 +6,7 @@
 <p>An IP address gets data to the right computer. A port number gets it to the right program on that computer. A web server listens on port 443, so when your browser connects to port 443 on that address, the operating system hands the traffic to the web server and not to the mail server running on the same machine. Ports are numbered 0–65535; the "well-known" ports below 1024 are reserved for standard services, which is why they are fixed enough to memorise.</p>
 
 <h3>TCP vs UDP</h3>
+<!--PHOTOS:packet-list-->
 <p>Both carry data between ports. They differ in whether they guarantee delivery.</p>
 <div class="scroll"><table>
 <thead><tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
@@ -243,6 +244,7 @@
 <p><b>Dynamic</b> addressing (DHCP) suits laptops and phones that move around and anything where manual work doesn't scale. <b>Static</b> addressing, typed in by hand, suits devices whose address must never change: routers, servers, printers, network storage. A static device needs four values entered correctly: IP address, subnet mask, default gateway, DNS server. One wrong value gives a specific symptom: wrong gateway means local works but internet fails; wrong DNS means IP addresses work but names don't.</p>
 
 <h3>Setting up a SOHO router</h3>
+<!--PHOTOS:router-dashboard-->
 <ol class="steps">
 <li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.</li>
 <li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.</li>
@@ -259,7 +261,7 @@
 <p class="goal">Official wording: compare and contrast internet connection types, network types, and their characteristics.</p>
 
 <h3>Internet connection types</h3>
-<!--PHOTOS:cable-modem,dsl-filter,optical-terminal,satellite-terminal-->
+<!--PHOTOS:cable-modem,dsl-modem-ports,dsl-filter,optical-terminal,satellite-terminal-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>How it reaches you</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>

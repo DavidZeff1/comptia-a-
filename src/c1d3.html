@@ -120,7 +120,7 @@
 <tr><td data-l="Connector">Lightning</td><td data-l="Used for">Older Apple mobile devices</td><td data-l="Looks">Small 8-pin reversible</td></tr>
 <tr><td data-l="Connector">DB9</td><td data-l="Used for">Serial (RS-232) and console connections</td><td data-l="Looks">D-shaped, 9 pins in two rows</td></tr>
 </tbody></table></div>
-<!--PHOTOS:punch-block-->
+<!--PHOTOS:punch-block,keystone-modules,serial-de9,mini-displayport-->
 <p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
 </section>
 
@@ -138,7 +138,7 @@
 </tbody></table></div>
 
 <h3>DDR generations</h3>
-<!--PHOTOS:ram-notches-->
+<!--PHOTOS:ram-notches,ddr5-dimm,soldered-memory-->
 <p>DDR (double data rate) transfers data on both the rising and falling edge of the clock signal, doubling throughput. Each generation is faster and uses less voltage. Generations are <b>not interchangeable</b>: the notch in a different place stops you inserting the wrong one, and a motherboard supports only one generation.</p>
 <div class="scroll"><table>
 <thead><tr><th>Generation</th><th>Voltage</th><th>Typical speeds</th><th>Notes</th></tr></thead>
@@ -164,7 +164,7 @@
 <p class="goal">Official wording: compare and contrast storage devices.</p>
 
 <h3>Hard disk drives (HDD)</h3>
-<!--PHOTOS:sata-connectors-->
+<!--PHOTOS:sata-connectors,sata-drive-dock-->
 <p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
 <div class="scroll"><table>
 <thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
@@ -188,7 +188,7 @@
 </tbody></table></div>
 
 <h3>SSD form factors</h3>
-<!--PHOTOS:ssd-enclosure-->
+<!--PHOTOS:ssd-enclosure,nvme-mounted-->
 <p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
 <p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
 <div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
@@ -228,6 +228,7 @@
 <p class="goal">Official wording: given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.</p>
 
 <h3>Motherboard form factors</h3>
+<!--PHOTOS:mini-itx-board-->
 <p>The form factor fixes the board's size, mounting-hole positions and rear I/O cut-out, so it decides which case and power supply fit.</p>
 <div class="scroll"><table>
 <thead><tr><th>Form factor</th><th>Size</th><th>Expansion slots</th><th>Use</th></tr></thead>
@@ -251,7 +252,7 @@
 </tbody></table></div>
 
 <h3>CPU compatibility</h3>
-<!--PHOTOS:cpu-socket-->
+<!--PHOTOS:cpu-socket,pga-processor,lga-processor-->
 <p>A CPU fits only a motherboard with the matching socket <i>and</i> a chipset/BIOS that supports it. AMD and Intel sockets are never interchangeable.</p>
 <div class="scroll"><table>
 <thead><tr><th>Vendor</th><th>Socket style</th><th>Recent desktop sockets</th></tr></thead>
@@ -375,6 +376,7 @@
 <p>MFDs also store scanned and printed images on an internal drive. Encrypt and wipe it, and destroy or wipe it before the device is returned at the end of a lease.</p>
 
 <h3>Network scan services and scanners</h3>
+<!--PHOTOS:flatbed-scanner,document-feeder-->
 <p>Scan to <b>email</b> (needs SMTP server settings on the MFD), scan to <b>SMB</b> folder (needs a share path and credentials with write permission), and scan to <b>cloud services</b> (OneDrive, Google Drive, SharePoint through built-in connectors). The <b>ADF</b> (automatic document feeder) pulls a stack of pages through automatically, and can scan both sides with a duplexing ADF. The <b>flatbed</b> is the glass surface for single pages, books, photos and anything fragile or odd-sized.</p>
 </section>
 
