@@ -7,7 +7,7 @@ Open `index.html` in a browser. Everything is in that one file.
 ## Features
 
 - Every objective explained in plain English, with a diagram, tables and exam traps
-- Hardware photos to help you recognize components, connectors and tools
+- Reference photos next to the lessons on connectors, laptop and desktop parts, networking, printers and physical security
 - Exam blueprint drawn at true domain weights, with progress tracking (saved in your browser)
 - Search across all objectives
 - Ports drill and the full acronym list
@@ -30,4 +30,4 @@ python3 build.py
 Question format: `[{"q": "question", "o": ["option", "option", ...], "a": index_of_correct_option, "e": "explanation"}]`
 
 
-Study diagrams live in [src/visuals.json](src/visuals.json). To change one, edit its title, layout or labeled nodes and run the same build. Photos in [assets/visuals/](assets/visuals/) are optimized for offline use. [Photo credits](assets/visuals/photos.json) link to the originals and licenses. The diagram icon sprite uses [Lucide](https://lucide.dev/) ([license](assets/visuals/LUCIDE-LICENSE.txt)).
+Study diagrams live in [src/visuals.json](src/visuals.json). To change one, edit its title, layout or labeled nodes and run the same build. Place a photo next to a topic with `<!--PHOTOS:photo-key,another-key-->`. The [photo catalog](assets/visuals/photos.json) lists image keys, originals, authors and licenses. The build embeds each resized WebP once for offline use. The diagram icon sprite uses [Lucide](https://lucide.dev/) ([license](assets/visuals/LUCIDE-LICENSE.txt)).

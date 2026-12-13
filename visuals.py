@@ -1,6 +1,5 @@
 """Render the study diagrams and embed their assets for offline use."""
 import base64
-from functools import lru_cache
 from html import escape
 import json
 from pathlib import Path
@@ -12,6 +11,7 @@ DIAGRAMS = Path(__file__).resolve().parent / "src" / "visuals.json"
 LAYOUTS = {"compare", "flow", "branch", "stack"}
 OBJECTIVE = re.compile(r'(<section class="obj" id="([^"]+)">.*?<p class="goal">.*?</p>)', re.S)
 VISUAL_MARKER = re.compile(r'<!--VISUAL:([a-z-]+)-->')
+PHOTO_MARKER = re.compile(r'<!--PHOTOS:([a-z0-9,-]+)-->')
 SPRITE_COLUMNS = 8
 
 
@@ -24,7 +24,7 @@ def image_uri(path):
     return f"data:image/webp;base64,{content}"
 
 
-def photo_card(photo, source):
+def photo_card(photo, key):
     credit = f'<a href="{escape(photo["source"])}">{escape(photo["author"])}</a>'
     license_name = escape(photo["license"])
     if photo["license_url"]:
@@ -32,7 +32,7 @@ def photo_card(photo, source):
     return (
         '<figure class="study-photo">'
         f'<img width="{photo["width"]}" height="{photo["height"]}" '
-        f'loading="lazy" decoding="async" alt="{escape(photo["alt"])}" src="{source}">'
+        f'loading="lazy" decoding="async" alt="{escape(photo["alt"])}" data-study-photo="{escape(key)}">'
         f'<figcaption>{escape(photo["caption"])}'
         f'<small>{credit} · {license_name}</small></figcaption></figure>'
     )
@@ -80,21 +80,31 @@ def add_visuals(template, lessons):
         for index, icon in enumerate(icons)
     }
     used = set()
-    photo_uri = lru_cache(maxsize=None)(lambda key: image_uri(ASSETS / f"{key}.webp"))
+    used_photos = set()
+
+    def render_photos(keys):
+        used_photos.update(keys)
+        cards = "\n".join(photo_card(photos[key], key) for key in keys)
+        return f'<div class="study-photos">\n{cards}\n</div>'
 
     def render(key):
         used.add(key)
         diagram = diagrams[key]
         markup = diagram_markup(diagram, positions)
         if keys := diagram.get("photos"):
-            cards = "\n".join(photo_card(photos[key], photo_uri(key)) for key in keys)
-            markup += f'\n<div class="study-photos">\n{cards}\n</div>'
+            markup += "\n" + render_photos(keys)
         return markup
 
     lessons = OBJECTIVE.sub(lambda match: match[1] + "\n" + render(match[2]), lessons)
+    lessons = PHOTO_MARKER.sub(lambda match: render_photos(match[1].split(",")), lessons)
     template = VISUAL_MARKER.sub(lambda match: render(match[1]), template)
     if unused := set(diagrams) - used:
         raise ValueError(f"Unused study visuals {', '.join(sorted(unused))}")
+    sources = {
+        key: image_uri(ASSETS / f"{key}.webp")
+        for key in sorted(used_photos)
+    }
+    template = template.replace("/*STUDY_PHOTOS*/", json.dumps(sources))
     template = template.replace("/*VISUAL_ICONS*/", image_uri(ASSETS / "icons.webp"))
     license_text = (ASSETS / "LUCIDE-LICENSE.txt").read_text(encoding="utf-8")
     template = template.replace("<!--VISUAL_ICON_LICENSE-->", f"<!--\n{license_text}-->")

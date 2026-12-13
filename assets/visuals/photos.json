@@ -168,5 +168,385 @@
     "caption": "An ESD monitoring station connected to a wrist strap.",
     "width": 780,
     "height": 585
+  },
+  "displayport": {
+    "source": "https://commons.wikimedia.org/wiki/File:DisplayPort_connector-male-front_PNr%C2%B00442.jpg",
+    "author": "D-Kuru / Wikimedia Commons",
+    "license": "CC BY-SA 3.0 AT",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+    "alt": "Front view of a DisplayPort plug with one beveled corner",
+    "caption": "DisplayPort plug. Look for the single beveled corner.",
+    "width": 680,
+    "height": 261
+  },
+  "vga": {
+    "source": "https://commons.wikimedia.org/wiki/File:D_Sub_15pin.jpg",
+    "author": "George Shuklin",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "VGA plug with three rows of five pins and two retaining screws",
+    "caption": "VGA plug with 15 pins in three rows.",
+    "width": 680,
+    "height": 425
+  },
+  "hdmi-plug": {
+    "source": "https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Close-up of the tapered metal end of a standard HDMI plug",
+    "caption": "HDMI Type A plug. Both lower corners taper inward.",
+    "width": 780,
+    "height": 585
+  },
+  "lc-sc": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lc-sc-fiber-connectors.jpg",
+    "author": "Poil",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Smaller LC fiber connector beside a larger SC fiber connector",
+    "caption": "LC on the left and SC on the right. Compare the connector size and latch.",
+    "width": 621,
+    "height": 600
+  },
+  "sata-connectors": {
+    "source": "https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg",
+    "author": "Bubba73",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A drive with narrow SATA data and wide SATA power connectors",
+    "caption": "SATA uses separate connectors for data and power. The power connector is wider.",
+    "width": 680,
+    "height": 454
+  },
+  "usb-family": {
+    "source": "https://commons.wikimedia.org/wiki/File:Usb_connectors.JPG",
+    "author": "Viljo Viitanen",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Six plugs and sockets side by side, including Micro-B, Mini-B, USB-A and USB-B",
+    "caption": "From left to right: Micro-B, a proprietary camera connector, Mini-B, USB-A receptacle, USB-A plug, and USB-B plug.",
+    "width": 780,
+    "height": 248
+  },
+  "lightning": {
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Lightning_Connector.jpg",
+    "author": "Phiarc",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Lightning charging port on the bottom edge of an iPhone",
+    "caption": "Lightning receptacle on an iPhone.",
+    "width": 780,
+    "height": 522
+  },
+  "wifi-module": {
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_Wi-Fi_6_AX200NGW_card_with_Mini_PCIe_to_M.2_adapters.jpg",
+    "author": "Siarhei Besarab",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Intel M.2 Wi-Fi card at lower right next to two adapter boards",
+    "caption": "M.2 Wi-Fi card at lower right. The small round terminals connect antenna leads.",
+    "width": 594,
+    "height": 530
+  },
+  "laptop-battery": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lithium-ion_battery_IBM_b.jpg",
+    "author": "Marus",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A removable IBM laptop lithium-ion battery pack",
+    "caption": "Example of a removable laptop battery pack.",
+    "width": 780,
+    "height": 420
+  },
+  "cpu-cooler": {
+    "source": "https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg",
+    "author": "ZeroOne",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A CPU fan mounted on top of a finned heatsink",
+    "caption": "The heatsink conducts heat away from the CPU. The fan moves air across the fins.",
+    "width": 680,
+    "height": 528
+  },
+  "cpu-socket": {
+    "source": "https://commons.wikimedia.org/wiki/File:CPU_Socket_%2849232191223%29.jpg",
+    "author": "Daniel Garcia",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "A close-up of a CPU socket with its retention mechanism",
+    "caption": "An LGA CPU socket. The contacts are in the socket.",
+    "width": 530,
+    "height": 530
+  },
+  "graphics-card": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-7750.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A graphics card with a finned heatsink, output bracket, and gold PCIe edge contacts",
+    "caption": "A PCIe graphics card. The gold edge plugs into the motherboard.",
+    "width": 650,
+    "height": 530
+  },
+  "sfp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Modules_SFP.jpg",
+    "author": "Aurélien Rinaldi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Removable SFP network transceivers arranged in a row",
+    "caption": "SFP transceivers plug into compatible switch slots.",
+    "width": 780,
+    "height": 439
+  },
+  "rack-patch": {
+    "source": "https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Rack-mounted Ethernet switches and patch panels connected with short cables",
+    "caption": "Short patch leads connect rack-mounted switches to patch panels.",
+    "width": 680,
+    "height": 510
+  },
+  "f-connector": {
+    "source": "https://commons.wikimedia.org/wiki/File:F_Connector_Side.jpg",
+    "author": "© Colin / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Coax cable ending in a threaded F connector with a protruding center conductor",
+    "caption": "Threaded F connector used with coaxial cable.",
+    "width": 680,
+    "height": 453
+  },
+  "st-fiber": {
+    "source": "https://commons.wikimedia.org/wiki/File:ST_connector.jpg",
+    "author": "Yannick Trottier",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An ST fiber connector with a round metal body and bayonet mount",
+    "caption": "ST fiber connector with a twist-lock body.",
+    "width": 680,
+    "height": 416
+  },
+  "laser-open": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laser_Printer_Top_Open.JPG",
+    "author": "Connor.delaney6",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An open laser printer with the cartridge removed",
+    "caption": "The top of a laser printer opened for cartridge access.",
+    "width": 450,
+    "height": 600
+  },
+  "dot-paper": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paper_for_dot_matrix_printers.jpg",
+    "author": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Continuous printer paper with perforated holes along the edges",
+    "caption": "Tractor-feed holes let an impact printer pull continuous paper through.",
+    "width": 780,
+    "height": 439
+  },
+  "receipt-printer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Epson_TM-T88VI_Receipt_Printer.jpg",
+    "author": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Compact Epson thermal receipt printer with a paper exit slot",
+    "caption": "A direct-thermal receipt printer. Paper exits through the slot at the top.",
+    "width": 532,
+    "height": 600
+  },
+  "laser-printer": {
+    "source": "https://commons.wikimedia.org/wiki/File:HP_LaserJet_laser_printer.jpg",
+    "author": "Kartoffel.3.7",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A front view of an HP LaserJet printer",
+    "caption": "An example of a laser printer that uses toner.",
+    "width": 450,
+    "height": 600
+  },
+  "ups": {
+    "source": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+    "author": "Work With Sounds",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A large UPS cabinet installed in an equipment room",
+    "caption": "Facility UPS in an equipment room. The battery system supplies power during outages.",
+    "width": 680,
+    "height": 453
+  },
+  "phone-internals": {
+    "source": "https://commons.wikimedia.org/wiki/File:iPhone_Internals.jpg",
+    "author": "Tyler Love",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "An early iPhone opened to show the display assembly and connectors",
+    "caption": "An opened phone showing how the display assembly connects to the main unit.",
+    "width": 400,
+    "height": 600
+  },
+  "poe-injector": {
+    "source": "https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg",
+    "author": "deavmi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A PoE injector with two Ethernet jacks and a power input",
+    "caption": "A PoE injector adds power to the Ethernet run feeding a compatible device.",
+    "width": 780,
+    "height": 583
+  },
+  "laptop-lock": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_Kensington_lock.jpg",
+    "author": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A security cable lock attached to a laptop chassis",
+    "caption": "A cable lock fits a compatible laptop security slot.",
+    "width": 780,
+    "height": 585
+  },
+  "badge-reader": {
+    "source": "https://commons.wikimedia.org/wiki/File:Damaged_smart_card_reader.jpg",
+    "author": "Sgconlaw",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A wall-mounted smart-card reader beside an entry door",
+    "caption": "A wall-mounted card reader is a physical access control.",
+    "width": 450,
+    "height": 600
+  },
+  "dusty-fan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_fan_aka_CPU_fan_with_dust_in_it.jpg",
+    "author": "B722N",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Dust buildup in a computer cooling fan",
+    "caption": "Dust buildup can restrict cooling airflow.",
+    "width": 397,
+    "height": 530
+  },
+  "nas-bays": {
+    "source": "https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg",
+    "author": "Tony Webster",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "A Synology NAS enclosure beside a removable drive tray",
+    "caption": "A network-attached storage enclosure with a removable drive tray.",
+    "width": 680,
+    "height": 510
+  },
+  "wrist-strap": {
+    "source": "https://commons.wikimedia.org/wiki/File:Antistatic_wrist_strap.jpg",
+    "author": "Kms",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": "An antistatic wrist band with a coiled lead and clip",
+    "caption": "An ESD strap connects to a proper grounding point.",
+    "width": 680,
+    "height": 510
+  },
+  "impact-printer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Epson-lx800.png",
+    "author": "Oguenther",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An Epson LX-800 desktop dot-matrix printer",
+    "caption": "An impact printer. Pins strike an inked ribbon against the paper.",
+    "width": 780,
+    "height": 477
+  },
+  "security-key": {
+    "source": "https://commons.wikimedia.org/wiki/File:YubiKey.jpg",
+    "author": "Warfieldian",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A small YubiKey hardware authenticator with a USB connector",
+    "caption": "A USB hardware authenticator is a possession factor.",
+    "width": 780,
+    "height": 573
+  },
+  "ssd-enclosure": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dual_SSD_SATA_adapter_with_Samsung_860_EVO_SSD_and_2.5-inch_enclosure.jpg",
+    "author": "Siarhei Besarab",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An M.2 SATA SSD installed in a board next to a 2.5-inch enclosure",
+    "caption": "An adapter lets this M.2 SATA SSD fit a 2.5-inch drive bay.",
+    "width": 680,
+    "height": 493
+  },
+  "rj11": {
+    "source": "https://commons.wikimedia.org/wiki/File:6P2C_RJ-11.jpg",
+    "author": "Aeroid",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A clear RJ11 telephone plug with two metal contacts in six positions",
+    "caption": "RJ11 telephone plug with two contacts in a six-position housing.",
+    "width": 680,
+    "height": 444
+  },
+  "ink-cartridge": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ink-jet-cartridge.jpg",
+    "author": "Julo",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A black inkjet cartridge from an HP Deskjet printer",
+    "caption": "A black inkjet cartridge. Some models include the printhead on the cartridge.",
+    "width": 680,
+    "height": 493
+  },
+  "lightning-plug": {
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Lightning_Cable_End_%2848727307142%29.jpg",
+    "author": "Brett Jordan",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Apple Lightning cable ending in a flat connector with exposed contacts",
+    "caption": "Lightning plug with exposed contacts on the flat blade.",
+    "width": 780,
+    "height": 585
+  },
+  "desktop-ups": {
+    "source": "https://commons.wikimedia.org/wiki/File:Uninterruptible_power_supply.jpg",
+    "author": "Tahir mq",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A compact uninterruptible power supply for a computer",
+    "caption": "A smaller UPS for a workstation or other local equipment.",
+    "width": 337,
+    "height": 600
+  },
+  "dvi": {
+    "source": "https://commons.wikimedia.org/wiki/File:DVI_D.jpg",
+    "author": "Rumczeis",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A DVI-D receptacle with a grid of contacts and a flat blade slot",
+    "caption": "DVI-D receptacle. Look for the pin grid and flat slot beside it.",
+    "width": 680,
+    "height": 349
+  },
+  "molex": {
+    "source": "https://commons.wikimedia.org/wiki/File:PC_4_pin_large_power_connector.jpg",
+    "author": "Rosco",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "alt": "A white four-pin drive power connector with colored wires",
+    "caption": "Legacy four-pin drive power connector, commonly called Molex.",
+    "width": 679,
+    "height": 600
+  },
+  "atx-board-power": {
+    "source": "https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg",
+    "author": "Tobias Maier",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Motherboard sockets for 24-pin main power and 8-pin and 4-pin CPU power",
+    "caption": "Motherboard power sockets. The long 24-pin socket serves the board and the smaller sockets serve the CPU.",
+    "width": 680,
+    "height": 505
   }
 }

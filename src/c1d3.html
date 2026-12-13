@@ -71,6 +71,7 @@
 </tbody></table></div>
 
 <h3>Fibre optic</h3>
+<!--PHOTOS:lc-sc,st-fiber-->
 <div class="scroll"><table>
 <thead><tr><th></th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead>
 <tbody>
@@ -83,6 +84,7 @@
 <p>Fibre carries light, not electricity, so it is immune to electromagnetic interference, can't be tapped by picking up emissions, and is safe between buildings with different electrical grounds.</p>
 
 <h3>Peripheral, video and drive cables</h3>
+<!--PHOTOS:hdmi-plug,displayport,dvi,vga-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Cable</th><th>Key facts</th></tr></thead>
 <tbody>
@@ -100,6 +102,7 @@
 </tbody></table></div>
 
 <h3>Connector types</h3>
+<!--PHOTOS:rj45,rj11,usb-c,molex-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Connector</th><th>Used for</th><th>How to recognise it</th></tr></thead>
 <tbody>
@@ -156,6 +159,7 @@
 <p class="goal">Official wording: compare and contrast storage devices.</p>
 
 <h3>Hard disk drives (HDD)</h3>
+<!--PHOTOS:sata-connectors-->
 <p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
 <div class="scroll"><table>
 <thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
@@ -178,6 +182,7 @@
 </tbody></table></div>
 
 <h3>SSD form factors</h3>
+<!--PHOTOS:ssd-enclosure-->
 <p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
 <p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
 <div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
@@ -239,6 +244,7 @@
 </tbody></table></div>
 
 <h3>CPU compatibility</h3>
+<!--PHOTOS:cpu-socket-->
 <p>A CPU fits only a motherboard with the matching socket <i>and</i> a chipset/BIOS that supports it. AMD and Intel sockets are never interchangeable.</p>
 <div class="scroll"><table>
 <thead><tr><th>Vendor</th><th>Socket style</th><th>Recent desktop sockets</th></tr></thead>
@@ -279,9 +285,11 @@
 <p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
 
 <h3>Expansion cards</h3>
+<!--PHOTOS:graphics-card-->
 <p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
 
 <h3>Cooling</h3>
+<!--PHOTOS:cpu-cooler,dusty-fan-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Part</th><th>What to know</th></tr></thead>
 <tbody>
@@ -366,6 +374,7 @@
 <p class="goal">Official wording: given a scenario, perform appropriate printer maintenance.</p>
 
 <h3>Laser printers</h3>
+<!--PHOTOS:laser-printer,laser-open,laser-drum-->
 <p>A laser printer builds the page as an electrostatic image on a drum, attracts toner powder to it, transfers the toner to paper, and melts it on with heat. The full imaging process is worth knowing because print defects map onto specific steps:</p>
 <ol class="steps">
 <li><b>Processing</b>: the page is rendered into a bitmap image in the printer's memory.</li>
@@ -385,14 +394,17 @@
 </ul>
 
 <h3>Inkjet printers</h3>
+<!--PHOTOS:ink-cartridge-->
 <p>Inkjets spray tiny drops of liquid ink through nozzles in the <b>printhead</b>. The printhead may be part of each <b>ink cartridge</b> or fixed in the printer. The carriage moves the head across the page on a belt, and <b>rollers</b> and the <b>feeder</b> pull paper through.</p>
 <p><b>Maintenance:</b> run the <b>printhead cleaning</b> utility when lines or colours are missing (ink dries and clogs nozzles if a printer sits unused); <b>replace cartridges</b>; <b>calibrate</b> (align the printhead) after replacing cartridges or when lines are jagged; <b>clear jams</b> by following the paper path and pulling gently in the direction of travel.</p>
 
 <h3>Thermal printers</h3>
+<!--PHOTOS:receipt-printer,thermal-head-->
 <p>Thermal printers heat special <b>thermal paper</b> that darkens where it is heated. They have no ink or toner, so they're used for receipts, labels and shipping tags. The <b>feed assembly</b> moves paper over the heating element. Thermal prints fade with time, heat and sunlight. Direct thermal uses heat-sensitive paper; thermal transfer melts a wax or resin ribbon onto ordinary labels for longer-lasting prints.</p>
 <p><b>Maintenance:</b> replace the paper roll (the coated side must face the heating element; if the print is blank, the roll is probably in backwards), clean the heating element with isopropyl alcohol, and remove dust and debris.</p>
 
 <h3>Impact printers</h3>
+<!--PHOTOS:impact-printer,dot-paper-->
 <p>Impact (dot matrix) printers strike an inked <b>ribbon</b> against the paper with pins in the <b>printhead</b>. They are loud and slow, but they are the only type that can print through <b>multipart (carbon or carbonless) forms</b>, which is why warehouses, banks and auto shops still use them. Paper is usually continuous tractor-feed with holes along the edges.</p>
 <p><b>Maintenance:</b> replace the ribbon when print gets light, replace the printhead when dots are missing (it gets very hot, so let it cool), replace paper and keep the tractor feed aligned.</p>
 <div class="tip"><b>Which printer?</b> Multipart forms: impact. Receipts and labels without consumables other than paper: thermal. High-volume office text: laser. Cheap photo-quality colour at low volume: inkjet.</div>
