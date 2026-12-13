@@ -1,0 +1,430 @@
+<article class="domain view" id="c2d2" data-core="2" data-num="2.0" data-title="Security" data-w="28" hidden>
+
+<section class="obj" id="c2-2-1">
+<h2><span class="n">2.1</span>Security measures and their purposes</h2>
+<p class="goal">Official wording: summarize various security measures and their purposes.</p>
+
+<h3>Physical security</h3>
+<p>If an attacker can touch a computer, most software security can be bypassed: they can boot from USB, pull the drive, or plug in a keylogger. Physical controls keep people away from equipment.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Control</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td data-l="Control">Bollards</td><td data-l="Purpose">Short, sturdy posts that stop vehicles from being driven into a building's entrance while letting people walk through.</td></tr>
+<tr><td data-l="Control">Access control vestibule</td><td data-l="Purpose">Two doors with a small space between; the second opens only after the first closes and the person is verified. Stops tailgating and piggybacking. Formerly called a mantrap.</td></tr>
+<tr><td data-l="Control">Badge reader</td><td data-l="Purpose">Unlocks doors with an ID badge (proximity/RFID or smart card) and logs who entered when.</td></tr>
+<tr><td data-l="Control">Video surveillance</td><td data-l="Purpose">Cameras deter, detect and record incidents for investigation.</td></tr>
+<tr><td data-l="Control">Alarm systems</td><td data-l="Purpose">Alert security or police on intrusion, forced doors, fire.</td></tr>
+<tr><td data-l="Control">Motion sensors</td><td data-l="Purpose">Detect movement in areas that should be empty; trigger alarms, lights or cameras.</td></tr>
+<tr><td data-l="Control">Door locks</td><td data-l="Purpose">Keyed, combination/keypad, electronic or biometric locks on server rooms and offices.</td></tr>
+<tr><td data-l="Control">Equipment locks</td><td data-l="Purpose">Cable locks for laptops (Kensington slot), locked server racks and cabinets, locking cases.</td></tr>
+<tr><td data-l="Control">Security guards</td><td data-l="Purpose">Check IDs, escort visitors, respond to incidents, and make judgement calls no machine can.</td></tr>
+<tr><td data-l="Control">Fences</td><td data-l="Purpose">Mark and protect the perimeter and funnel people to controlled entrances.</td></tr>
+</tbody></table></div>
+
+<h3>Physical access security</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Key fobs</td><td data-l="Works">Small RFID tokens held near a reader to unlock doors. (Also the name for hardware OTP tokens.)</td></tr>
+<tr><td data-l="Method">Smart cards</td><td data-l="Works">Cards with an embedded chip that stores certificates; used for door access and for logging in to computers with a PIN (two factors: the card you have and the PIN you know). US government CAC and PIV cards are smart cards.</td></tr>
+<tr><td data-l="Method">Mobile digital key</td><td data-l="Works">A phone or smartwatch acts as the key using NFC or Bluetooth.</td></tr>
+<tr><td data-l="Method">Keys</td><td data-l="Works">Traditional keys: simple, but can be copied and give no audit trail. Use key management and logs.</td></tr>
+<tr><td data-l="Method">Biometrics</td><td data-l="Works">Something you are. Retina scanner (blood vessel pattern at the back of the eye; very accurate, intrusive), fingerprint scanner, palm print scanner, facial recognition technology (FRT), voice recognition technology. Biometrics can't be forgotten, but they can't be changed if compromised, and they have false acceptance and false rejection rates.</td></tr>
+<tr><td data-l="Method">Lighting</td><td data-l="Works">Well-lit entrances and car parks deter intruders and help cameras.</td></tr>
+<tr><td data-l="Method">Magnetometers</td><td data-l="Works">Walk-through or handheld metal detectors at entrances.</td></tr>
+</tbody></table></div>
+
+<h3>Logical security</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td data-l="Concept">Principle of least privilege</td><td data-l="Meaning">Give each user and program only the access needed for the job, nothing more. Limits the damage from mistakes, malware and stolen accounts.</td></tr>
+<tr><td data-l="Concept">Zero Trust model</td><td data-l="Meaning">"Never trust, always verify." Being inside the corporate network grants nothing; every access request is authenticated, authorised and checked (user, device health, location) each time.</td></tr>
+<tr><td data-l="Concept">Access control lists (ACLs)</td><td data-l="Meaning">Lists of rules saying who or what may access a resource: NTFS permissions on a folder, firewall and router rules allowing or denying traffic.</td></tr>
+<tr><td data-l="Concept">Multifactor authentication (MFA)</td><td data-l="Meaning">Requires two or more different <i>types</i> of factor: something you know (password, PIN), have (phone, token, smart card), are (biometric); sometimes somewhere you are (location). Two passwords is not MFA.</td></tr>
+<tr><td data-l="Concept">SAML</td><td data-l="Meaning">Security Assertion Markup Language: an XML standard that lets an identity provider (such as Entra ID or Okta) tell a separate web application "this user is authenticated." The basis of most enterprise web SSO.</td></tr>
+<tr><td data-l="Concept">Single sign-on (SSO)</td><td data-l="Meaning">Log in once and access many applications without logging in again. Convenient and reduces password reuse, but one stolen login opens everything, so pair it with MFA.</td></tr>
+<tr><td data-l="Concept">Just-in-time access / PAM</td><td data-l="Meaning">Privileged access management: admins don't hold permanent admin rights. They request elevated access for a limited time when needed, it is approved and logged, then removed automatically. Reduces standing privileges attackers can steal.</td></tr>
+<tr><td data-l="Concept">MDM</td><td data-l="Meaning">Mobile device management enforces security policy on phones and tablets (see Core 1 1.3 and Core 2 2.8).</td></tr>
+<tr><td data-l="Concept">Data loss prevention (DLP)</td><td data-l="Meaning">Software that detects and blocks sensitive data (credit card numbers, ID numbers, health records, files labelled confidential) from leaving through email, uploads, USB drives or printing.</td></tr>
+<tr><td data-l="Concept">Identity and access management (IAM)</td><td data-l="Meaning">The overall framework of processes and tools for creating identities, authenticating them, granting and reviewing access, and removing access when people leave.</td></tr>
+<tr><td data-l="Concept">Directory services</td><td data-l="Meaning">A central database of users, groups, computers and policies that other systems query for authentication: Active Directory, Entra ID, OpenLDAP. Queried with LDAP.</td></tr>
+</tbody></table></div>
+
+<h3>MFA methods</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>How it works</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Email</td><td data-l="Works">Code or link sent to an email address.</td><td data-l="Strength">Weak: if the email account is compromised, so is the second factor.</td></tr>
+<tr><td data-l="Method">SMS</td><td data-l="Works">Code sent by text message.</td><td data-l="Strength">Weak: vulnerable to SIM swapping and interception. Better than nothing.</td></tr>
+<tr><td data-l="Method">Voice call</td><td data-l="Works">An automated call reads a code or asks you to press a key.</td><td data-l="Strength">Weak, same reasons as SMS.</td></tr>
+<tr><td data-l="Method">OTP (one-time password)</td><td data-l="Works">A code valid for one login only. HOTP codes are based on a counter.</td><td data-l="Strength">Moderate</td></tr>
+<tr><td data-l="Method">TOTP (time-based OTP)</td><td data-l="Works">A 6-digit code that changes every 30 seconds, generated from a shared secret and the current time. Used by authenticator apps.</td><td data-l="Strength">Good. Needs the device clock to be correct.</td></tr>
+<tr><td data-l="Method">Authenticator application</td><td data-l="Works">Microsoft Authenticator, Google Authenticator, Duo. Shows TOTP codes or push notifications to approve, ideally with number matching.</td><td data-l="Strength">Good. Push "fatigue" attacks spam approval requests hoping the user taps Approve; number matching defeats them.</td></tr>
+<tr><td data-l="Method">Hardware token</td><td data-l="Works">A physical device: a key fob displaying codes, or a FIDO2/U2F security key (YubiKey) plugged in or tapped.</td><td data-l="Strength">Strongest. FIDO2 keys are phishing-resistant because they check the website's real address.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c2-2-2">
+<h2><span class="n">2.2</span>Windows OS security settings</h2>
+<p class="goal">Official wording: given a scenario, configure and apply basic Microsoft Windows OS security settings.</p>
+
+<h3>Defender Antivirus and Firewall</h3>
+<p><b>Microsoft Defender Antivirus</b> is built into Windows (Windows Security app → Virus &amp; threat protection). It can be turned off temporarily (real-time protection switches itself back on later), and it disables itself automatically when another antivirus product is installed. Definitions (signatures) update through Windows Update; you can also click "Check for updates" under Protection updates. Outdated definitions miss new malware.</p>
+<p><b>Windows Defender Firewall</b> can be switched on or off per profile (domain, private, public). Turning it off should only ever be a short troubleshooting step. <b>Port security</b>: create inbound or outbound rules that allow or block specific TCP/UDP ports. <b>Application security</b>: allow or block specific programs, and Windows asks when a new app tries to listen for connections.</p>
+
+<h3>Users and groups</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Account type</th><th>What it can do</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">Local account</td><td data-l="Can">Exists only on this PC; username and password stored locally.</td></tr>
+<tr><td data-l="Type">Microsoft account</td><td data-l="Can">Signs in with an email address; syncs settings, OneDrive, Store purchases and BitLocker recovery keys across devices.</td></tr>
+<tr><td data-l="Type">Standard user</td><td data-l="Can">Use apps and change their own settings. Can't install most software, change system settings or affect other users without an admin's credentials. Use this for everyday work.</td></tr>
+<tr><td data-l="Type">Administrator</td><td data-l="Can">Full control of the computer. Even admins run with standard rights until UAC elevates a task.</td></tr>
+<tr><td data-l="Type">Guest</td><td data-l="Can">Temporary, very limited access, no password. Disabled by default and should stay disabled.</td></tr>
+<tr><td data-l="Type">Power Users</td><td data-l="Can">A legacy group (from Windows XP) that had some admin rights. Kept only for backward compatibility; in current Windows it has no extra rights.</td></tr>
+</tbody></table></div>
+
+<h3>Log-in options</h3>
+<p>Username and password; <b>PIN</b> (Windows Hello PIN is tied to this one device and its TPM, so a stolen PIN is useless anywhere else, unlike a password); <b>fingerprint</b> and <b>facial recognition</b> (Windows Hello biometrics, requiring compatible hardware such as an IR camera); <b>SSO</b> (signing in to Windows also signs in to cloud and domain resources); <b>passwordless / Windows Hello</b> (no password used at all, only PIN, biometric or security key, with the password optionally disabled).</p>
+
+<h3>NTFS vs share permissions</h3>
+<p>Two separate permission systems protect shared folders. <b>Share permissions</b> apply only when the folder is accessed over the network: Read, Change, Full Control. <b>NTFS permissions</b> apply always, locally and over the network: Full Control, Modify, Read &amp; Execute, List folder contents, Read, Write.</p>
+<div class="why"><b>The rules.</b> Within each system, a user's permissions from all their groups are combined (the most permissive wins), except that an explicit <b>Deny</b> overrides any Allow. Then, when accessing over the network, the more <b>restrictive</b> of the combined share and combined NTFS results applies. Locally, only NTFS applies.</div>
+<p>Example: share permission Read, NTFS permission Modify. Over the network the user gets Read (the stricter). Sitting at the server, the user gets Modify.</p>
+<p><b>Inheritance:</b> by default, files and subfolders inherit permissions from their parent folder. You can disable inheritance on a folder to set unique permissions. <b>Moving and copying:</b> copying a file, or moving it to a different volume, gives it the destination folder's permissions. Moving it within the same NTFS volume keeps its original permissions.</p>
+<p><b>File and folder attributes</b> are separate flags: Read-only, Hidden, System, Archive (set when a file changes, used by backups), plus Compressed and Encrypted (EFS) on NTFS. Set them in Properties or with the <code>attrib</code> command.</p>
+
+<h3>Run as administrator and UAC</h3>
+<p><b>User Account Control (UAC)</b> stops programs from making system-wide changes silently. Even an administrator's apps run with standard rights; when a task needs admin rights, UAC dims the screen (secure desktop) and asks for consent (for admins) or for admin credentials (for standard users). <b>Run as administrator</b> (right-click) launches one program elevated, which is needed for tools like an admin command prompt, sfc and diskpart. UAC's slider has four levels; don't turn it off, because malware could then elevate silently.</p>
+
+<h3>Encryption</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>What it encrypts</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-l="Feature">BitLocker</td><td data-l="Encrypts">Whole volumes, including the OS drive (full disk encryption)</td><td data-l="Notes">Pro, Enterprise and Education. Uses the TPM to store the key so the drive unlocks only in its own PC with an untampered boot chain; can add a startup PIN or USB key. The 48-digit <b>recovery key</b> must be saved (Microsoft account, Active Directory/Entra ID, printed, file); you'll need it after firmware, TPM or motherboard changes. Protects data if the laptop or drive is stolen.</td></tr>
+<tr><td data-l="Feature">BitLocker To Go</td><td data-l="Encrypts">Removable drives: USB sticks and external drives</td><td data-l="Notes">Unlocked with a password or smart card; can be read on other Windows PCs.</td></tr>
+<tr><td data-l="Feature">EFS (Encrypting File System)</td><td data-l="Encrypts">Individual files and folders on NTFS</td><td data-l="Notes">Properties → Advanced → Encrypt contents. Tied to the user's account and certificate: other users on the same PC (even admins) can't open the files. If the user's certificate is lost (profile deleted, password reset by an admin) the files are unrecoverable unless the certificate was backed up or a recovery agent exists. Files moved to FAT32 or exFAT lose encryption.</td></tr>
+</tbody></table></div>
+
+<h3>Active Directory tasks</h3>
+<p>These are done with Active Directory Users and Computers (ADUC) or the Group Policy Management Console on a domain controller.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Task</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td data-l="Task">Joining a domain</td><td data-l="Means">Add a computer to the domain (Pro or higher edition, DNS pointing at the domain controller, domain credentials). A computer account is created in AD.</td></tr>
+<tr><td data-l="Task">Assigning a log-in script</td><td data-l="Means">A script (.bat, .ps1, .vbs) that runs at user logon to map drives, connect printers or set the environment. Set on the user's Profile tab or by Group Policy.</td></tr>
+<tr><td data-l="Task">Moving objects within organizational units</td><td data-l="Means">OUs are folders in AD that group users and computers, usually by department or location. Group Policy is linked to OUs, so moving a user or computer to another OU changes which policies apply.</td></tr>
+<tr><td data-l="Task">Assigning home folders</td><td data-l="Means">A personal network folder for each user (Profile tab, Home folder, connect Z: to <code>\\server\home$\%username%</code>). Stored on a server, so it's backed up and follows the user.</td></tr>
+<tr><td data-l="Task">Applying Group Policy</td><td data-l="Means">Group Policy Objects (GPOs) linked to sites, domains or OUs set security and configuration for the users and computers inside. Order: Local, Site, Domain, OU (LSDOU); later ones win on conflicts. Force an update with <code>gpupdate /force</code>; check with <code>gpresult /r</code>.</td></tr>
+<tr><td data-l="Task">Selecting security groups</td><td data-l="Means">Put users in security groups (such as "Finance") and grant permissions to the group rather than to individuals. Changing a person's job then means changing their group membership. (Distribution groups are only for email.)</td></tr>
+<tr><td data-l="Task">Configuring folder redirection</td><td data-l="Means">Group Policy redirects folders such as Documents and Desktop from the local profile to a network share, so files are stored on the server, backed up, and available on any domain PC.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c2-2-3">
+<h2><span class="n">2.3</span>Wireless security protocols and authentication</h2>
+<p class="goal">Official wording: compare and contrast wireless security protocols and authentication methods.</p>
+
+<h3>Protocols and encryption</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Protocol</th><th>Encryption</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td data-l="Protocol">WEP</td><td data-l="Encryption">RC4 with a short static key</td><td data-l="Status">Broken; crackable in minutes. Never use.</td></tr>
+<tr><td data-l="Protocol">WPA</td><td data-l="Encryption">TKIP (Temporal Key Integrity Protocol): a stop-gap that changed keys per packet to patch WEP on old hardware</td><td data-l="Status">Deprecated; TKIP is now considered insecure.</td></tr>
+<tr><td data-l="Protocol">WPA2</td><td data-l="Encryption">AES (Advanced Encryption Standard) via CCMP</td><td data-l="Status">Still widely used and acceptable with a long passphrase. WPA2-Personal (pre-shared key) is vulnerable to offline dictionary attacks on captured handshakes, so weak passphrases can be cracked.</td></tr>
+<tr><td data-l="Protocol">WPA3</td><td data-l="Encryption">AES (GCMP-256 in Enterprise 192-bit mode)</td><td data-l="Status">Current best. WPA3-Personal replaces the PSK handshake with SAE (Simultaneous Authentication of Equals), which resists offline password guessing and gives forward secrecy. Protected management frames are mandatory. Required for Wi-Fi 6E/6 GHz.</td></tr>
+</tbody></table></div>
+<p><b>Personal vs Enterprise.</b> Personal mode (PSK/SAE) uses one shared passphrase for everyone, suitable for homes and small offices. Enterprise mode (802.1X) gives each user their own credentials, checked by a RADIUS server, so one person leaving doesn't mean changing the password for everyone.</p>
+<div class="tip"><b>Exam tip.</b> The best answer for a SOHO network is WPA3-Personal, or WPA2 with AES if older devices can't do WPA3. Any answer involving TKIP or WEP is wrong.</div>
+
+<h3>Authentication methods</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>What it is</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">RADIUS</td><td data-l="Is">Remote Authentication Dial-In User Service. An open standard AAA protocol (UDP 1812/1813). Encrypts only the password in its packets. Combines authentication and authorization.</td><td data-l="Use">Enterprise Wi-Fi (WPA2/WPA3-Enterprise), VPN logins, 802.1X wired port authentication.</td></tr>
+<tr><td data-l="Method">TACACS+</td><td data-l="Is">Terminal Access Controller Access-Control System Plus. Cisco-developed AAA protocol (TCP 49). Encrypts the entire packet and separates authentication, authorization and accounting so each command can be authorised individually.</td><td data-l="Use">Administrators logging in to routers, switches and firewalls.</td></tr>
+<tr><td data-l="Method">Kerberos</td><td data-l="Is">Ticket-based authentication (port 88). A user authenticates once to the Key Distribution Center on the domain controller and receives a ticket-granting ticket, then requests service tickets for each resource without sending the password again. Requires clocks within 5 minutes of each other.</td><td data-l="Use">Active Directory domain logins and access to domain resources; it is what makes domain SSO work.</td></tr>
+<tr><td data-l="Method">Multifactor</td><td data-l="Is">Combining factor types (see 2.1).</td><td data-l="Use">VPN, cloud apps, admin access, Wi-Fi with certificates plus credentials.</td></tr>
+</tbody></table></div>
+<div class="trap"><b>RADIUS vs TACACS+.</b> Network users connecting to Wi-Fi or VPN: RADIUS. Administrators managing network devices, with per-command authorization and full encryption: TACACS+.</div>
+</section>
+
+<section class="obj" id="c2-2-4">
+<h2><span class="n">2.4</span>Malware and how to fight it</h2>
+<p class="goal">Official wording: summarize types of malware and tools/methods for detection, removal, and prevention.</p>
+
+<h3>Types of malware</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>What defines it</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">Virus</td><td data-l="Defines">Attaches to a legitimate file or program and spreads when that file is run or shared. Needs user action to spread. (A worm, by contrast, spreads by itself across the network.)</td></tr>
+<tr><td data-l="Type">Boot sector virus</td><td data-l="Defines">Infects the boot sector or MBR, so it loads before the OS and its antivirus. Secure Boot and UEFI help prevent it; removal often needs booting from clean media.</td></tr>
+<tr><td data-l="Type">Trojan</td><td data-l="Defines">Pretends to be useful software (a free game, a cracked app, a fake update) while carrying a hidden malicious payload. Doesn't replicate. A remote access Trojan (RAT) gives the attacker control of the PC.</td></tr>
+<tr><td data-l="Type">Rootkit</td><td data-l="Defines">Hides deep in the OS (kernel, drivers, firmware) and conceals itself and other malware from the OS and antivirus. Very hard to detect and remove; often the answer is to reimage.</td></tr>
+<tr><td data-l="Type">Spyware</td><td data-l="Defines">Secretly gathers information: browsing habits, keystrokes, credentials, screenshots, and sends it to the attacker.</td></tr>
+<tr><td data-l="Type">Keylogger</td><td data-l="Defines">Records every keystroke to capture passwords and messages. Can be software or a small hardware device between the keyboard and the PC.</td></tr>
+<tr><td data-l="Type">Ransomware</td><td data-l="Defines">Encrypts files and demands payment for the key. Often also steals data and threatens to publish it. The real defence is offline or immutable backups plus patching and user training.</td></tr>
+<tr><td data-l="Type">Cryptominer</td><td data-l="Defines">Uses the victim's CPU/GPU to mine cryptocurrency for the attacker. Symptoms: constant high CPU, fans running, heat, slow system, higher power bills.</td></tr>
+<tr><td data-l="Type">Stalkerware</td><td data-l="Defines">Monitoring software secretly installed on someone's phone or computer by a person who knows them (often a partner) to track location, messages and calls. Often requires physical access to install.</td></tr>
+<tr><td data-l="Type">Fileless malware</td><td data-l="Defines">Runs entirely in memory using legitimate built-in tools (PowerShell, WMI, macros) and leaves little or nothing on disk, so file-scanning antivirus misses it. Behaviour-based detection (EDR) is needed.</td></tr>
+<tr><td data-l="Type">Adware / PUP</td><td data-l="Defines">Adware shows unwanted ads, pop-ups and redirects. A potentially unwanted program (PUP) is software the user technically agreed to, often bundled with a free download (toolbars, "PC optimisers"), that is unwanted and degrades the system.</td></tr>
+</tbody></table></div>
+
+<h3>Tools and methods</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tool or method</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-l="Tool">Recovery console (WinRE)</td><td data-l="Does">Windows Recovery Environment: boots outside the normal OS to run startup repair, System Restore, command prompt, uninstall updates, reset the PC. Useful when malware stops Windows working.</td></tr>
+<tr><td data-l="Tool">Antivirus</td><td data-l="Does">Detects malware mainly by signatures (known patterns) plus heuristics. Must be kept updated.</td></tr>
+<tr><td data-l="Tool">Anti-malware</td><td data-l="Does">Broader term that includes spyware, adware, PUPs and more. In practice modern products do both; on-demand scanners (such as Malwarebytes) are used as a second opinion.</td></tr>
+<tr><td data-l="Tool">EDR (endpoint detection and response)</td><td data-l="Does">Agents on each endpoint record behaviour (processes, connections, file changes), detect suspicious activity even without a signature, and let responders isolate the machine, kill processes and investigate. Microsoft Defender for Endpoint, CrowdStrike.</td></tr>
+<tr><td data-l="Tool">MDR (managed detection and response)</td><td data-l="Does">A third-party service whose security analysts watch your EDR alerts 24/7 and respond for you. For organisations without their own security team.</td></tr>
+<tr><td data-l="Tool">XDR (extended detection and response)</td><td data-l="Does">Extends EDR to correlate data from endpoints, network, email, cloud and identity in one platform, so an attack spread across several systems is seen as one incident.</td></tr>
+<tr><td data-l="Tool">Email security gateway</td><td data-l="Does">Filters incoming and outgoing email for spam, phishing, malicious links and attachments before delivery; can sandbox attachments.</td></tr>
+<tr><td data-l="Tool">Software firewalls</td><td data-l="Does">Host-based firewalls (Windows Defender Firewall) block unwanted inbound connections and can stop malware from calling out.</td></tr>
+<tr><td data-l="Tool">User education / antiphishing training</td><td data-l="Does">Most malware arrives because a person clicked. Training plus simulated phishing campaigns teach users to spot and report suspicious messages.</td></tr>
+<tr><td data-l="Tool">OS reinstallation</td><td data-l="Does">The only certain way to remove rootkits and deeply embedded malware: wipe and reinstall or reimage, then restore data from a backup taken before the infection.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c2-2-5">
+<h2><span class="n">2.5</span>Social engineering, threats and vulnerabilities</h2>
+<p class="goal">Official wording: compare and contrast common social engineering attacks, threats, and vulnerabilities.</p>
+
+<h3>Social engineering</h3>
+<p>Social engineering attacks the person rather than the computer: it uses trust, urgency, fear or helpfulness to get someone to reveal information or take an action.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Attack</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td data-l="Attack">Phishing</td><td data-l="Works">Mass fraudulent emails imitating trusted organisations to steal credentials or deliver malware.</td></tr>
+<tr><td data-l="Attack">Spear phishing</td><td data-l="Works">Phishing aimed at a specific person or group, using researched details (names, projects) to seem genuine.</td></tr>
+<tr><td data-l="Attack">Whaling</td><td data-l="Works">Spear phishing aimed at senior executives ("big fish"), often about legal matters or large payments.</td></tr>
+<tr><td data-l="Attack">Vishing</td><td data-l="Works">Voice phishing over the phone, for example a fake "IT support" or "bank fraud department" call. Increasingly uses AI-cloned voices.</td></tr>
+<tr><td data-l="Attack">Smishing</td><td data-l="Works">SMS phishing: fake delivery, toll or bank texts with malicious links.</td></tr>
+<tr><td data-l="Attack">QR code phishing (quishing)</td><td data-l="Works">A malicious QR code (on a flyer, a sticker over a parking meter code, or in an email to bypass link scanners) leads to a credential-stealing site.</td></tr>
+<tr><td data-l="Attack">Shoulder surfing</td><td data-l="Works">Watching someone type a password or PIN, or read their screen. Defence: privacy screen filters, awareness.</td></tr>
+<tr><td data-l="Attack">Tailgating</td><td data-l="Works">Following an authorised person through a secure door without them knowing. (Piggybacking is the same with their consent.) Defence: access control vestibules, training, guards.</td></tr>
+<tr><td data-l="Attack">Impersonation</td><td data-l="Works">Pretending to be someone with authority or a legitimate reason: a technician, delivery driver, executive, auditor.</td></tr>
+<tr><td data-l="Attack">Dumpster diving</td><td data-l="Works">Searching rubbish for documents, notes, hardware and org charts. Defence: shredding and secure disposal.</td></tr>
+</tbody></table></div>
+
+<h3>Threats</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Threat</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td data-l="Threat">Denial of service (DoS)</td><td data-l="Happens">Flooding a system or exploiting a flaw so it can't serve legitimate users.</td></tr>
+<tr><td data-l="Threat">Distributed denial of service (DDoS)</td><td data-l="Happens">The same, from thousands of machines at once (often a botnet of infected PCs and IoT devices), so blocking one source does nothing.</td></tr>
+<tr><td data-l="Threat">Evil twin</td><td data-l="Happens">A rogue Wi-Fi access point with the same SSID as a legitimate one (such as a café's). Victims connect and the attacker sees their traffic.</td></tr>
+<tr><td data-l="Threat">Zero-day attack</td><td data-l="Happens">Exploits a vulnerability the vendor doesn't yet know about or hasn't patched, so there is no fix available ("zero days" to prepare).</td></tr>
+<tr><td data-l="Threat">Spoofing</td><td data-l="Happens">Faking an identity: a forged email sender, a spoofed IP or MAC address, caller ID spoofing, DNS spoofing.</td></tr>
+<tr><td data-l="Threat">On-path attack</td><td data-l="Happens">Formerly man-in-the-middle: the attacker secretly sits between two parties, reading and possibly changing their traffic (ARP poisoning, evil twins, rogue proxies).</td></tr>
+<tr><td data-l="Threat">Brute-force attack</td><td data-l="Happens">Trying every possible password combination. Defeated by long passwords and account lockout.</td></tr>
+<tr><td data-l="Threat">Dictionary attack</td><td data-l="Happens">Trying words and common passwords from a list (including leaked passwords). Defeated by avoiding real words and common patterns.</td></tr>
+<tr><td data-l="Threat">Insider threat</td><td data-l="Happens">An employee, contractor or partner misuses legitimate access, deliberately or carelessly. Least privilege, monitoring and prompt offboarding reduce it.</td></tr>
+<tr><td data-l="Threat">SQL injection</td><td data-l="Happens">The attacker types database commands into a web form or URL; a badly written application passes them to the database, which then reveals or changes data. Prevented by input validation and parameterised queries.</td></tr>
+<tr><td data-l="Threat">Cross-site scripting (XSS)</td><td data-l="Happens">The attacker gets malicious JavaScript into a web page that other users view (via a comment or crafted link); it runs in their browsers and can steal session cookies.</td></tr>
+<tr><td data-l="Threat">Business email compromise (BEC)</td><td data-l="Happens">Using a compromised or look-alike executive or supplier email account to trick staff into wiring money or changing bank details on invoices. Defence: verify payment changes by phone using a known number.</td></tr>
+<tr><td data-l="Threat">Supply chain / pipeline attack</td><td data-l="Happens">Compromising a trusted vendor, software update or development pipeline to reach many victims at once (SolarWinds in 2020, malicious open-source packages).</td></tr>
+</tbody></table></div>
+
+<h3>Vulnerabilities</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Vulnerability</th><th>Why it's a risk</th></tr></thead>
+<tbody>
+<tr><td data-l="Vuln">Non-compliant systems</td><td data-l="Risk">Devices that don't meet the organisation's security baseline (missing encryption, wrong settings); network access control can quarantine them.</td></tr>
+<tr><td data-l="Vuln">Unpatched systems</td><td data-l="Risk">Known vulnerabilities with public exploits remain open. Most successful attacks use flaws patched months or years earlier.</td></tr>
+<tr><td data-l="Vuln">Unprotected systems</td><td data-l="Risk">Missing antivirus or firewall, so nothing stops or detects malware.</td></tr>
+<tr><td data-l="Vuln">EOL systems</td><td data-l="Risk">No more patches will ever be released (for example Windows 7, or Windows 10 without paid extended updates). Replace, upgrade, or isolate them.</td></tr>
+<tr><td data-l="Vuln">BYOD</td><td data-l="Risk">Personal devices with unknown security state access company data. Mitigate with MDM, containerisation and conditional access.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c2-2-6">
+<h2><span class="n">2.6</span>SOHO malware removal procedure</h2>
+<p class="goal">Official wording: given a scenario, implement procedures for basic small office/home office (SOHO) malware removal.</p>
+<p>CompTIA tests this exact order, often as a drag-and-drop PBQ. Each step exists for a reason, and knowing the reason makes the order easy to rebuild.</p>
+<ol class="steps">
+<li><b>Investigate and verify malware symptoms.</b> Confirm it really is malware (pop-ups, redirects, slowness, renamed files, disabled antivirus), not a hardware or configuration fault.</li>
+<li><b>Quarantine the infected system.</b> Disconnect it from the network (unplug Ethernet, turn off Wi-Fi) so it can't spread or send data out. Don't use its USB drives on other PCs.</li>
+<li><b>Disable System Restore</b> (in Windows Home). Restore points may contain the malware; disabling deletes them so the infection can't be restored later.</li>
+<li><b>Remediate the infected system.</b>
+  <ol type="a">
+  <li><b>Update anti-malware software</b>, using a clean computer to download definitions if the infected one can't.</li>
+  <li><b>Scan and remove</b> using techniques such as Safe Mode (fewer drivers and services load, so malware is less active) or a preinstallation environment (a bootable rescue disk or WinPE, which scans the drive while the infected OS isn't running at all).</li>
+  <li><b>Reimage or reinstall</b> if removal fails or a rootkit is suspected.</li>
+  </ol></li>
+<li><b>Schedule scans and run updates.</b> Set regular scans and install OS and application patches so the same hole can't be used again.</li>
+<li><b>Enable System Restore and create a restore point</b> (in Windows Home), giving a clean recovery point.</li>
+<li><b>Educate the end user</b> on how the infection happened and how to avoid it next time.</li>
+</ol>
+<div class="trap"><b>Trap.</b> Updating anti-malware comes <i>after</i> quarantine and disabling System Restore, not first. And System Restore is re-enabled near the end, after the system is clean.</div>
+</section>
+
+<section class="obj" id="c2-2-7">
+<h2><span class="n">2.7</span>Workstation hardening</h2>
+<p class="goal">Official wording: given a scenario, apply workstation security options and hardening techniques.</p>
+<p>Hardening means reducing the ways a computer can be attacked: fewer accounts, fewer services, stronger authentication, encrypted data.</p>
+
+<h3>Data-at-rest encryption</h3>
+<p>Encrypt stored data so a stolen laptop or drive is useless: BitLocker or FileVault for whole drives, EFS for files, BitLocker To Go for removable drives. Data in transit is protected separately with TLS and VPNs.</p>
+
+<h3>Password considerations</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Factor</th><th>Guidance</th></tr></thead>
+<tbody>
+<tr><td data-l="Factor">Length</td><td data-l="Guidance">The most important factor. Each extra character multiplies the possible combinations. Current guidance favours long passphrases (at least 12–16 characters; NIST requires a minimum of 8 and recommends 15).</td></tr>
+<tr><td data-l="Factor">Character types</td><td data-l="Guidance">Uppercase, lowercase, numbers and symbols increase the possibilities per character.</td></tr>
+<tr><td data-l="Factor">Complexity</td><td data-l="Guidance">Windows' complexity policy requires characters from three of the four types and no username. Avoid predictable substitutions (P@ssw0rd).</td></tr>
+<tr><td data-l="Factor">Uniqueness</td><td data-l="Guidance">A different password for every account, so one breach doesn't unlock others. Password history settings stop reuse.</td></tr>
+<tr><td data-l="Factor">Expiration</td><td data-l="Guidance">Forced periodic changes (such as every 90 days) are a traditional policy, but NIST now advises against routine expiry because users choose weaker passwords; change immediately on suspected compromise instead. Know both views; CompTIA lists expiration as a consideration.</td></tr>
+</tbody></table></div>
+
+<h3>BIOS/UEFI passwords</h3>
+<p>A supervisor (admin) password stops anyone changing firmware settings such as the boot order (which would let them boot a USB tool and bypass Windows). A user/boot password is required before any OS starts.</p>
+
+<h3>End-user best practices</h3>
+<ul>
+<li>Use screensaver locks that require a password on resume, and lock the screen when walking away (Windows+L).</li>
+<li>Log off when not in use, especially on shared computers.</li>
+<li>Secure critical hardware: cable-lock laptops, never leave them in cars, lock server rooms.</li>
+<li>Secure PII and passwords: no passwords on sticky notes, no sensitive documents left on desks (clean desk policy).</li>
+<li>Use password managers to generate and store long unique passwords.</li>
+</ul>
+
+<h3>Account management</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Restrict user permissions</td><td data-l="Why">Standard accounts for daily use; least privilege.</td></tr>
+<tr><td data-l="Setting">Restrict log-in times</td><td data-l="Why">Allow logins only during working hours, so a stolen account can't be used at 3 a.m. (AD account Logon Hours).</td></tr>
+<tr><td data-l="Setting">Disable guest account</td><td data-l="Why">Guest has no password and gives anyone a foothold.</td></tr>
+<tr><td data-l="Setting">Failed attempts lockout</td><td data-l="Why">Lock the account after a set number of wrong passwords (such as 5) for a period, which defeats brute-force guessing.</td></tr>
+<tr><td data-l="Setting">Timeout / screen lock</td><td data-l="Why">Automatically lock after minutes of inactivity.</td></tr>
+<tr><td data-l="Setting">Account expiration dates</td><td data-l="Why">Contractor and temporary staff accounts disable themselves automatically on their end date.</td></tr>
+<tr><td data-l="Setting">Change default administrator account and password</td><td data-l="Why">The built-in Administrator account is a known target; rename or disable it and use named admin accounts. Change all default passwords on any device.</td></tr>
+</tbody></table></div>
+
+<h3>Disable AutoRun and unused services</h3>
+<p><b>AutoRun/AutoPlay</b> automatically runs software from inserted media; malware on USB drives used it to infect PCs. Windows no longer AutoRuns from USB drives, but disable AutoPlay entirely through Settings or Group Policy. <b>Unused services</b> (Telnet, FTP, Remote Registry, old SMBv1, unused web servers) each add something that can be attacked. Disable anything not needed in services.msc.</p>
+</section>
+
+<section class="obj" id="c2-2-8">
+<h2><span class="n">2.8</span>Securing mobile devices</h2>
+<p class="goal">Official wording: given a scenario, apply common methods for securing mobile devices.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Device encryption</td><td data-l="Details">On by default on modern iPhones and Android devices once a screen lock is set; the lock code is part of the key. Can be required by MDM.</td></tr>
+<tr><td data-l="Method">Screen locks</td><td data-l="Details">From weakest to strongest: swipe (no security), pattern (smudge marks reveal it; easy to shoulder-surf), PIN code (6+ digits), fingerprint and facial recognition (convenient; backed by a PIN or password), long alphanumeric password.</td></tr>
+<tr><td data-l="Method">Configuration profiles</td><td data-l="Details">Bundles of settings pushed to a device (Wi-Fi, VPN, email accounts, certificates, restrictions), usually by MDM. On iOS they install as .mobileconfig profiles.</td></tr>
+<tr><td data-l="Method">Patch management</td><td data-l="Details">Install OS updates and application updates promptly; MDM can enforce minimum OS versions. Android devices stop getting updates when the manufacturer ends support.</td></tr>
+<tr><td data-l="Method">Endpoint security software</td><td data-l="Details">Mobile antivirus/anti-malware (more relevant on Android, which allows sideloading), and content filtering to block malicious or inappropriate sites.</td></tr>
+<tr><td data-l="Method">Locator applications</td><td data-l="Details">Find My (Apple) and Find My Device (Google) locate a lost device, play a sound, or lock it remotely.</td></tr>
+<tr><td data-l="Method">Remote wipes</td><td data-l="Details">Erase a lost or stolen device remotely. Full wipe for corporate devices; selective (enterprise) wipe removes only company data from BYOD devices.</td></tr>
+<tr><td data-l="Method">Remote backup applications</td><td data-l="Details">iCloud Backup, Google One backup, OneDrive camera upload: data survives loss or a remote wipe.</td></tr>
+<tr><td data-l="Method">Failed log-in attempts restrictions</td><td data-l="Details">After repeated wrong codes, the device imposes increasing delays and can be set to erase itself (iOS: after 10 failed attempts).</td></tr>
+<tr><td data-l="Method">Policies and procedures</td><td data-l="Details">MDM enforcement; BYOD vs corporate-owned policies (who can wipe what, what monitoring is allowed); profile security requirements (minimum passcode, encryption, no jailbreak/root, approved apps only).</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c2-2-9">
+<h2><span class="n">2.9</span>Data destruction and disposal</h2>
+<p class="goal">Official wording: compare and contrast common data destruction and disposal methods.</p>
+<p>Deleting a file or formatting a drive normally removes only the index entries pointing to the data; the data itself stays on the disk until overwritten, and recovery tools can read it. The method you choose depends on whether the drive will be reused.</p>
+
+<h3>Physical destruction (drive will not be reused)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>How</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Drilling</td><td data-l="How">Drilling holes through the platters (or the flash chips).</td><td data-l="Notes">Cheap and quick, but undamaged areas of platters can in theory be read in a lab.</td></tr>
+<tr><td data-l="Method">Shredding</td><td data-l="How">Industrial shredder grinds the drive into small pieces.</td><td data-l="Notes">Very thorough; works for HDDs, SSDs, phones and tapes. Usually by a vendor.</td></tr>
+<tr><td data-l="Method">Degaussing</td><td data-l="How">A powerful magnetic field scrambles the magnetic data.</td><td data-l="Notes">Works on HDDs and tapes; destroys the drive's servo tracks, so the HDD can't be reused. <b>Does not work on SSDs or flash</b>, which don't store data magnetically.</td></tr>
+<tr><td data-l="Method">Incineration</td><td data-l="How">Burning the media completely.</td><td data-l="Notes">Total destruction; done by specialised facilities with environmental controls.</td></tr>
+</tbody></table></div>
+
+<h3>Recycling or repurposing (drive will be reused)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>What it does</th><th>Secure?</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Standard formatting</td><td data-l="Does">Creates a new empty file system. A quick format leaves data recoverable. (Windows full format zeroes the data.)</td><td data-l="Secure">No (quick format)</td></tr>
+<tr><td data-l="Method">Low-level formatting</td><td data-l="Does">Originally the factory process of creating tracks and sectors. Today it usually means "zero-fill": overwriting every sector with zeros using the manufacturer's tool.</td><td data-l="Secure">Generally yes for HDDs</td></tr>
+<tr><td data-l="Method">Erasing / wiping</td><td data-l="Does">Software overwrites every sector one or more times (DBAN, <code>diskpart clean all</code>, <code>cipher /w</code>). For SSDs use the drive's built-in ATA Secure Erase / NVMe Sanitize or cryptographic erase, because wear levelling means overwriting files doesn't reach every flash cell.</td><td data-l="Secure">Yes, when done properly</td></tr>
+</tbody></table></div>
+
+<h3>Outsourcing</h3>
+<p>Many organisations hire a <b>third-party vendor</b> for destruction or recycling. The vendor should provide a <b>certificate of destruction or recycling</b> listing each device (by serial number), the method used and the date. The certificate is the organisation's proof of compliance if data later turns up.</p>
+<h3>Regulatory and environmental requirements</h3>
+<p>Laws and regulations (HIPAA, GDPR, PCI DSS, government standards) can dictate how data must be destroyed and how long records must be kept first. Electronics contain lead, mercury and other hazardous materials, so e-waste must go to certified recyclers, not landfill.</p>
+<div class="tip"><b>Picking a method.</b> Reusing the drive in-house: wipe or secure erase. Donating or reselling: wipe and verify. Highly sensitive data, or SSD from a classified system: physical shredding with a certificate. Old HDDs and tapes in bulk: degauss then shred.</div>
+</section>
+
+<section class="obj" id="c2-2-10">
+<h2><span class="n">2.10</span>Securing SOHO networks</h2>
+<p class="goal">Official wording: given a scenario, apply security settings on SOHO wireless and wired networks.</p>
+
+<h3>Router settings</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>What to do and why</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Change default passwords</td><td data-l="Do">The first step on any new router. Default admin credentials (admin/admin, admin/password) are published online.</td></tr>
+<tr><td data-l="Setting">IP filtering</td><td data-l="Do">Allow or block traffic from specific IP addresses or ranges.</td></tr>
+<tr><td data-l="Setting">Firmware updates</td><td data-l="Do">Fix security vulnerabilities; check regularly or enable automatic updates. Replace routers that no longer receive firmware.</td></tr>
+<tr><td data-l="Setting">Content filtering</td><td data-l="Do">Block categories of websites (adult, gambling, malware) or specific URLs/keywords; parental controls.</td></tr>
+<tr><td data-l="Setting">Physical placement / secure locations</td><td data-l="Do">Put the router in a locked or central place where visitors can't press the reset button or plug in. Central placement also stops the signal leaking far outside the building.</td></tr>
+<tr><td data-l="Setting">Universal Plug and Play (UPnP)</td><td data-l="Do">Lets devices and apps open ports on the router automatically without asking. Convenient for game consoles, but malware can use it to open ports too. Disable unless needed.</td></tr>
+<tr><td data-l="Setting">Screened subnet</td><td data-l="Do">A separate network segment (formerly called a DMZ) for servers that must be reachable from the internet, isolated from the internal LAN. On consumer routers the "DMZ host" setting forwards all ports to one device, which exposes it fully; avoid it.</td></tr>
+<tr><td data-l="Setting">Configure secure management access</td><td data-l="Do">Manage the router over HTTPS only, disable remote (WAN-side) administration, restrict management to wired connections or specific IPs.</td></tr>
+</tbody></table></div>
+
+<h3>Wireless-specific settings</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>What to do and why</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Change the SSID</td><td data-l="Do">The default network name reveals the router's make and model and therefore its default weaknesses. Don't use a name that identifies the person or company either.</td></tr>
+<tr><td data-l="Setting">Disable SSID broadcast</td><td data-l="Do">Hides the network name from casual lists. This is weak security: the SSID is still visible to any Wi-Fi analyzer when clients connect. Don't rely on it.</td></tr>
+<tr><td data-l="Setting">Encryption settings</td><td data-l="Do">WPA3-Personal, or WPA2 with AES; a long passphrase. Disable WPS (Wi-Fi Protected Setup), whose PIN method can be brute-forced.</td></tr>
+<tr><td data-l="Setting">Configure guest access</td><td data-l="Do">A separate guest SSID that reaches the internet but is isolated from the internal network and its devices. Use client isolation and bandwidth limits.</td></tr>
+</tbody></table></div>
+
+<h3>Firewall settings</h3>
+<p><b>Disable unused ports</b>: close any open inbound ports not needed, and disable unused physical switch ports so nobody can plug in. <b>Port forwarding/mapping</b>: sends incoming traffic on a specific external port to a specific internal device and port (for example external TCP 8443 to a camera system at 192.168.1.50:443). Requires that device to have a static IP or DHCP reservation. Forward only the exact ports required; every forwarded port is a door into the network. <b>Port triggering</b> opens an inbound port only after an internal device sends outbound traffic on a trigger port, and closes it afterwards.</p>
+<div class="trap"><b>Trap.</b> Port forwarding stops working after a power cut: the target device got a new IP from DHCP. Fix it with a DHCP reservation or static IP.</div>
+<p class="note">MAC address filtering (allowing only listed MAC addresses) also appears in older material. It's easily bypassed because MAC addresses can be spoofed.</p>
+</section>
+
+<section class="obj" id="c2-2-11">
+<h2><span class="n">2.11</span>Browser security</h2>
+<p class="goal">Official wording: given a scenario, configure relevant security settings in a browser.</p>
+
+<h3>Downloading and installing a browser</h3>
+<p>Download only from <b>trusted sources</b>: the vendor's own site or the OS app store. Fake browser download sites bundle malware. Where the vendor publishes a <b>hash</b> (SHA-256), compare it with the hash of the downloaded file (<code>certutil -hashfile file.exe SHA256</code> on Windows, <code>shasum -a 256</code> on macOS/Linux). Matching hashes prove the file wasn't altered. <b>Untrusted sources</b> (mirror sites, links in ads or emails, cracked versions) should never be used.</p>
+
+<h3>Patching, extensions and plug-ins</h3>
+<p>Keep browsers updated; they are among the most-attacked software and modern browsers update themselves automatically, but a restart is needed to apply it. Extensions can read and change every page you visit, so install only from the official store, check the publisher, reviews and requested permissions, and remove unused ones. Malicious extensions (and legitimate ones bought by bad actors) inject ads, steal data and redirect searches. Legacy plug-ins (Flash, Java applets, ActiveX) are obsolete and should not be installed.</p>
+
+<h3>Password managers</h3>
+<p>Browsers have built-in password managers (Edge, Chrome, Safari, Firefox); dedicated managers (Bitwarden, 1Password) work across browsers and devices. Both generate unique strong passwords and only autofill on the real site, which helps defeat phishing look-alikes. Protect the manager itself with a strong master password and MFA.</p>
+
+<h3>Secure connections and valid certificates</h3>
+<p>HTTPS sites present a TLS certificate signed by a trusted certificate authority. The browser checks that it is valid (not expired, issued to this exact domain, signed by a trusted CA, not revoked). A certificate warning means one of those checks failed: expired certificate, wrong name, self-signed, or an on-path attack intercepting traffic. Users should not click through warnings on sites where they enter credentials. A wrong system clock also causes certificate errors on every site.</p>
+
+<h3>Settings</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Pop-up blocker</td><td data-l="Purpose">Blocks windows that sites open without your action. On by default; allow specific sites that need pop-ups (some banking or HR portals).</td></tr>
+<tr><td data-l="Setting">Clearing browsing data</td><td data-l="Purpose">Delete history, cookies, saved form data and passwords. Clearing cookies signs you out of sites and removes trackers.</td></tr>
+<tr><td data-l="Setting">Clearing cache</td><td data-l="Purpose">Deletes stored copies of pages and images. Fixes pages showing outdated content or behaving oddly after a site update.</td></tr>
+<tr><td data-l="Setting">Private-browsing mode</td><td data-l="Purpose">InPrivate/Incognito: no history, cookies or form data saved after the window closes. Does <i>not</i> hide activity from the employer's network, the ISP or the sites themselves. Useful for testing a site without cached data or signing in to a second account.</td></tr>
+<tr><td data-l="Setting">Sign-in / browser data synchronization</td><td data-l="Purpose">Signing in to the browser syncs bookmarks, passwords, history and extensions across devices. Convenient, but a compromised account exposes everything; companies may restrict syncing to work accounts.</td></tr>
+<tr><td data-l="Setting">Ad blockers</td><td data-l="Purpose">Block ads and trackers, reducing "malvertising" (malicious ads) and speeding pages.</td></tr>
+<tr><td data-l="Setting">Proxy</td><td data-l="Purpose">Browser or system proxy settings route traffic through a filtering or caching server. Unexpected proxy settings are a sign of malware redirecting traffic.</td></tr>
+<tr><td data-l="Setting">Secure DNS</td><td data-l="Purpose">DNS over HTTPS (DoH) encrypts DNS lookups so others on the network can't see or tamper with which sites you look up.</td></tr>
+</tbody></table></div>
+
+<h3>Browser feature management</h3>
+<p>Enable or disable plug-ins, extensions and individual features (JavaScript, location access, camera and microphone permissions, notifications, autofill) per site or globally in browser settings. Companies enforce these with Group Policy or MDM browser policies.</p>
+</section>
+
+</article>

@@ -1,0 +1,401 @@
+<article class="domain view" id="c1d3" data-core="1" data-num="3.0" data-title="Hardware" data-w="25" hidden>
+
+<section class="obj" id="c1-3-1">
+<h2><span class="n">3.1</span>Display types and attributes</h2>
+<p class="goal">Official wording: compare and contrast display components and attributes.</p>
+<p>An LCD screen does not make its own light. A backlight shines through a layer of liquid crystals that twist to block or pass light, and colour filters make each pixel red, green or blue. OLED is different: every pixel is its own tiny light. Almost every display question comes back to that difference.</p>
+
+<h3>Panel types</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>Strengths</th><th>Weaknesses</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">LCD: TN (twisted nematic)</td><td data-l="Strengths">Fastest response time, cheapest</td><td data-l="Weak">Poor viewing angles (colours shift when viewed from the side), weakest colour</td><td data-l="Best for">Competitive gaming, budget monitors</td></tr>
+<tr><td data-l="Type">LCD: IPS (in-plane switching)</td><td data-l="Strengths">Best colour accuracy and widest viewing angles of the LCDs</td><td data-l="Weak">Higher cost, "IPS glow" in dark scenes, slightly slower than TN</td><td data-l="Best for">Photo and video editing, general office use</td></tr>
+<tr><td data-l="Type">LCD: VA (vertical alignment)</td><td data-l="Strengths">Best contrast and deepest blacks of the LCDs</td><td data-l="Weak">Slower response can cause smearing in fast motion; viewing angles between TN and IPS</td><td data-l="Best for">Movies, general use</td></tr>
+<tr><td data-l="Type">OLED (organic LED)</td><td data-l="Strengths">Each pixel lights itself and turns fully off: perfect black, infinite contrast, very fast, thin, flexible</td><td data-l="Weak">Burn-in from static images (taskbars, logos), lower peak brightness, cost</td><td data-l="Best for">Phones, premium laptops and TVs</td></tr>
+<tr><td data-l="Type">Mini-LED</td><td data-l="Strengths">An LCD with thousands of tiny LEDs in the backlight, grouped into dimming zones, so dark parts of the picture really are dark; very bright, no burn-in</td><td data-l="Weak">Some "blooming" (halo) around bright objects on black; cost</td><td data-l="Best for">HDR content, high-end laptops and TVs</td></tr>
+</tbody></table></div>
+
+<h3>Other display components</h3>
+<p><b>Touch screen / digitizer.</b> The digitizer is the transparent layer over the display that senses touch and converts it into coordinates. It is separate from the display panel itself, so a phone can show a perfect image but ignore touches (digitizer fault), or respond to touch with a black screen (display fault). Most current devices use capacitive digitizers that sense the electrical charge of a finger.</p>
+<p><b>Inverter.</b> Older LCDs used CCFL (cold cathode fluorescent lamp) backlights, which need high-voltage AC. The inverter board converts the laptop's DC power into that AC. A failed inverter or CCFL gives a very dim image that you can just see with a flashlight shone on the screen. LED-backlit screens don't need an inverter, which is why the fault is now uncommon.</p>
+
+<h3>Attributes</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Attribute</th><th>Meaning</th><th>Example numbers</th></tr></thead>
+<tbody>
+<tr><td data-l="Attribute">Resolution</td><td data-l="Meaning">Number of pixels across by down. Set the OS to the panel's native resolution; anything else looks blurry because pixels have to be scaled.</td><td data-l="Numbers">1920×1080 (Full HD/1080p), 2560×1440 (QHD), 3840×2160 (4K UHD)</td></tr>
+<tr><td data-l="Attribute">Pixel density</td><td data-l="Meaning">Pixels per inch (PPI). The same resolution looks sharper on a smaller screen.</td><td data-l="Numbers">1080p on a 24-inch monitor is about 92 PPI; on a 6-inch phone, about 367 PPI</td></tr>
+<tr><td data-l="Attribute">Refresh rate</td><td data-l="Meaning">How many times per second the screen redraws, in hertz. Higher feels smoother. Needs a cable and GPU that can deliver it.</td><td data-l="Numbers">60 Hz office, 120–144 Hz phones and laptops, 240 Hz+ gaming</td></tr>
+<tr><td data-l="Attribute">Colour gamut</td><td data-l="Meaning">The range of colours the panel can show, given as a percentage of a standard colour space.</td><td data-l="Numbers">100% sRGB for web work; DCI-P3 for video; Adobe RGB for print</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> A 144 Hz monitor stuck at 60 Hz: check the cable (an old HDMI version or a single-link DVI cable may not support it) and the refresh rate setting in Windows display settings.</div>
+</section>
+
+<section class="obj" id="c1-3-2">
+<h2><span class="n">3.2</span>Cables and connectors</h2>
+<p class="goal">Official wording: summarize basic cable types and their connectors, features, and purposes.</p>
+
+<h3>Copper network cable categories</h3>
+<p>Twisted-pair Ethernet cable has four pairs of wires. Twisting each pair cancels out interference picked up along the run. Higher categories have tighter twists and better insulation, so they carry faster signals. The maximum run length for all of these is 100 metres.</p>
+<div class="scroll"><table>
+<thead><tr><th>Category</th><th>Max speed</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Cat 5</td><td>100 Mbps</td><td>Obsolete</td></tr>
+<tr><td>Cat 5e</td><td>1 Gbps</td><td>"Enhanced"; still common</td></tr>
+<tr><td>Cat 6</td><td>1 Gbps at 100 m; 10 Gbps up to 55 m</td><td>Most common for new installs</td></tr>
+<tr><td>Cat 6a</td><td>10 Gbps at 100 m</td><td>"Augmented"; thicker</td></tr>
+<tr><td>Cat 7</td><td>10 Gbps</td><td>Shielded; not a TIA standard</td></tr>
+<tr><td>Cat 8</td><td>25–40 Gbps up to 30 m</td><td>Data centre runs between switches and servers</td></tr>
+</tbody></table></div>
+
+<h3>T568A and T568B</h3>
+<p>These are the two standard orders for the eight wires inside an RJ45 connector. B is far more common in the US. Use the same standard on both ends to make a straight-through cable (PC to switch). Use A on one end and B on the other to make a crossover cable, which swaps the transmit and receive pairs. Modern ports detect and fix this automatically (Auto-MDI-X), so crossover cables are rarely needed.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<tbody>
+<tr><td>T568A</td><td>White/green</td><td>Green</td><td>White/orange</td><td>Blue</td><td>White/blue</td><td>Orange</td><td>White/brown</td><td>Brown</td></tr>
+<tr><td>T568B</td><td>White/orange</td><td>Orange</td><td>White/green</td><td>Blue</td><td>White/blue</td><td>Green</td><td>White/brown</td><td>Brown</td></tr>
+</tbody></table></div>
+<p>The only difference is that the orange and green pairs swap places.</p>
+
+<h3>Other copper cable features</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">UTP (unshielded twisted pair)</td><td data-l="Means">Standard office cable. Relies on the twists alone to reject interference. Cheap and flexible.</td></tr>
+<tr><td data-l="Type">STP (shielded twisted pair)</td><td data-l="Means">Adds foil or braided shielding. Used near electrical noise: motors, factory equipment, fluorescent lights, lift shafts. The shield must be grounded to work.</td></tr>
+<tr><td data-l="Type">Direct burial</td><td data-l="Means">Waterproof, UV-resistant, often gel-filled cable that can be buried in the ground without conduit, for example to an outbuilding.</td></tr>
+<tr><td data-l="Type">Coaxial</td><td data-l="Means">One copper core inside insulation, a braided shield and a jacket. Used for cable TV and cable internet with F-type connectors. Common types RG-6 (cable TV/internet) and RG-59 (older, CCTV).</td></tr>
+<tr><td data-l="Type">Plenum-rated</td><td data-l="Means">The plenum is the air-handling space above a drop ceiling or below a raised floor. Ordinary PVC cable gives off toxic smoke when it burns, and that smoke would be blown through the building. Plenum cable has a fire-resistant, low-smoke jacket (FEP or low-smoke PVC). Fire codes require it in those spaces. Riser-rated cable is for vertical runs between floors.</td></tr>
+</tbody></table></div>
+
+<h3>Fibre optic</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead>
+<tbody>
+<tr><td>Core</td><td>Very thin (about 9 µm); light travels in one path</td><td>Thicker (50 or 62.5 µm); light bounces along many paths</td></tr>
+<tr><td>Light source</td><td>Laser</td><td>LED or cheap laser (VCSEL)</td></tr>
+<tr><td>Distance</td><td>Long: many kilometres</td><td>Short: up to a few hundred metres</td></tr>
+<tr><td>Cost</td><td>Cable cheap, optics expensive</td><td>Cheaper overall for short runs</td></tr>
+<tr><td>Jacket colour (usual)</td><td>Yellow</td><td>Orange or aqua</td></tr>
+</tbody></table></div>
+<p>Fibre carries light, not electricity, so it is immune to electromagnetic interference, can't be tapped by picking up emissions, and is safe between buildings with different electrical grounds.</p>
+
+<h3>Peripheral, video and drive cables</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cable</th><th>Key facts</th></tr></thead>
+<tbody>
+<tr><td data-l="Cable">USB 2.0</td><td data-l="Facts">480 Mbps (Hi-Speed). Black or white port inside. Max cable about 5 m.</td></tr>
+<tr><td data-l="Cable">USB 3.0 / 3.1 Gen 1 / 3.2 Gen 1</td><td data-l="Facts">5 Gbps (SuperSpeed). Usually a blue port. USB 3.2 Gen 2 is 10 Gbps; Gen 2x2 is 20 Gbps; USB4 is 40 Gbps (80 Gbps in v2).</td></tr>
+<tr><td data-l="Cable">Serial</td><td data-l="Facts">Old RS-232 standard using a DB9 connector. Still used as a console cable to configure switches and routers, often through a USB-to-serial adapter.</td></tr>
+<tr><td data-l="Cable">Thunderbolt</td><td data-l="Facts">Intel/Apple high-speed interface. Thunderbolt 1 and 2 used the Mini DisplayPort connector; Thunderbolt 3, 4 and 5 use USB-C. Thunderbolt 3/4: 40 Gbps; Thunderbolt 5: 80 Gbps (120 Gbps boost). Carries PCIe data, DisplayPort video and power; devices can be daisy-chained.</td></tr>
+<tr><td data-l="Cable">HDMI</td><td data-l="Facts">Digital video <i>and audio</i> in one cable. Standard on TVs, monitors, projectors. HDMI 2.0 handles 4K at 60 Hz; HDMI 2.1 handles 4K at 120 Hz and 8K.</td></tr>
+<tr><td data-l="Cable">DisplayPort</td><td data-l="Facts">Digital video and audio, mainly on PCs and monitors. Supports daisy-chaining several monitors (MST). One corner of the connector is cut off. Mini DisplayPort is the small version.</td></tr>
+<tr><td data-l="Cable">DVI</td><td data-l="Facts">Older digital video, no audio. DVI-D digital only, DVI-A analog only, DVI-I both. Single-link vs dual-link (dual-link needed for high resolutions or refresh rates).</td></tr>
+<tr><td data-l="Cable">VGA</td><td data-l="Facts">Analog video only, blue 15-pin DE-15 connector in three rows. Image quality drops at high resolutions and with long cables. Found on old projectors.</td></tr>
+<tr><td data-l="Cable">USB-C (video)</td><td data-l="Facts">Carries DisplayPort video through "DisplayPort Alternate Mode" or Thunderbolt. Only works if the port supports it, often marked with a DP or lightning-bolt logo.</td></tr>
+<tr><td data-l="Cable">SATA</td><td data-l="Facts">Internal drive data cable, 7-pin, L-shaped connector. SATA III is 6 Gbps. Separate 15-pin SATA power cable from the PSU.</td></tr>
+<tr><td data-l="Cable">eSATA</td><td data-l="Facts">External SATA: same speed, shielded, different connector, no power (eSATAp added power). Largely replaced by USB 3 and Thunderbolt.</td></tr>
+</tbody></table></div>
+
+<h3>Connector types</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Connector</th><th>Used for</th><th>How to recognise it</th></tr></thead>
+<tbody>
+<tr><td data-l="Connector">RJ11</td><td data-l="Used for">Telephone lines, DSL</td><td data-l="Looks">Small, 6 positions, usually 2 or 4 wires</td></tr>
+<tr><td data-l="Connector">RJ45</td><td data-l="Used for">Ethernet</td><td data-l="Looks">Wider, 8 positions, 8 wires</td></tr>
+<tr><td data-l="Connector">F-type</td><td data-l="Used for">Coaxial: cable TV and cable modems</td><td data-l="Looks">Threaded screw-on connector with the copper core as the pin</td></tr>
+<tr><td data-l="Connector">ST (straight tip)</td><td data-l="Used for">Fibre</td><td data-l="Looks">Round, bayonet twist-lock ("stick and twist")</td></tr>
+<tr><td data-l="Connector">SC (subscriber connector)</td><td data-l="Used for">Fibre</td><td data-l="Looks">Square, push-pull snap ("stick and click")</td></tr>
+<tr><td data-l="Connector">LC (Lucent connector)</td><td data-l="Used for">Fibre, the most common in modern equipment</td><td data-l="Looks">Small square, about half the size of SC, often paired as a duplex ("little connector")</td></tr>
+<tr><td data-l="Connector">Punchdown block</td><td data-l="Used for">Terminating many twisted-pair wires: 66 block (old telephone) and 110 block (data, patch panels)</td><td data-l="Looks">Rows of metal slots where wires are pushed in with a punchdown tool</td></tr>
+<tr><td data-l="Connector">Micro-USB / Mini-USB / USB-C</td><td data-l="Used for">Mobile devices and peripherals</td><td data-l="Looks">See objective 1.2</td></tr>
+<tr><td data-l="Connector">Molex</td><td data-l="Used for">Old 4-pin power connector for drives and fans, 5 V and 12 V</td><td data-l="Looks">White plastic, 4 round pins in a row</td></tr>
+<tr><td data-l="Connector">Lightning</td><td data-l="Used for">Older Apple mobile devices</td><td data-l="Looks">Small 8-pin reversible</td></tr>
+<tr><td data-l="Connector">DB9</td><td data-l="Used for">Serial (RS-232) and console connections</td><td data-l="Looks">D-shaped, 9 pins in two rows</td></tr>
+</tbody></table></div>
+<p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
+</section>
+
+<section class="obj" id="c1-3-3">
+<h2><span class="n">3.3</span>RAM</h2>
+<p class="goal">Official wording: compare and contrast RAM characteristics.</p>
+<p>RAM holds the programs and data the CPU is using right now. It is volatile, meaning it loses everything when power is cut. Too little RAM forces the OS to move data out to the much slower page file on disk, which is why adding RAM often fixes a sluggish computer.</p>
+
+<h3>Form factors</h3>
+<div class="scroll"><table>
+<thead><tr><th>Form factor</th><th>Where</th><th>Pins (DDR4 / DDR5)</th></tr></thead>
+<tbody>
+<tr><td>DIMM (dual in-line memory module)</td><td>Desktops and servers, about 13 cm long</td><td>288 / 288</td></tr>
+<tr><td>SODIMM (small outline DIMM)</td><td>Laptops, small PCs, about 7 cm long</td><td>260 / 262</td></tr>
+</tbody></table></div>
+
+<h3>DDR generations</h3>
+<p>DDR (double data rate) transfers data on both the rising and falling edge of the clock signal, doubling throughput. Each generation is faster and uses less voltage. Generations are <b>not interchangeable</b>: the notch in a different place stops you inserting the wrong one, and a motherboard supports only one generation.</p>
+<div class="scroll"><table>
+<thead><tr><th>Generation</th><th>Voltage</th><th>Typical speeds</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>DDR3</td><td>1.5 V (1.35 V for DDR3L)</td><td>800–2133 MT/s</td><td>240-pin DIMM</td></tr>
+<tr><td>DDR4</td><td>1.2 V</td><td>2133–3200 MT/s (more with overclocking)</td><td>288-pin DIMM</td></tr>
+<tr><td>DDR5</td><td>1.1 V</td><td>4800–8000+ MT/s</td><td>288-pin but notched differently; two 32-bit channels per stick; on-module power management and on-die ECC</td></tr>
+</tbody></table></div>
+<p>A label such as DDR4-3200 or PC4-25600 describes the same module: 3,200 million transfers per second × 8 bytes = 25,600 MB/s. If modules of different speeds are mixed, all of them run at the speed of the slowest.</p>
+<p>CAS latency (CL) is the number of clock cycles the RAM waits before returning data. Lower is faster at the same clock speed.</p>
+
+<h3>ECC vs non-ECC</h3>
+<p>ECC (error-correcting code) memory stores extra check bits so it can detect and fix single-bit errors on the fly. Servers and workstations use it because a flipped bit can corrupt a database or crash a long calculation. ECC needs a CPU and motherboard that support it, costs more, and is slightly slower. Consumer desktops and laptops use non-ECC. You generally cannot mix ECC and non-ECC modules. Registered (buffered) ECC is a further server variant that adds a register chip so the board can hold more modules.</p>
+
+<h3>Channel configurations</h3>
+<p>The memory controller in the CPU talks to RAM over channels. Each channel is a separate path, so two channels deliver roughly twice the bandwidth of one. Install matching modules in matching slots (usually colour-coded, or slots 2 and 4 per the manual) to enable dual channel. One 16 GB stick runs single channel; two 8 GB sticks in the right slots run dual channel and are faster. Workstation and server platforms offer quad, six-channel and eight-channel memory.</p>
+<div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>
+</section>
+
+<section class="obj" id="c1-3-4">
+<h2><span class="n">3.4</span>Storage devices and RAID</h2>
+<p class="goal">Official wording: compare and contrast storage devices.</p>
+
+<h3>Hard disk drives (HDD)</h3>
+<p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
+<div class="scroll"><table>
+<thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>5,400 RPM</td><td>Laptops, low-power external drives. Quiet, cool, slower.</td></tr>
+<tr><td>7,200 RPM</td><td>Desktops. The standard performance drive.</td></tr>
+<tr><td>10,000 and 15,000 RPM</td><td>Servers (SAS). Faster access, louder, hotter, smaller capacities. Largely replaced by SSDs.</td></tr>
+</tbody></table></div>
+<p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
+
+<h3>Solid-state drives (SSD)</h3>
+<p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td data-l="Interface">SATA</td><td data-l="Speed">Up to about 550 MB/s (6 Gbps link)</td><td data-l="Know">Same interface as HDDs. 2.5-inch or M.2 SATA form. The bottleneck is the SATA link, not the flash.</td></tr>
+<tr><td data-l="Interface">PCIe</td><td data-l="Speed">Depends on generation and lanes</td><td data-l="Know">The high-speed expansion bus. NVMe drives run over PCIe lanes, typically four (x4).</td></tr>
+<tr><td data-l="Interface">NVMe (Non-Volatile Memory Express)</td><td data-l="Speed">About 3,500 MB/s (PCIe 3.0 x4), 7,000 MB/s (4.0), 12,000+ MB/s (5.0)</td><td data-l="Know">The protocol designed for flash over PCIe, with far deeper command queues than SATA's AHCI. Usually in M.2 form; also U.2 and add-in cards.</td></tr>
+<tr><td data-l="Interface">SAS (Serial Attached SCSI)</td><td data-l="Speed">12 or 24 Gbps link</td><td data-l="Know">Enterprise/server interface for HDDs and SSDs. Dual-ported for redundancy. SAS controllers can also run SATA drives, but not the other way round.</td></tr>
+</tbody></table></div>
+
+<h3>SSD form factors</h3>
+<p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
+<p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
+<div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
+
+<h3>RAID</h3>
+<p>RAID combines several disks into one logical volume to get speed, redundancy, or both. Redundancy protects against a drive failing; it is <b>not a backup</b>, because deleting a file, ransomware or corruption is copied to every disk instantly.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Level</th><th>How it works</th><th>Min drives</th><th>Survives</th><th>Usable space</th></tr></thead>
+<tbody>
+<tr><td data-l="Level">RAID 0 (striping)</td><td data-l="How">Data split across disks in stripes; both disks work at once</td><td data-l="Min">2</td><td data-l="Survives">No failures. One disk dies, everything is lost.</td><td data-l="Space">100% (2 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 1 (mirroring)</td><td data-l="How">Identical copy on each disk</td><td data-l="Min">2</td><td data-l="Survives">One disk</td><td data-l="Space">50% (2 × 1 TB = 1 TB)</td></tr>
+<tr><td data-l="Level">RAID 5 (striping with parity)</td><td data-l="How">Data and parity information spread across all disks. Parity lets the array calculate any one missing disk's contents.</td><td data-l="Min">3</td><td data-l="Survives">One disk</td><td data-l="Space">Total minus one disk (3 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 6 (double parity)</td><td data-l="How">Like RAID 5 with two sets of parity</td><td data-l="Min">4</td><td data-l="Survives">Two disks</td><td data-l="Space">Total minus two disks (4 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 10 (1+0)</td><td data-l="How">Mirrored pairs, then striped across the pairs</td><td data-l="Min">4</td><td data-l="Survives">One disk per mirrored pair (at least one, up to half the disks)</td><td data-l="Space">50% (4 × 1 TB = 2 TB)</td></tr>
+</tbody></table></div>
+<div class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="RAID 0 splits blocks A1 A2 across two disks; RAID 1 copies A to both; RAID 5 rotates parity across three disks">
+<text x="10" y="18" style="font-weight:600">RAID 0</text><text x="225" y="18" style="font-weight:600">RAID 1</text><text x="440" y="18" style="font-weight:600">RAID 5</text>
+<g fill="var(--acc2)" stroke="var(--line)">
+<rect x="10" y="28" width="85" height="130" rx="8"/><rect x="105" y="28" width="85" height="130" rx="8"/>
+<rect x="225" y="28" width="85" height="130" rx="8"/><rect x="320" y="28" width="85" height="130" rx="8"/>
+<rect x="440" y="28" width="60" height="130" rx="8"/><rect x="507" y="28" width="60" height="130" rx="8"/><rect x="574" y="28" width="60" height="130" rx="8"/></g>
+<g text-anchor="middle"><text x="52" y="62">A1</text><text x="147" y="62">A2</text><text x="52" y="94">B1</text><text x="147" y="94">B2</text><text x="52" y="126">C1</text><text x="147" y="126">C2</text>
+<text x="267" y="62">A</text><text x="362" y="62">A</text><text x="267" y="94">B</text><text x="362" y="94">B</text><text x="267" y="126">C</text><text x="362" y="126">C</text>
+<text x="470" y="62">A1</text><text x="537" y="62">A2</text><text x="604" y="62" style="fill:var(--acc);font-weight:600">Ap</text>
+<text x="470" y="94">B1</text><text x="537" y="94" style="fill:var(--acc);font-weight:600">Bp</text><text x="604" y="94">B2</text>
+<text x="470" y="126" style="fill:var(--acc);font-weight:600">Cp</text><text x="537" y="126">C1</text><text x="604" y="126">C2</text></g></svg></div>
+<p class="note">"p" marks parity blocks. In RAID 5 parity rotates across the disks so no single disk becomes a bottleneck.</p>
+<div class="tip"><b>Picking a level.</b> Fastest with no protection: 0. Simplest protection with two disks: 1. Most usable space with single-disk protection: 5. Survive two failures: 6. Best performance and protection, budget allows half the space: 10.</div>
+
+<h3>Removable and optical storage</h3>
+<p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
+</section>
+
+<section class="obj" id="c1-3-5">
+<h2><span class="n">3.5</span>Motherboards, CPUs, firmware and expansion cards</h2>
+<p class="goal">Official wording: given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.</p>
+
+<h3>Motherboard form factors</h3>
+<p>The form factor fixes the board's size, mounting-hole positions and rear I/O cut-out, so it decides which case and power supply fit.</p>
+<div class="scroll"><table>
+<thead><tr><th>Form factor</th><th>Size</th><th>Expansion slots</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>ATX</td><td>305 × 244 mm</td><td>Up to 7</td><td>Full-size desktops, gaming, workstations</td></tr>
+<tr><td>microATX (mATX)</td><td>244 × 244 mm</td><td>Up to 4</td><td>Smaller office PCs. Fits in most ATX cases too.</td></tr>
+<tr><td>ITX (Mini-ITX)</td><td>170 × 170 mm</td><td>1</td><td>Small form factor PCs, home theatre PCs, compact builds</td></tr>
+</tbody></table></div>
+
+<h3>Motherboard connectors</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Connector</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td data-l="Connector">PCI</td><td data-l="For">Legacy parallel expansion slot (32-bit, 133 MB/s). Rare on new boards.</td></tr>
+<tr><td data-l="Connector">PCIe</td><td data-l="For">The current expansion bus. Slots come in x1, x4, x8 and x16 lane widths; more lanes means more bandwidth. A smaller card works in a larger slot. Each generation doubles the speed per lane: PCIe 3.0 ≈ 1 GB/s per lane, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s. Graphics cards use the x16 slot nearest the CPU.</td></tr>
+<tr><td data-l="Connector">Power connectors</td><td data-l="For">24-pin ATX main power; 4- or 8-pin (sometimes 2 × 8) CPU power (EPS12V) near the socket.</td></tr>
+<tr><td data-l="Connector">SATA</td><td data-l="For">Internal drive data ports.</td></tr>
+<tr><td data-l="Connector">eSATA</td><td data-l="For">External SATA port on the rear panel (older boards).</td></tr>
+<tr><td data-l="Connector">M.2</td><td data-l="For">Slots for SSDs (M key) and Wi-Fi cards (E key).</td></tr>
+<tr><td data-l="Connector">Headers</td><td data-l="For">Pin connectors for case cables and add-ons: front-panel power and reset switches and LEDs, front USB 2.0/3.x/USB-C, front audio (HD Audio), fan headers (3-pin voltage control or 4-pin PWM), RGB lighting, TPM module, serial/COM.</td></tr>
+</tbody></table></div>
+
+<h3>CPU compatibility</h3>
+<p>A CPU fits only a motherboard with the matching socket <i>and</i> a chipset/BIOS that supports it. AMD and Intel sockets are never interchangeable.</p>
+<div class="scroll"><table>
+<thead><tr><th>Vendor</th><th>Socket style</th><th>Recent desktop sockets</th></tr></thead>
+<tbody>
+<tr><td>Intel</td><td>LGA (land grid array): the pins are in the socket on the motherboard; the CPU has flat pads</td><td>LGA 1700 (12th–14th gen Core), LGA 1851 (Core Ultra 200S)</td></tr>
+<tr><td>AMD</td><td>PGA (pins on the CPU) for AM4; LGA for AM5</td><td>AM4 (Ryzen 1000–5000, DDR4), AM5 (Ryzen 7000 onward, DDR5)</td></tr>
+</tbody></table></div>
+<p><b>Multisocket</b> motherboards hold two or more CPUs that share memory and work together. They are found in servers and high-end workstations and need CPUs that support multiprocessor operation (for example Intel Xeon, AMD EPYC).</p>
+<div class="trap"><b>Trap.</b> A new CPU that fits the socket but the PC won't POST: the BIOS may need an update to recognise the newer CPU. Many boards offer "BIOS Flashback" to update without a CPU installed.</div>
+
+<h3>CPU architecture</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Architecture</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td data-l="Arch">x86</td><td data-l="Means">Intel/AMD 32-bit instruction set. A 32-bit OS addresses about 4 GB of RAM.</td></tr>
+<tr><td data-l="Arch">x64 (x86-64, AMD64)</td><td data-l="Means">64-bit extension of x86. Runs 64-bit and 32-bit software; addresses far more RAM. Standard on desktops and laptops. Windows 11 is 64-bit only.</td></tr>
+<tr><td data-l="Arch">ARM</td><td data-l="Means">RISC (reduced instruction set) design: simpler instructions, much lower power and heat. Used in phones, tablets, Apple silicon Macs (M-series), Snapdragon Windows laptops and Chromebooks. Software must be compiled for ARM or run through an emulator/translator (Apple Rosetta 2, Windows Prism), and drivers must be ARM-native.</td></tr>
+<tr><td data-l="Arch">Core configurations</td><td data-l="Means">Single-core, multicore (dual, quad, 8, 16+). Hyper-threading / SMT lets one core run two threads. Modern Intel and ARM chips mix performance cores (P-cores) and efficiency cores (E-cores).</td></tr>
+</tbody></table></div>
+
+<h3>BIOS/UEFI settings</h3>
+<p>Firmware is the code stored on a chip on the motherboard that runs before the operating system. It tests hardware (POST), then finds and starts a bootloader. <b>UEFI</b> replaced the old BIOS: it supports drives over 2 TB (GPT), a graphical mouse-driven interface, faster boot, networking, and Secure Boot. Settings are stored in non-volatile memory; on older boards a CMOS battery (CR2032 coin cell) keeps settings and the clock alive.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Boot options</td><td data-l="Does">Boot order (USB, SSD, network/PXE, optical), UEFI vs legacy/CSM mode, fast boot.</td></tr>
+<tr><td data-l="Setting">USB permissions</td><td data-l="Does">Enable or disable USB ports or booting from USB, to stop data theft or booting an unauthorised OS.</td></tr>
+<tr><td data-l="Setting">TPM security features</td><td data-l="Does">Enable the Trusted Platform Module (often called PTT on Intel or fTPM on AMD). Needed for Windows 11 and BitLocker.</td></tr>
+<tr><td data-l="Setting">Fan considerations</td><td data-l="Does">Fan curves and profiles (silent, standard, full speed); alerts if a fan stops.</td></tr>
+<tr><td data-l="Setting">Secure Boot</td><td data-l="Does">Only allows bootloaders signed with trusted keys to run, which blocks bootkits and rootkits that load before the OS. Requires UEFI mode. Required by Windows 11.</td></tr>
+<tr><td data-l="Setting">Boot password</td><td data-l="Does">Must be entered before the computer will start any OS.</td></tr>
+<tr><td data-l="Setting">BIOS password (supervisor/admin)</td><td data-l="Does">Must be entered to change firmware settings. Stops users from changing the boot order to bypass security.</td></tr>
+<tr><td data-l="Setting">Temperature monitoring</td><td data-l="Does">Shows CPU and system temperatures; can shut down or alert above a threshold.</td></tr>
+<tr><td data-l="Setting">Virtualization support</td><td data-l="Does">Intel VT-x / AMD-V (AMD SVM). Must be enabled to run hypervisors such as Hyper-V, VirtualBox and VMware, and for WSL2 and Windows Sandbox.</td></tr>
+</tbody></table></div>
+
+<h3>Encryption hardware</h3>
+<p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
+
+<h3>Expansion cards</h3>
+<p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
+
+<h3>Cooling</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Part</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td data-l="Part">Heat sink</td><td data-l="Know">Metal fins (aluminium or copper) that draw heat away from the CPU or GPU and spread it into the air. Passive by itself.</td></tr>
+<tr><td data-l="Part">Fans</td><td data-l="Know">Move air across the heat sink and through the case. Typical case airflow: intake at the front and bottom, exhaust at the rear and top, because hot air rises.</td></tr>
+<tr><td data-l="Part">Thermal paste / pads</td><td data-l="Know">Fill the microscopic air gaps between the CPU and heat sink, because air conducts heat badly. Apply a pea-sized amount; replace it whenever the cooler is removed. Pads are used on memory chips and VRMs.</td></tr>
+<tr><td data-l="Part">Liquid cooling</td><td data-l="Know">A pump moves coolant from a block on the CPU to a radiator with fans. All-in-one (AIO) sealed units are common. Moves heat more effectively and quietly for high-power CPUs, but adds the risk of leaks and pump failure.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c1-3-6">
+<h2><span class="n">3.6</span>Power supplies</h2>
+<p class="goal">Official wording: given a scenario, install the appropriate power supply.</p>
+<p>The power supply unit (PSU) converts alternating current (AC) from the wall into the low-voltage direct current (DC) that components use.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td data-l="Item">Input: 110–120 V AC vs 220–240 V AC</td><td data-l="Know">North America uses 110–120 V at 60 Hz; Europe, Israel and most of the world use 220–240 V at 50 Hz. Most modern PSUs and laptop adapters are auto-switching (they accept 100–240 V). Older PSUs have a red voltage switch on the back: setting it to 115 V and plugging into 230 V destroys the PSU.</td></tr>
+<tr><td data-l="Item">Output: 3.3 V, 5 V, 12 V</td><td data-l="Know">12 V powers the hungry parts: CPU, GPU, fans, drive motors. 5 V powers USB ports and some drive electronics. 3.3 V powers some chipset, memory and M.2 circuitry. A multimeter on a Molex connector should show 12 V on the yellow wire and 5 V on the red wire, both against black (ground). Orange is 3.3 V.</td></tr>
+<tr><td data-l="Item">20+4 pin motherboard connector</td><td data-l="Know">The 24-pin main ATX connector, split so the 4-pin part can be detached for older 20-pin boards.</td></tr>
+<tr><td data-l="Item">Redundant power supply</td><td data-l="Know">Servers have two (or more) hot-swappable PSUs, each able to run the server alone. Connect each to a different circuit or UPS, so one failing PSU or circuit doesn't stop the server.</td></tr>
+<tr><td data-l="Item">Modular power supply</td><td data-l="Know">Cables detach from the PSU, so you attach only the ones you need. Better airflow, tidier build. Semi-modular units have the 24-pin and CPU cables fixed. Never mix modular cables between PSU brands or models; pinouts differ and can destroy drives.</td></tr>
+<tr><td data-l="Item">Wattage rating</td><td data-l="Know">The maximum continuous power the PSU can deliver. Add up the components (the GPU and CPU dominate) and leave headroom of about 20–30%, because PSUs run most efficiently around half load and components spike above their rated power.</td></tr>
+<tr><td data-l="Item">Energy efficiency</td><td data-l="Know">The share of wall power that becomes useful DC power; the rest becomes heat. Rated by 80 PLUS certification: White (80%), Bronze (82–85%), Silver, Gold (87–90%), Platinum, Titanium (up to about 94%).</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Worked example.</b> A PC with a 125 W CPU, a 285 W graphics card and about 75 W for everything else draws roughly 485 W. Add 25% headroom and the right answer is a PSU of about 600–650 W, not 500 W.</div>
+<div class="trap"><b>Safety.</b> Never open a PSU. Its capacitors hold a dangerous charge even when unplugged. A faulty PSU is replaced, not repaired.</div>
+</section>
+
+<section class="obj" id="c1-3-7">
+<h2><span class="n">3.7</span>Deploying multifunction devices and printers</h2>
+<p class="goal">Official wording: given a scenario, deploy and configure multifunction devices/printers and settings.</p>
+<p>A multifunction device (MFD or MFP) combines printer, scanner, copier and often fax in one networked box. Deploying one well is mostly about placement, drivers and security.</p>
+
+<h3>Unboxing and location</h3>
+<p>Read the setup guide. Remove all packing tape and transport locks (laser printers often have orange tabs or a locked toner cartridge). Let a printer that has been in a cold truck warm to room temperature before powering it on, so condensation doesn't form inside. Choose a spot with a stable surface, ventilation, nearby power (not on the same UPS as servers, because laser printers draw large current spikes) and a network jack, away from direct sunlight and moisture, and in a supervised area if it prints confidential documents. Large MFDs are heavy enough to need two people.</p>
+
+<h3>Drivers: PCL vs PostScript</h3>
+<p>The driver translates what an application wants to print into a language the printer understands. Use the right driver for the OS (and for 32-bit vs 64-bit or ARM).</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>PCL (Printer Command Language)</th><th>PostScript</th></tr></thead>
+<tbody>
+<tr><td>Made by</td><td>HP</td><td>Adobe</td></tr>
+<tr><td>How it works</td><td>Relies partly on the printer's built-in fonts and capabilities; output can vary slightly between printers</td><td>Describes the whole page mathematically, so it prints identically on any PostScript printer</td></tr>
+<tr><td>Best for</td><td>Fast everyday office printing</td><td>Graphic design, publishing, Mac environments, precise layouts</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> Pages full of random symbols and characters (garbled print) usually mean the wrong or corrupted driver. See objective <a href="#c1-5-6">5.6</a>.</div>
+
+<h3>Firmware and connectivity</h3>
+<p>Update firmware after installation and regularly afterwards; it fixes bugs and security holes. Connectivity options: <b>USB</b> (one directly attached computer), <b>Ethernet</b> (best for shared office printers; give it a static IP or DHCP reservation so clients don't lose it), and <b>wireless</b> (Wi-Fi infrastructure mode, Wi-Fi Direct for direct device connection, Bluetooth on small printers; AirPrint and Mopria for phones).</p>
+
+<h3>Sharing</h3>
+<p><b>Printer share</b>: a Windows PC with a locally attached printer shares it; the PC must stay on and becomes the bottleneck. <b>Print server</b>: a dedicated server (or the printer's own built-in server) manages queues, drivers and permissions for many clients. Clients connect by IP, by hostname, or via <code>\\server\printer</code>.</p>
+
+<h3>Configuration settings</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Duplex</td><td data-l="Meaning">Printing on both sides of the paper. Needs a duplexing unit; otherwise "manual duplex" asks the user to flip the stack.</td></tr>
+<tr><td data-l="Setting">Orientation</td><td data-l="Meaning">Portrait or landscape.</td></tr>
+<tr><td data-l="Setting">Tray settings</td><td data-l="Meaning">Which tray holds which paper size and type (letter, A4, envelopes, labels, letterhead). Mismatches cause "load paper" prompts and jobs stuck in the queue.</td></tr>
+<tr><td data-l="Setting">Quality</td><td data-l="Meaning">Resolution in DPI (dots per inch, such as 600 or 1200), draft or toner-save mode, colour or greyscale.</td></tr>
+</tbody></table></div>
+
+<h3>Security</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>What it protects against</th></tr></thead>
+<tbody>
+<tr><td data-l="Feature">User authentication</td><td data-l="Protects">Users log in with a PIN or credentials before printing, copying or scanning. Allows per-user quotas.</td></tr>
+<tr><td data-l="Feature">Badging</td><td data-l="Protects">Users tap an ID badge on the printer's reader to authenticate.</td></tr>
+<tr><td data-l="Feature">Audit logs</td><td data-l="Protects">Record who printed, copied, scanned or emailed what, and when.</td></tr>
+<tr><td data-l="Feature">Secured prints (pull printing)</td><td data-l="Protects">The job waits in the queue until the user authenticates at the device. Stops confidential pages sitting in the output tray for anyone to pick up.</td></tr>
+</tbody></table></div>
+<p>MFDs also store scanned and printed images on an internal drive. Encrypt and wipe it, and destroy or wipe it before the device is returned at the end of a lease.</p>
+
+<h3>Network scan services and scanners</h3>
+<p>Scan to <b>email</b> (needs SMTP server settings on the MFD), scan to <b>SMB</b> folder (needs a share path and credentials with write permission), and scan to <b>cloud services</b> (OneDrive, Google Drive, SharePoint through built-in connectors). The <b>ADF</b> (automatic document feeder) pulls a stack of pages through automatically, and can scan both sides with a duplexing ADF. The <b>flatbed</b> is the glass surface for single pages, books, photos and anything fragile or odd-sized.</p>
+</section>
+
+<section class="obj" id="c1-3-8">
+<h2><span class="n">3.8</span>Printer types and maintenance</h2>
+<p class="goal">Official wording: given a scenario, perform appropriate printer maintenance.</p>
+
+<h3>Laser printers</h3>
+<p>A laser printer builds the page as an electrostatic image on a drum, attracts toner powder to it, transfers the toner to paper, and melts it on with heat. The full imaging process is worth knowing because print defects map onto specific steps:</p>
+<ol class="steps">
+<li><b>Processing</b>: the page is rendered into a bitmap image in the printer's memory.</li>
+<li><b>Charging</b>: the primary charge roller (or corona wire) puts a uniform negative charge on the photosensitive drum.</li>
+<li><b>Exposing</b>: the laser discharges the spots where the image should be.</li>
+<li><b>Developing</b>: toner is attracted to the discharged spots on the drum.</li>
+<li><b>Transferring</b>: the transfer roller (or belt) gives the paper a charge that pulls the toner off the drum.</li>
+<li><b>Fusing</b>: the fuser's heat and pressure rollers melt the toner into the paper (about 180–200 °C).</li>
+<li><b>Cleaning</b>: a blade wipes leftover toner off the drum, and the charge is removed, ready for the next page.</li>
+</ol>
+<p><b>Maintenance:</b></p>
+<ul>
+<li><b>Replace toner</b> when prompted or when prints fade. Many cartridges include the drum, so a new cartridge also fixes drum defects.</li>
+<li><b>Apply a maintenance kit</b> at the page count the printer reports (often 100,000–200,000 pages). It usually contains a fuser assembly, transfer roller and pickup/feed rollers. Let the fuser cool first; it is hot enough to burn. Reset the maintenance counter afterwards, or the warning keeps appearing.</li>
+<li><b>Calibrate</b> to align colours and adjust density, usually from the printer menu.</li>
+<li><b>Clean</b> with a toner vacuum (an ordinary vacuum can't trap fine toner and can be a fire or static hazard) and isopropyl alcohol on rollers. Spilled toner on skin or clothes: wipe off with cold water, because hot water melts it into the fabric.</li>
+</ul>
+
+<h3>Inkjet printers</h3>
+<p>Inkjets spray tiny drops of liquid ink through nozzles in the <b>printhead</b>. The printhead may be part of each <b>ink cartridge</b> or fixed in the printer. The carriage moves the head across the page on a belt, and <b>rollers</b> and the <b>feeder</b> pull paper through.</p>
+<p><b>Maintenance:</b> run the <b>printhead cleaning</b> utility when lines or colours are missing (ink dries and clogs nozzles if a printer sits unused); <b>replace cartridges</b>; <b>calibrate</b> (align the printhead) after replacing cartridges or when lines are jagged; <b>clear jams</b> by following the paper path and pulling gently in the direction of travel.</p>
+
+<h3>Thermal printers</h3>
+<p>Thermal printers heat special <b>thermal paper</b> that darkens where it is heated. They have no ink or toner, so they're used for receipts, labels and shipping tags. The <b>feed assembly</b> moves paper over the heating element. Thermal prints fade with time, heat and sunlight. Direct thermal uses heat-sensitive paper; thermal transfer melts a wax or resin ribbon onto ordinary labels for longer-lasting prints.</p>
+<p><b>Maintenance:</b> replace the paper roll (the coated side must face the heating element; if the print is blank, the roll is probably in backwards), clean the heating element with isopropyl alcohol, and remove dust and debris.</p>
+
+<h3>Impact printers</h3>
+<p>Impact (dot matrix) printers strike an inked <b>ribbon</b> against the paper with pins in the <b>printhead</b>. They are loud and slow, but they are the only type that can print through <b>multipart (carbon or carbonless) forms</b>, which is why warehouses, banks and auto shops still use them. Paper is usually continuous tractor-feed with holes along the edges.</p>
+<p><b>Maintenance:</b> replace the ribbon when print gets light, replace the printhead when dots are missing (it gets very hot, so let it cool), replace paper and keep the tractor feed aligned.</p>
+<div class="tip"><b>Which printer?</b> Multipart forms: impact. Receipts and labels without consumables other than paper: thermal. High-volume office text: laser. Cheap photo-quality colour at low volume: inkjet.</div>
+</section>
+
+</article>

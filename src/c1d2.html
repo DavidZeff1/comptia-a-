@@ -1,0 +1,303 @@
+<article class="domain view" id="c1d2" data-core="1" data-num="2.0" data-title="Networking" data-w="23" hidden>
+
+<section class="obj" id="c1-2-1">
+<h2><span class="n">2.1</span>TCP and UDP ports and protocols</h2>
+<p class="goal">Official wording: compare and contrast TCP and UDP ports, protocols, and their purposes.</p>
+<p>An IP address gets data to the right computer. A port number gets it to the right program on that computer. A web server listens on port 443, so when your browser connects to port 443 on that address, the operating system hands the traffic to the web server and not to the mail server running on the same machine. Ports are numbered 0–65535; the "well-known" ports below 1024 are reserved for standard services, which is why they are fixed enough to memorise.</p>
+
+<h3>TCP vs UDP</h3>
+<p>Both carry data between ports. They differ in whether they guarantee delivery.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
+<tbody>
+<tr><td>Connection</td><td>Connection-oriented. Sets up a session first with the three-way handshake: SYN, SYN-ACK, ACK.</td><td>Connectionless. Just sends.</td></tr>
+<tr><td>Reliability</td><td>Every segment is acknowledged; lost data is resent; data arrives in order.</td><td>No acknowledgements, no resending, no ordering. "Best effort."</td></tr>
+<tr><td>Overhead</td><td>Higher: larger header and extra round-trips.</td><td>Lower: small header, no setup.</td></tr>
+<tr><td>Use it when</td><td>Every byte must arrive intact: web pages, email, file transfers, remote logins.</td><td>Speed matters more than perfection, or the request is tiny: DNS lookups, DHCP, VoIP, video streaming, online games, TFTP, SNMP, NTP.</td></tr>
+</tbody></table></div>
+<div class="why"><b>Why VoIP uses UDP.</b> A lost packet in a phone call is a tiny glitch. If TCP paused the call to resend it, the delay would be worse than the glitch, because the resent audio would arrive too late to be useful.</div>
+
+<h3>The ports on the official list</h3>
+<div class="scroll"><table>
+<thead><tr><th>Port</th><th>Protocol</th><th>Transport</th><th>What it does</th><th>Secure?</th></tr></thead>
+<tbody>
+<tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>File transfer. 21 carries commands and login, 20 carries data (active mode).</td><td>No: passwords in clear text. Use SFTP (22) or FTPS.</td></tr>
+<tr><td>22</td><td>SSH</td><td>TCP</td><td>Encrypted remote command line. SFTP and SCP file transfers also run over SSH on port 22.</td><td>Yes</td></tr>
+<tr><td>23</td><td>Telnet</td><td>TCP</td><td>Remote command line, unencrypted. Still used for old network gear.</td><td>No: replace with SSH.</td></tr>
+<tr><td>25</td><td>SMTP</td><td>TCP</td><td>Sending email from client to server and server to server.</td><td>Not by itself; encrypted with STARTTLS, often on 587.</td></tr>
+<tr><td>53</td><td>DNS</td><td>UDP and TCP</td><td>Turns names into IP addresses. UDP for normal lookups; TCP for zone transfers between DNS servers and large responses.</td><td>Not by itself</td></tr>
+<tr><td>67, 68</td><td>DHCP</td><td>UDP</td><td>Hands out IP addresses automatically. Server listens on 67, client on 68.</td><td>No</td></tr>
+<tr><td>80</td><td>HTTP</td><td>TCP</td><td>Web pages, unencrypted.</td><td>No</td></tr>
+<tr><td>110</td><td>POP3</td><td>TCP</td><td>Downloads mail to one device and usually deletes it from the server.</td><td>Not by itself; POP3S is 995.</td></tr>
+<tr><td>137–139</td><td>NetBIOS / NetBT</td><td>UDP and TCP</td><td>Legacy Windows naming and file sharing over TCP/IP. 137 name service, 138 datagram, 139 session.</td><td>No</td></tr>
+<tr><td>143</td><td>IMAP</td><td>TCP</td><td>Reads mail while keeping it on the server, so phone, laptop and webmail all see the same folders.</td><td>Not by itself; IMAPS is 993.</td></tr>
+<tr><td>389</td><td>LDAP</td><td>TCP and UDP</td><td>Looks up and changes entries in a directory such as Active Directory (users, groups, computers).</td><td>Not by itself; LDAPS is 636.</td></tr>
+<tr><td>443</td><td>HTTPS</td><td>TCP</td><td>Web pages encrypted with TLS. The padlock in the browser.</td><td>Yes</td></tr>
+<tr><td>445</td><td>SMB / CIFS</td><td>TCP</td><td>Windows file and printer sharing (mapped drives, \\server\share) directly over TCP, without NetBIOS.</td><td>SMB 3 supports encryption</td></tr>
+<tr><td>3389</td><td>RDP</td><td>TCP (and UDP)</td><td>Microsoft Remote Desktop: full graphical control of a remote Windows machine.</td><td>Encrypted, but never expose it directly to the internet.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>POP3 vs IMAP.</b> Someone who reads email on a phone and a laptop and complains that messages "disappear" from one device after being read on the other is using POP3. Switch the account to IMAP (or Exchange) so mail stays on the server.</div>
+<p>The <a href="#ports">ports drill</a> covers these plus the extra ports (SNMP 161/162, NTP 123, Kerberos 88, RADIUS 1812/1813, LDAPS 636, IMAPS 993, POP3S 995, syslog 514, TFTP 69) that appear in other objectives.</p>
+</section>
+
+<section class="obj" id="c1-2-2">
+<h2><span class="n">2.2</span>Wireless networking technologies</h2>
+<p class="goal">Official wording: explain wireless networking technologies.</p>
+
+<h3>Frequencies</h3>
+<p>Wi-Fi uses three radio bands. Lower frequencies travel further and pass through walls better; higher frequencies carry more data but fade faster. That single trade-off explains most Wi-Fi exam questions.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Band</th><th>Range and walls</th><th>Speed and crowding</th><th>Usable channels</th></tr></thead>
+<tbody>
+<tr><td data-l="Band">2.4 GHz</td><td data-l="Range">Longest range, best through walls</td><td data-l="Speed">Slowest; very crowded. Shares the band with Bluetooth, microwave ovens, baby monitors and cordless phones.</td><td data-l="Channels">Channels 1–11 in North America (1–13 in much of the world). Only <b>1, 6 and 11</b> do not overlap at 20 MHz width.</td></tr>
+<tr><td data-l="Band">5 GHz</td><td data-l="Range">Shorter range, weaker through walls</td><td data-l="Speed">Much faster, far less interference</td><td data-l="Channels">About 25 non-overlapping 20 MHz channels. Some (DFS channels) must yield to weather and military radar.</td></tr>
+<tr><td data-l="Band">6 GHz</td><td data-l="Range">Shortest range</td><td data-l="Speed">Fastest and cleanest; only Wi-Fi 6E and Wi-Fi 7 devices can use it, so no older devices slow it down</td><td data-l="Channels">Up to 1,200 MHz of spectrum in the US: 59 channels at 20 MHz, room for 160 MHz and 320 MHz channels</td></tr>
+</tbody></table></div>
+
+<h3>Channels, widths and regulations</h3>
+<p>A channel is a slice of the band. Two nearby access points on the same or overlapping channels interfere and slow each other down, so channel selection is mostly about avoiding your neighbours. On 2.4 GHz, put neighbouring access points on 1, 6 and 11.</p>
+<p><b>Channel width</b> is how wide a slice each connection uses: 20, 40, 80, 160 or (Wi-Fi 7) 320 MHz. Wider channels carry more data, the way a wider pipe carries more water, but there are fewer of them, so they collide with neighbours more often. In a crowded building, narrower channels are often faster in practice. Keep 2.4 GHz at 20 MHz.</p>
+<p><b>Regulations</b> differ by country: which channels are legal, how much transmit power is allowed, and whether radar detection (DFS) is required. Set the router's correct country or region so it uses only legal channels. A device from another country may not see a network on a channel it isn't allowed to use.</p>
+
+<h3>802.11 standards</h3>
+<div class="scroll"><table>
+<thead><tr><th>Standard</th><th>Wi-Fi name</th><th>Band(s)</th><th>Max theoretical speed</th><th>What it added</th></tr></thead>
+<tbody>
+<tr><td>802.11a</td><td>-</td><td>5 GHz</td><td>54 Mbps</td><td>First 5 GHz standard (1999)</td></tr>
+<tr><td>802.11b</td><td>-</td><td>2.4 GHz</td><td>11 Mbps</td><td>First widely used Wi-Fi</td></tr>
+<tr><td>802.11g</td><td>-</td><td>2.4 GHz</td><td>54 Mbps</td><td>a's speed on b's band; backward compatible with b</td></tr>
+<tr><td>802.11n</td><td>Wi-Fi 4</td><td>2.4 and 5 GHz</td><td>600 Mbps</td><td>MIMO (multiple antennas), 40 MHz channels</td></tr>
+<tr><td>802.11ac</td><td>Wi-Fi 5</td><td>5 GHz only</td><td>About 6.9 Gbps</td><td>MU-MIMO (several clients at once, downlink), up to 160 MHz channels</td></tr>
+<tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>2.4, 5 GHz (6E adds 6 GHz)</td><td>About 9.6 Gbps</td><td>OFDMA, which splits a channel among many clients; better in crowded places; target wake time saves battery</td></tr>
+<tr><td>802.11be</td><td>Wi-Fi 7</td><td>2.4, 5 and 6 GHz</td><td>About 46 Gbps</td><td>320 MHz channels, multi-link operation (uses several bands at once)</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> 802.11ac is 5 GHz only. A dual-band "AC" router still runs 802.11n on its 2.4 GHz radio.</div>
+
+<h3>Other wireless technologies</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Technology</th><th>Range</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td data-l="Tech">Bluetooth</td><td data-l="Range">About 10 m (Class 2)</td><td data-l="For">Short-range personal area network at 2.4 GHz: headsets, keyboards, wearables. Bluetooth Low Energy (BLE) is used for trackers and sensors that run for months on a coin cell.</td></tr>
+<tr><td data-l="Tech">NFC</td><td data-l="Range">About 4 cm</td><td data-l="For">Two-way communication by touch: payments, badges, pairing. Both sides can talk.</td></tr>
+<tr><td data-l="Tech">RFID</td><td data-l="Range">Centimetres to many metres depending on type</td><td data-l="For">One-way identification of tagged items: inventory, pallets, toll tags, pet microchips, access cards. Passive tags have no battery; they are powered by the reader's radio signal. NFC is a specialised short-range form of RFID.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="obj" id="c1-2-3">
+<h2><span class="n">2.3</span>Services provided by networked hosts</h2>
+<p class="goal">Official wording: summarize services provided by networked hosts.</p>
+<p>A server role is a job a computer does for others on the network. One physical or virtual server can run several roles. The exam gives a description and expects the role, or gives a role and asks what it does.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Server role</th><th>What it does</th><th>Recognise it by</th></tr></thead>
+<tbody>
+<tr><td data-l="Role">DNS</td><td data-l="Does">Translates names (www.example.com) into IP addresses. Port 53.</td><td data-l="Clue">"Can reach 8.8.8.8 by IP but not by name."</td></tr>
+<tr><td data-l="Role">DHCP</td><td data-l="Does">Gives clients an IP address, subnet mask, default gateway and DNS server automatically. Ports 67/68.</td><td data-l="Clue">Clients show 169.254.x.x addresses when it is unreachable.</td></tr>
+<tr><td data-l="Role">File share</td><td data-l="Does">Stores files centrally with permissions. SMB on Windows (445), NFS on Linux.</td><td data-l="Clue">Mapped drives, \\server\share paths.</td></tr>
+<tr><td data-l="Role">Print server</td><td data-l="Does">Manages print queues and drivers for shared printers so each client doesn't need its own setup.</td><td data-l="Clue">One place to install drivers and see all jobs.</td></tr>
+<tr><td data-l="Role">Mail server</td><td data-l="Does">Sends and stores email. SMTP to send (25/587), POP3 or IMAP to retrieve (110/143). Microsoft Exchange is the classic example.</td><td data-l="Clue">MX records point to it.</td></tr>
+<tr><td data-l="Role">Syslog</td><td data-l="Does">Collects log messages from routers, switches, firewalls and servers in one place (UDP 514). Often feeds a SIEM.</td><td data-l="Clue">"Centralised logging."</td></tr>
+<tr><td data-l="Role">Web server</td><td data-l="Does">Serves websites and web apps over HTTP/HTTPS (80/443). Apache, Nginx, IIS.</td><td data-l="Clue">Hosts an intranet or public site.</td></tr>
+<tr><td data-l="Role">AAA</td><td data-l="Does">Authentication (who are you), Authorization (what may you do), Accounting (what did you do, logged). RADIUS and TACACS+ servers do this for Wi-Fi, VPN and network device logins.</td><td data-l="Clue">"Centralised login for VPN and enterprise Wi-Fi."</td></tr>
+<tr><td data-l="Role">Database server</td><td data-l="Does">Stores structured data that applications query with SQL. Microsoft SQL Server, MySQL, PostgreSQL, Oracle.</td><td data-l="Clue">Back end for an accounting or HR application.</td></tr>
+<tr><td data-l="Role">NTP</td><td data-l="Does">Keeps every device's clock synchronised (UDP 123).</td><td data-l="Clue">Matters because Kerberos logins fail when clocks differ by more than 5 minutes, and logs from different devices can't be compared if times disagree.</td></tr>
+</tbody></table></div>
+
+<h3>Internet appliances</h3>
+<p>These are dedicated boxes (or virtual appliances) that sit between the internal network and the internet.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Appliance</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-l="Appliance">Spam gateway</td><td data-l="Does">Filters incoming email before it reaches the mail server: spam, phishing, malicious attachments.</td></tr>
+<tr><td data-l="Appliance">UTM (unified threat management)</td><td data-l="Does">One box that combines firewall, intrusion detection/prevention, antivirus scanning, content/URL filtering, spam filtering and often VPN. Common in small and medium businesses because it replaces several devices.</td></tr>
+<tr><td data-l="Appliance">Load balancer</td><td data-l="Does">Spreads incoming requests across several servers that do the same job, so no single server is overwhelmed and one can fail without taking the service down.</td></tr>
+<tr><td data-l="Appliance">Proxy server</td><td data-l="Does">Makes web requests on behalf of clients. Used to filter content, log browsing, cache frequently used pages and hide internal addresses. Clients may need proxy settings configured.</td></tr>
+</tbody></table></div>
+
+<h3>Legacy, embedded and IoT systems</h3>
+<p><b>SCADA</b> (supervisory control and data acquisition) systems monitor and control industrial equipment: power grids, water treatment, pipelines, factory lines. They often run old software that can't be patched without stopping the process, so they are protected by isolating them on separate networks rather than by updating them. <b>Embedded systems</b> are computers built into a device to do one job (an ATM, a medical device, a printer controller). <b>IoT devices</b> (smart thermostats, cameras, speakers, bulbs, door locks) are small internet-connected devices with weak default security; best practice is to change default passwords, update firmware and put them on a separate network or VLAN.</p>
+</section>
+
+<section class="obj" id="c1-2-4">
+<h2><span class="n">2.4</span>Network configuration concepts</h2>
+<p class="goal">Official wording: explain common network configuration concepts.</p>
+
+<h3>DNS records</h3>
+<p>DNS is a distributed database. Each domain's zone holds records of different types, and each type answers a different question.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Record</th><th>Answers</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-l="Record">A</td><td data-l="Answers">What is this name's IPv4 address?</td><td data-l="Example">www.example.com → 93.184.215.14</td></tr>
+<tr><td data-l="Record">AAAA</td><td data-l="Answers">What is this name's IPv6 address? (Four As because IPv6 addresses are four times longer.)</td><td data-l="Example">www.example.com → 2606:2800:21f:cb07:6820:80da:af6b:8b2c</td></tr>
+<tr><td data-l="Record">CNAME</td><td data-l="Answers">This name is an alias; look up this other name instead.</td><td data-l="Example">shop.example.com → example.myshopify.com</td></tr>
+<tr><td data-l="Record">MX</td><td data-l="Answers">Which server receives email for this domain? Has a priority number; lower is tried first.</td><td data-l="Example">example.com MX 10 mail.example.com</td></tr>
+<tr><td data-l="Record">TXT</td><td data-l="Answers">Free text. Used to prove domain ownership and for the email anti-spam records below.</td><td data-l="Example">"v=spf1 include:_spf.google.com -all"</td></tr>
+</tbody></table></div>
+
+<h3>Spam management: SPF, DKIM and DMARC</h3>
+<p>Email was designed with no way to prove who sent it, so anyone can forge a From address. These three TXT records let receiving servers check that a message claiming to be from your domain really is.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Record</th><th>How it checks</th></tr></thead>
+<tbody>
+<tr><td data-l="Record">SPF (Sender Policy Framework)</td><td data-l="Checks">Lists which mail servers are allowed to send for the domain. The receiver checks the sending server's IP against the list.</td></tr>
+<tr><td data-l="Record">DKIM (DomainKeys Identified Mail)</td><td data-l="Checks">The sending server signs each message with a private key. The public key is published in DNS so the receiver can verify the signature and confirm the message wasn't altered.</td></tr>
+<tr><td data-l="Record">DMARC</td><td data-l="Checks">Tells receivers what to do when SPF or DKIM fails: <code>p=none</code> (just report), <code>p=quarantine</code> (send to spam), <code>p=reject</code> (refuse). Also asks receivers to send reports back to the domain owner.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Memory hook.</b> SPF checks <i>where</i> the mail came from, DKIM checks <i>that it wasn't changed</i>, DMARC says <i>what to do</i> when either fails.</div>
+
+<h3>DHCP</h3>
+<p>A client with no address broadcasts a request, and the DHCP server answers. The exchange is four messages, remembered as <b>DORA</b>: Discover, Offer, Request, Acknowledge.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td data-l="Term">Scope</td><td data-l="Meaning">The range of addresses the server may hand out on one subnet, with the options that go with them (subnet mask, gateway, DNS servers). Example: 192.168.1.100–192.168.1.200.</td></tr>
+<tr><td data-l="Term">Lease</td><td data-l="Meaning">How long the client may keep the address. The client tries to renew at half the lease time. Short leases suit busy guest Wi-Fi; long leases suit offices with stable devices.</td></tr>
+<tr><td data-l="Term">Reservation</td><td data-l="Meaning">Always gives the same IP to one device, identified by its MAC address. Used for printers and servers so their address never changes, while still managing them centrally through DHCP.</td></tr>
+<tr><td data-l="Term">Exclusion</td><td data-l="Meaning">Addresses inside the scope that DHCP must never hand out, because they are already assigned statically (for example the router at .1 or a server at .10).</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Reservation vs exclusion.</b> A reservation means "give this address only to this MAC." An exclusion means "give this address to nobody."</div>
+
+<h3>VLAN</h3>
+<p>A VLAN (virtual LAN) splits one physical switch into several separate logical networks. Ports in VLAN 10 cannot talk to ports in VLAN 20 without going through a router or firewall, even though they are on the same switch. Uses: separate voice phones from computers, guests from staff, IoT devices from everything else. This improves security and cuts down broadcast traffic. VLANs need a managed switch.</p>
+
+<h3>VPN</h3>
+<p>A VPN (virtual private network) creates an encrypted tunnel across an untrusted network such as the internet. A <b>remote-access</b> (client-to-site) VPN lets one laptop join the office network from home or a café. A <b>site-to-site</b> VPN permanently links two office networks through their routers or firewalls. Common protocols: IPsec, SSL/TLS VPNs, WireGuard. A <b>split tunnel</b> sends only office traffic through the VPN; a <b>full tunnel</b> sends everything through it.</p>
+</section>
+
+<section class="obj" id="c1-2-5">
+<h2><span class="n">2.5</span>Networking hardware</h2>
+<p class="goal">Official wording: compare and contrast common networking hardware devices.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Device</th><th>What it does</th><th>Decides using</th></tr></thead>
+<tbody>
+<tr><td data-l="Device">Router</td><td data-l="Does">Connects different networks and forwards traffic between them, for example your LAN and the internet. A SOHO "router" is really a router, switch, access point, firewall and DHCP server in one box.</td><td data-l="Uses">IP addresses (layer 3)</td></tr>
+<tr><td data-l="Device">Switch</td><td data-l="Does">Connects devices within one network. Learns which MAC address is on which port and sends each frame only to the port that needs it (unlike an old hub, which repeated everything to every port).</td><td data-l="Uses">MAC addresses (layer 2)</td></tr>
+<tr><td data-l="Device">Unmanaged switch</td><td data-l="Does">Plug and play, no configuration. Cheap; fine for a home or small office.</td><td data-l="Uses">-</td></tr>
+<tr><td data-l="Device">Managed switch</td><td data-l="Does">Configurable through a web page or console: VLANs, port security, QoS, port mirroring, SNMP monitoring, link aggregation, disabling unused ports.</td><td data-l="Uses">-</td></tr>
+<tr><td data-l="Device">Access point (AP)</td><td data-l="Does">Bridges wireless clients onto the wired network. It does not route; it only extends the LAN over Wi-Fi.</td><td data-l="Uses">MAC addresses</td></tr>
+<tr><td data-l="Device">Patch panel</td><td data-l="Does">A passive panel in the network cabinet. Cable runs from wall jacks are punched down on the back; short patch cables connect the front to the switch. It makes re-cabling easy and protects the permanent cable runs.</td><td data-l="Uses">Nothing; it is just a connection point</td></tr>
+<tr><td data-l="Device">Firewall</td><td data-l="Does">Allows or blocks traffic based on rules (source and destination IP, port, protocol, application). Hardware firewalls protect a whole network; software firewalls protect one host.</td><td data-l="Uses">Rules, called an ACL</td></tr>
+<tr><td data-l="Device">Cable modem</td><td data-l="Does">Connects to the cable TV company's coaxial line and converts it to Ethernet. Uses the DOCSIS standard.</td><td data-l="Uses">-</td></tr>
+<tr><td data-l="Device">DSL modem</td><td data-l="Does">Connects to a telephone line (RJ11) for DSL internet. Needs a filter on other phone jacks so voice and data don't interfere.</td><td data-l="Uses">-</td></tr>
+<tr><td data-l="Device">ONT (optical network terminal)</td><td data-l="Does">The box where a fibre-to-the-home line ends. Converts the optical signal to Ethernet. It plays the role a modem plays for cable or DSL.</td><td data-l="Uses">-</td></tr>
+<tr><td data-l="Device">NIC (network interface card)</td><td data-l="Does">The network adapter in a computer, wired or wireless. Each has a burned-in 48-bit MAC address, written as 12 hexadecimal digits (for example 00:1A:2B:3C:4D:5E). The first half identifies the manufacturer.</td><td data-l="Uses">-</td></tr>
+</tbody></table></div>
+
+<h3>Power over Ethernet (PoE)</h3>
+<p>PoE sends electrical power down the same Ethernet cable as the data, so an access point, IP camera or VoIP phone mounted on a ceiling needs only one cable and no power outlet. Power comes from a <b>PoE switch</b> (endspan), which powers each port, or from a <b>PoE injector</b> (midspan), a small box placed between a normal switch and one device.</p>
+<div class="scroll"><table>
+<thead><tr><th>Standard</th><th>Name</th><th>Power at the switch port</th><th>Typical device</th></tr></thead>
+<tbody>
+<tr><td>802.3af</td><td>PoE</td><td>15.4 W (about 12.95 W reaches the device)</td><td>VoIP phone, basic camera</td></tr>
+<tr><td>802.3at</td><td>PoE+</td><td>30 W (about 25.5 W at the device)</td><td>Wi-Fi access point, pan-tilt-zoom camera</td></tr>
+<tr><td>802.3bt Type 3</td><td>PoE++ / 4PPoE</td><td>60 W</td><td>Video conferencing system, high-end AP</td></tr>
+<tr><td>802.3bt Type 4</td><td>PoE++ / 4PPoE</td><td>Up to 100 W (about 71–90 W at the device)</td><td>Laptops, digital signage</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> A new access point powers on at some ports but keeps rebooting or won't start on others: the switch's total PoE budget or that port's standard is too low for the device. Check the device's required standard against the switch.</div>
+</section>
+
+<section class="obj" id="c1-2-6">
+<h2><span class="n">2.6</span>Configuring SOHO networks and IP addressing</h2>
+<p class="goal">Official wording: given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.</p>
+
+<h3>IPv4 in one screen</h3>
+<p>An IPv4 address is 32 bits written as four decimal numbers from 0 to 255 (for example 192.168.1.25). The <b>subnet mask</b> says which part of the address identifies the network and which part identifies the host. With mask 255.255.255.0 (written /24 in CIDR, meaning the first 24 bits are network), 192.168.1.25 is host 25 on network 192.168.1.0. Two devices can talk directly only if they are on the same network; otherwise traffic goes to the <b>default gateway</b>, which is the router's address on the local network.</p>
+<div class="fig"><svg viewBox="0 0 640 120" role="img" aria-label="192.168.1.25 with mask 255.255.255.0: first three octets are the network, last octet is the host">
+<rect x="10" y="20" width="450" height="44" rx="6" fill="var(--acc2)"/><rect x="465" y="20" width="160" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/>
+<text x="235" y="48" text-anchor="middle" style="font-weight:600;font-size:20px">192 . 168 . 1</text><text x="545" y="48" text-anchor="middle" style="font-weight:600;font-size:20px">25</text>
+<text x="235" y="88">Network portion (mask 255.255.255)</text><text x="465" y="88">Host portion (mask .0)</text>
+<text x="235" y="110" text-anchor="middle" style="fill:var(--muted)">/24 = 24 network bits</text></svg></div>
+
+<h3>Private, public, APIPA and other special addresses</h3>
+<div class="scroll"><table>
+<thead><tr><th>Range</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>10.0.0.0 – 10.255.255.255 (10.0.0.0/8)</td><td>Private</td><td>Large company networks</td></tr>
+<tr><td>172.16.0.0 – 172.31.255.255 (172.16.0.0/12)</td><td>Private</td><td>Note it stops at 172.31, not 172.255</td></tr>
+<tr><td>192.168.0.0 – 192.168.255.255 (192.168.0.0/16)</td><td>Private</td><td>Almost every home router</td></tr>
+<tr><td>169.254.0.0 – 169.254.255.255</td><td>APIPA</td><td>Windows assigns itself one of these when it asked for DHCP and got no answer. It can talk only to other APIPA hosts on the same segment and has no internet.</td></tr>
+<tr><td>127.0.0.1 (127.0.0.0/8)</td><td>Loopback</td><td>The computer itself. <code>ping 127.0.0.1</code> tests the TCP/IP stack.</td></tr>
+<tr><td>Anything else (roughly)</td><td>Public</td><td>Routable on the internet, assigned by your ISP</td></tr>
+</tbody></table></div>
+<p>Private addresses are not routed on the internet. The SOHO router uses <b>NAT</b> (network address translation) to swap every private address for its one public address on the way out, and back again on the way in. That is why a whole household shares one public IP.</p>
+<div class="tip"><b>The most tested fact here.</b> A 169.254.x.x address means the DHCP server could not be reached. Check the cable or Wi-Fi connection, the DHCP server, and then run <code>ipconfig /release</code> and <code>ipconfig /renew</code>.</div>
+
+<h3>Old address classes</h3>
+<p>Classful addressing is obsolete but still explains default masks.</p>
+<div class="scroll"><table>
+<thead><tr><th>Class</th><th>First octet</th><th>Default mask</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>1–126</td><td>255.0.0.0 (/8)</td></tr>
+<tr><td>B</td><td>128–191</td><td>255.255.0.0 (/16)</td></tr>
+<tr><td>C</td><td>192–223</td><td>255.255.255.0 (/24)</td></tr>
+<tr><td>D</td><td>224–239</td><td>Multicast</td></tr>
+<tr><td>E</td><td>240–255</td><td>Experimental</td></tr>
+</tbody></table></div>
+
+<h3>IPv6</h3>
+<p>IPv6 addresses are 128 bits, written as eight groups of four hexadecimal digits separated by colons: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Two shortening rules: drop leading zeros in any group (<code>0db8</code> → <code>db8</code>), and replace one run of all-zero groups with <code>::</code>, once only. So the address becomes <code>2001:db8::ff00:42:8329</code>. Addresses starting <code>fe80::</code> are link-local (the IPv6 equivalent of APIPA, but always present). <code>::1</code> is loopback. IPv6 has no broadcast, no need for NAT, and can configure itself with SLAAC (stateless address autoconfiguration) as well as DHCPv6.</p>
+
+<h3>Static vs dynamic</h3>
+<p><b>Dynamic</b> addressing (DHCP) suits laptops and phones that move around and anything where manual work doesn't scale. <b>Static</b> addressing, typed in by hand, suits devices whose address must never change: routers, servers, printers, network storage. A static device needs four values entered correctly: IP address, subnet mask, default gateway, DNS server. One wrong value gives a specific symptom: wrong gateway means local works but internet fails; wrong DNS means IP addresses work but names don't.</p>
+
+<h3>Setting up a SOHO router</h3>
+<ol class="steps">
+<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.</li>
+<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.</li>
+<li>Update the firmware.</li>
+<li>Set the SSID and WPA3 (or WPA2-AES) with a strong passphrase. Set up a separate guest network.</li>
+<li>Check the DHCP scope, add reservations for printers, and use static IPs outside the scope where needed.</li>
+<li>Disable WPS and UPnP unless needed; configure port forwarding only for services that must be reachable from outside.</li>
+</ol>
+<p>The security side of these settings is covered in Core 2 objective <a href="#c2-2-10">2.10</a>.</p>
+</section>
+
+<section class="obj" id="c1-2-7">
+<h2><span class="n">2.7</span>Internet connection types and network types</h2>
+<p class="goal">Official wording: compare and contrast internet connection types, network types, and their characteristics.</p>
+
+<h3>Internet connection types</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>How it reaches you</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">Fibre</td><td data-l="How">Light through glass fibre to an ONT in the home</td><td data-l="Strengths">Fastest (1–10 Gbps), symmetric upload and download, low latency</td><td data-l="Weak">Not available everywhere; expensive to install</td></tr>
+<tr><td data-l="Type">Cable</td><td data-l="How">Coaxial cable TV network to a cable modem (DOCSIS)</td><td data-l="Strengths">Fast downloads (hundreds of Mbps to over 1 Gbps), widely available</td><td data-l="Weak">Bandwidth is shared with neighbours, so it slows at busy times; upload much slower than download</td></tr>
+<tr><td data-l="Type">DSL</td><td data-l="How">Existing copper telephone line to a DSL modem (RJ11)</td><td data-l="Strengths">Available wherever there are phone lines; voice and data on one line</td><td data-l="Weak">Speed drops with distance from the telephone exchange; usually asymmetric (ADSL)</td></tr>
+<tr><td data-l="Type">Satellite</td><td data-l="How">Dish to a satellite</td><td data-l="Strengths">Works almost anywhere, including remote rural areas</td><td data-l="Weak">Geostationary satellites have high latency (about 600 ms round trip), bad for VoIP and gaming; rain fade. Low-earth-orbit services such as Starlink cut latency to roughly 25–60 ms.</td></tr>
+<tr><td data-l="Type">Cellular</td><td data-l="How">4G/5G mobile network to a phone, hotspot or fixed cellular router</td><td data-l="Strengths">Mobile, quick to set up, good backup link</td><td data-l="Weak">Data caps, variable speed depending on signal</td></tr>
+<tr><td data-l="Type">WISP (wireless ISP)</td><td data-l="How">Fixed point-to-point radio from a tower to an antenna on the building</td><td data-l="Strengths">Serves rural areas with no cable or fibre</td><td data-l="Weak">Needs line of sight; weather and obstacles affect it</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> If a remote office needs VoIP or video calls, geostationary satellite is the wrong answer because of latency, even if it is the only option listed that "works anywhere." Look for cellular, WISP or LEO satellite.</div>
+
+<h3>Network types, by size</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>Scale</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-l="Type">PAN (personal area network)</td><td data-l="Scale">A few metres around one person</td><td data-l="Example">Phone, earbuds and smartwatch over Bluetooth</td></tr>
+<tr><td data-l="Type">LAN (local area network)</td><td data-l="Scale">One building or floor</td><td data-l="Example">Office computers on one set of switches</td></tr>
+<tr><td data-l="Type">WLAN (wireless LAN)</td><td data-l="Scale">Same as a LAN, over Wi-Fi</td><td data-l="Example">Office Wi-Fi</td></tr>
+<tr><td data-l="Type">MAN (metropolitan area network)</td><td data-l="Scale">A city or campus</td><td data-l="Example">A city government linking its buildings with fibre</td></tr>
+<tr><td data-l="Type">WAN (wide area network)</td><td data-l="Scale">Countries and continents</td><td data-l="Example">Linking offices in different cities; the internet is the largest WAN</td></tr>
+<tr><td data-l="Type">SAN (storage area network)</td><td data-l="Scale">A data centre</td><td data-l="Example">A dedicated high-speed network (Fibre Channel or iSCSI) giving servers block-level access to shared disk arrays. Servers see SAN storage as local disks.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>SAN vs NAS.</b> A NAS (network attached storage) is a file server box that shares folders over SMB or NFS on the normal LAN. A SAN is a separate network that presents raw disk blocks to servers.</div>
+</section>
+
+<section class="obj" id="c1-2-8">
+<h2><span class="n">2.8</span>Networking tools</h2>
+<p class="goal">Official wording: explain networking tools and their purposes.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tool</th><th>What it does</th><th>When you reach for it</th></tr></thead>
+<tbody>
+<tr><td data-l="Tool">Cable stripper</td><td data-l="Does">Removes the outer jacket of a cable without nicking the wires inside.</td><td data-l="When">First step of making a patch cable or terminating a run.</td></tr>
+<tr><td data-l="Tool">Crimper</td><td data-l="Does">Presses an RJ45 (or RJ11) connector onto the end of a cable, pushing the pins into the wires. Usually includes a cutter and stripper.</td><td data-l="When">Making a custom-length patch cable.</td></tr>
+<tr><td data-l="Tool">Punchdown tool</td><td data-l="Does">Pushes individual wires into the slots of a patch panel, keystone wall jack or 66/110 punchdown block, and trims the excess.</td><td data-l="When">Terminating permanent cable runs in the wall or network cabinet.</td></tr>
+<tr><td data-l="Tool">Cable tester</td><td data-l="Does">Checks each wire pair for continuity, opens, shorts and miswiring (crossed or split pairs). Better models measure length and certify speed.</td><td data-l="When">After making a cable, or when a link is down or slow.</td></tr>
+<tr><td data-l="Tool">Toner probe (tone generator and probe)</td><td data-l="Does">The generator puts a tone on a cable; the probe beeps when held near the right cable at the other end.</td><td data-l="When">Finding which of 48 unlabelled cables in the patch panel goes to office 214.</td></tr>
+<tr><td data-l="Tool">Loopback plug</td><td data-l="Does">Plugs into a port and sends its output straight back into its input.</td><td data-l="When">Testing whether a NIC or switch port itself works, with no other device involved.</td></tr>
+<tr><td data-l="Tool">Wi-Fi analyzer</td><td data-l="Does">Software or a device that shows nearby networks, their channels and signal strengths.</td><td data-l="When">Choosing the least crowded channel, finding dead spots, spotting interference or rogue access points.</td></tr>
+<tr><td data-l="Tool">Network tap</td><td data-l="Does">A hardware device placed inline on a cable that copies all traffic to a monitoring port.</td><td data-l="When">Feeding traffic to a packet analyser such as Wireshark or an intrusion detection system. (A switch's port mirroring does the same job in software.)</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Trap.</b> "Identify which cable in the wiring closet goes to a wall jack" is the toner probe, not the cable tester. "Verify the cable you just made is wired correctly" is the cable tester.</div>
+</section>
+
+</article>
