@@ -28,17 +28,15 @@ def photo_card(photo, key, root):
         f'<img width="{photo["width"]}" height="{photo["height"]}" '
         f'loading="lazy" decoding="async" alt="{alt}" src="{source}">'
     )
+    term = escape(photo["term"])
     classes = "study-photo"
     if photo.get("kind") == "screenshot":
         classes += " study-screenshot"
-        image = (
-            f'<a class="study-image-zoom" href="{source}" '
-            f'aria-label="Open full-size screenshot. {alt}" title="Open full-size screenshot">'
-            f'{image}</a>'
-        )
     return (
-        f'<figure class="{classes}">{image}'
-        f'<figcaption>{escape(photo["caption"])}'
+        f'<figure class="{classes}">'
+        f'<a class="study-image-zoom" href="{source}" aria-label="Enlarge {term}" '
+        f'title="Open full size">{image}</a>'
+        f'<figcaption><strong>{term}</strong>{escape(photo["caption"])}'
         f'<small>{credit} · {license_name}</small></figcaption></figure>'
     )
 
@@ -92,10 +90,7 @@ class Visuals:
 
     def render_diagram(self, key, root):
         diagram = self.diagrams[key]
-        markup = diagram_markup(diagram, self.positions)
-        if keys := diagram.get("photos"):
-            markup += "\n" + self.render_photos(keys, root)
-        return markup
+        return diagram_markup(diagram, self.positions)
 
     def render_markers(self, html, root):
         html = VISUAL_MARKER.sub(lambda match: self.render_diagram(match[1], root), html)

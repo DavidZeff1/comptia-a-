@@ -3,82 +3,314 @@
 <section class="obj" id="c2-3-1">
 <h2><span class="n">3.1</span>Windows OS problems</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot common Windows OS issues.</p>
+<p class="overview">Record the symptom and what changed. Test a small, reversible fix first, then widen the investigation if the fault persists.</p>
 
 <h3>Common fixes, from least to most drastic</h3>
-<!--PHOTOS:windows-recovery-menu-->
+
 <p>Most answers in this objective come from a short list of fixes. Choose the least disruptive one that fits the symptom.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Fix</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td data-l="Fix">Reboot</td><td data-l="Does">Clears memory, restarts services, finishes pending updates. A true restart, not shutdown with fast startup.</td></tr>
-<tr><td data-l="Fix">Restart services</td><td data-l="Does">services.msc: restart a stuck service without rebooting.</td></tr>
-<tr><td data-l="Fix">Update or roll back drivers and updates</td><td data-l="Does">Device Manager → Roll Back Driver; Settings → Update history → Uninstall updates.</td></tr>
-<tr><td data-l="Fix">Repair application</td><td data-l="Does">Apps → Installed apps → Modify/Repair, or Reset for Store apps.</td></tr>
-<tr><td data-l="Fix">sfc /scannow, DISM</td><td data-l="Does">Repairs corrupted Windows system files.</td></tr>
-<tr><td data-l="Fix">System Restore</td><td data-l="Does">Rolls system files, drivers, registry and installed programs back to a restore point. Leaves personal files alone.</td></tr>
-<tr><td data-l="Fix">Safe Mode</td><td data-l="Does">Starts Windows with minimal drivers and services to isolate whether a driver or startup program is the cause. Reach it via Settings → Recovery → Advanced startup, Shift+Restart, or msconfig.</td></tr>
-<tr><td data-l="Fix">Rebuild Windows profile</td><td data-l="Does">For a corrupted user profile: back up the user's files, delete the profile (System → Advanced → User Profiles), let Windows create a new one at next login, restore files.</td></tr>
-<tr><td data-l="Fix">Reset this PC / reimage</td><td data-l="Does">Reinstalls Windows, optionally keeping personal files. Last resort.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Reboot</h4>
+<p>Clears memory, restarts services, finishes pending updates. A true restart, not shutdown with fast startup.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Restart services</h4>
+<p>services.msc: restart a stuck service without rebooting.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Update or roll back drivers and updates</h4>
+<p>Device Manager → Roll Back Driver; Settings → Update history → Uninstall updates.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Repair application</h4>
+<p>Apps → Installed apps → Modify/Repair, or Reset for Store apps.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>sfc /scannow, DISM</h4>
+<p>Repairs corrupted Windows system files.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>System Restore</h4>
+<p>Rolls system files, drivers, registry and installed programs back to a restore point. Leaves personal files alone.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Safe Mode</h4>
+<p>Starts Windows with minimal drivers and services to isolate whether a driver or startup program is the cause. Reach it via Settings → Recovery → Advanced startup, Shift+Restart, or msconfig.</p>
+</div>
+<!--PHOTOS:windows-recovery-menu-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Rebuild Windows profile</h4>
+<p>For a corrupted user profile: back up the user's files, delete the profile (System → Advanced → User Profiles), let Windows create a new one at next login, restore files.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Reset this PC / reimage</h4>
+<p>Reinstalls Windows, optionally keeping personal files. Last resort.</p>
+</div>
+</div>
+</div>
 
 <h3>Symptoms</h3>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Blue screen of death (BSOD)</h4>
+<b class="prompt">Likely causes</b>
+<p>Faulty or incompatible driver (most common), bad RAM, failing drive, overheating, corrupt system files, recent update.</p>
+<b class="prompt">First checks</b>
+<p>Note the stop code (such as IRQL_NOT_LESS_OR_EQUAL, often a driver; MEMORY_MANAGEMENT, often RAM). Roll back recent drivers or updates, boot to Safe Mode, run Windows Memory Diagnostic, sfc and chkdsk, check Event Viewer.</p>
+</div>
 <!--PHOTOS:windows-crash-screen-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely causes</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Blue screen of death (BSOD)</td><td data-l="Causes">Faulty or incompatible driver (most common), bad RAM, failing drive, overheating, corrupt system files, recent update.</td><td data-l="Do">Note the stop code (such as IRQL_NOT_LESS_OR_EQUAL, often a driver; MEMORY_MANAGEMENT, often RAM). Roll back recent drivers or updates, boot to Safe Mode, run Windows Memory Diagnostic, sfc and chkdsk, check Event Viewer.</td></tr>
-<tr><td data-l="Symptom">Degraded performance</td><td data-l="Causes">Too many startup programs, low RAM, nearly full drive, failing HDD, malware, background updates, thermal throttling.</td><td data-l="Do">Task Manager (processes and Startup tab), free disk space, add RAM or an SSD, scan for malware, check temperatures.</td></tr>
-<tr><td data-l="Symptom">Boot issues</td><td data-l="Causes">Corrupt boot configuration (BCD), bad update, failing drive, wrong boot order, damaged MBR/EFI partition.</td><td data-l="Do">WinRE → Startup Repair; System Restore; command prompt <code>bootrec /fixmbr</code>, <code>bootrec /fixboot</code>, <code>bootrec /rebuildbcd</code> (or <code>bcdboot C:\Windows</code> on UEFI). Uninstall the latest update from WinRE.</td></tr>
-<tr><td data-l="Symptom">Frequent shutdowns</td><td data-l="Causes">Overheating, failing PSU, power settings, a failing hardware component.</td><td data-l="Do">Check temperatures and Event Viewer (Kernel-Power 41), clean fans, test the PSU, check power plan settings.</td></tr>
-<tr><td data-l="Symptom">Services not starting</td><td data-l="Causes">Dependent service not running, wrong account or password on the service, corrupt files, disabled startup type, malware.</td><td data-l="Do">services.msc: check startup type, dependencies, Log On account; Event Viewer for the error; reinstall the related application.</td></tr>
-<tr><td data-l="Symptom">Applications crashing</td><td data-l="Causes">Corrupt install, incompatible version, missing runtime (.NET, Visual C++), driver conflict, insufficient resources.</td><td data-l="Do">Event Viewer Application log, update or repair the app, install missing runtimes, compatibility mode, reinstall.</td></tr>
-<tr><td data-l="Symptom">Low memory warnings</td><td data-l="Causes">Not enough RAM for the workload, a memory leak in one app, page file too small or disabled.</td><td data-l="Do">Task Manager to find the process using memory, close or update it, let Windows manage the page file size, add RAM.</td></tr>
-<tr><td data-l="Symptom">USB controller resource warnings</td><td data-l="Causes">"Not enough USB controller resources": too many devices (especially USB 3 devices through a hub) on one controller exceed its endpoint limits.</td><td data-l="Do">Move devices to ports on a different controller (front vs rear, USB 2 vs USB 3), remove unused devices, use a powered hub, update chipset drivers.</td></tr>
-<tr><td data-l="Symptom">System instability</td><td data-l="Causes">Random freezes and errors: bad RAM, overheating, driver conflicts, overclocking, corrupt system files, malware.</td><td data-l="Do">Memory test, temperature check, sfc/DISM, update drivers, reset overclocks, malware scan.</td></tr>
-<tr><td data-l="Symptom">No OS found</td><td data-l="Causes">Boot order points to a non-bootable device (USB stick left in), drive failed or disconnected, corrupt boot sector, UEFI/legacy mismatch.</td><td data-l="Do">Remove media, check boot order and that the drive is detected in UEFI, run Startup Repair or bootrec.</td></tr>
-<tr><td data-l="Symptom">Slow profile load</td><td data-l="Causes">Large roaming profile copying from the server, mapped drives to unavailable servers, slow network, corrupt profile, many logon scripts.</td><td data-l="Do">Use folder redirection instead of a large roaming profile, remove stale mapped drives, rebuild the profile.</td></tr>
-<tr><td data-l="Symptom">Time drift</td><td data-l="Causes">The clock gradually goes wrong: failing CMOS battery, Windows Time service stopped, not syncing with an NTP server or domain controller.</td><td data-l="Do">Settings → Time → Sync now; <code>w32tm /resync</code>; check the Windows Time service; replace the CMOS battery. Time drift breaks Kerberos logins (5-minute limit) and HTTPS certificates.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Degraded performance</h4>
+<b class="prompt">Likely causes</b>
+<p>Too many startup programs, low RAM, nearly full drive, failing HDD, malware, background updates, thermal throttling.</p>
+<b class="prompt">First checks</b>
+<p>Task Manager (processes and Startup tab), free disk space, add RAM or an SSD, scan for malware, check temperatures.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Boot issues</h4>
+<b class="prompt">Likely causes</b>
+<p>Corrupt boot configuration (BCD), bad update, failing drive, wrong boot order, damaged MBR/EFI partition.</p>
+<b class="prompt">First checks</b>
+<p>WinRE → Startup Repair; System Restore; command prompt <code>bootrec /fixmbr</code>, <code>bootrec /fixboot</code>, <code>bootrec /rebuildbcd</code> (or <code>bcdboot C:\Windows</code> on UEFI). Uninstall the latest update from WinRE.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Frequent shutdowns</h4>
+<b class="prompt">Likely causes</b>
+<p>Overheating, failing PSU, power settings, a failing hardware component.</p>
+<b class="prompt">First checks</b>
+<p>Check temperatures and Event Viewer (Kernel-Power 41), clean fans, test the PSU, check power plan settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Services not starting</h4>
+<b class="prompt">Likely causes</b>
+<p>Dependent service not running, wrong account or password on the service, corrupt files, disabled startup type, malware.</p>
+<b class="prompt">First checks</b>
+<p>services.msc: check startup type, dependencies, Log On account; Event Viewer for the error; reinstall the related application.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Applications crashing</h4>
+<b class="prompt">Likely causes</b>
+<p>Corrupt install, incompatible version, missing runtime (.NET, Visual C++), driver conflict, insufficient resources.</p>
+<b class="prompt">First checks</b>
+<p>Event Viewer Application log, update or repair the app, install missing runtimes, compatibility mode, reinstall.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Low memory warnings</h4>
+<b class="prompt">Likely causes</b>
+<p>Not enough RAM for the workload, a memory leak in one app, page file too small or disabled.</p>
+<b class="prompt">First checks</b>
+<p>Task Manager to find the process using memory, close or update it, let Windows manage the page file size, add RAM.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>USB controller resource warnings</h4>
+<b class="prompt">Likely causes</b>
+<p>"Not enough USB controller resources": too many devices (especially USB 3 devices through a hub) on one controller exceed its endpoint limits.</p>
+<b class="prompt">First checks</b>
+<p>Move devices to ports on a different controller (front vs rear, USB 2 vs USB 3), remove unused devices, use a powered hub, update chipset drivers.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>System instability</h4>
+<b class="prompt">Likely causes</b>
+<p>Random freezes and errors: bad RAM, overheating, driver conflicts, overclocking, corrupt system files, malware.</p>
+<b class="prompt">First checks</b>
+<p>Memory test, temperature check, sfc/DISM, update drivers, reset overclocks, malware scan.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>No OS found</h4>
+<b class="prompt">Likely causes</b>
+<p>Boot order points to a non-bootable device (USB stick left in), drive failed or disconnected, corrupt boot sector, UEFI/legacy mismatch.</p>
+<b class="prompt">First checks</b>
+<p>Remove media, check boot order and that the drive is detected in UEFI, run Startup Repair or bootrec.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Slow profile load</h4>
+<b class="prompt">Likely causes</b>
+<p>Large roaming profile copying from the server, mapped drives to unavailable servers, slow network, corrupt profile, many logon scripts.</p>
+<b class="prompt">First checks</b>
+<p>Use folder redirection instead of a large roaming profile, remove stale mapped drives, rebuild the profile.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Time drift</h4>
+<b class="prompt">Likely causes</b>
+<p>The clock gradually goes wrong: failing CMOS battery, Windows Time service stopped, not syncing with an NTP server or domain controller.</p>
+<b class="prompt">First checks</b>
+<p>Settings → Time → Sync now; <code>w32tm /resync</code>; check the Windows Time service; replace the CMOS battery. Time drift breaks Kerberos logins (5-minute limit) and HTTPS certificates.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Windows starts in Safe Mode but fails in a normal startup. What does this comparison tell you?</summary>
+<p>Safe Mode loads a smaller set of services and drivers. Compare the components that only load normally, especially recent additions.</p></details>
 </section>
 
 <section class="obj" id="c2-3-2">
 <h2><span class="n">3.2</span>Mobile OS and application problems</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application issues.</p>
+<p class="overview">Test the scope of the failure. Check one app, then shared services and available resources, before considering device-wide recovery.</p>
+<h3>App and device symptoms</h3>
 <p>The usual order of fixes on a phone or tablet: close and reopen the app, restart the device, update the app and the OS, clear the app's cache/data (Android) or offload and reinstall the app (iOS), reset network settings, and finally factory reset after backing up.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely causes</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Application fails to launch</td><td data-l="Causes">Corrupt app data, app not compatible with OS version, OS needs updating, low storage or memory.</td><td data-l="Do">Restart, update app and OS, clear cache (Android: Settings → Apps → Storage), reinstall.</td></tr>
-<tr><td data-l="Symptom">Application fails to close / crashes</td><td data-l="Causes">App bug, corrupt data, low memory.</td><td data-l="Do">Force stop (Android) or swipe it away in the app switcher (iOS), restart the device, update or reinstall the app.</td></tr>
-<tr><td data-l="Symptom">Application fails to update</td><td data-l="Causes">No storage, poor connection, store account or payment problem, OS too old for the new version, auto-update limited to Wi-Fi.</td><td data-l="Do">Free storage, connect to Wi-Fi, sign out and back into the store, update the OS.</td></tr>
-<tr><td data-l="Symptom">Application fails to install</td><td data-l="Causes">Insufficient storage, incompatible device or OS version, MDM restrictions, region restrictions.</td><td data-l="Do">Free space, check compatibility, check MDM policy.</td></tr>
-<tr><td data-l="Symptom">Slow to respond</td><td data-l="Causes">Too many apps running, low storage, old OS, worn battery throttling the CPU, overheating.</td><td data-l="Do">Close apps, restart, free storage, update, check battery health.</td></tr>
-<tr><td data-l="Symptom">OS fails to update</td><td data-l="Causes">Not enough storage, low battery (updates require charge or charging), poor connection, device no longer supported.</td><td data-l="Do">Free space, charge, use Wi-Fi, or update via a computer (Finder/iTunes for iPhone).</td></tr>
-<tr><td data-l="Symptom">Battery life issues</td><td data-l="Causes">Screen brightness, apps running in the background, weak signal (radio works harder), location services, worn battery, malware.</td><td data-l="Do">Check battery usage by app, restrict background activity, lower brightness, turn off unused radios, check battery health.</td></tr>
-<tr><td data-l="Symptom">Random reboots</td><td data-l="Causes">Faulty app, OS bug, overheating, failing battery, hardware fault.</td><td data-l="Do">Update OS and apps, remove recently installed apps, Safe Mode (Android) to test, check battery, factory reset.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: Bluetooth</td><td data-l="Causes">Device not in pairing mode, too far away, too many paired devices, old pairing record.</td><td data-l="Do">Toggle Bluetooth, forget and re-pair the device, restart both devices.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: Wi-Fi</td><td data-l="Causes">Wrong password, saved network profile out of date, airplane mode, router problem, MAC randomisation blocked by filtering.</td><td data-l="Do">Toggle Wi-Fi, forget and rejoin, restart the router, reset network settings.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: NFC</td><td data-l="Causes">NFC turned off, phone case too thick, not held close enough, default payment app not set.</td><td data-l="Do">Enable NFC, remove the case, hold within a few cm, set the default wallet app.</td></tr>
-<tr><td data-l="Symptom">Screen does not autorotate</td><td data-l="Causes">Rotation lock turned on (the most common cause), the app doesn't support rotation (many home screens don't), faulty accelerometer/gyroscope.</td><td data-l="Do">Turn off rotation lock in the control centre or quick settings; test in another app; recalibrate or repair the sensor.</td></tr>
-</tbody></table></div>
-<!--PHOTOS:android-power-saving,android-recovery-menu-->
+<!--PHOTOS:android-recovery-menu-->
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Application fails to launch</h4>
+<b class="prompt">Likely causes</b>
+<p>Corrupt app data, app not compatible with OS version, OS needs updating, low storage or memory.</p>
+<b class="prompt">First checks</b>
+<p>Restart, update app and OS, clear cache (Android: Settings → Apps → Storage), reinstall.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application fails to close / crashes</h4>
+<b class="prompt">Likely causes</b>
+<p>App bug, corrupt data, low memory.</p>
+<b class="prompt">First checks</b>
+<p>Force stop (Android) or swipe it away in the app switcher (iOS), restart the device, update or reinstall the app.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application fails to update</h4>
+<b class="prompt">Likely causes</b>
+<p>No storage, poor connection, store account or payment problem, OS too old for the new version, auto-update limited to Wi-Fi.</p>
+<b class="prompt">First checks</b>
+<p>Free storage, connect to Wi-Fi, sign out and back into the store, update the OS.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application fails to install</h4>
+<b class="prompt">Likely causes</b>
+<p>Insufficient storage, incompatible device or OS version, MDM restrictions, region restrictions.</p>
+<b class="prompt">First checks</b>
+<p>Free space, check compatibility, check MDM policy.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Slow to respond</h4>
+<b class="prompt">Likely causes</b>
+<p>Too many apps running, low storage, old OS, worn battery throttling the CPU, overheating.</p>
+<b class="prompt">First checks</b>
+<p>Close apps, restart, free storage, update, check battery health.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>OS fails to update</h4>
+<b class="prompt">Likely causes</b>
+<p>Not enough storage, low battery (updates require charge or charging), poor connection, device no longer supported.</p>
+<b class="prompt">First checks</b>
+<p>Free space, charge, use Wi-Fi, or update via a computer (Finder/iTunes for iPhone).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Battery life issues</h4>
+<b class="prompt">Likely causes</b>
+<p>Screen brightness, apps running in the background, weak signal (radio works harder), location services, worn battery, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check battery usage by app, restrict background activity, lower brightness, turn off unused radios, check battery health.</p>
+</div>
+<!--PHOTOS:android-power-saving-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Random reboots</h4>
+<b class="prompt">Likely causes</b>
+<p>Faulty app, OS bug, overheating, failing battery, hardware fault.</p>
+<b class="prompt">First checks</b>
+<p>Update OS and apps, remove recently installed apps, Safe Mode (Android) to test, check battery, factory reset.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Connectivity issues: Bluetooth</h4>
+<b class="prompt">Likely causes</b>
+<p>Device not in pairing mode, too far away, too many paired devices, old pairing record.</p>
+<b class="prompt">First checks</b>
+<p>Toggle Bluetooth, forget and re-pair the device, restart both devices.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Connectivity issues: Wi-Fi</h4>
+<b class="prompt">Likely causes</b>
+<p>Wrong password, saved network profile out of date, airplane mode, router problem, MAC randomisation blocked by filtering.</p>
+<b class="prompt">First checks</b>
+<p>Toggle Wi-Fi, forget and rejoin, restart the router, reset network settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Connectivity issues: NFC</h4>
+<b class="prompt">Likely causes</b>
+<p>NFC turned off, phone case too thick, not held close enough, default payment app not set.</p>
+<b class="prompt">First checks</b>
+<p>Enable NFC, remove the case, hold within a few cm, set the default wallet app.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Screen does not autorotate</h4>
+<b class="prompt">Likely causes</b>
+<p>Rotation lock turned on (the most common cause), the app doesn't support rotation (many home screens don't), faulty accelerometer/gyroscope.</p>
+<b class="prompt">First checks</b>
+<p>Turn off rotation lock in the control centre or quick settings; test in another app; recalibrate or repair the sensor.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>One app cannot take photos, but the built-in camera works. Which check comes first?</summary>
+<p>Review camera permission for that app. A successful camera test makes a device-wide hardware failure less likely.</p></details>
 </section>
 
 <section class="obj" id="c2-3-3">
 <h2><span class="n">3.3</span>Mobile OS and application security problems</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application security issues.</p>
+<p class="overview">Treat unusual battery use, data use and permissions as clues. Compare them with recent installs, account alerts and normal behaviour before deciding what happened.</p>
 
 <h3>Security concerns</h3>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Application source / unofficial app stores</h4>
+<p>Official stores review apps for malware (imperfectly). Sideloading APKs on Android or using third-party stores bypasses that review and is the main way mobile malware gets in.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Developer mode</h4>
+<p>Android Developer options and USB debugging allow apps to be installed and the device to be controlled over USB. Leaving them on in daily use increases risk; MDM can block them.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Root access / jailbreak</h4>
+<p>Rooting (Android) or jailbreaking (iOS) removes the OS's built-in restrictions and sandboxing to give full control. Malware then gets full control too, OS updates may break or be blocked, warranty may be void, and banking and corporate apps often refuse to run. MDM flags rooted/jailbroken devices as non-compliant.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Unauthorized / malicious application</h4>
+<p>Apps that request far more permissions than they need (a flashlight app asking for contacts and SMS), or that steal data.</p>
+</div>
 <!--PHOTOS:android-permissions-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Concern</th><th>Why it matters</th></tr></thead>
-<tbody>
-<tr><td data-l="Concern">Application source / unofficial app stores</td><td data-l="Why">Official stores review apps for malware (imperfectly). Sideloading APKs on Android or using third-party stores bypasses that review and is the main way mobile malware gets in.</td></tr>
-<tr><td data-l="Concern">Developer mode</td><td data-l="Why">Android Developer options and USB debugging allow apps to be installed and the device to be controlled over USB. Leaving them on in daily use increases risk; MDM can block them.</td></tr>
-<tr><td data-l="Concern">Root access / jailbreak</td><td data-l="Why">Rooting (Android) or jailbreaking (iOS) removes the OS's built-in restrictions and sandboxing to give full control. Malware then gets full control too, OS updates may break or be blocked, warranty may be void, and banking and corporate apps often refuse to run. MDM flags rooted/jailbroken devices as non-compliant.</td></tr>
-<tr><td data-l="Concern">Unauthorized / malicious application</td><td data-l="Why">Apps that request far more permissions than they need (a flashlight app asking for contacts and SMS), or that steal data.</td></tr>
-<tr><td data-l="Concern">Application spoofing</td><td data-l="Why">A fake app imitating a real one (same name and icon as a bank or popular app) to steal credentials or install malware.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application spoofing</h4>
+<p>A fake app imitating a real one (same name and icon as a bank or popular app) to steal credentials or install malware.</p>
+</div>
+</div>
+</div>
 
 <h3>Symptoms of a compromised mobile device</h3>
 <div class="scroll"><table class="stack">
@@ -94,11 +326,15 @@
 <tr><td data-l="Symptom">Leaked personal files / data</td><td data-l="Suggests">Spyware or a compromised account; photos or messages appear elsewhere.</td></tr>
 </tbody></table></div>
 <p><b>Response:</b> disconnect from networks if data is being stolen, uninstall suspicious apps (boot Android to Safe Mode if they won't uninstall, and revoke their device admin rights), remove unknown configuration profiles, update the OS, run a mobile anti-malware scan, change passwords for accounts used on the device (from a different, clean device), and factory reset if the problem persists. Then restore only from a backup taken before the infection.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A torch app requests contacts and microphone access. Why is this worth questioning?</summary>
+<p>Those permissions have no clear connection to controlling the light. Decline unnecessary access and check the app’s source and purpose.</p></details>
 </section>
 
 <section class="obj" id="c2-3-4">
 <h2><span class="n">3.4</span>PC security problems</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot common personal computer (PC) security issues.</p>
+<p class="overview">Work out whether a warning comes from a web page, the browser or the operating system. Verify it through a trusted control before acting.</p>
+<h3>System-wide warning signs</h3>
 <p>When several of these symptoms appear together, treat the PC as infected and follow the malware removal steps in objective <a href="#c2-2-6">2.6</a>.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Symptom</th><th>What it usually means</th></tr></thead>
@@ -113,14 +349,32 @@
 </tbody></table></div>
 
 <h3>Browser-related symptoms</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Random / frequent pop-ups</td><td data-l="Fix">Adware or malicious extensions. Remove unknown extensions, reset browser settings, check installed programs for PUPs, run anti-malware, make sure the pop-up blocker is on.</td></tr>
-<tr><td data-l="Symptom">Certificate warnings</td><td data-l="Fix">On many sites at once: a wrong system clock, or an on-path attack/malicious proxy intercepting HTTPS (check proxy settings and installed root certificates in certmgr.msc). On one site: that site's certificate is expired, mismatched or self-signed.</td></tr>
-<tr><td data-l="Symptom">Redirection</td><td data-l="Fix">Typing one address lands on another site, or searches go to an unfamiliar search engine. Causes: browser hijacker extension, changed search engine or home page, modified hosts file, malicious DNS settings on the PC or router. Check the hosts file, DNS settings, extensions and browser settings.</td></tr>
-<tr><td data-l="Symptom">Degraded browser performance</td><td data-l="Fix">Too many or malicious extensions, cryptomining scripts, large cache. Disable extensions, clear cache, reset the browser, scan for malware.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Random / frequent pop-ups</h4>
+<p>Adware or malicious extensions. Remove unknown extensions, reset browser settings, check installed programs for PUPs, run anti-malware, make sure the pop-up blocker is on.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Certificate warnings</h4>
+<p>On many sites at once: a wrong system clock, or an on-path attack/malicious proxy intercepting HTTPS (check proxy settings and installed root certificates in certmgr.msc). On one site: that site's certificate is expired, mismatched or self-signed.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Redirection</h4>
+<p>Typing one address lands on another site, or searches go to an unfamiliar search engine. Causes: browser hijacker extension, changed search engine or home page, modified hosts file, malicious DNS settings on the PC or router. Check the hosts file, DNS settings, extensions and browser settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Degraded browser performance</h4>
+<p>Too many or malicious extensions, cryptomining scripts, large cache. Disable extensions, clear cache, reset the browser, scan for malware.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A browser tab says a PC is infected and displays a phone number. How can you check the claim safely?</summary>
+<p>Close the tab and open the installed security software directly. A page can display a convincing message without knowing the device’s security status.</p></details>
 </section>
 
 </article>

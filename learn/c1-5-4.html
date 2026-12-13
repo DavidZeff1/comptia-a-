@@ -117,45 +117,151 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d5.html">5.0 Hardware and network troubleshooting</a></li><li aria-current="page">5.4</li></ol></nav><section class="obj" id="c1-5-4">
 <h1><span class="n">5.4</span> Mobile device hardware issues</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot common mobile device issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Separate what the device displays, what input it senses and how it gets power. A phone can have a working display and a broken touch sensor.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Poor battery health</a><a href="#part-2">Swollen battery</a><a href="#part-3">Broken screen</a><a href="#part-4">Improper charging</a><a href="#part-5">Poor / no connectivity</a><a href="#part-6">Liquid damage</a><a href="#part-7">Overheating</a><a href="#part-8">Digitizer issues</a><a href="#part-9">Physically damaged ports</a><a href="#part-10">Malware</a><a href="#part-11">Cursor drift / touch calibration</a><a href="#part-12">Unable to install new applications</a><a href="#part-13">Stylus does not work</a><a href="#part-14">Degraded performance</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Separate typical mobile hardware symptoms</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Rapid drain</b><span>Check battery health and usage</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:85.7143%"></span><span class="study-node-text"><b>No touch response</b><span>Check screen condition and digitizer</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Overheating</b><span>Inspect cooling, workload and charging</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="400" height="600" loading="lazy" decoding="async" alt="An early iPhone opened to show the display assembly and connectors" src="../assets/visuals/phone-internals.webp"><figcaption>An opened phone showing how the display assembly connects to the main unit.<small><a href="https://commons.wikimedia.org/wiki/File:iPhone_Internals.jpg">Tyler Love</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="447" loading="lazy" decoding="async" alt="A smartphone with visibly cracked front glass" src="../assets/visuals/cracked-phone.webp"><figcaption>A cracked smartphone screen is a physical hardware fault.<small><a href="https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg">Sygmoral</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A swollen laptop battery with a deformed outer casing" src="../assets/visuals/swollen-battery.webp"><figcaption>A swollen battery can push against the case or lift the trackpad.<small><a href="https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg">sparti24</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="A laptop cooling assembly with a centrifugal fan, heat pipes, and a fin stack" src="../assets/visuals/centrifugal-fan.webp"><figcaption>A compact cooling fan pushes air through the fins while the heat pipes carry heat away from the chips.<small><a href="https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg">Saud</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Poor battery health</td><td data-l="Cause">Lithium batteries lose capacity with charge cycles and heat. Battery health below about 80% means noticeably shorter runtime.</td><td data-l="Do">Check battery health (iOS Settings, Windows <code>powercfg /batteryreport</code>), reduce screen brightness and background apps, replace the battery.</td></tr>
-<tr><td data-l="Symptom">Swollen battery</td><td data-l="Cause">Gas building up inside a damaged or aged lithium cell. The screen lifts, the case bulges, the trackpad won't click.</td><td data-l="Do">Stop using and charging the device. Do not puncture or press it. Replace the battery and dispose of it as hazardous waste.</td></tr>
-<tr><td data-l="Symptom">Broken screen</td><td data-l="Cause">Physical damage to the glass, digitizer or display.</td><td data-l="Do">Back up data while the device still works; replace the screen assembly.</td></tr>
-<tr><td data-l="Symptom">Improper charging</td><td data-l="Cause">Faulty or underpowered charger or cable, lint in the charging port, damaged port, worn battery, software/firmware issue.</td><td data-l="Do">Try a known-good charger and cable, clean the port carefully with a non-metallic tool, update the OS.</td></tr>
-<tr><td data-l="Symptom">Poor / no connectivity</td><td data-l="Cause">Airplane mode on, radio switched off, weak signal, disconnected antenna after a repair, network settings corrupted.</td><td data-l="Do">Check airplane mode and radio toggles, forget and rejoin the network, reset network settings, check antenna connection.</td></tr>
-<tr><td data-l="Symptom">Liquid damage</td><td data-l="Cause">Water or other liquid inside. Liquid contact indicators (small white stickers) turn red or pink.</td><td data-l="Do">Power off immediately, don't charge it, remove the battery if possible, dry it. Rice doesn't help much. Corrosion often means board or device replacement. Usually not covered by warranty.</td></tr>
-<tr><td data-l="Symptom">Overheating</td><td data-l="Cause">Heavy apps or games, charging while in use, direct sunlight, blocked vents on a laptop, malware, failing battery.</td><td data-l="Do">Close apps, remove the case, stop charging, check battery health and for malware.</td></tr>
-<tr><td data-l="Symptom">Digitizer issues</td><td data-l="Cause">Touch not registering, registering in the wrong place or by itself (ghost touches). Cracked digitizer, screen protector, dirt, faulty replacement screen.</td><td data-l="Do">Clean the screen, remove the screen protector, restart, recalibrate, replace the digitizer.</td></tr>
-<tr><td data-l="Symptom">Physically damaged ports</td><td data-l="Cause">Bent pins, loose port from cable strain, debris.</td><td data-l="Do">Use wireless charging as a workaround; replace the port or charging board.</td></tr>
-<tr><td data-l="Symptom">Malware</td><td data-l="Cause">Apps from untrusted sources. Symptoms: pop-ups, battery drain, high data use, overheating.</td><td data-l="Do">See Core 2 objective <a href="../learn/c2-3-3.html">3.3</a>.</td></tr>
-<tr><td data-l="Symptom">Cursor drift / touch calibration</td><td data-l="Cause">The pointer moves on its own (laptop trackpad or track point) or touches land in the wrong place. Dirt, driver issues, a swollen battery pressing on the trackpad, calibration.</td><td data-l="Do">Clean, update drivers, recalibrate (Windows "Calibrate the screen for pen or touch input"), check the battery.</td></tr>
-<tr><td data-l="Symptom">Unable to install new applications</td><td data-l="Cause">Storage full, OS too old for the app, account or payment issue, MDM policy blocking installs, app store restrictions.</td><td data-l="Do">Free up space, update the OS, check account and MDM policies.</td></tr>
-<tr><td data-l="Symptom">Stylus does not work</td><td data-l="Cause">Active stylus not charged or not paired, wrong stylus for the device, worn nib, palm rejection settings, passive stylus on a screen that needs an active pen.</td><td data-l="Do">Charge and re-pair, replace the nib, check compatibility.</td></tr>
-<tr><td data-l="Symptom">Degraded performance</td><td data-l="Cause">Storage nearly full, too many background apps, old OS, worn battery (phones throttle the CPU to stop shutdowns), overheating.</td><td data-l="Do">Free space, close apps, update, restart, replace battery, and as a last resort factory reset after a backup.</td></tr>
-</tbody></table></div>
+<h2>Phone and laptop symptoms</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Poor battery health</h3>
+<b class="prompt">Likely cause</b>
+<p>Lithium batteries lose capacity with charge cycles and heat. Battery health below about 80% means noticeably shorter runtime.</p>
+<b class="prompt">First checks</b>
+<p>Check battery health (iOS Settings, Windows <code>powercfg /batteryreport</code>), reduce screen brightness and background apps, replace the battery.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Swollen battery</h3>
+<b class="prompt">Likely cause</b>
+<p>Gas building up inside a damaged or aged lithium cell. The screen lifts, the case bulges, the trackpad won't click.</p>
+<b class="prompt">First checks</b>
+<p>Stop using and charging the device. Do not puncture or press it. Replace the battery and dispose of it as hazardous waste.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A laptop AC power adapter with input and output leads" src="../assets/visuals/laptop-ac-adapter.webp"><figcaption>An external laptop adapter converts mains AC to the DC power required by the laptop.<small><a href="https://commons.wikimedia.org/wiki/File:93laptopACadapter.jpg">Vaky z</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="394" loading="lazy" decoding="async" alt="Inline USB power meter attached to a USB-C charger and cable" src="../assets/visuals/usb-pd-power-meter.webp"><figcaption>An inline USB meter can help check which charging protocols an adapter supports. Charging speed also depends on the cable and device.<small><a href="https://commons.wikimedia.org/wiki/File:ACadapterJUP44100j5createPDCharger20210905TestPD.jpg">OnionBulb</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/swollen-battery.webp" aria-label="Enlarge Swollen battery" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A swollen laptop battery with a deformed outer casing" src="../assets/visuals/swollen-battery.webp"></a><figcaption><strong>Swollen battery</strong>A swollen battery can push against the case or lift the trackpad.<small><a href="https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg">sparti24</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-5-4"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Broken screen</h3>
+<b class="prompt">Likely cause</b>
+<p>Physical damage to the glass, digitizer or display.</p>
+<b class="prompt">First checks</b>
+<p>Back up data while the device still works; replace the screen assembly.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cracked-phone.webp" aria-label="Enlarge Cracked glass" title="Open full size"><img width="670" height="447" loading="lazy" decoding="async" alt="A smartphone with visibly cracked front glass" src="../assets/visuals/cracked-phone.webp"></a><figcaption><strong>Cracked glass</strong>A cracked smartphone screen is a physical hardware fault.<small><a href="https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg">Sygmoral</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Improper charging</h3>
+<b class="prompt">Likely cause</b>
+<p>Faulty or underpowered charger or cable, lint in the charging port, damaged port, worn battery, software/firmware issue.</p>
+<b class="prompt">First checks</b>
+<p>Try a known-good charger and cable, clean the port carefully with a non-metallic tool, update the OS.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-ac-adapter.webp" aria-label="Enlarge Laptop power adapter" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A laptop AC power adapter with input and output leads" src="../assets/visuals/laptop-ac-adapter.webp"></a><figcaption><strong>Laptop power adapter</strong>An external laptop adapter converts mains AC to the DC power required by the laptop.<small><a href="https://commons.wikimedia.org/wiki/File:93laptopACadapter.jpg">Vaky z</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-pd-power-meter.webp" aria-label="Enlarge USB power meter" title="Open full size"><img width="700" height="394" loading="lazy" decoding="async" alt="Inline USB power meter attached to a USB-C charger and cable" src="../assets/visuals/usb-pd-power-meter.webp"></a><figcaption><strong>USB power meter</strong>An inline USB meter can help check which charging protocols an adapter supports. Charging speed also depends on the cable and device.<small><a href="https://commons.wikimedia.org/wiki/File:ACadapterJUP44100j5createPDCharger20210905TestPD.jpg">OnionBulb</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Poor / no connectivity</h3>
+<b class="prompt">Likely cause</b>
+<p>Airplane mode on, radio switched off, weak signal, disconnected antenna after a repair, network settings corrupted.</p>
+<b class="prompt">First checks</b>
+<p>Check airplane mode and radio toggles, forget and rejoin the network, reset network settings, check antenna connection.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Liquid damage</h3>
+<b class="prompt">Likely cause</b>
+<p>Water or other liquid inside. Liquid contact indicators (small white stickers) turn red or pink.</p>
+<b class="prompt">First checks</b>
+<p>Power off immediately, don't charge it, remove the battery if possible, dry it. Rice doesn't help much. Corrosion often means board or device replacement. Usually not covered by warranty.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Overheating</h3>
+<b class="prompt">Likely cause</b>
+<p>Heavy apps or games, charging while in use, direct sunlight, blocked vents on a laptop, malware, failing battery.</p>
+<b class="prompt">First checks</b>
+<p>Close apps, remove the case, stop charging, check battery health and for malware.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/centrifugal-fan.webp" aria-label="Enlarge Cooling fan" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="A laptop cooling assembly with a centrifugal fan, heat pipes, and a fin stack" src="../assets/visuals/centrifugal-fan.webp"></a><figcaption><strong>Cooling fan</strong>A compact cooling fan pushes air through the fins while the heat pipes carry heat away from the chips.<small><a href="https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg">Saud</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Digitizer issues</h3>
+<b class="prompt">Likely cause</b>
+<p>Touch not registering, registering in the wrong place or by itself (ghost touches). Cracked digitizer, screen protector, dirt, faulty replacement screen.</p>
+<b class="prompt">First checks</b>
+<p>Clean the screen, remove the screen protector, restart, recalibrate, replace the digitizer.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/phone-internals.webp" aria-label="Enlarge Display assembly" title="Open full size"><img width="400" height="600" loading="lazy" decoding="async" alt="An early iPhone opened to show the display assembly and connectors" src="../assets/visuals/phone-internals.webp"></a><figcaption><strong>Display assembly</strong>An opened phone showing how the display assembly connects to the main unit.<small><a href="https://commons.wikimedia.org/wiki/File:iPhone_Internals.jpg">Tyler Love</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Physically damaged ports</h3>
+<b class="prompt">Likely cause</b>
+<p>Bent pins, loose port from cable strain, debris.</p>
+<b class="prompt">First checks</b>
+<p>Use wireless charging as a workaround; replace the port or charging board.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Malware</h3>
+<b class="prompt">Likely cause</b>
+<p>Apps from untrusted sources. Symptoms: pop-ups, battery drain, high data use, overheating.</p>
+<b class="prompt">First checks</b>
+<p>See Core 2 objective <a href="../learn/c2-3-3.html">3.3</a>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-11">Cursor drift / touch calibration</h3>
+<b class="prompt">Likely cause</b>
+<p>The pointer moves on its own (laptop trackpad or track point) or touches land in the wrong place. Dirt, driver issues, a swollen battery pressing on the trackpad, calibration.</p>
+<b class="prompt">First checks</b>
+<p>Clean, update drivers, recalibrate (Windows "Calibrate the screen for pen or touch input"), check the battery.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-12">Unable to install new applications</h3>
+<b class="prompt">Likely cause</b>
+<p>Storage full, OS too old for the app, account or payment issue, MDM policy blocking installs, app store restrictions.</p>
+<b class="prompt">First checks</b>
+<p>Free up space, update the OS, check account and MDM policies.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-13">Stylus does not work</h3>
+<b class="prompt">Likely cause</b>
+<p>Active stylus not charged or not paired, wrong stylus for the device, worn nib, palm rejection settings, passive stylus on a screen that needs an active pen.</p>
+<b class="prompt">First checks</b>
+<p>Charge and re-pair, replace the nib, check compatibility.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-14">Degraded performance</h3>
+<b class="prompt">Likely cause</b>
+<p>Storage nearly full, too many background apps, old OS, worn battery (phones throttle the CPU to stop shutdowns), overheating.</p>
+<b class="prompt">First checks</b>
+<p>Free space, close apps, update, restart, replace battery, and as a last resort factory reset after a backup.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A stylus works in one app, but another app ignores pressure. What should you check first?</summary>
+<p>The pen can report pressure in at least one app. Check whether the second app and selected brush support pressure input.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 5.4</summary><p class="goal">Official wording: given a scenario, troubleshoot common mobile device issues.</p></details><label class="done"><input type="checkbox" data-learn="c1-5-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-3.html">← 5.3 Video, projector and display</a><a rel="next" href="../learn/c1-5-5.html">5.5 Network issues →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-3.html">← 5.3 Video, projector and display</a><a rel="next" href="../learn/c1-5-5.html">5.5 Network issues →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A phone's screen shows a perfect image but doesn't respond to touches in one area. Which part is most likely damaged?","o":["Digitizer","LCD backlight","Battery","Inverter"],"a":0,"e":"The digitizer is the touch-sensing layer, separate from the display panel.","topic":"c1-5-4"},{"q":"A phone charges only when its cable is held at an angle. A known-good cable behaves the same way. What should you inspect next?","o":["The phone's charging port","The touchscreen digitizer","The speaker grille","The SIM tray"],"a":0,"e":"An intermittent connection with more than one cable points to the connector on the phone. Inspect the port for debris or physical damage.","topic":"c1-5-4"},{"q":"The glass on a phone looks intact, but the display has permanent colored lines immediately after a drop. Touch input still works. What is the likely faulty part?","o":["The display panel","The microphone","The cellular antenna","The fingerprint reader"],"a":0,"e":"The panel produces the image and can fail even when the glass and touch layer still work. Persistent lines following an impact point to the panel or its connection.","topic":"c1-5-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A phone's screen shows a perfect image but doesn't respond to touches in one area. Which part is most likely damaged?","o":["Digitizer","LCD backlight","Battery","Inverter"],"a":0,"e":"The digitizer is the touch-sensing layer, separate from the display panel.","topic":"c1-5-4"},{"q":"A phone charges only when its cable is held at an angle. A known-good cable behaves the same way. What should you inspect next?","o":["The phone's charging port","The touchscreen digitizer","The speaker grille","The SIM tray"],"a":0,"e":"An intermittent connection with more than one cable points to the connector on the phone. Inspect the port for debris or physical damage.","topic":"c1-5-4"},{"q":"The glass on a phone looks intact, but the display has permanent colored lines immediately after a drop. Touch input still works. What is the likely faulty part?","o":["The display panel","The microphone","The cellular antenna","The fingerprint reader"],"a":0,"e":"The panel produces the image and can fail even when the glass and touch layer still work. Persistent lines following an impact point to the panel or its connection.","topic":"c1-5-4"},{"q":"A laptop lasts 20 minutes on battery. Its reported full-charge capacity is a quarter of design capacity. What does this measure indicate?","o":["Battery health","Charger power rating","Touchpad settings","Display resolution"],"a":0,"e":"The battery stores far less energy than it could when new, indicating wear.","topic":"c1-5-4"},{"q":"A laptop reports slow charging only with a low-output phone adapter. What should you compare with the laptop specification?","o":["Battery health","Charger power rating","Touchpad settings","Display resolution"],"a":1,"e":"The adapter and cable must support the laptop’s required charging power and protocol.","topic":"c1-5-4"},{"q":"The pointer jumps when the user brushes the palm rest while typing. Where should you check palm rejection?","o":["Battery health","Charger power rating","Touchpad settings","Display resolution"],"a":2,"e":"Touchpad sensitivity and palm rejection control how accidental contact is handled.","topic":"c1-5-4"}]}</script>
 </body>
 </html>

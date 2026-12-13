@@ -117,34 +117,47 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.7</li></ol></nav><section class="obj" id="c2-2-7">
 <h1><span class="n">2.7</span> Workstation hardening</h1>
-
-<p class="goal">Official wording: given a scenario, apply workstation security options and hardening techniques.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Hardening limits what can go wrong before an incident. Reduce unnecessary services, restrict everyday privileges and protect stored data.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Data-at-rest encryption</a><a href="#part-2">Password considerations</a><a href="#part-3">BIOS/UEFI passwords</a><a href="#part-4">End-user best practices</a><a href="#part-5">Account management</a><a href="#part-6">Disable AutoRun and unused services</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-stack"><figcaption>Harden a workstation at several layers</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Firmware</b><span>Use appropriate UEFI controls</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Operating system</b><span>Patch and disable unused services</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Accounts</b><span>Use least privilege and strong authentication</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Storage</b><span>Encrypt data at rest</span></span></li></ol></figure>
 <div class="lesson-content">
 <p>Hardening means reducing the ways a computer can be attacked: fewer accounts, fewer services, stronger authentication, encrypted data.</p>
 
-<h2>Data-at-rest encryption</h2>
+<h2 id="part-1">Data-at-rest encryption</h2>
 <p>Encrypt stored data so a stolen laptop or drive is useless: BitLocker or FileVault for whole drives, EFS for files, BitLocker To Go for removable drives. Data in transit is protected separately with TLS and VPNs.</p>
 
-<h2>Password considerations</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Factor</th><th>Guidance</th></tr></thead>
-<tbody>
-<tr><td data-l="Factor">Length</td><td data-l="Guidance">The most important factor. Each extra character multiplies the possible combinations. Current guidance favours long passphrases (at least 12–16 characters; NIST requires a minimum of 8 and recommends 15).</td></tr>
-<tr><td data-l="Factor">Character types</td><td data-l="Guidance">Uppercase, lowercase, numbers and symbols increase the possibilities per character.</td></tr>
-<tr><td data-l="Factor">Complexity</td><td data-l="Guidance">Windows' complexity policy requires characters from three of the four types and no username. Avoid predictable substitutions (P@ssw0rd).</td></tr>
-<tr><td data-l="Factor">Uniqueness</td><td data-l="Guidance">A different password for every account, so one breach doesn't unlock others. Password history settings stop reuse.</td></tr>
-<tr><td data-l="Factor">Expiration</td><td data-l="Guidance">Forced periodic changes (such as every 90 days) are a traditional policy, but NIST now advises against routine expiry because users choose weaker passwords; change immediately on suspected compromise instead. Know both views; CompTIA lists expiration as a consideration.</td></tr>
-</tbody></table></div>
-
-<h2>BIOS/UEFI passwords</h2>
-<p>A supervisor (admin) password stops anyone changing firmware settings such as the boot order (which would let them boot a USB tool and bypass Windows). A user/boot password is required before any OS starts.</p>
-
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/workstation-firewall.webp" aria-label="Open full-size screenshot. The Gufw graphical firewall interface on Linux" title="Open full-size screenshot"><img width="533" height="524" loading="lazy" decoding="async" alt="The Gufw graphical firewall interface on Linux" src="../assets/visuals/workstation-firewall.webp"></a><figcaption>A host firewall can apply rules to traffic on an individual workstation.<small><a href="https://commons.wikimedia.org/wiki/File:Gufw-005.png">Astur</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<h2 id="part-2">Password considerations</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Length</h3>
+<p>The most important factor. Each extra character multiplies the possible combinations. Current guidance favours long passphrases (at least 12–16 characters; NIST requires a minimum of 8 and recommends 15).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Character types</h3>
+<p>Uppercase, lowercase, numbers and symbols increase the possibilities per character.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Complexity</h3>
+<p>Windows' complexity policy requires characters from three of the four types and no username. Avoid predictable substitutions (P@ssw0rd).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Uniqueness</h3>
+<p>A different password for every account, so one breach doesn't unlock others. Password history settings stop reuse.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Expiration</h3>
+<p>Forced periodic changes (such as every 90 days) are a traditional policy, but NIST now advises against routine expiry because users choose weaker passwords; change immediately on suspected compromise instead. Know both views; CompTIA lists expiration as a consideration.</p>
+</div>
+</div>
 </div>
 
-<h2>End-user best practices</h2>
+<h2 id="part-3">BIOS/UEFI passwords</h2>
+<p>A supervisor (admin) password stops anyone changing firmware settings such as the boot order (which would let them boot a USB tool and bypass Windows). A user/boot password is required before any OS starts.</p>
+
+<h2 id="part-4">End-user best practices</h2>
 <ul>
 <li>Use screensaver locks that require a password on resume, and lock the screen when walking away (Windows+L).</li>
 <li>Log off when not in use, especially on shared computers.</li>
@@ -153,7 +166,7 @@
 <li>Use password managers to generate and store long unique passwords.</li>
 </ul>
 
-<h2>Account management</h2>
+<h2 id="part-5">Account management</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Setting</th><th>Why</th></tr></thead>
 <tbody>
@@ -166,15 +179,21 @@
 <tr><td data-l="Setting">Change default administrator account and password</td><td data-l="Why">The built-in Administrator account is a known target; rename or disable it and use named admin accounts. Change all default passwords on any device.</td></tr>
 </tbody></table></div>
 
-<h2>Disable AutoRun and unused services</h2>
+<h2 id="part-6">Disable AutoRun and unused services</h2>
 <p><b>AutoRun/AutoPlay</b> automatically runs software from inserted media; malware on USB drives used it to infect PCs. Windows no longer AutoRuns from USB drives, but disable AutoPlay entirely through Settings or Group Policy. <b>Unused services</b> (Telnet, FTP, Remote Registry, old SMBv1, unused web servers) each add something that can be attacked. Disable anything not needed in services.msc.</p>
+<p><b>Host firewall.</b> Keep the firewall active and review exceptions when retiring a service. An old rule may still allow traffic that the workstation no longer needs.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/workstation-firewall.webp" aria-label="Enlarge Host firewall" title="Open full size"><img width="533" height="524" loading="lazy" decoding="async" alt="The Gufw graphical firewall interface on Linux" src="../assets/visuals/workstation-firewall.webp"></a><figcaption><strong>Host firewall</strong>A host firewall can apply rules to traffic on an individual workstation.<small><a href="https://commons.wikimedia.org/wiki/File:Gufw-005.png">Astur</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-7"> I know this objective</label>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Why lock the screen if the drive is already encrypted?</summary>
+<p>Drive encryption protects stored data when the drive is locked. An unattended signed-in session can already access those files, so the screen needs its own lock.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.7</summary><p class="goal">Official wording: given a scenario, apply workstation security options and hardening techniques.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-7"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-6.html">← 2.6 SOHO malware removal procedure</a><a rel="next" href="../learn/c2-2-8.html">2.8 Securing mobile devices →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-6.html">← 2.6 SOHO malware removal procedure</a><a rel="next" href="../learn/c2-2-8.html">2.8 Securing mobile devices →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which account policy defends against brute-force password guessing?","o":["Account lockout after a set number of failed attempts","Password expiration every 90 days","Restricting log-in times","Disabling AutoRun"],"a":0,"e":"Lockout stops an attacker from trying unlimited passwords.","topic":"c2-2-7"},{"q":"Why give a workstation user a standard account for everyday work?","o":["To limit what applications running as that user can change","To let programs add system services without authorization","To replace disk encryption with a password hint","To expose administrative shares to guests"],"a":0,"e":"Least privilege limits what errors or compromised applications can do. Administrative privileges are reserved for tasks that require them.","topic":"c2-2-7"},{"q":"A stolen laptop's drive might be examined outside the laptop. Which hardening measure protects stored files in that scenario?","o":["Full-drive encryption","A longer screen timeout","A desktop wallpaper banner","A browser history filter"],"a":0,"e":"Full-drive encryption protects data at rest when the drive is removed or the device is offline. A screen lock does not encrypt the data by itself.","topic":"c2-2-7"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which account policy defends against brute-force password guessing?","o":["Account lockout after a set number of failed attempts","Password expiration every 90 days","Restricting log-in times","Disabling AutoRun"],"a":0,"e":"Lockout stops an attacker from trying unlimited passwords.","topic":"c2-2-7"},{"q":"Why give a workstation user a standard account for everyday work?","o":["To limit what applications running as that user can change","To let programs add system services without authorization","To replace disk encryption with a password hint","To expose administrative shares to guests"],"a":0,"e":"Least privilege limits what errors or compromised applications can do. Administrative privileges are reserved for tasks that require them.","topic":"c2-2-7"},{"q":"A stolen laptop's drive might be examined outside the laptop. Which hardening measure protects stored files in that scenario?","o":["Full-drive encryption","A longer screen timeout","A desktop wallpaper banner","A browser history filter"],"a":0,"e":"Full-drive encryption protects data at rest when the drive is removed or the device is offline. A screen lock does not encrypt the data by itself.","topic":"c2-2-7"},{"q":"A signed-in workstation should require authentication after five minutes without activity. Which control fits?","o":["Automatic screen lock","Account expiration","Disabling unused services","Disk encryption"],"a":0,"e":"An inactivity timeout locks the active session until the user authenticates again.","topic":"c2-2-7"},{"q":"A contractor’s access should end automatically on the last day of a project. Which setting meets that need?","o":["Automatic screen lock","Account expiration","Disabling unused services","Disk encryption"],"a":1,"e":"Account expiration limits access to an agreed period even if nobody manually disables the account that day.","topic":"c2-2-7"},{"q":"A workstation runs several unnecessary background network services. Which change directly reduces the number of exposed services?","o":["Automatic screen lock","Account expiration","Disabling unused services","Disk encryption"],"a":2,"e":"After confirming dependencies, retiring unused services removes unnecessary running components.","topic":"c2-2-7"}]}</script>
 </body>
 </html>

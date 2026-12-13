@@ -117,45 +117,139 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.5</li></ol></nav><section class="obj" id="c1-2-5">
 <h1><span class="n">2.5</span> Networking hardware</h1>
-
-<p class="goal">Official wording: compare and contrast common networking hardware devices.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Trace a packet from the client to its destination. Identify which device connects it to the LAN and which device forwards it to another network.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Devices along the network path</a><a href="#part-2">Power over Ethernet (PoE)</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Follow a connection through a small network</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>ISP</b><span>Provides internet service</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Router</b><span>Moves traffic between networks</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Switch</b><span>Forwards frames on the LAN</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Access point</b><span>Bridges Wi-Fi devices onto the LAN</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A compact Linksys Ethernet switch with front indicator lights" src="../assets/visuals/ethernet-switch.webp"><figcaption>The row of indicator lights shows the status of the switch ports.<small><a href="https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg">CCDBarcodeScanner</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"><figcaption>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="510" loading="lazy" decoding="async" alt="Rack-mounted Ethernet switches and patch panels connected with short cables" src="../assets/visuals/rack-patch.webp"><figcaption>Short patch leads connect rack-mounted switches to patch panels.<small><a href="https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="780" height="439" loading="lazy" decoding="async" alt="Removable SFP network transceivers arranged in a row" src="../assets/visuals/sfp.webp"><figcaption>SFP transceivers plug into compatible switch slots.<small><a href="https://commons.wikimedia.org/wiki/File:Modules_SFP.jpg">Aurélien Rinaldi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<div class="scroll"><table class="stack">
-<thead><tr><th>Device</th><th>What it does</th><th>Decides using</th></tr></thead>
-<tbody>
-<tr><td data-l="Device">Router</td><td data-l="Does">Connects different networks and forwards traffic between them, for example your LAN and the internet. A SOHO "router" is really a router, switch, access point, firewall and DHCP server in one box.</td><td data-l="Uses">IP addresses (layer 3)</td></tr>
-<tr><td data-l="Device">Switch</td><td data-l="Does">Connects devices within one network. Learns which MAC address is on which port and sends each frame only to the port that needs it (unlike an old hub, which repeated everything to every port).</td><td data-l="Uses">MAC addresses (layer 2)</td></tr>
-<tr><td data-l="Device">Unmanaged switch</td><td data-l="Does">Plug and play, no configuration. Cheap; fine for a home or small office.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">Managed switch</td><td data-l="Does">Configurable through a web page or console: VLANs, port security, QoS, port mirroring, SNMP monitoring, link aggregation, disabling unused ports.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">Access point (AP)</td><td data-l="Does">Bridges wireless clients onto the wired network. It does not route; it only extends the LAN over Wi-Fi.</td><td data-l="Uses">MAC addresses</td></tr>
-<tr><td data-l="Device">Patch panel</td><td data-l="Does">A passive panel in the network cabinet. Cable runs from wall jacks are punched down on the back; short patch cables connect the front to the switch. It makes re-cabling easy and protects the permanent cable runs.</td><td data-l="Uses">Nothing; it is just a connection point</td></tr>
-<tr><td data-l="Device">Firewall</td><td data-l="Does">Allows or blocks traffic based on rules (source and destination IP, port, protocol, application). Hardware firewalls protect a whole network; software firewalls protect one host.</td><td data-l="Uses">Rules, called an ACL</td></tr>
-<tr><td data-l="Device">Cable modem</td><td data-l="Does">Connects to the cable TV company's coaxial line and converts it to Ethernet. Uses the DOCSIS standard.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">DSL modem</td><td data-l="Does">Connects to a telephone line (RJ11) for DSL internet. Needs a filter on other phone jacks so voice and data don't interfere.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">ONT (optical network terminal)</td><td data-l="Does">The box where a fibre-to-the-home line ends. Converts the optical signal to Ethernet. It plays the role a modem plays for cable or DSL.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">NIC (network interface card)</td><td data-l="Does">The network adapter in a computer, wired or wireless. Each has a burned-in 48-bit MAC address, written as 12 hexadecimal digits (for example 00:1A:2B:3C:4D:5E). The first half identifies the manufacturer.</td><td data-l="Uses">-</td></tr>
-</tbody></table></div>
-
+<h2 id="part-1">Devices along the network path</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Router</h3>
+<b class="prompt">What it does</b>
+<p>Connects different networks and forwards traffic between them, for example your LAN and the internet. A SOHO "router" is really a router, switch, access point, firewall and DHCP server in one box.</p>
+<b class="prompt">Decides using</b>
+<p>IP addresses (layer 3)</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="405" height="540" loading="lazy" decoding="async" alt="A fiber distribution panel containing many patch leads" src="../assets/visuals/fiber-distribution-panel.webp"><figcaption>A fiber distribution panel brings optical connections together at a patching point.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_fibre_distribution_mess_in_France_patch_panel.jpg">InfosReseaux</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="500" height="540" loading="lazy" decoding="async" alt="A fiber-optic fusion splicer" src="../assets/visuals/fiber-splicer.webp"><figcaption>A fusion splicer aligns fiber ends and joins them to form a permanent link.<small><a href="https://commons.wikimedia.org/wiki/File:INNOSPLICER.jpg">Hasan unsal 18</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="590" height="540" loading="lazy" decoding="async" alt="An Ethernet wall outlet faceplate" src="../assets/visuals/ethernet-wall-outlet.webp"><figcaption>Devices connect to structured cabling through Ethernet wall outlets.<small><a href="https://commons.wikimedia.org/wiki/File:CAT-5E-Wall_Outlet.jpg">GLec</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Front of an optical SFP transceiver with separate RX and TX ports" src="../assets/visuals/fiber-sfp-ports.webp"><figcaption>The paired optical ports carry receive and transmit signals. Check the TX and RX markings when tracing a fibre connection.<small><a href="https://commons.wikimedia.org/wiki/File:SFP-front-RX-TX.jpg">Adamantios (original), Michael Frey (derivative)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/router.webp" aria-label="Enlarge Router ports" title="Open full size"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"></a><figcaption><strong>Router ports</strong>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Switch</h3>
+<b class="prompt">What it does</b>
+<p>Connects devices within one network. Learns which MAC address is on which port and sends each frame only to the port that needs it (unlike an old hub, which repeated everything to every port).</p>
+<b class="prompt">Decides using</b>
+<p>MAC addresses (layer 2)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-switch.webp" aria-label="Enlarge Ethernet switch" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A compact Linksys Ethernet switch with front indicator lights" src="../assets/visuals/ethernet-switch.webp"></a><figcaption><strong>Ethernet switch</strong>The row of indicator lights shows the status of the switch ports.<small><a href="https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg">CCDBarcodeScanner</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Unmanaged switch</h3>
+<b class="prompt">What it does</b>
+<p>Plug and play, no configuration. Cheap; fine for a home or small office.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Managed switch</h3>
+<b class="prompt">What it does</b>
+<p>Configurable through a web page or console: VLANs, port security, QoS, port mirroring, SNMP monitoring, link aggregation, disabling unused ports.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SFP transceivers</h3>
+<p>A switch with SFP slots accepts compatible transceivers. For a duplex fibre connection, match the speed and fibre type, then identify the transmit and receive ports.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sfp.webp" aria-label="Enlarge SFP transceivers" title="Open full size"><img width="780" height="439" loading="lazy" decoding="async" alt="Removable SFP network transceivers arranged in a row" src="../assets/visuals/sfp.webp"></a><figcaption><strong>SFP transceivers</strong>SFP transceivers plug into compatible switch slots.<small><a href="https://commons.wikimedia.org/wiki/File:Modules_SFP.jpg">Aurélien Rinaldi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fiber-sfp-ports.webp" aria-label="Enlarge SFP transmit and receive" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="Front of an optical SFP transceiver with separate RX and TX ports" src="../assets/visuals/fiber-sfp-ports.webp"></a><figcaption><strong>SFP transmit and receive</strong>The paired optical ports carry receive and transmit signals. Check the TX and RX markings when tracing a fibre connection.<small><a href="https://commons.wikimedia.org/wiki/File:SFP-front-RX-TX.jpg">Adamantios (original), Michael Frey (derivative)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Access point (AP)</h3>
+<b class="prompt">What it does</b>
+<p>Bridges wireless clients onto the wired network. It does not route; it only extends the LAN over Wi-Fi.</p>
+<b class="prompt">Decides using</b>
+<p>MAC addresses</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/outdoor-access-point.webp" aria-label="Enlarge Outdoor access point" title="Open full size"><img width="405" height="540" loading="lazy" decoding="async" alt="Wireless access point installed on an exterior wall" src="../assets/visuals/outdoor-access-point.webp"></a><figcaption><strong>Outdoor access point</strong>An outdoor access point is built for exposed mounting locations. The installation still needs suitable cabling and weather protection.<small><a href="https://commons.wikimedia.org/wiki/File:Outdoors_Wireless_Access_Point.jpg">Mbrickn</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Patch panel</h3>
+<b class="prompt">What it does</b>
+<p>A passive panel in the network cabinet. Cable runs from wall jacks are punched down on the back; short patch cables connect the front to the switch. It makes re-cabling easy and protects the permanent cable runs.</p>
+<b class="prompt">Decides using</b>
+<p>Nothing; it is just a connection point</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/rack-patch.webp" aria-label="Enlarge Patch leads" title="Open full size"><img width="680" height="510" loading="lazy" decoding="async" alt="Rack-mounted Ethernet switches and patch panels connected with short cables" src="../assets/visuals/rack-patch.webp"></a><figcaption><strong>Patch leads</strong>Short patch leads connect rack-mounted switches to patch panels.<small><a href="https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fiber-distribution-panel.webp" aria-label="Enlarge Fibre patch panel" title="Open full size"><img width="405" height="540" loading="lazy" decoding="async" alt="A fiber distribution panel containing many patch leads" src="../assets/visuals/fiber-distribution-panel.webp"></a><figcaption><strong>Fibre patch panel</strong>A fiber distribution panel brings optical connections together at a patching point.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_fibre_distribution_mess_in_France_patch_panel.jpg">InfosReseaux</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Firewall</h3>
+<b class="prompt">What it does</b>
+<p>Allows or blocks traffic based on rules (source and destination IP, port, protocol, application). Hardware firewalls protect a whole network; software firewalls protect one host.</p>
+<b class="prompt">Decides using</b>
+<p>Rules, called an ACL</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Cable modem</h3>
+<b class="prompt">What it does</b>
+<p>Connects to the cable TV company's coaxial line and converts it to Ethernet. Uses the DOCSIS standard.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DSL modem</h3>
+<b class="prompt">What it does</b>
+<p>Connects to a telephone line (RJ11) for DSL internet. Needs a filter on other phone jacks so voice and data don't interfere.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>ONT (optical network terminal)</h3>
+<b class="prompt">What it does</b>
+<p>The box where a fibre-to-the-home line ends. Converts the optical signal to Ethernet. It plays the role a modem plays for cable or DSL.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/optical-terminal.webp" aria-label="Enlarge Optical network terminal" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="The inside of an installed Tellabs optical network terminal" src="../assets/visuals/optical-terminal.webp"></a><figcaption><strong>Optical network terminal</strong>An optical network terminal ends the provider&#x27;s incoming fiber connection.<small><a href="https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_inside.jpeg">Zuzu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Fibre splicing</h3>
+<p>An installer can join two fibre ends using a fusion splicer. The join carries light along the run. The ONT converts the signal at the customer’s end.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fiber-splicer.webp" aria-label="Enlarge Fibre fusion splicer" title="Open full size"><img width="500" height="540" loading="lazy" decoding="async" alt="A fiber-optic fusion splicer" src="../assets/visuals/fiber-splicer.webp"></a><figcaption><strong>Fibre fusion splicer</strong>A fusion splicer aligns fiber ends and joins them to form a permanent link.<small><a href="https://commons.wikimedia.org/wiki/File:INNOSPLICER.jpg">Hasan unsal 18</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>NIC (network interface card)</h3>
+<b class="prompt">What it does</b>
+<p>The network adapter in a computer, wired or wireless. Each has a burned-in 48-bit MAC address, written as 12 hexadecimal digits (for example 00:1A:2B:3C:4D:5E). The first half identifies the manufacturer.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-nic.webp" aria-label="Enlarge Ethernet NIC" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="PCI Express x1 network adapter with an Ethernet jack on the bracket" src="../assets/visuals/ethernet-nic.webp"></a><figcaption><strong>Ethernet NIC</strong>A wired Ethernet network card with a PCIe x1 edge connector.<small><a href="https://commons.wikimedia.org/wiki/File:An_Intel_82574L_Gigabit_Ethernet_NIC%2C_PCI_Express_x1_card.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Wall jack</h3>
+<p>A patch cable links the computer’s NIC to the wall outlet. Permanent cabling connects the outlet to a patch panel.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-wall-outlet.webp" aria-label="Enlarge Ethernet wall jack" title="Open full size"><img width="590" height="540" loading="lazy" decoding="async" alt="An Ethernet wall outlet faceplate" src="../assets/visuals/ethernet-wall-outlet.webp"></a><figcaption><strong>Ethernet wall jack</strong>Devices connect to structured cabling through Ethernet wall outlets.<small><a href="https://commons.wikimedia.org/wiki/File:CAT-5E-Wall_Outlet.jpg">GLec</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
 </div>
 
-<h2>Power over Ethernet (PoE)</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="583" loading="lazy" decoding="async" alt="A PoE injector with two Ethernet jacks and a power input" src="../assets/visuals/poe-injector.webp"><figcaption>A PoE injector adds power to the Ethernet run feeding a compatible device.<small><a href="https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg">deavmi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="405" height="540" loading="lazy" decoding="async" alt="Wireless access point installed on an exterior wall" src="../assets/visuals/outdoor-access-point.webp"><figcaption>An outdoor access point is built for exposed mounting locations. The installation still needs suitable cabling and weather protection.<small><a href="https://commons.wikimedia.org/wiki/File:Outdoors_Wireless_Access_Point.jpg">Mbrickn</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-2">Power over Ethernet (PoE)</h2>
+
 <p>PoE sends electrical power down the same Ethernet cable as the data, so an access point, IP camera or VoIP phone mounted on a ceiling needs only one cable and no power outlet. Power comes from a <b>PoE switch</b> (endspan), which powers each port, or from a <b>PoE injector</b> (midspan), a small box placed between a normal switch and one device.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/poe-injector.webp" aria-label="Enlarge PoE injector" title="Open full size"><img width="780" height="583" loading="lazy" decoding="async" alt="A PoE injector with two Ethernet jacks and a power input" src="../assets/visuals/poe-injector.webp"></a><figcaption><strong>PoE injector</strong>A PoE injector adds power to the Ethernet run feeding a compatible device.<small><a href="https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg">deavmi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th>Standard</th><th>Name</th><th>Power at the switch port</th><th>Typical device</th></tr></thead>
 <tbody>
@@ -164,14 +258,16 @@
 <tr><td>802.3bt Type 3</td><td>PoE++ / 4PPoE</td><td>60 W</td><td>Video conferencing system, high-end AP</td></tr>
 <tr><td>802.3bt Type 4</td><td>PoE++ / 4PPoE</td><td>Up to 100 W (about 71–90 W at the device)</td><td>Laptops, digital signage</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> A new access point powers on at some ports but keeps rebooting or won't start on others: the switch's total PoE budget or that port's standard is too low for the device. Check the device's required standard against the switch.</div>
+<div class="trap"><b>Common mistake.</b> A new access point powers on at some ports but keeps rebooting or won't start on others: the switch's total PoE budget or that port's standard is too low for the device. Check the device's required standard against the switch.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A phone prints to a local printer but cannot reach the internet. What has the print job already tested?</summary>
+<p>The phone can reach the access point and the local printer. Check the path beyond the LAN, including the default gateway, before replacing the access point.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-5"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.5</summary><p class="goal">Official wording: compare and contrast common networking hardware devices.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-5"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-4.html">← 2.4 Network configuration concepts</a><a rel="next" href="../learn/c1-2-6.html">2.6 Configuring SOHO networks and IP addressing →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-4.html">← 2.4 Network configuration concepts</a><a rel="next" href="../learn/c1-2-6.html">2.6 Configuring SOHO networks and IP addressing →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which device connects different networks and forwards traffic based on IP addresses?","o":["Router","Unmanaged switch","Patch panel","Access point"],"a":0,"e":"Routers work at layer 3 with IP addresses and move traffic between networks. Switches forward by MAC address within one network.","topic":"c1-2-5"},{"q":"A ceiling-mounted Wi-Fi 6 access point needs about 25 W and has no power outlet nearby. Which PoE standard is the minimum required?","o":["802.3at (PoE+)","802.3af (PoE)","802.3ab","802.3u"],"a":0,"e":"802.3af delivers about 15.4 W at the port (about 13 W at the device). 802.3at (PoE+) delivers 30 W, about 25.5 W at the device.","topic":"c1-2-5"},{"q":"Which device terminates a fibre-to-the-home connection and converts it to Ethernet?","o":["ONT","DSL modem","Cable modem","Patch panel"],"a":0,"e":"The optical network terminal (ONT) is where a home fibre line ends; it plays the role a modem does for cable or DSL.","topic":"c1-2-5"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which device connects different networks and forwards traffic based on IP addresses?","o":["Router","Unmanaged switch","Patch panel","Access point"],"a":0,"e":"Routers work at layer 3 with IP addresses and move traffic between networks. Switches forward by MAC address within one network.","topic":"c1-2-5"},{"q":"A ceiling-mounted Wi-Fi 6 access point needs about 25 W and has no power outlet nearby. Which PoE standard is the minimum required?","o":["802.3at (PoE+)","802.3af (PoE)","802.3ab","802.3u"],"a":0,"e":"802.3af delivers about 15.4 W at the port (about 13 W at the device). 802.3at (PoE+) delivers 30 W, about 25.5 W at the device.","topic":"c1-2-5"},{"q":"Which device terminates a fibre-to-the-home connection and converts it to Ethernet?","o":["ONT","DSL modem","Cable modem","Patch panel"],"a":0,"e":"The optical network terminal (ONT) is where a home fibre line ends; it plays the role a modem does for cable or DSL.","topic":"c1-2-5"},{"q":"One access point needs power over its cable. The existing non-PoE switch must stay. What can supply the power inline?","o":["PoE injector","Patch panel","Optical SFP","Network interface card"],"a":0,"e":"An injector adds power to an existing Ethernet data connection.","topic":"c1-2-5"},{"q":"Which passive rack component terminates permanent office cable runs so short patch leads can reach the switch?","o":["PoE injector","Patch panel","Optical SFP","Network interface card"],"a":1,"e":"A patch panel organises permanent cabling and gives each run an accessible port.","topic":"c1-2-5"},{"q":"A switch has an empty SFP slot and needs a compatible fibre uplink. What goes in the slot?","o":["PoE injector","Patch panel","Optical SFP","Network interface card"],"a":2,"e":"An optical SFP converts electrical signals to light and back. Its speed and fibre type must match the link.","topic":"c1-2-5"}]}</script>
 </body>
 </html>

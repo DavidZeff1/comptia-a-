@@ -117,45 +117,137 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d5.html">5.0 Hardware and network troubleshooting</a></li><li aria-current="page">5.1</li></ol></nav><section class="obj" id="c1-5-1">
 <h1><span class="n">5.1</span> Motherboards, RAM, CPUs and power</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot motherboards, RAM, CPUs, and power.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Find the last startup stage that worked. Power, hardware checks and OS loading each narrow the list of possible faults.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">POST beeps</a><a href="#part-2">Proprietary crash screens</a><a href="#part-3">Blank screen</a><a href="#part-4">No power</a><a href="#part-5">Sluggish performance</a><a href="#part-6">Overheating</a><a href="#part-7">Burning smell</a><a href="#part-8">Random shutdowns</a><a href="#part-9">Application crashes</a><a href="#part-10">Unusual noise</a><a href="#part-11">Capacitor swelling</a><a href="#part-12">Inaccurate system date/time</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 8 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>Where startup stops helps isolate the fault</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Press power</b><span>Observe power indicators, POST and boot</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:100.0000%"></span><span class="study-node-text"><b>No power</b><span>Check outlet, cable and PSU</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:42.8571%"></span><span class="study-node-text"><b>No POST</b><span>Check diagnostic codes and RAM seating</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>POST passes</b><span>Check boot device and boot order</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="554" loading="lazy" decoding="async" alt="An ATX power supply with cooling fan and output cables" src="../assets/visuals/power-supply.webp"><figcaption>An ATX power supply with attached cables.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg">Dmitry Makeev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="Motherboard capacitors with bulging tops" src="../assets/visuals/failed-capacitors.webp"><figcaption>Bulging or leaking capacitors are a visible sign of motherboard damage.<small><a href="https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg">Gms</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A motherboard with built-in seven-segment POST code displays" src="../assets/visuals/post-display.webp"><figcaption>A POST-code display reports the current startup stage or a diagnostic code. The board manual explains the codes.<small><a href="https://commons.wikimedia.org/wiki/File:POST_%28%22port_80%22%29_displays_on_a_computer_motherboard.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="413" loading="lazy" decoding="async" alt="A digital ATX power-supply tester showing a voltage readout" src="../assets/visuals/psu-tester.webp"><figcaption>A power-supply tester shows basic readings such as rail voltages.<small><a href="https://commons.wikimedia.org/wiki/File:Power_supply_tester_with_LCD_display_readout.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="An electronics toolkit containing a digital multimeter and test leads" src="../assets/visuals/repair-toolkit.webp"><figcaption>A digital multimeter is one of the tools used to check voltage and continuity.<small><a href="https://commons.wikimedia.org/wiki/File:Electronics_%EF%BC%83lab_tooling_%EF%BC%83kit_diy_%EF%BC%83man-purse_tote_%282013-01-06_by_j_bizzie%29.jpg">j bizzie</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<p>This is the biggest domain on Core 1, and every question in it is the same shape: a symptom, and a choice of causes or fixes. The skill is to work from the cheapest, most likely cause to the most expensive. Check power and cables before parts, and swap in a known-good part before replacing a motherboard.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Most likely causes</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">POST beeps</td><td data-l="Causes">The firmware found a hardware fault before the video worked, so it reports with a beep pattern. Patterns differ by BIOS maker (AMI, Award/Phoenix, Dell, HP). One short beep usually means POST passed. Continuous or repeating long beeps usually mean RAM; long-short-short often means video.</td><td data-l="Do">Look up the pattern in the motherboard manual. Many modern boards use debug LEDs (CPU, DRAM, VGA, BOOT) or two-digit POST codes instead.</td></tr>
-<tr><td data-l="Symptom">Proprietary crash screens</td><td data-l="Causes">Windows blue screen (BSOD) with a stop code; macOS kernel panic (restart with a message); Linux kernel panic. Common causes: faulty RAM, bad drivers, overheating, failing storage.</td><td data-l="Do">Record the stop code, check Event Viewer and minidump files, test RAM (Windows Memory Diagnostic, MemTest86), roll back recent drivers.</td></tr>
-<tr><td data-l="Symptom">Blank screen</td><td data-l="Causes">Monitor off or on the wrong input, loose video cable, monitor plugged into the motherboard instead of the graphics card, failed GPU, RAM not seated (the PC powers on but never POSTs).</td><td data-l="Do">Check monitor power and input; try another cable and monitor; reseat RAM and GPU; listen for beeps.</td></tr>
-<tr><td data-l="Symptom">No power</td><td data-l="Causes">Unplugged or switched-off outlet or power strip, PSU switch off or wrong voltage, failed PSU, front-panel power button cable disconnected from the header, short circuit (a missing standoff or loose screw under the board).</td><td data-l="Do">Check the outlet with another device, test the PSU with a power supply tester or multimeter, check front-panel connectors.</td></tr>
-<tr><td data-l="Symptom">Sluggish performance</td><td data-l="Causes">Not enough RAM (heavy paging), CPU thermal throttling because of heat, failing drive, too many startup programs, malware.</td><td data-l="Do">Check Task Manager for what is at 100%; check temperatures; add RAM; clean the cooler.</td></tr>
-<tr><td data-l="Symptom">Overheating</td><td data-l="Causes">Dust-clogged heat sinks and fans, failed fan, dried thermal paste, blocked vents (laptop on a bed or carpet), poor case airflow.</td><td data-l="Do">Clean with compressed air (hold fans still so they don't spin and generate current), replace thermal paste, replace fans, fix airflow.</td></tr>
-<tr><td data-l="Symptom">Burning smell</td><td data-l="Causes">A component has burned or is overheating: PSU, capacitor, VRM, a shorted cable.</td><td data-l="Do">Power off and unplug immediately. Do not power on again until the source is found. Replace the PSU or failed part.</td></tr>
-<tr><td data-l="Symptom">Random shutdowns</td><td data-l="Causes">Overheating (the system protects itself), failing or underpowered PSU, bad RAM, power problems from the outlet.</td><td data-l="Do">Check temperatures and Event Viewer (Kernel-Power event 41 means an unexpected shutdown); test or replace the PSU; use a UPS.</td></tr>
-<tr><td data-l="Symptom">Application crashes</td><td data-l="Causes">Faulty RAM, overheating, overclocking, corrupt application files, driver issues.</td><td data-l="Do">Test RAM, reset overclocking to defaults, repair or reinstall the application.</td></tr>
-<tr><td data-l="Symptom">Unusual noise</td><td data-l="Causes">Grinding or rattling fan bearing, cable touching a fan blade, clicking hard drive (see 5.2), whining coil in the PSU or GPU.</td><td data-l="Do">Find the source; replace the failing fan; tie back cables.</td></tr>
-<tr><td data-l="Symptom">Capacitor swelling</td><td data-l="Causes">Failed electrolytic capacitors bulge at the top or leak brown residue. Causes instability, random reboots, failure to boot.</td><td data-l="Do">Replace the motherboard (or the PSU if it is in there). Repairing capacitors is not a technician-level fix.</td></tr>
-<tr><td data-l="Symptom">Inaccurate system date/time</td><td data-l="Causes">Dead CMOS battery (CR2032), so the clock resets every time power is removed. Also causes lost BIOS settings.</td><td data-l="Do">Replace the CMOS battery, then reset the time and BIOS settings. Configure NTP time sync.</td></tr>
-</tbody></table></div>
-<div class="tip"><b>Exam tip.</b> The clock resetting to a date years in the past after every shutdown is always the CMOS battery.</div>
+<h2>Startup and stability symptoms</h2>
+<p>Check the outlet, cables and indicators first. Change one thing at a time, then retest so you know which change mattered.</p>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">POST beeps</h3>
+<b class="prompt">Likely causes</b>
+<p>During the power-on self-test (POST), the computer may have to signal a fault before the screen works. Beep patterns depend on the board and firmware.</p>
+<b class="prompt">First checks</b>
+<p>Look up the pattern in the motherboard manual. Many modern boards use debug LEDs (CPU, DRAM, VGA, BOOT) or two-digit POST codes instead.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/memory-test-errors.webp" aria-label="Open full-size screenshot. A Memtest86+ screen showing reported memory test errors" title="Open full-size screenshot"><img width="1024" height="572" loading="lazy" decoding="async" alt="A Memtest86+ screen showing reported memory test errors" src="../assets/visuals/memory-test-errors.webp"></a><figcaption>Reported memory errors give the technician evidence to investigate RAM, memory settings, and motherboard slots.<small><a href="https://commons.wikimedia.org/wiki/File:Memtest86%2B_memory_errors.png">wdwd</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/post-display.webp" aria-label="Enlarge POST code display" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A motherboard with built-in seven-segment POST code displays" src="../assets/visuals/post-display.webp"></a><figcaption><strong>POST code display</strong>A POST-code display reports the current startup stage or a diagnostic code. The board manual explains the codes.<small><a href="https://commons.wikimedia.org/wiki/File:POST_%28%22port_80%22%29_displays_on_a_computer_motherboard.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-5-1"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Proprietary crash screens</h3>
+<b class="prompt">Likely causes</b>
+<p>Windows blue screen (BSOD) with a stop code; macOS kernel panic (restart with a message); Linux kernel panic. Common causes: faulty RAM, bad drivers, overheating, failing storage.</p>
+<b class="prompt">First checks</b>
+<p>Record the stop code, check Event Viewer and minidump files, test RAM (Windows Memory Diagnostic, MemTest86), roll back recent drivers.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/memory-test-errors.webp" aria-label="Enlarge Memory test errors" title="Open full size"><img width="1024" height="572" loading="lazy" decoding="async" alt="A Memtest86+ screen showing reported memory test errors" src="../assets/visuals/memory-test-errors.webp"></a><figcaption><strong>Memory test errors</strong>Reported memory errors give the technician evidence to investigate RAM, memory settings, and motherboard slots.<small><a href="https://commons.wikimedia.org/wiki/File:Memtest86%2B_memory_errors.png">wdwd</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Blank screen</h3>
+<b class="prompt">Likely causes</b>
+<p>Monitor off or on the wrong input, loose video cable, monitor plugged into the motherboard instead of the graphics card, failed GPU, RAM not seated (the PC powers on but never POSTs).</p>
+<b class="prompt">First checks</b>
+<p>Check monitor power and input; try another cable and monitor; reseat RAM and GPU; listen for beeps.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">No power</h3>
+<b class="prompt">Likely causes</b>
+<p>Unplugged or switched-off outlet or power strip, PSU switch off or wrong voltage, failed PSU, front-panel power button cable disconnected from the header, short circuit (a missing standoff or loose screw under the board).</p>
+<b class="prompt">First checks</b>
+<p>Check the outlet with another device, test the PSU with a power supply tester or multimeter, check front-panel connectors.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/power-supply.webp" aria-label="Enlarge ATX power supply" title="Open full size"><img width="780" height="554" loading="lazy" decoding="async" alt="An ATX power supply with cooling fan and output cables" src="../assets/visuals/power-supply.webp"></a><figcaption><strong>ATX power supply</strong>An ATX power supply with attached cables.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg">Dmitry Makeev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/psu-tester.webp" aria-label="Enlarge PSU tester" title="Open full size"><img width="700" height="413" loading="lazy" decoding="async" alt="A digital ATX power-supply tester showing a voltage readout" src="../assets/visuals/psu-tester.webp"></a><figcaption><strong>PSU tester</strong>A power-supply tester shows basic readings such as rail voltages.<small><a href="https://commons.wikimedia.org/wiki/File:Power_supply_tester_with_LCD_display_readout.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Sluggish performance</h3>
+<b class="prompt">Likely causes</b>
+<p>Not enough RAM (heavy paging), CPU thermal throttling because of heat, failing drive, too many startup programs, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check Task Manager for what is at 100%; check temperatures; add RAM; clean the cooler.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Overheating</h3>
+<b class="prompt">Likely causes</b>
+<p>Dust-clogged heat sinks and fans, failed fan, dried thermal paste, blocked vents (laptop on a bed or carpet), poor case airflow.</p>
+<b class="prompt">First checks</b>
+<p>Clean with compressed air (hold fans still so they don't spin and generate current), replace thermal paste, replace fans, fix airflow.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Burning smell</h3>
+<b class="prompt">Likely causes</b>
+<p>A component has burned or is overheating: PSU, capacitor, VRM, a shorted cable.</p>
+<b class="prompt">First checks</b>
+<p>Power off and unplug immediately. Do not power on again until the source is found. Replace the PSU or failed part.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Random shutdowns</h3>
+<b class="prompt">Likely causes</b>
+<p>Overheating (the system protects itself), failing or underpowered PSU, bad RAM, power problems from the outlet.</p>
+<b class="prompt">First checks</b>
+<p>Check temperatures and Event Viewer (Kernel-Power event 41 means an unexpected shutdown); test or replace the PSU; use a UPS.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/repair-toolkit.webp" aria-label="Enlarge Digital multimeter" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="An electronics toolkit containing a digital multimeter and test leads" src="../assets/visuals/repair-toolkit.webp"></a><figcaption><strong>Digital multimeter</strong>A digital multimeter is one of the tools used to check voltage and continuity.<small><a href="https://commons.wikimedia.org/wiki/File:Electronics_%EF%BC%83lab_tooling_%EF%BC%83kit_diy_%EF%BC%83man-purse_tote_%282013-01-06_by_j_bizzie%29.jpg">j bizzie</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Application crashes</h3>
+<b class="prompt">Likely causes</b>
+<p>Faulty RAM, overheating, overclocking, corrupt application files, driver issues.</p>
+<b class="prompt">First checks</b>
+<p>Test RAM, reset overclocking to defaults, repair or reinstall the application.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Unusual noise</h3>
+<b class="prompt">Likely causes</b>
+<p>Grinding or rattling fan bearing, cable touching a fan blade, clicking hard drive (see 5.2), whining coil in the PSU or GPU.</p>
+<b class="prompt">First checks</b>
+<p>Find the source; replace the failing fan; tie back cables.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-11">Capacitor swelling</h3>
+<b class="prompt">Likely causes</b>
+<p>Failed electrolytic capacitors bulge at the top or leak brown residue. Causes instability, random reboots, failure to boot.</p>
+<b class="prompt">First checks</b>
+<p>Replace the motherboard (or the PSU if it is in there). Repairing capacitors is not a technician-level fix.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/failed-capacitors.webp" aria-label="Enlarge Failed capacitors" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="Motherboard capacitors with bulging tops" src="../assets/visuals/failed-capacitors.webp"></a><figcaption><strong>Failed capacitors</strong>Bulging or leaking capacitors are a visible sign of motherboard damage.<small><a href="https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg">Gms</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-12">Inaccurate system date/time</h3>
+<b class="prompt">Likely causes</b>
+<p>Dead CMOS battery (CR2032), so the clock resets every time power is removed. Also causes lost BIOS settings.</p>
+<b class="prompt">First checks</b>
+<p>Replace the CMOS battery, then reset the time and BIOS settings. Configure NTP time sync.</p>
+</div>
+</div>
+</div>
+
+<div class="tip"><b>Exam tip.</b> The clock resetting to a date years in the past after every shutdown is always the CMOS battery.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>The fans turn and a DRAM light stays on before any logo appears. What does that tell you?</summary>
+<p>The board received power and reached its memory checks. Consult the board’s indicator guide and check memory compatibility and seating before investigating Windows.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 5.1</summary><p class="goal">Official wording: given a scenario, troubleshoot motherboards, RAM, CPUs, and power.</p></details><label class="done"><input type="checkbox" data-learn="c1-5-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">5 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-4-2.html">← 4.2 Cloud computing</a><a rel="next" href="../learn/c1-5-2.html">5.2 Drives and RAID →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">8 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-4-2.html">← 4.2 Cloud computing</a><a rel="next" href="../learn/c1-5-2.html">5.2 Drives and RAID →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A PC's clock resets to a date years in the past every time it is unplugged. What should be replaced?","o":["The CMOS battery","The power supply","The RAM","The hard drive"],"a":0,"e":"The coin-cell CMOS battery keeps the real-time clock and firmware settings when the PC has no power.","topic":"c1-5-1"},{"q":"A PC powers on, fans spin, but nothing appears on screen and it gives repeating long beeps. What is the most likely cause?","o":["RAM not seated or failed","Failed hard drive","Corrupt OS","Bad monitor cable"],"a":0,"e":"Repeating or continuous long beeps commonly indicate memory problems on many BIOSes. Check the motherboard manual's code list and reseat RAM.","topic":"c1-5-1"},{"q":"A technician notices bulging tops on several capacitors on a motherboard. The PC reboots randomly. What should be done?","o":["Replace the motherboard","Update the BIOS","Replace the CMOS battery","Reinstall the OS"],"a":0,"e":"Swollen capacitors cause instability and can't be fixed at technician level; replace the board.","topic":"c1-5-1"},{"q":"A user reports a burning smell from their desktop. What should the technician do first?","o":["Power off and unplug the computer immediately","Run hardware diagnostics","Open the case while it's running to find the source","Update all drivers"],"a":0,"e":"A burning smell means something is overheating or burning. Remove power first, then find the cause.","topic":"c1-5-1"},{"q":"A computer shuts down randomly, especially under heavy load. Event Viewer shows Kernel-Power event 41. What are the most likely causes?","o":["Overheating or a failing power supply","A full hard drive","Incorrect time zone","A missing printer driver"],"a":0,"e":"Event 41 records an unexpected shutdown. Under load, heat (CPU/GPU protection) or an inadequate PSU are the usual culprits.","topic":"c1-5-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A PC's clock resets to a date years in the past every time it is unplugged. What should be replaced?","o":["The CMOS battery","The power supply","The RAM","The hard drive"],"a":0,"e":"The coin-cell CMOS battery keeps the real-time clock and firmware settings when the PC has no power.","topic":"c1-5-1"},{"q":"A PC powers on, fans spin, but nothing appears on screen and it gives repeating long beeps. What is the most likely cause?","o":["RAM not seated or failed","Failed hard drive","Corrupt OS","Bad monitor cable"],"a":0,"e":"Repeating or continuous long beeps commonly indicate memory problems on many BIOSes. Check the motherboard manual's code list and reseat RAM.","topic":"c1-5-1"},{"q":"A technician notices bulging tops on several capacitors on a motherboard. The PC reboots randomly. What should be done?","o":["Replace the motherboard","Update the BIOS","Replace the CMOS battery","Reinstall the OS"],"a":0,"e":"Swollen capacitors cause instability and can't be fixed at technician level; replace the board.","topic":"c1-5-1"},{"q":"A user reports a burning smell from their desktop. What should the technician do first?","o":["Power off and unplug the computer immediately","Run hardware diagnostics","Open the case while it's running to find the source","Update all drivers"],"a":0,"e":"A burning smell means something is overheating or burning. Remove power first, then find the cause.","topic":"c1-5-1"},{"q":"A computer shuts down randomly, especially under heavy load. Event Viewer shows Kernel-Power event 41. What are the most likely causes?","o":["Overheating or a failing power supply","A full hard drive","Incorrect time zone","A missing printer driver"],"a":0,"e":"Event 41 records an unexpected shutdown. Under load, heat (CPU/GPU protection) or an inadequate PSU are the usual culprits.","topic":"c1-5-1"},{"q":"A PC began throttling after a heatsink replacement. CPU temperature rises quickly while the fans still spin. What should be checked?","o":["CPU cooling","Front-panel power switch lead","Startup applications","System clock battery"],"a":0,"e":"Poor heatsink contact blocks heat transfer even when the fan moves air.","topic":"c1-5-1"},{"q":"A board has standby power but pressing the case button does nothing after a case swap. Which connection deserves attention?","o":["CPU cooling","Front-panel power switch lead","Startup applications","System clock battery"],"a":1,"e":"The case switch must connect to the correct motherboard header for the button to signal startup.","topic":"c1-5-1"},{"q":"A PC is responsive before sign-in and slows down as many background utilities launch. What should you review?","o":["CPU cooling","Front-panel power switch lead","Startup applications","System clock battery"],"a":2,"e":"Programs starting together at login can compete for memory, disk access and CPU time.","topic":"c1-5-1"}]}</script>
 </body>
 </html>

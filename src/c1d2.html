@@ -3,11 +3,13 @@
 <section class="obj" id="c1-2-1">
 <h2><span class="n">2.1</span>TCP and UDP ports and protocols</h2>
 <p class="goal">Official wording: compare and contrast TCP and UDP ports, protocols, and their purposes.</p>
+<p class="overview">An IP address gets traffic to a host. The destination port identifies the service. The transport protocol determines how data travels.</p>
 <p>An IP address gets data to the right computer. A port number gets it to the right program on that computer. A web server listens on port 443, so when your browser connects to port 443 on that address, the operating system hands the traffic to the web server and not to the mail server running on the same machine. Ports are numbered 0–65535; the "well-known" ports below 1024 are reserved for standard services, which is why they are fixed enough to memorise.</p>
 
 <h3>TCP vs UDP</h3>
-<!--PHOTOS:packet-list-->
+
 <p>Both carry data between ports. They differ in whether they guarantee delivery.</p>
+<!--PHOTOS:packet-list-->
 <div class="scroll"><table>
 <thead><tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
 <tbody>
@@ -18,7 +20,7 @@
 </tbody></table></div>
 <div class="why"><b>Why VoIP uses UDP.</b> A lost packet in a phone call is a tiny glitch. If TCP paused the call to resend it, the delay would be worse than the glitch, because the resent audio would arrive too late to be useful.</div>
 
-<h3>The ports on the official list</h3>
+<h3>Match each service to its port</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Port</th><th>Protocol</th><th>Transport</th><th>What it does</th><th>Secure?</th></tr></thead>
 <tbody>
@@ -39,14 +41,18 @@
 </tbody></table></div>
 <div class="tip"><b>POP3 vs IMAP.</b> Someone who reads email on a phone and a laptop and complains that messages "disappear" from one device after being read on the other is using POP3. Switch the account to IMAP (or Exchange) so mail stays on the server.</div>
 <p>The <a href="#ports">ports drill</a> covers these plus the extra ports (SNMP 161/162, NTP 123, Kerberos 88, RADIUS 1812/1813, LDAPS 636, IMAPS 993, POP3S 995, syslog 514, TFTP 69) that appear in other objectives.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A voice call drops a fraction of a second of audio. Why might the app move on immediately?</summary>
+<p>A late syllable interrupts the next one. UDP lets the application favour timely playback while TCP would wait for missing data to be delivered in order.</p></details>
 </section>
 
 <section class="obj" id="c1-2-2">
 <h2><span class="n">2.2</span>Wireless networking technologies</h2>
 <p class="goal">Official wording: explain wireless networking technologies.</p>
+<p class="overview">Separate the band, channel and channel width. The band affects reach, the channel selects a slice of spectrum and the width sets how much of it a transmission uses.</p>
 
 <h3>Frequencies</h3>
 <p>Wi-Fi uses three radio bands. Lower frequencies travel further and pass through walls better; higher frequencies carry more data but fade faster. That single trade-off explains most Wi-Fi exam questions.</p>
+<!--PHOTOS:ceiling-ap-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Band</th><th>Range and walls</th><th>Speed and crowding</th><th>Usable channels</th></tr></thead>
 <tbody>
@@ -57,10 +63,10 @@
 
 <h3>Channels, widths and regulations</h3>
 <p>A channel is a slice of the band. Two nearby access points on the same or overlapping channels interfere and slow each other down, so channel selection is mostly about avoiding your neighbours. On 2.4 GHz, put neighbouring access points on 1, 6 and 11.</p>
+<p><b>Mesh Wi-Fi</b> uses multiple linked nodes to extend coverage. Plan their placement so each node has a reliable connection back to the network.</p>
+<!--PHOTOS:mesh-wifi-->
 <p><b>Channel width</b> is how wide a slice each connection uses: 20, 40, 80, 160 or (Wi-Fi 7) 320 MHz. Wider channels carry more data, the way a wider pipe carries more water, but there are fewer of them, so they collide with neighbours more often. In a crowded building, narrower channels are often faster in practice. Keep 2.4 GHz at 20 MHz.</p>
 <p><b>Regulations</b> differ by country: which channels are legal, how much transmit power is allowed, and whether radar detection (DFS) is required. Set the router's correct country or region so it uses only legal channels. A device from another country may not see a network on a channel it isn't allowed to use.</p>
-
-<!--PHOTOS:mesh-wifi-->
 
 <h3>802.11 standards</h3>
 <div class="scroll"><table>
@@ -74,23 +80,51 @@
 <tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>2.4, 5 GHz (6E adds 6 GHz)</td><td>About 9.6 Gbps</td><td>OFDMA, which splits a channel among many clients; better in crowded places; target wake time saves battery</td></tr>
 <tr><td>802.11be</td><td>Wi-Fi 7</td><td>2.4, 5 and 6 GHz</td><td>About 46 Gbps</td><td>320 MHz channels, multi-link operation (uses several bands at once)</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> 802.11ac is 5 GHz only. A dual-band "AC" router still runs 802.11n on its 2.4 GHz radio.</div>
+<div class="trap"><b>Common mistake.</b> 802.11ac is 5 GHz only. A dual-band "AC" router still runs 802.11n on its 2.4 GHz radio.</div>
 
 <h3>Other wireless technologies</h3>
-<!--PHOTOS:ceiling-ap,bluetooth-adapter,contactless-terminal-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Technology</th><th>Range</th><th>What it is for</th></tr></thead>
-<tbody>
-<tr><td data-l="Tech">Bluetooth</td><td data-l="Range">About 10 m (Class 2)</td><td data-l="For">Short-range personal area network at 2.4 GHz: headsets, keyboards, wearables. Bluetooth Low Energy (BLE) is used for trackers and sensors that run for months on a coin cell.</td></tr>
-<tr><td data-l="Tech">NFC</td><td data-l="Range">About 4 cm</td><td data-l="For">Two-way communication by touch: payments, badges, pairing. Both sides can talk.</td></tr>
-<tr><td data-l="Tech">RFID</td><td data-l="Range">Centimetres to many metres depending on type</td><td data-l="For">One-way identification of tagged items: inventory, pallets, toll tags, pet microchips, access cards. Passive tags have no battery; they are powered by the reader's radio signal. NFC is a specialised short-range form of RFID.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Bluetooth</h4>
+<b class="prompt">Range</b>
+<p>About 10 m (Class 2)</p>
+<b class="prompt">What it is for</b>
+<p>Short-range personal area network at 2.4 GHz: headsets, keyboards, wearables. Bluetooth Low Energy (BLE) is used for trackers and sensors that run for months on a coin cell.</p>
+</div>
+<!--PHOTOS:bluetooth-adapter-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>NFC</h4>
+<b class="prompt">Range</b>
+<p>About 4 cm</p>
+<b class="prompt">What it is for</b>
+<p>Two-way communication by touch: payments, badges, pairing. Both sides can talk.</p>
+</div>
+<!--PHOTOS:contactless-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>RFID</h4>
+<b class="prompt">Range</b>
+<p>Centimetres to many metres depending on type</p>
+<b class="prompt">What it is for</b>
+<p>One-way identification of tagged items: inventory, pallets, toll tags, pet microchips, access cards. Passive tags have no battery; they are powered by the reader's radio signal. NFC is a specialised short-range form of RFID.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Why might a narrower channel work better in a crowded building?</summary>
+<p>It overlaps fewer neighbouring transmissions. A wider channel can move more data under good conditions, but interference can erase that advantage.</p></details>
 </section>
 
 <section class="obj" id="c1-2-3">
 <h2><span class="n">2.3</span>Services provided by networked hosts</h2>
 <p class="goal">Official wording: summarize services provided by networked hosts.</p>
+<p class="overview">Identify the resource the client needs. A host can provide several services, each with a different job.</p>
+<h3>Server roles</h3>
 <p>A server role is a job a computer does for others on the network. One physical or virtual server can run several roles. The exam gives a description and expects the role, or gives a role and asks what it does.</p>
+<!--PHOTOS:server-rack-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Server role</th><th>What it does</th><th>Recognise it by</th></tr></thead>
 <tbody>
@@ -118,13 +152,19 @@
 </tbody></table></div>
 
 <h3>Legacy, embedded and IoT systems</h3>
+
+<p><b>SCADA</b> stands for supervisory control and data acquisition. It monitors and controls industrial processes such as water treatment. Separate networks help limit exposure while operators plan updates around downtime.</p>
+<p><b>Internet of Things (IoT)</b> devices include connected thermostats, speakers and cameras. Change default credentials, update firmware and keep devices on an appropriate network or VLAN.</p>
+<p><b>Embedded systems</b> perform a dedicated task inside a larger device. A printer controller is one example. A single-board computer can serve as the controller in a compact system.</p>
 <!--PHOTOS:single-board-computer-->
-<p><b>SCADA</b> (supervisory control and data acquisition) systems monitor and control industrial equipment: power grids, water treatment, pipelines, factory lines. They often run old software that can't be patched without stopping the process, so they are protected by isolating them on separate networks rather than by updating them. <b>Embedded systems</b> are computers built into a device to do one job (an ATM, a medical device, a printer controller). <b>IoT devices</b> (smart thermostats, cameras, speakers, bulbs, door locks) are small internet-connected devices with weak default security; best practice is to change default passwords, update firmware and put them on a separate network or VLAN.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A PC has a valid address and reaches a server by IP. The server name fails. Which service should you check?</summary>
+<p>Check DNS. The working IP connection shows a path to the server. Looking up the name is a separate step.</p></details>
 </section>
 
 <section class="obj" id="c1-2-4">
 <h2><span class="n">2.4</span>Network configuration concepts</h2>
 <p class="goal">Official wording: explain common network configuration concepts.</p>
+<p class="overview">DHCP gives a device its network settings. DNS translates names. VLANs divide a switched network, and VPNs carry traffic through a tunnel.</p>
 
 <h3>DNS records</h3>
 <p>DNS is a distributed database. Each domain's zone holds records of different types, and each type answers a different question.</p>
@@ -166,32 +206,122 @@
 
 <h3>VPN</h3>
 <p>A VPN (virtual private network) creates an encrypted tunnel across an untrusted network such as the internet. A <b>remote-access</b> (client-to-site) VPN lets one laptop join the office network from home or a café. A <b>site-to-site</b> VPN permanently links two office networks through their routers or firewalls. Common protocols: IPsec, SSL/TLS VPNs, WireGuard. A <b>split tunnel</b> sends only office traffic through the VPN; a <b>full tunnel</b> sends everything through it.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A printer needs a predictable address while still using DHCP. How can you get both?</summary>
+<p>Reserve an address for the printer on the DHCP server. Each time it asks for a lease, the server recognises it and offers the reserved address.</p></details>
 </section>
 
 <section class="obj" id="c1-2-5">
 <h2><span class="n">2.5</span>Networking hardware</h2>
 <p class="goal">Official wording: compare and contrast common networking hardware devices.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Device</th><th>What it does</th><th>Decides using</th></tr></thead>
-<tbody>
-<tr><td data-l="Device">Router</td><td data-l="Does">Connects different networks and forwards traffic between them, for example your LAN and the internet. A SOHO "router" is really a router, switch, access point, firewall and DHCP server in one box.</td><td data-l="Uses">IP addresses (layer 3)</td></tr>
-<tr><td data-l="Device">Switch</td><td data-l="Does">Connects devices within one network. Learns which MAC address is on which port and sends each frame only to the port that needs it (unlike an old hub, which repeated everything to every port).</td><td data-l="Uses">MAC addresses (layer 2)</td></tr>
-<tr><td data-l="Device">Unmanaged switch</td><td data-l="Does">Plug and play, no configuration. Cheap; fine for a home or small office.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">Managed switch</td><td data-l="Does">Configurable through a web page or console: VLANs, port security, QoS, port mirroring, SNMP monitoring, link aggregation, disabling unused ports.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">Access point (AP)</td><td data-l="Does">Bridges wireless clients onto the wired network. It does not route; it only extends the LAN over Wi-Fi.</td><td data-l="Uses">MAC addresses</td></tr>
-<tr><td data-l="Device">Patch panel</td><td data-l="Does">A passive panel in the network cabinet. Cable runs from wall jacks are punched down on the back; short patch cables connect the front to the switch. It makes re-cabling easy and protects the permanent cable runs.</td><td data-l="Uses">Nothing; it is just a connection point</td></tr>
-<tr><td data-l="Device">Firewall</td><td data-l="Does">Allows or blocks traffic based on rules (source and destination IP, port, protocol, application). Hardware firewalls protect a whole network; software firewalls protect one host.</td><td data-l="Uses">Rules, called an ACL</td></tr>
-<tr><td data-l="Device">Cable modem</td><td data-l="Does">Connects to the cable TV company's coaxial line and converts it to Ethernet. Uses the DOCSIS standard.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">DSL modem</td><td data-l="Does">Connects to a telephone line (RJ11) for DSL internet. Needs a filter on other phone jacks so voice and data don't interfere.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">ONT (optical network terminal)</td><td data-l="Does">The box where a fibre-to-the-home line ends. Converts the optical signal to Ethernet. It plays the role a modem plays for cable or DSL.</td><td data-l="Uses">-</td></tr>
-<tr><td data-l="Device">NIC (network interface card)</td><td data-l="Does">The network adapter in a computer, wired or wireless. Each has a burned-in 48-bit MAC address, written as 12 hexadecimal digits (for example 00:1A:2B:3C:4D:5E). The first half identifies the manufacturer.</td><td data-l="Uses">-</td></tr>
-</tbody></table></div>
-
-<!--PHOTOS:fiber-distribution-panel,fiber-splicer,ethernet-wall-outlet,fiber-sfp-ports-->
+<p class="overview">Trace a packet from the client to its destination. Identify which device connects it to the LAN and which device forwards it to another network.</p>
+<h3>Devices along the network path</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Router</h4>
+<b class="prompt">What it does</b>
+<p>Connects different networks and forwards traffic between them, for example your LAN and the internet. A SOHO "router" is really a router, switch, access point, firewall and DHCP server in one box.</p>
+<b class="prompt">Decides using</b>
+<p>IP addresses (layer 3)</p>
+</div>
+<!--PHOTOS:router-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Switch</h4>
+<b class="prompt">What it does</b>
+<p>Connects devices within one network. Learns which MAC address is on which port and sends each frame only to the port that needs it (unlike an old hub, which repeated everything to every port).</p>
+<b class="prompt">Decides using</b>
+<p>MAC addresses (layer 2)</p>
+</div>
+<!--PHOTOS:ethernet-switch-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Unmanaged switch</h4>
+<b class="prompt">What it does</b>
+<p>Plug and play, no configuration. Cheap; fine for a home or small office.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Managed switch</h4>
+<b class="prompt">What it does</b>
+<p>Configurable through a web page or console: VLANs, port security, QoS, port mirroring, SNMP monitoring, link aggregation, disabling unused ports.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>SFP transceivers</h4>
+<p>A switch with SFP slots accepts compatible transceivers. For a duplex fibre connection, match the speed and fibre type, then identify the transmit and receive ports.</p>
+</div>
+<!--PHOTOS:sfp,fiber-sfp-ports-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Access point (AP)</h4>
+<b class="prompt">What it does</b>
+<p>Bridges wireless clients onto the wired network. It does not route; it only extends the LAN over Wi-Fi.</p>
+<b class="prompt">Decides using</b>
+<p>MAC addresses</p>
+</div>
+<!--PHOTOS:outdoor-access-point-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Patch panel</h4>
+<b class="prompt">What it does</b>
+<p>A passive panel in the network cabinet. Cable runs from wall jacks are punched down on the back; short patch cables connect the front to the switch. It makes re-cabling easy and protects the permanent cable runs.</p>
+<b class="prompt">Decides using</b>
+<p>Nothing; it is just a connection point</p>
+</div>
+<!--PHOTOS:rack-patch,fiber-distribution-panel-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Firewall</h4>
+<b class="prompt">What it does</b>
+<p>Allows or blocks traffic based on rules (source and destination IP, port, protocol, application). Hardware firewalls protect a whole network; software firewalls protect one host.</p>
+<b class="prompt">Decides using</b>
+<p>Rules, called an ACL</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cable modem</h4>
+<b class="prompt">What it does</b>
+<p>Connects to the cable TV company's coaxial line and converts it to Ethernet. Uses the DOCSIS standard.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>DSL modem</h4>
+<b class="prompt">What it does</b>
+<p>Connects to a telephone line (RJ11) for DSL internet. Needs a filter on other phone jacks so voice and data don't interfere.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>ONT (optical network terminal)</h4>
+<b class="prompt">What it does</b>
+<p>The box where a fibre-to-the-home line ends. Converts the optical signal to Ethernet. It plays the role a modem plays for cable or DSL.</p>
+</div>
+<!--PHOTOS:optical-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Fibre splicing</h4>
+<p>An installer can join two fibre ends using a fusion splicer. The join carries light along the run. The ONT converts the signal at the customer’s end.</p>
+</div>
+<!--PHOTOS:fiber-splicer-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>NIC (network interface card)</h4>
+<b class="prompt">What it does</b>
+<p>The network adapter in a computer, wired or wireless. Each has a burned-in 48-bit MAC address, written as 12 hexadecimal digits (for example 00:1A:2B:3C:4D:5E). The first half identifies the manufacturer.</p>
+</div>
+<!--PHOTOS:ethernet-nic-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Wall jack</h4>
+<p>A patch cable links the computer’s NIC to the wall outlet. Permanent cabling connects the outlet to a patch panel.</p>
+</div>
+<!--PHOTOS:ethernet-wall-outlet-->
+</div>
+</div>
 
 <h3>Power over Ethernet (PoE)</h3>
-<!--PHOTOS:poe-injector,outdoor-access-point-->
+
 <p>PoE sends electrical power down the same Ethernet cable as the data, so an access point, IP camera or VoIP phone mounted on a ceiling needs only one cable and no power outlet. Power comes from a <b>PoE switch</b> (endspan), which powers each port, or from a <b>PoE injector</b> (midspan), a small box placed between a normal switch and one device.</p>
+<!--PHOTOS:poe-injector-->
 <div class="scroll"><table>
 <thead><tr><th>Standard</th><th>Name</th><th>Power at the switch port</th><th>Typical device</th></tr></thead>
 <tbody>
@@ -200,12 +330,15 @@
 <tr><td>802.3bt Type 3</td><td>PoE++ / 4PPoE</td><td>60 W</td><td>Video conferencing system, high-end AP</td></tr>
 <tr><td>802.3bt Type 4</td><td>PoE++ / 4PPoE</td><td>Up to 100 W (about 71–90 W at the device)</td><td>Laptops, digital signage</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> A new access point powers on at some ports but keeps rebooting or won't start on others: the switch's total PoE budget or that port's standard is too low for the device. Check the device's required standard against the switch.</div>
+<div class="trap"><b>Common mistake.</b> A new access point powers on at some ports but keeps rebooting or won't start on others: the switch's total PoE budget or that port's standard is too low for the device. Check the device's required standard against the switch.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A phone prints to a local printer but cannot reach the internet. What has the print job already tested?</summary>
+<p>The phone can reach the access point and the local printer. Check the path beyond the LAN, including the default gateway, before replacing the access point.</p></details>
 </section>
 
 <section class="obj" id="c1-2-6">
 <h2><span class="n">2.6</span>Configuring SOHO networks and IP addressing</h2>
 <p class="goal">Official wording: given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.</p>
+<p class="overview">A host uses its subnet mask to decide whether to send directly to a neighbour or forward traffic to the gateway. DNS supplies addresses for names.</p>
 
 <h3>IPv4 in one screen</h3>
 <p>An IPv4 address is 32 bits written as four decimal numbers from 0 to 255 (for example 192.168.1.25). The <b>subnet mask</b> says which part of the address identifies the network and which part identifies the host. With mask 255.255.255.0 (written /24 in CIDR, meaning the first 24 bits are network), 192.168.1.25 is host 25 on network 192.168.1.0. Two devices can talk directly only if they are on the same network; otherwise traffic goes to the <b>default gateway</b>, which is the router's address on the local network.</p>
@@ -242,41 +375,107 @@
 </tbody></table></div>
 
 <h3>IPv6</h3>
-<p>IPv6 addresses are 128 bits, written as eight groups of four hexadecimal digits separated by colons: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Two shortening rules: drop leading zeros in any group (<code>0db8</code> → <code>db8</code>), and replace one run of all-zero groups with <code>::</code>, once only. So the address becomes <code>2001:db8::ff00:42:8329</code>. Addresses starting <code>fe80::</code> are link-local (the IPv6 equivalent of APIPA, but always present). <code>::1</code> is loopback. IPv6 has no broadcast, no need for NAT, and can configure itself with SLAAC (stateless address autoconfiguration) as well as DHCPv6.</p>
+<p>An <b>IPv6</b> address has 128 bits. The full form has eight groups of four hexadecimal digits. You can shorten it in two steps.</p>
+<ol class="steps">
+<li>Start with <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Drop leading zeros in each group to get <code>2001:db8:0:0:0:ff00:42:8329</code>.</li>
+<li>Replace one continuous run of zero groups with <code>::</code>. The result is <code>2001:db8::ff00:42:8329</code>. Use this shortcut only once so the reader knows where to restore the missing groups.</li>
+</ol>
+<p><b>Recognise two special cases.</b> The loopback address is <code>::1</code>. Link-local addresses use <code>fe80::/10</code> and stay on the local link.</p>
+<p>IPv6 uses multicast in place of broadcast. Hosts can configure addresses using stateless address autoconfiguration (SLAAC) or DHCPv6. IPv6 networks can use globally routable addresses without address translation.</p>
 
 <h3>Static vs dynamic</h3>
 <p><b>Dynamic</b> addressing (DHCP) suits laptops and phones that move around and anything where manual work doesn't scale. <b>Static</b> addressing, typed in by hand, suits devices whose address must never change: routers, servers, printers, network storage. A static device needs four values entered correctly: IP address, subnet mask, default gateway, DNS server. One wrong value gives a specific symptom: wrong gateway means local works but internet fails; wrong DNS means IP addresses work but names don't.</p>
 
 <h3>Setting up a SOHO router</h3>
-<!--PHOTOS:router-dashboard-->
+
 <ol class="steps">
-<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.</li>
-<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.</li>
+<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.<!--PHOTOS:router--></li>
+<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.<!--PHOTOS:router-dashboard--></li>
 <li>Update the firmware.</li>
 <li>Set the SSID and WPA3 (or WPA2-AES) with a strong passphrase. Set up a separate guest network.</li>
 <li>Check the DHCP scope, add reservations for printers, and use static IPs outside the scope where needed.</li>
 <li>Disable WPS and UPnP unless needed; configure port forwarding only for services that must be reachable from outside.</li>
 </ol>
 <p>The security side of these settings is covered in Core 2 objective <a href="#c2-2-10">2.10</a>.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Can 192.168.4.8/24 send directly to 192.168.5.8/24 on an ordinary LAN?</summary>
+<p>The first 24 bits are the network part. The third octet differs, so the destination is on another subnet and traffic goes through a router.</p></details>
 </section>
 
 <section class="obj" id="c1-2-7">
 <h2><span class="n">2.7</span>Internet connection types and network types</h2>
 <p class="goal">Official wording: compare and contrast internet connection types, network types, and their characteristics.</p>
+<p class="overview">Ask two questions. What carries the connection into the building? How far does the network extend once connected?</p>
 
 <h3>Internet connection types</h3>
-<!--PHOTOS:cable-modem,dsl-modem-ports,dsl-filter,optical-terminal,satellite-terminal-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Type</th><th>How it reaches you</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">Fibre</td><td data-l="How">Light through glass fibre to an ONT in the home</td><td data-l="Strengths">Fastest (1–10 Gbps), symmetric upload and download, low latency</td><td data-l="Weak">Not available everywhere; expensive to install</td></tr>
-<tr><td data-l="Type">Cable</td><td data-l="How">Coaxial cable TV network to a cable modem (DOCSIS)</td><td data-l="Strengths">Fast downloads (hundreds of Mbps to over 1 Gbps), widely available</td><td data-l="Weak">Bandwidth is shared with neighbours, so it slows at busy times; upload much slower than download</td></tr>
-<tr><td data-l="Type">DSL</td><td data-l="How">Existing copper telephone line to a DSL modem (RJ11)</td><td data-l="Strengths">Available wherever there are phone lines; voice and data on one line</td><td data-l="Weak">Speed drops with distance from the telephone exchange; usually asymmetric (ADSL)</td></tr>
-<tr><td data-l="Type">Satellite</td><td data-l="How">Dish to a satellite</td><td data-l="Strengths">Works almost anywhere, including remote rural areas</td><td data-l="Weak">Geostationary satellites have high latency (about 600 ms round trip), bad for VoIP and gaming; rain fade. Low-earth-orbit services such as Starlink cut latency to roughly 25–60 ms.</td></tr>
-<tr><td data-l="Type">Cellular</td><td data-l="How">4G/5G mobile network to a phone, hotspot or fixed cellular router</td><td data-l="Strengths">Mobile, quick to set up, good backup link</td><td data-l="Weak">Data caps, variable speed depending on signal</td></tr>
-<tr><td data-l="Type">WISP (wireless ISP)</td><td data-l="How">Fixed point-to-point radio from a tower to an antenna on the building</td><td data-l="Strengths">Serves rural areas with no cable or fibre</td><td data-l="Weak">Needs line of sight; weather and obstacles affect it</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> If a remote office needs VoIP or video calls, geostationary satellite is the wrong answer because of latency, even if it is the only option listed that "works anywhere." Look for cellular, WISP or LEO satellite.</div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Fibre</h4>
+<b class="prompt">How it reaches you</b>
+<p>Light through glass fibre to an ONT in the home</p>
+<b class="prompt">Strengths</b>
+<p>Fastest (1–10 Gbps), symmetric upload and download, low latency</p>
+<b class="prompt">Weaknesses</b>
+<p>Not available everywhere; expensive to install</p>
+</div>
+<!--PHOTOS:optical-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cable</h4>
+<b class="prompt">How it reaches you</b>
+<p>Coaxial cable TV network to a cable modem (DOCSIS)</p>
+<b class="prompt">Strengths</b>
+<p>Fast downloads (hundreds of Mbps to over 1 Gbps), widely available</p>
+<b class="prompt">Weaknesses</b>
+<p>Bandwidth is shared with neighbours, so it slows at busy times; upload much slower than download</p>
+</div>
+<!--PHOTOS:cable-modem-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>DSL</h4>
+<b class="prompt">How it reaches you</b>
+<p>Existing copper telephone line to a DSL modem (RJ11)</p>
+<b class="prompt">Strengths</b>
+<p>Available wherever there are phone lines; voice and data on one line</p>
+<b class="prompt">Weaknesses</b>
+<p>Speed drops with distance from the telephone exchange; usually asymmetric (ADSL)</p>
+</div>
+<!--PHOTOS:dsl-modem-ports,dsl-filter-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Satellite</h4>
+<b class="prompt">How it reaches you</b>
+<p>Dish to a satellite</p>
+<b class="prompt">Strengths</b>
+<p>Works almost anywhere, including remote rural areas</p>
+<b class="prompt">Weaknesses</b>
+<p>Geostationary satellites have high latency (about 600 ms round trip), bad for VoIP and gaming; rain fade. Low-earth-orbit services such as Starlink cut latency to roughly 25–60 ms.</p>
+</div>
+<!--PHOTOS:satellite-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cellular</h4>
+<b class="prompt">How it reaches you</b>
+<p>4G/5G mobile network to a phone, hotspot or fixed cellular router</p>
+<b class="prompt">Strengths</b>
+<p>Mobile, quick to set up, good backup link</p>
+<b class="prompt">Weaknesses</b>
+<p>Data caps, variable speed depending on signal</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>WISP (wireless ISP)</h4>
+<b class="prompt">How it reaches you</b>
+<p>Fixed point-to-point radio from a tower to an antenna on the building</p>
+<b class="prompt">Strengths</b>
+<p>Serves rural areas with no cable or fibre</p>
+<b class="prompt">Weaknesses</b>
+<p>Needs line of sight; weather and obstacles affect it</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> If a remote office needs VoIP or video calls, geostationary satellite is the wrong answer because of latency, even if it is the only option listed that "works anywhere." Look for cellular, WISP or LEO satellite.</div>
 
 <h3>Network types, by size</h3>
 <div class="scroll"><table class="stack">
@@ -290,25 +489,96 @@
 <tr><td data-l="Type">SAN (storage area network)</td><td data-l="Scale">A data centre</td><td data-l="Example">A dedicated high-speed network (Fibre Channel or iSCSI) giving servers block-level access to shared disk arrays. Servers see SAN storage as local disks.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>SAN vs NAS.</b> A NAS (network attached storage) is a file server box that shares folders over SMB or NFS on the normal LAN. A SAN is a separate network that presents raw disk blocks to servers.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A small shop has fibre service and Wi-Fi inside. Is its network fibre or wireless?</summary>
+<p>Both descriptions fit different parts. Fibre carries the provider connection. A wireless LAN connects devices inside the shop.</p></details>
 </section>
 
 <section class="obj" id="c1-2-8">
 <h2><span class="n">2.8</span>Networking tools</h2>
 <p class="goal">Official wording: explain networking tools and their purposes.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Tool</th><th>What it does</th><th>When you reach for it</th></tr></thead>
-<tbody>
-<tr><td data-l="Tool">Cable stripper</td><td data-l="Does">Removes the outer jacket of a cable without nicking the wires inside.</td><td data-l="When">First step of making a patch cable or terminating a run.</td></tr>
-<tr><td data-l="Tool">Crimper</td><td data-l="Does">Presses an RJ45 (or RJ11) connector onto the end of a cable, pushing the pins into the wires. Usually includes a cutter and stripper.</td><td data-l="When">Making a custom-length patch cable.</td></tr>
-<tr><td data-l="Tool">Punchdown tool</td><td data-l="Does">Pushes individual wires into the slots of a patch panel, keystone wall jack or 66/110 punchdown block, and trims the excess.</td><td data-l="When">Terminating permanent cable runs in the wall or network cabinet.</td></tr>
-<tr><td data-l="Tool">Cable tester</td><td data-l="Does">Checks each wire pair for continuity, opens, shorts and miswiring (crossed or split pairs). Better models measure length and certify speed.</td><td data-l="When">After making a cable, or when a link is down or slow.</td></tr>
-<tr><td data-l="Tool">Toner probe (tone generator and probe)</td><td data-l="Does">The generator puts a tone on a cable; the probe beeps when held near the right cable at the other end.</td><td data-l="When">Finding which of 48 unlabelled cables in the patch panel goes to office 214.</td></tr>
-<tr><td data-l="Tool">Loopback plug</td><td data-l="Does">Plugs into a port and sends its output straight back into its input.</td><td data-l="When">Testing whether a NIC or switch port itself works, with no other device involved.</td></tr>
-<tr><td data-l="Tool">Wi-Fi analyzer</td><td data-l="Does">Software or a device that shows nearby networks, their channels and signal strengths.</td><td data-l="When">Choosing the least crowded channel, finding dead spots, spotting interference or rogue access points.</td></tr>
-<tr><td data-l="Tool">Network tap</td><td data-l="Does">A hardware device placed inline on a cable that copies all traffic to a monitoring port.</td><td data-l="When">Feeding traffic to a packet analyser such as Wireshark or an intrusion detection system. (A switch's port mirroring does the same job in software.)</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> "Identify which cable in the wiring closet goes to a wall jack" is the toner probe, not the cable tester. "Verify the cable you just made is wired correctly" is the cable tester.</div>
+<p class="overview">Choose a tool by the evidence you need. Tracing finds an endpoint, testing checks connections, and certification measures performance against a standard.</p>
+<h3>Making and testing connections</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Cable stripper</h4>
+<b class="prompt">What it does</b>
+<p>Removes the outer jacket of a cable without nicking the wires inside.</p>
+<b class="prompt">When you reach for it</b>
+<p>First step of making a patch cable or terminating a run.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Crimper</h4>
+<b class="prompt">What it does</b>
+<p>Presses an RJ45 (or RJ11) connector onto the end of a cable, pushing the pins into the wires. Usually includes a cutter and stripper.</p>
+<b class="prompt">When you reach for it</b>
+<p>Making a custom-length patch cable.</p>
+</div>
+<!--PHOTOS:network-tools-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Punchdown tool</h4>
+<b class="prompt">What it does</b>
+<p>Pushes individual wires into the slots of a patch panel, keystone wall jack or 66/110 punchdown block, and trims the excess.</p>
+<b class="prompt">When you reach for it</b>
+<p>Terminating permanent cable runs in the wall or network cabinet.</p>
+</div>
 <!--PHOTOS:punchdown-bits-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cable tester</h4>
+<b class="prompt">What it does</b>
+<p>Checks each wire pair for continuity, opens, shorts and miswiring (crossed or split pairs). Better models measure length and certify speed.</p>
+<b class="prompt">When you reach for it</b>
+<p>After making a cable, or when a link is down or slow.</p>
+</div>
+<!--PHOTOS:standalone-cable-tester-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Optical power meter</h4>
+<p>Use this meter to check how much light reaches the end of a fibre link. Compare the reading with the expected range for the optical equipment.</p>
+</div>
+<!--PHOTOS:fiber-meter-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Toner probe (tone generator and probe)</h4>
+<b class="prompt">What it does</b>
+<p>The generator puts a tone on a cable; the probe beeps when held near the right cable at the other end.</p>
+<b class="prompt">When you reach for it</b>
+<p>Finding which of 48 unlabelled cables in the patch panel goes to office 214.</p>
+</div>
+<!--PHOTOS:tone-probe-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Loopback plug</h4>
+<b class="prompt">What it does</b>
+<p>Plugs into a port and sends its output straight back into its input.</p>
+<b class="prompt">When you reach for it</b>
+<p>Testing whether a NIC or switch port itself works, with no other device involved.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Wi-Fi analyzer</h4>
+<b class="prompt">What it does</b>
+<p>Software or a device that shows nearby networks, their channels and signal strengths.</p>
+<b class="prompt">When you reach for it</b>
+<p>Choosing the least crowded channel, finding dead spots, spotting interference or rogue access points.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Network tap</h4>
+<b class="prompt">What it does</b>
+<p>A hardware device placed inline on a cable that copies all traffic to a monitoring port.</p>
+<b class="prompt">When you reach for it</b>
+<p>Feeding traffic to a packet analyser such as Wireshark or an intrusion detection system. (A switch's port mirroring does the same job in software.)</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> "Identify which cable in the wiring closet goes to a wall jack" is the toner probe, not the cable tester. "Verify the cable you just made is wired correctly" is the cable tester.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A wiremap passes on a new run. Does that prove it meets Cat 6 performance requirements?</summary>
+<p>The wiremap checks conductor paths. A certifier also measures signal performance, including interference between pairs.</p></details>
 </section>
 
 </article>

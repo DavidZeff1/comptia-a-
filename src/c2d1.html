@@ -3,6 +3,7 @@
 <section class="obj" id="c2-1-1">
 <h2><span class="n">1.1</span>Operating system types and file systems</h2>
 <p class="goal">Official wording: explain common operating system (OS) types and their purposes.</p>
+<p class="overview">An operating system runs applications and manages hardware. A file system organises data on a volume. Check which systems must read and write the drive before choosing a format.</p>
 
 <h3>Operating systems</h3>
 <div class="scroll"><table class="stack">
@@ -18,8 +19,9 @@
 </tbody></table></div>
 
 <h3>File systems</h3>
-<!--PHOTOS:partition-editor-->
+
 <p>A file system is the way an OS organises data on a drive: how files are named, stored, located and protected. The exam tests which file system suits which OS and which limits matter.</p>
+<!--PHOTOS:partition-editor-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>File system</th><th>Native to</th><th>Key facts</th></tr></thead>
 <tbody>
@@ -34,42 +36,123 @@
 <div class="tip"><b>Exam tip.</b> "A user can't copy an 8 GB video to a USB drive that has 50 GB free": the drive is FAT32. Reformat it as exFAT (for Windows and Mac) or NTFS (Windows only).</div>
 
 <h3>Vendor life-cycle limitations</h3>
-<p>Every OS version has an <b>end-of-life (EOL)</b> date, after which the vendor stops releasing security patches. An EOL system keeps running but each newly discovered vulnerability stays open forever, which is why EOL systems are listed as a security vulnerability in Core 2 objective 2.5. Windows 10 reached end of support on 14 October 2025 (paid Extended Security Updates are available). <b>Update limitations</b> also arise when hardware is too old for a new OS version: Windows 11 requires TPM 2.0 and a supported CPU; phones stop receiving Android or iOS updates after a set number of years.</p>
+<p><b>End of life (EOL)</b> marks the end of regular vendor support. A system can keep running while newly discovered flaws go unpatched. Windows 10’s general support ended on 14 October 2025, with extended security updates available for eligible systems.</p>
+<p><b>Upgrade limits</b> also matter. Windows 11 requires a supported CPU and TPM 2.0. A phone’s update window depends on its model and vendor.</p>
 
 <h3>Compatibility between operating systems</h3>
 <p>Applications are written for one OS (and often one CPU architecture), so Windows .exe programs don't run on macOS or Linux without help (virtual machines, Wine, or cross-platform versions). File systems differ (NTFS is read-only on a Mac). Documents are usually portable if a common format is used (PDF, Office formats, JPEG). Line endings, file path separators (<code>\</code> on Windows, <code>/</code> elsewhere) and case-sensitive file names on Linux also cause surprises. Cloud and web apps avoid most of these problems because they run in a browser.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A flash drive needs to carry a 9 GB movie between a Mac and a Windows PC. What rules out FAT32?</summary>
+<p>FAT32 limits each file to just under 4 GiB. Extra free space cannot change that limit. exFAT supports larger files and both systems can write to it.</p></details>
 </section>
 
 <section class="obj" id="c2-1-2">
 <h2><span class="n">1.2</span>OS installations and upgrades</h2>
 <p class="goal">Official wording: given a scenario, perform OS installations and upgrades in a diverse environment.</p>
+<p class="overview">Decide what must survive the installation. Then choose how setup will start, where it will install and how you will verify the result.</p>
 
 <h3>Boot methods: where setup starts from</h3>
-<!--PHOTOS:clonezilla-menu,uefi-boot-entries,ventoy-boot-menu-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>How it works</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">USB</td><td data-l="Works">A bootable USB stick made with the Media Creation Tool or Rufus. The most common method for single installs.</td></tr>
-<tr><td data-l="Method">Network (PXE)</td><td data-l="Works">The NIC's firmware requests an address and a boot image from a deployment server (PXE, the Preboot eXecution Environment, uses DHCP and TFTP). Used to image many PCs without media. Must be enabled in UEFI.</td></tr>
-<tr><td data-l="Method">Solid-state / flash drives</td><td data-l="Works">Any flash media (USB stick, SD card) made bootable.</td></tr>
-<tr><td data-l="Method">Internet-based</td><td data-l="Works">Setup files download during installation: macOS Internet Recovery, Windows Cloud Download reset, Chromebook recovery.</td></tr>
-<tr><td data-l="Method">External / hot-swappable drive</td><td data-l="Works">An external USB or Thunderbolt drive containing setup files or an OS.</td></tr>
-<tr><td data-l="Method">Internal hard drive (partition)</td><td data-l="Works">Setup runs from a hidden recovery or setup partition on the same drive.</td></tr>
-<tr><td data-l="Method">Multiboot</td><td data-l="Works">Several operating systems on one computer, each on its own partition. A boot menu (Windows Boot Manager, GRUB) asks which to start. Install Windows first, then Linux, because Windows setup overwrites other bootloaders.</td></tr>
-</tbody></table></div>
+<!--PHOTOS:uefi-boot-entries-->
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>USB</h4>
+<p>A bootable USB stick made with the Media Creation Tool or Rufus. The most common method for single installs.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Network (PXE)</h4>
+<p>The NIC's firmware requests an address and a boot image from a deployment server (PXE, the Preboot eXecution Environment, uses DHCP and TFTP). Used to image many PCs without media. Must be enabled in UEFI.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Solid-state / flash drives</h4>
+<p>Any flash media (USB stick, SD card) made bootable.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Internet-based</h4>
+<p>Setup files download during installation: macOS Internet Recovery, Windows Cloud Download reset, Chromebook recovery.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>External / hot-swappable drive</h4>
+<p>An external USB or Thunderbolt drive containing setup files or an OS.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Internal hard drive (partition)</h4>
+<p>Setup runs from a hidden recovery or setup partition on the same drive.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Multiboot</h4>
+<p>Several operating systems on one computer, each on its own partition. A boot menu (Windows Boot Manager, GRUB) asks which to start. Install Windows first, then Linux, because Windows setup overwrites other bootloaders.</p>
+</div>
+<!--PHOTOS:ventoy-boot-menu-->
+</div>
+</div>
 
 <h3>Types of installation</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Type</th><th>What it does</th><th>When to use it</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">Clean install</td><td data-l="Does">Wipes the drive (or partition) and installs a fresh OS. Apps and data must be reinstalled and restored.</td><td data-l="When">New drive, persistent problems, malware, changing OS family, or when an upgrade path isn't supported.</td></tr>
-<tr><td data-l="Type">Upgrade (in-place)</td><td data-l="Does">Installs the new version over the old, keeping files, settings and apps.</td><td data-l="When">Moving from Windows 10 to 11 on a healthy PC. Faster for the user; carries over existing problems.</td></tr>
-<tr><td data-l="Type">Image deployment</td><td data-l="Does">A prepared, configured image (OS, apps, settings) is copied onto many PCs. Windows images are generalised with Sysprep first so each PC gets a unique identity.</td><td data-l="When">Rolling out dozens or hundreds of identical PCs.</td></tr>
-<tr><td data-l="Type">Remote network installation</td><td data-l="Does">Setup files come from a network share or deployment server (PXE, Windows Deployment Services, Configuration Manager).</td><td data-l="When">IT deploys without visiting each PC with media.</td></tr>
-<tr><td data-l="Type">Zero-touch deployment</td><td data-l="Does">New devices ship straight from the vendor to the user. On first sign-in they enrol themselves and download corporate configuration and apps from the cloud (Windows Autopilot with Intune, Apple Business Manager).</td><td data-l="When">Remote and hybrid workers; IT never touches the device.</td></tr>
-<tr><td data-l="Type">Recovery partition</td><td data-l="Does">A hidden partition holding the factory image; restores the PC to how it shipped.</td><td data-l="When">Return to factory state without media. Erases user data.</td></tr>
-<tr><td data-l="Type">Repair installation</td><td data-l="Does">Reinstalls the OS files over themselves while keeping apps and data (in Windows, an in-place upgrade to the same version, or "Fix problems using Windows Update").</td><td data-l="When">System files are badly damaged but you want to keep everything.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Clean install</h4>
+<b class="prompt">What it does</b>
+<p>Wipes the drive (or partition) and installs a fresh OS. Apps and data must be reinstalled and restored.</p>
+<b class="prompt">When to use it</b>
+<p>New drive, persistent problems, malware, changing OS family, or when an upgrade path isn't supported.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Upgrade (in-place)</h4>
+<b class="prompt">What it does</b>
+<p>Installs the new version over the old, keeping files, settings and apps.</p>
+<b class="prompt">When to use it</b>
+<p>Moving from Windows 10 to 11 on a healthy PC. Faster for the user; carries over existing problems.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Image deployment</h4>
+<b class="prompt">What it does</b>
+<p>A prepared, configured image (OS, apps, settings) is copied onto many PCs. Windows images are generalised with Sysprep first so each PC gets a unique identity.</p>
+<b class="prompt">When to use it</b>
+<p>Rolling out dozens or hundreds of identical PCs.</p>
+</div>
+<!--PHOTOS:clonezilla-menu-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Remote network installation</h4>
+<b class="prompt">What it does</b>
+<p>Setup files come from a network share or deployment server (PXE, Windows Deployment Services, Configuration Manager).</p>
+<b class="prompt">When to use it</b>
+<p>IT deploys without visiting each PC with media.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Zero-touch deployment</h4>
+<b class="prompt">What it does</b>
+<p>New devices ship straight from the vendor to the user. On first sign-in they enrol themselves and download corporate configuration and apps from the cloud (Windows Autopilot with Intune, Apple Business Manager).</p>
+<b class="prompt">When to use it</b>
+<p>Remote and hybrid workers; IT never touches the device.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Recovery partition</h4>
+<b class="prompt">What it does</b>
+<p>A hidden partition holding the factory image; restores the PC to how it shipped.</p>
+<b class="prompt">When to use it</b>
+<p>Return to factory state without media. Erases user data.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Repair installation</h4>
+<b class="prompt">What it does</b>
+<p>Reinstalls the OS files over themselves while keeping apps and data (in Windows, an in-place upgrade to the same version, or "Fix problems using Windows Update").</p>
+<b class="prompt">When to use it</b>
+<p>System files are badly damaged but you want to keep everything.</p>
+</div>
+</div>
+</div>
+
 <p><b>Third-party drivers.</b> Windows setup may not see the drive on some RAID controllers or new NVMe/storage controllers. Choose <b>Load driver</b> on the drive selection screen and point it to the controller driver on a USB stick.</p>
 
 <h3>Partitioning: GPT vs MBR</h3>
@@ -94,12 +177,20 @@
 </ul>
 
 <h3>Feature updates and product life cycle</h3>
-<p>Windows receives two kinds of updates: monthly <b>quality updates</b> (security and bug fixes, released on "Patch Tuesday," the second Tuesday of each month) and yearly <b>feature updates</b> (a new version such as 24H2 or 25H2, which adds features). Each feature update is supported for a fixed time, 24 months for Home and Pro and 36 months for Enterprise and Education, so falling behind on feature updates eventually means no security patches either. The <b>product life cycle</b> is the whole span from release, through mainstream support (new features and fixes), extended support (security fixes only), to end of life.</p>
+<ul>
+<li><b>Quality updates</b> bring fixes and security patches, often on the second Tuesday of the month.</li>
+<li><b>Feature updates</b> move Windows to a new version, such as 24H2. Each release has its own support window.</li>
+<li><b>Product life cycle</b> describes the period from release through support to retirement. Check the edition and version together when planning an upgrade.</li>
+</ul>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A clinic has 30 identical PCs and a tested standard build. How could it avoid configuring each one by hand?</summary>
+<p>Deploy the prepared image to compatible PCs. The image carries the standard configuration, and each PC still needs its own identity and validation.</p></details>
 </section>
 
 <section class="obj" id="c2-1-3">
 <h2><span class="n">1.3</span>Windows editions</h2>
 <p class="goal">Official wording: compare and contrast basic features of Microsoft Windows editions.</p>
+<p class="overview">Choose a Windows edition by required features. Check hardware compatibility separately. A faster processor cannot add an edition-specific management feature.</p>
+<h3>Compare edition features</h3>
 <p>The editions share the same core; the differences are which business and management features are switched on. Home lacks almost all of them, and that is where most questions land.</p>
 <div class="scroll"><table>
 <thead><tr><th>Feature</th><th>Home</th><th>Pro</th><th>Pro for Workstations (Win 10)</th><th>Enterprise</th></tr></thead>
@@ -136,11 +227,14 @@
 <tr><td><b>Display</b></td><td>720p, larger than 9 inches</td></tr>
 <tr><td><b>Account</b></td><td>Home edition requires a Microsoft account and internet during setup</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A home PC can connect to a remote desktop at work. Does that mean it can also host incoming Microsoft Remote Desktop sessions?</summary>
+<p>The client and host have different requirements. Home can use the client. Hosting needs an edition with host support, such as Pro.</p></details>
 </section>
 
 <section class="obj" id="c2-1-4">
 <h2><span class="n">1.4</span>Windows tools and MMC snap-ins</h2>
 <p class="goal">Official wording: given a scenario, use Microsoft Windows operating system features and tools.</p>
+<p class="overview">Match the tool to the evidence. Task Manager shows current activity, Event Viewer records past events and Device Manager reports hardware and driver status.</p>
 <p>Know the tool, what you would use it for, and its run command (type it in the Run box, Win+R). Questions describe a task and ask which tool does it.</p>
 
 <h3>Task Manager (Ctrl+Shift+Esc)</h3>
@@ -155,20 +249,75 @@
 </tbody></table></div>
 
 <h3>MMC snap-ins</h3>
-<!--PHOTOS:windows-event-viewer-->
+
 <p>The Microsoft Management Console (mmc.exe) is a container for administrative tools called snap-ins. You can build a custom console with the snap-ins you use most.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Snap-in</th><th>Command</th><th>Use it to</th></tr></thead>
-<tbody>
-<tr><td data-l="Snap-in">Event Viewer</td><td data-l="Command"><code>eventvwr.msc</code></td><td data-l="Use">Read logs. System log: drivers, services, hardware, shutdowns. Application log: program errors. Security log: logons, audited access. Levels: Information, Warning, Error, Critical. The first stop after a crash or failure.</td></tr>
-<tr><td data-l="Snap-in">Disk Management</td><td data-l="Command"><code>diskmgmt.msc</code></td><td data-l="Use">Initialise new disks (MBR or GPT), create, delete, format, extend and shrink volumes, assign drive letters, create mirrors and spanned volumes.</td></tr>
-<tr><td data-l="Snap-in">Task Scheduler</td><td data-l="Command"><code>taskschd.msc</code></td><td data-l="Use">Run a program or script automatically on a schedule or event: at logon, at startup, nightly backups. Malware also hides here, so check it during removal.</td></tr>
-<tr><td data-l="Snap-in">Device Manager</td><td data-l="Command"><code>devmgmt.msc</code></td><td data-l="Use">See all hardware; update, roll back, disable or uninstall drivers. Yellow triangle with "!" = problem (often driver). Down arrow = disabled. "Unknown device" = no driver.</td></tr>
-<tr><td data-l="Snap-in">Certificate Manager</td><td data-l="Command"><code>certmgr.msc</code></td><td data-l="Use">View, import, export and delete the current user's digital certificates (used for websites, email signing, Wi-Fi/VPN authentication). <code>certlm.msc</code> manages the computer's certificates.</td></tr>
-<tr><td data-l="Snap-in">Local Users and Groups</td><td data-l="Command"><code>lusrmgr.msc</code></td><td data-l="Use">Create and manage local accounts and groups, reset local passwords, add users to Administrators. Not in Home editions.</td></tr>
-<tr><td data-l="Snap-in">Performance Monitor</td><td data-l="Command"><code>perfmon.msc</code></td><td data-l="Use">Detailed counters (hundreds of metrics) logged over time with data collector sets, for baselines and diagnosing intermittent performance problems.</td></tr>
-<tr><td data-l="Snap-in">Group Policy Editor</td><td data-l="Command"><code>gpedit.msc</code></td><td data-l="Use">Set local policies: password rules, restricting Control Panel, USB storage, Windows Update behaviour. Not in Home editions. Domain policies are managed on the server with the Group Policy Management Console.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Event Viewer</h4>
+<b class="prompt">Command</b>
+<p><code>eventvwr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Read logs. System log: drivers, services, hardware, shutdowns. Application log: program errors. Security log: logons, audited access. Levels: Information, Warning, Error, Critical. The first stop after a crash or failure.</p>
+</div>
+<!--PHOTOS:windows-event-viewer-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Disk Management</h4>
+<b class="prompt">Command</b>
+<p><code>diskmgmt.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Initialise new disks (MBR or GPT), create, delete, format, extend and shrink volumes, assign drive letters, create mirrors and spanned volumes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Task Scheduler</h4>
+<b class="prompt">Command</b>
+<p><code>taskschd.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Run a program or script automatically on a schedule or event: at logon, at startup, nightly backups. Malware also hides here, so check it during removal.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Device Manager</h4>
+<b class="prompt">Command</b>
+<p><code>devmgmt.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>See all hardware; update, roll back, disable or uninstall drivers. Yellow triangle with "!" = problem (often driver). Down arrow = disabled. "Unknown device" = no driver.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Certificate Manager</h4>
+<b class="prompt">Command</b>
+<p><code>certmgr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>View, import, export and delete the current user's digital certificates (used for websites, email signing, Wi-Fi/VPN authentication). <code>certlm.msc</code> manages the computer's certificates.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Local Users and Groups</h4>
+<b class="prompt">Command</b>
+<p><code>lusrmgr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Create and manage local accounts and groups, reset local passwords, add users to Administrators. Not in Home editions.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Performance Monitor</h4>
+<b class="prompt">Command</b>
+<p><code>perfmon.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Detailed counters (hundreds of metrics) logged over time with data collector sets, for baselines and diagnosing intermittent performance problems.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Group Policy Editor</h4>
+<b class="prompt">Command</b>
+<p><code>gpedit.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Set local policies: password rules, restricting Control Panel, USB storage, Windows Update behaviour. Not in Home editions. Domain policies are managed on the server with the Group Policy Management Console.</p>
+</div>
+</div>
+</div>
 
 <h3>Additional tools</h3>
 <div class="scroll"><table class="stack">
@@ -181,12 +330,15 @@
 <tr><td data-l="Tool">Disk Defragment (Optimize Drives)</td><td data-l="Command"><code>dfrgui.exe</code></td><td data-l="Use">Defragment HDDs (rearranges file pieces to be contiguous so the heads move less); sends TRIM to SSDs instead. Runs weekly on a schedule by default.</td></tr>
 <tr><td data-l="Tool">Registry Editor</td><td data-l="Command"><code>regedit.exe</code></td><td data-l="Use">Edit the registry, Windows' database of settings. Main hives: HKEY_LOCAL_MACHINE (computer-wide) and HKEY_CURRENT_USER (the signed-in user). Back up (export) the key before changing anything; a bad edit can stop Windows booting.</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> Disabling a startup program is done in Task Manager on Windows 10/11, not msconfig. msconfig is for boot options and services.</div>
+<div class="trap"><b>Common mistake.</b> Disabling a startup program is done in Task Manager on Windows 10/11, not msconfig. msconfig is for boot options and services.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>An app froze yesterday but runs normally now. Where would you start looking for evidence?</summary>
+<p>Check the Application log in Event Viewer near the reported time. Task Manager shows the current process state, so the earlier fault may already be gone.</p></details>
 </section>
 
 <section class="obj" id="c2-1-5">
 <h2><span class="n">1.5</span>Windows command-line tools</h2>
 <p class="goal">Official wording: given a scenario, use the appropriate Microsoft command-line tools.</p>
+<p class="overview">Pick a command for one question at a time. Read the local settings, test reachability and then check name resolution or the route.</p>
 <p>Many of these need an elevated prompt (right-click Command Prompt or Terminal and choose Run as administrator). Add <code>/?</code> to any command to see its help, for example <code>robocopy /?</code>; that is on the objective too.</p>
 
 <h3>Navigation</h3>
@@ -248,80 +400,227 @@
 <tr><td><code>sfc</code></td><td>System File Checker. <code>sfc /scannow</code> scans protected Windows system files and replaces corrupted ones from a cached copy. Run as administrator. If it can't fix them, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code> first to repair the source, then sfc again.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>Typical troubleshooting order.</b> <code>ipconfig</code> (do I have a valid address?) → <code>ping 127.0.0.1</code> (is TCP/IP working?) → <code>ping</code> the gateway (is the local network fine?) → <code>ping 8.8.8.8</code> (is the internet reachable?) → <code>nslookup</code> a name (is DNS working?) → <code>tracert</code> (where does the path fail?).</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A PC reaches a server by IP but the name fails. What would nslookup add to your diagnosis?</summary>
+<p>It asks DNS for the name and reports the answer or error. Compare the returned address with the working address to spot a missing or outdated record.</p></details>
 </section>
 
 <section class="obj" id="c2-1-6">
 <h2><span class="n">1.6</span>Windows settings and Control Panel</h2>
 <p class="goal">Official wording: given a scenario, configure Microsoft Windows settings.</p>
+<p class="overview">Start with the setting the user wants to change. Windows Settings handles common preferences. Control Panel still groups many detailed options in applets.</p>
 <p>Windows has two configuration interfaces: the older <b>Control Panel</b> and the newer <b>Settings</b> app. Microsoft is moving everything into Settings, but many detailed options still open in Control Panel. The objective lists items from both; the question is usually "where would you go to change X."</p>
 
 <h3>Control Panel applets</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Applet</th><th>Use it to</th></tr></thead>
-<tbody>
-<tr><td data-l="Applet">Internet Options (inetcpl.cpl)</td><td data-l="Use">System-wide web settings: proxy server (Connections tab, LAN settings), security zones, clearing cache and history, certificates, default home page, resetting settings. Affects Edge, Chrome and other apps that use system settings.</td></tr>
-<tr><td data-l="Applet">Devices and Printers</td><td data-l="Use">See and manage printers, scanners, phones and other devices; set the default printer; open print queues and printer properties.</td></tr>
-<tr><td data-l="Applet">Programs and Features (appwiz.cpl)</td><td data-l="Use">Uninstall or repair desktop programs; turn Windows features on or off (Hyper-V, .NET 3.5, IIS, SMB 1.0, Windows Subsystem for Linux); view installed updates.</td></tr>
-<tr><td data-l="Applet">Network and Sharing Center</td><td data-l="Use">See the active network and its profile, change adapter settings (set static IP in IPv4 properties), set up a new connection or VPN, advanced sharing settings (network discovery, file and printer sharing).</td></tr>
-<tr><td data-l="Applet">System</td><td data-l="Use">Computer name, domain/workgroup membership, edition and activation. Advanced system settings: virtual memory (page file), performance options, user profiles, startup and recovery (dump files), environment variables, System Protection (restore points), Remote Desktop and Remote Assistance settings.</td></tr>
-<tr><td data-l="Applet">Windows Defender Firewall</td><td data-l="Use">Turn the firewall on/off per network profile, allow an app through, and (Advanced Security, wf.msc) create inbound and outbound rules by port or program.</td></tr>
-<tr><td data-l="Applet">Mail</td><td data-l="Use">Appears when Outlook (classic) is installed. Create or repair Outlook mail profiles and data files (PST/OST). The fix when Outlook won't open because of a corrupt profile.</td></tr>
-<tr><td data-l="Applet">Sound</td><td data-l="Use">Choose default playback and recording devices, set levels, test speakers and microphones, set communication ducking.</td></tr>
-<tr><td data-l="Applet">User Accounts</td><td data-l="Use">Change account type (standard or administrator), manage credentials (Credential Manager), change User Account Control level, manage another account.</td></tr>
-<tr><td data-l="Applet">Device Manager</td><td data-l="Use">The same tool as devmgmt.msc: drivers and hardware.</td></tr>
-<tr><td data-l="Applet">Indexing Options</td><td data-l="Use">Choose which locations Windows Search indexes, add file types, rebuild a corrupt index (fixes "search can't find files that exist").</td></tr>
-<tr><td data-l="Applet">Administrative Tools (Windows Tools)</td><td data-l="Use">A folder of shortcuts to the admin tools: Computer Management, Event Viewer, Services, Task Scheduler, Performance Monitor, Disk Cleanup, ODBC, Windows Memory Diagnostic and others.</td></tr>
-<tr><td data-l="Applet">File Explorer Options</td><td data-l="Use"><b>General:</b> open Explorer to Home or This PC, single- or double-click to open, privacy (recent files). <b>View:</b> show hidden files, folders and drives; hide or show file extensions for known types; hide protected operating system files. Showing extensions is a security best practice because malware hides as "invoice.pdf.exe".</td></tr>
-<tr><td data-l="Applet">Power Options</td><td data-l="Use">See the table below.</td></tr>
-<tr><td data-l="Applet">Ease of Access (Accessibility)</td><td data-l="Use">Narrator, Magnifier, high contrast, on-screen keyboard, Sticky Keys, Filter Keys, captions.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Internet Options (inetcpl.cpl)</h4>
+<p>System-wide web settings: proxy server (Connections tab, LAN settings), security zones, clearing cache and history, certificates, default home page, resetting settings. Affects Edge, Chrome and other apps that use system settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Devices and Printers</h4>
+<p>See and manage printers, scanners, phones and other devices; set the default printer; open print queues and printer properties.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Programs and Features (appwiz.cpl)</h4>
+<p>Uninstall or repair desktop programs; turn Windows features on or off (Hyper-V, .NET 3.5, IIS, SMB 1.0, Windows Subsystem for Linux); view installed updates.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Network and Sharing Center</h4>
+<p>See the active network and its profile, change adapter settings (set static IP in IPv4 properties), set up a new connection or VPN, advanced sharing settings (network discovery, file and printer sharing).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>System</h4>
+<p>Computer name, domain/workgroup membership, edition and activation. Advanced system settings: virtual memory (page file), performance options, user profiles, startup and recovery (dump files), environment variables, System Protection (restore points), Remote Desktop and Remote Assistance settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Windows Defender Firewall</h4>
+<p>Turn the firewall on/off per network profile, allow an app through, and (Advanced Security, wf.msc) create inbound and outbound rules by port or program.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Mail</h4>
+<p>Appears when Outlook (classic) is installed. Create or repair Outlook mail profiles and data files (PST/OST). The fix when Outlook won't open because of a corrupt profile.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Sound</h4>
+<p>Choose default playback and recording devices, set levels, test speakers and microphones, set communication ducking.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>User Accounts</h4>
+<p>Change account type (standard or administrator), manage credentials (Credential Manager), change User Account Control level, manage another account.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Device Manager</h4>
+<p>The same tool as devmgmt.msc: drivers and hardware.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Indexing Options</h4>
+<p>Choose which locations Windows Search indexes, add file types, rebuild a corrupt index (fixes "search can't find files that exist").</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Administrative Tools (Windows Tools)</h4>
+<p>A folder of shortcuts to the admin tools: Computer Management, Event Viewer, Services, Task Scheduler, Performance Monitor, Disk Cleanup, ODBC, Windows Memory Diagnostic and others.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>File Explorer Options</h4>
+<p><b>General:</b> open Explorer to Home or This PC, single- or double-click to open, privacy (recent files). <b>View:</b> show hidden files, folders and drives; hide or show file extensions for known types; hide protected operating system files. Showing extensions is a security best practice because malware hides as "invoice.pdf.exe".</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Power Options</h4>
+<p>See the table below.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Ease of Access (Accessibility)</h4>
+<p>Narrator, Magnifier, high contrast, on-screen keyboard, Sticky Keys, Filter Keys, captions.</p>
+</div>
+</div>
+</div>
 
 <h3>Power options</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Option</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Option">Sleep / suspend / standby</td><td data-l="Meaning">Saves the session in RAM and powers down almost everything else. Wakes in seconds, but still uses a little power, and the session is lost if power is cut. "Standby" and "suspend" are other names for the same thing (S3). Modern laptops use Modern Standby (S0), which stays connected to the network like a phone.</td></tr>
-<tr><td data-l="Option">Hibernate</td><td data-l="Meaning">Saves the session from RAM to a file on disk (hiberfil.sys) and powers off completely. Uses no power; slower to resume. Safe if the battery dies.</td></tr>
-<tr><td data-l="Option">Hybrid sleep</td><td data-l="Meaning">Desktops: sleep, but also write the session to disk in case power fails.</td></tr>
-<tr><td data-l="Option">Power plans</td><td data-l="Meaning">Balanced (default), Power saver and High performance (Ultimate Performance on workstations). Each sets screen and sleep timeouts, CPU minimum/maximum state and more.</td></tr>
-<tr><td data-l="Option">Choose what closing the lid does</td><td data-l="Meaning">Do nothing, sleep, hibernate or shut down, separately on battery and plugged in. Set "do nothing" for laptops used closed with an external monitor.</td></tr>
-<tr><td data-l="Option">Turn on fast startup</td><td data-l="Meaning">On shutdown, Windows hibernates the kernel instead of closing it fully, so the next boot is faster. Side effects: "shut down" isn't a full restart (use Restart to fully reset), and it can stop dual-boot systems and some updates from working properly. Disable it when troubleshooting.</td></tr>
-<tr><td data-l="Option">USB selective suspend</td><td data-l="Meaning">Lets Windows power down idle USB ports to save battery. If a USB device keeps disconnecting, disable this.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Sleep / suspend / standby</h4>
+<p>Saves the session in RAM and powers down almost everything else. Wakes in seconds, but still uses a little power, and the session is lost if power is cut. "Standby" and "suspend" are other names for the same thing (S3). Modern laptops use Modern Standby (S0), which stays connected to the network like a phone.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Hibernate</h4>
+<p>Saves the session from RAM to a file on disk (hiberfil.sys) and powers off completely. Uses no power; slower to resume. Safe if the battery dies.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Hybrid sleep</h4>
+<p>Desktops: sleep, but also write the session to disk in case power fails.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Power plans</h4>
+<p>Balanced (default), Power saver and High performance (Ultimate Performance on workstations). Each sets screen and sleep timeouts, CPU minimum/maximum state and more.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Choose what closing the lid does</h4>
+<p>Do nothing, sleep, hibernate or shut down, separately on battery and plugged in. Set "do nothing" for laptops used closed with an external monitor.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Turn on fast startup</h4>
+<p>On shutdown, Windows hibernates the kernel instead of closing it fully, so the next boot is faster. Side effects: "shut down" isn't a full restart (use Restart to fully reset), and it can stop dual-boot systems and some updates from working properly. Disable it when troubleshooting.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>USB selective suspend</h4>
+<p>Lets Windows power down idle USB ports to save battery. If a USB device keeps disconnecting, disable this.</p>
+</div>
+</div>
+</div>
 
 <h3>Settings app categories</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Category</th><th>What you configure there</th></tr></thead>
-<tbody>
-<tr><td data-l="Category">System</td><td data-l="Configure">Display (resolution, scaling, multiple monitors, refresh rate, night light), sound, notifications, power and battery, storage (Storage Sense), multitasking, About (rename PC, specs), Remote Desktop, activation.</td></tr>
-<tr><td data-l="Category">Devices (Bluetooth &amp; devices)</td><td data-l="Configure">Pair Bluetooth devices, printers and scanners, mouse, touchpad, pen, AutoPlay, USB.</td></tr>
-<tr><td data-l="Category">Network and Internet</td><td data-l="Configure">Wi-Fi, Ethernet, VPN, mobile hotspot, airplane mode, proxy, metered connection, public/private network profile, data usage, network reset.</td></tr>
-<tr><td data-l="Category">Personalization</td><td data-l="Configure">Background, colours, themes, lock screen, Start menu, taskbar, fonts.</td></tr>
-<tr><td data-l="Category">Apps</td><td data-l="Configure">Installed apps (uninstall, modify, reset), default apps, startup apps, optional features.</td></tr>
-<tr><td data-l="Category">Accounts</td><td data-l="Configure">Your info, email accounts, sign-in options (Windows Hello PIN, fingerprint, face, security key), family and other users, access work or school (join Azure AD/Entra ID or domain), sync settings.</td></tr>
-<tr><td data-l="Category">Time and Language</td><td data-l="Configure">Date, time and time zone (set automatically), region and formats, language packs, keyboard layouts, speech.</td></tr>
-<tr><td data-l="Category">Gaming</td><td data-l="Configure">Xbox Game Bar, captures, Game Mode (prioritises the game's resources).</td></tr>
-<tr><td data-l="Category">Ease of Access (Accessibility)</td><td data-l="Configure">Text size, visual effects, contrast themes, narrator, magnifier, keyboard and mouse aids.</td></tr>
-<tr><td data-l="Category">Privacy (Privacy &amp; security)</td><td data-l="Configure">App permissions for camera, microphone, location, contacts; diagnostics and feedback; activity history; Find my device.</td></tr>
-<tr><td data-l="Category">Update and Security (Windows Update)</td><td data-l="Configure">Check for and pause updates, active hours, update history and uninstall updates, advanced options. In Windows 10 this also held Windows Security, backup, troubleshoot, recovery (Reset this PC, Advanced startup) and activation; in Windows 11 Security and Recovery moved under Privacy &amp; security and System.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>System</h4>
+<p>Display (resolution, scaling, multiple monitors, refresh rate, night light), sound, notifications, power and battery, storage (Storage Sense), multitasking, About (rename PC, specs), Remote Desktop, activation.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Devices (Bluetooth &amp; devices)</h4>
+<p>Pair Bluetooth devices, printers and scanners, mouse, touchpad, pen, AutoPlay, USB.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Network and Internet</h4>
+<p>Wi-Fi, Ethernet, VPN, mobile hotspot, airplane mode, proxy, metered connection, public/private network profile, data usage, network reset.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Personalization</h4>
+<p>Background, colours, themes, lock screen, Start menu, taskbar, fonts.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Apps</h4>
+<p>Installed apps (uninstall, modify, reset), default apps, startup apps, optional features.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Accounts</h4>
+<p>Your info, email accounts, sign-in options (Windows Hello PIN, fingerprint, face, security key), family and other users, access work or school (join Azure AD/Entra ID or domain), sync settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Time and Language</h4>
+<p>Date, time and time zone (set automatically), region and formats, language packs, keyboard layouts, speech.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Gaming</h4>
+<p>Xbox Game Bar, captures, Game Mode (prioritises the game's resources).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Ease of Access (Accessibility)</h4>
+<p>Text size, visual effects, contrast themes, narrator, magnifier, keyboard and mouse aids.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Privacy (Privacy &amp; security)</h4>
+<p>App permissions for camera, microphone, location, contacts; diagnostics and feedback; activity history; Find my device.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Update and Security (Windows Update)</h4>
+<p>Check for and pause updates, active hours, update history and uninstall updates, advanced options. In Windows 10 this also held Windows Security, backup, troubleshoot, recovery (Reset this PC, Advanced startup) and activation; in Windows 11 Security and Recovery moved under Privacy &amp; security and System.</p>
+</div>
+</div>
+</div>
+
 <div class="tip"><b>Exam tip.</b> "Display the .exe extension so users can see what they're opening" is File Explorer Options, View tab, untick "Hide extensions for known file types."</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A laptop sleeps when its lid closes even though it is plugged in. Why might changing the battery setting have no effect?</summary>
+<p>Power Options can store separate actions for battery and plugged-in use. Check the lid action in the column for the active power source.</p></details>
 </section>
 
 <section class="obj" id="c2-1-7">
 <h2><span class="n">1.7</span>Windows networking on a client</h2>
 <p class="goal">Official wording: given a scenario, configure Microsoft Windows networking features on a client/desktop.</p>
+<p class="overview">To open a share, the PC needs a network path to the server, a way to find it and permission to use the resource. Test those in order.</p>
 
 <h3>Domain-joined vs workgroup and shared resources</h3>
 <p>To join a domain: Settings → System → About → "Domain or workgroup" (or System Properties → Computer Name → Change), enter the domain name, provide domain admin credentials, restart. The PC must use the domain's DNS servers, because it finds the domain controllers through DNS. The most common reason a join fails is DNS pointing at the router or a public server instead of the domain controller.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Resource</th><th>How it works</th></tr></thead>
-<tbody>
-<tr><td data-l="Resource">Shared folders</td><td data-l="Works">Right-click a folder → Properties → Sharing → Advanced Sharing; set share permissions. Access with a UNC path: <code>\\computername\sharename</code>. A <code>$</code> at the end of the share name (<code>Payroll$</code>) hides it from browsing. Administrative shares such as <code>C$</code> and <code>ADMIN$</code> exist by default.</td></tr>
-<tr><td data-l="Resource">Printers</td><td data-l="Works">Share from printer properties, or deploy from a print server; in a domain, Group Policy can push printers to users.</td></tr>
-<tr><td data-l="Resource">File servers</td><td data-l="Works">Central servers hosting shares with NTFS and share permissions, backed up centrally.</td></tr>
-<tr><td data-l="Resource">Mapped drives</td><td data-l="Works">Assign a drive letter to a share so users see it as Z: in File Explorer. File Explorer → This PC → Map network drive, or <code>net use</code>, or Group Policy/logon script. "Reconnect at sign-in" makes it persistent.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Shared folders</h4>
+<p>Right-click a folder → Properties → Sharing → Advanced Sharing; set share permissions. Access with a UNC path: <code>\\computername\sharename</code>. A <code>$</code> at the end of the share name (<code>Payroll$</code>) hides it from browsing. Administrative shares such as <code>C$</code> and <code>ADMIN$</code> exist by default.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Printers</h4>
+<p>Share from printer properties, or deploy from a print server; in a domain, Group Policy can push printers to users.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>File servers</h4>
+<p>Central servers hosting shares with NTFS and share permissions, backed up centrally.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Mapped drives</h4>
+<p>Assign a drive letter to a share so users see it as Z: in File Explorer. File Explorer → This PC → Map network drive, or <code>net use</code>, or Group Policy/logon script. "Reconnect at sign-in" makes it persistent.</p>
+</div>
+</div>
+</div>
 
 <h3>Local OS firewall settings</h3>
 <p>Windows Defender Firewall blocks unsolicited inbound connections by default and allows outbound ones. <b>Application exceptions</b>: "Allow an app through firewall" lets a specific program receive connections. <b>Port exceptions</b>: in Windows Defender Firewall with Advanced Security, create an inbound rule for a port (for example TCP 3389). Rules can apply to Domain, Private or Public profiles separately, so a rule that works at the office may not apply on hotel Wi-Fi.</p>
@@ -350,11 +649,14 @@
 
 <h3>Metered connections</h3>
 <p>Marking a connection as metered (Settings → Network → connection properties) tells Windows the data is limited or costs money. Windows then delays most updates, stops OneDrive and other background syncing, and limits app tile and Store downloads. Use it on mobile hotspots and capped cellular plans. Side effect: "my updates aren't installing" or "OneDrive isn't syncing" can be a forgotten metered setting.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user can open a share by entering its full path but cannot see it under Network. Which part already works?</summary>
+<p>The path and the user’s permissions work. Discovery controls whether Windows lists the server automatically.</p></details>
 </section>
 
 <section class="obj" id="c2-1-8">
 <h2><span class="n">1.8</span>macOS</h2>
 <p class="goal">Official wording: explain common features and tools of the macOS/desktop operating system.</p>
+<p class="overview">Choose the Mac tool by its job. Finder browses files, Spotlight searches, Activity Monitor shows running processes and Disk Utility manages volumes.</p>
 
 <h3>Installing and removing applications</h3>
 <div class="scroll"><table class="stack">
@@ -416,32 +718,98 @@
 <tr><td data-l="Tool">Terminal</td><td data-l="Does">The command-line app. Runs zsh by default and accepts Unix commands (ls, cd, sudo and the Linux commands in 1.9).</td></tr>
 <tr><td data-l="Tool">Force Quit</td><td data-l="Does">Closes a frozen app. Command+Option+Esc or Apple menu → Force Quit. The Mac equivalent of ending a task in Task Manager. Activity Monitor is the closer equivalent of Task Manager.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A Mac responds normally, but one app stops responding. Why try Force Quit before restarting?</summary>
+<p>Force Quit targets the affected app. Other programs can stay open, though unsaved work in the frozen app may be lost.</p></details>
 </section>
 
 <section class="obj" id="c2-1-9">
 <h2><span class="n">1.9</span>Linux</h2>
 <p class="goal">Official wording: identify common features and tools of the Linux client/desktop operating system.</p>
+<p class="overview">Read Linux commands as an action followed by a target. For file permissions, read three groups in order, starting with the owner, then the group, then everyone else.</p>
 <p>Linux commands are case-sensitive and follow the pattern <code>command -options arguments</code>. <code>man command</code> explains any of them.</p>
 
 <h3>File management</h3>
+<p>A graphical file manager and the shell show the same folders. Compare the names in the window with the output of <code>ls</code>.</p>
 <!--PHOTOS:linux-file-manager-->
-<div class="scroll"><table class="plain">
-<thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td><code>ls</code></td><td>List directory contents. <code>-l</code> long format with permissions, owner, size, date; <code>-a</code> include hidden (dot) files.</td><td><code>ls -la /etc</code></td></tr>
-<tr><td><code>pwd</code></td><td>Print working directory: where am I?</td><td><code>pwd</code> → /home/david</td></tr>
-<tr><td><code>mv</code></td><td>Move or rename a file or directory.</td><td><code>mv report.txt old_report.txt</code></td></tr>
-<tr><td><code>cp</code></td><td>Copy. <code>-r</code> copies directories recursively.</td><td><code>cp -r docs /backup/</code></td></tr>
-<tr><td><code>rm</code></td><td>Remove files. <code>-r</code> removes directories and contents; <code>-f</code> forces without asking. There is no Recycle Bin.</td><td><code>rm -r oldfolder</code></td></tr>
-<tr><td><code>chmod</code></td><td>Change permissions (mode). See below.</td><td><code>chmod 755 script.sh</code></td></tr>
-<tr><td><code>chown</code></td><td>Change owner (and group) of a file.</td><td><code>sudo chown david:staff file.txt</code></td></tr>
-<tr><td><code>grep</code></td><td>Search inside files or output for text matching a pattern. <code>-i</code> ignore case, <code>-r</code> recurse into directories.</td><td><code>grep -i error /var/log/syslog</code></td></tr>
-<tr><td><code>find</code></td><td>Search for files by name, size, date, type.</td><td><code>find /home -name "*.pdf"</code></td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4><code>ls</code></h4>
+<b class="prompt">What it does</b>
+<p>List directory contents. <code>-l</code> long format with permissions, owner, size, date; <code>-a</code> include hidden (dot) files.</p>
+<b class="prompt">Example</b>
+<p><code>ls -la /etc</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>pwd</code></h4>
+<b class="prompt">What it does</b>
+<p>Print working directory: where am I?</p>
+<b class="prompt">Example</b>
+<p><code>pwd</code> → /home/david</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>mv</code></h4>
+<b class="prompt">What it does</b>
+<p>Move or rename a file or directory.</p>
+<b class="prompt">Example</b>
+<p><code>mv report.txt old_report.txt</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>cp</code></h4>
+<b class="prompt">What it does</b>
+<p>Copy. <code>-r</code> copies directories recursively.</p>
+<b class="prompt">Example</b>
+<p><code>cp -r docs /backup/</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>rm</code></h4>
+<b class="prompt">What it does</b>
+<p>Remove files. <code>-r</code> removes directories and contents; <code>-f</code> forces without asking. There is no Recycle Bin.</p>
+<b class="prompt">Example</b>
+<p><code>rm -r oldfolder</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>chmod</code></h4>
+<b class="prompt">What it does</b>
+<p>Change permissions (mode). See below.</p>
+<b class="prompt">Example</b>
+<p><code>chmod 755 script.sh</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>chown</code></h4>
+<b class="prompt">What it does</b>
+<p>Change owner (and group) of a file.</p>
+<b class="prompt">Example</b>
+<p><code>sudo chown david:staff file.txt</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>grep</code></h4>
+<b class="prompt">What it does</b>
+<p>Search inside files or output for text matching a pattern. <code>-i</code> ignore case, <code>-r</code> recurse into directories.</p>
+<b class="prompt">Example</b>
+<p><code>grep -i error /var/log/syslog</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>find</code></h4>
+<b class="prompt">What it does</b>
+<p>Search for files by name, size, date, type.</p>
+<b class="prompt">Example</b>
+<p><code>find /home -name "*.pdf"</code></p>
+</div>
+</div>
+</div>
 
 <h3>Permissions and chmod</h3>
-<!--PHOTOS:linux-permissions-->
+
 <p>Every file has three sets of permissions, for the <b>owner</b> (user), the <b>group</b>, and <b>others</b> (everyone else). Each set has read (r = 4), write (w = 2) and execute (x = 1). Add the numbers for each set to get one digit.</p>
+<!--PHOTOS:linux-permissions-->
 <div class="scroll"><table>
 <thead><tr><th>ls -l shows</th><th>Owner</th><th>Group</th><th>Others</th><th>Number</th></tr></thead>
 <tbody>
@@ -453,16 +821,18 @@
 <p>The first character is the file type: <code>-</code> file, <code>d</code> directory, <code>l</code> link. Symbolic form also works: <code>chmod u+x script.sh</code> adds execute for the owner; <code>chmod o-w file</code> removes write from others.</p>
 
 <h3>Filesystem management</h3>
-<!--PHOTOS:linux-disks-->
+
 <p><code>fsck</code> checks and repairs a Linux file system, like chkdsk. Run it on an unmounted file system. <code>mount</code> attaches a file system (a USB drive, a partition, a network share) to a directory so it can be used: <code>sudo mount /dev/sdb1 /mnt/usb</code>. <code>umount</code> detaches it. Linux has no drive letters; everything appears under the single tree starting at <code>/</code>.</p>
+<!--PHOTOS:linux-disks-->
 
 <h3>Administrative</h3>
 <p><code>su</code> (switch user) starts a shell as another user, by default root, and needs <i>that</i> user's password. <code>sudo</code> runs one command with root privileges and needs <i>your own</i> password; your account must be in the sudoers list (or the sudo/wheel group). sudo is preferred because each command is logged and the root password doesn't need to be shared.</p>
 <p>The <b>root account</b> is the all-powerful superuser (user ID 0). Logging in as root for everyday work is risky: one mistaken command can destroy the system and any malware runs with full rights. Many distributions (Ubuntu) disable direct root login and rely on sudo.</p>
 
 <h3>Package management</h3>
-<!--PHOTOS:package-manager-->
+
 <p>Linux installs software from repositories through a package manager, which also resolves dependencies and handles updates.</p>
+<!--PHOTOS:package-manager-->
 <div class="scroll"><table class="plain">
 <thead><tr><th>Manager</th><th>Distributions</th><th>Examples</th></tr></thead>
 <tbody>
@@ -482,17 +852,41 @@
 </tbody></table></div>
 
 <h3>Informational</h3>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4><code>man</code></h4>
+<p>Manual page for a command: <code>man chmod</code>. Press q to quit.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>cat</code></h4>
+<p>Prints a file's contents to the screen (and concatenates files): <code>cat /etc/hosts</code>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>top</code></h4>
+<p>Live view of processes sorted by CPU, with memory use and load average, like Task Manager. q to quit. (htop is a friendlier version.)</p>
+</div>
 <!--PHOTOS:system-monitor,linux-htop-->
-<div class="scroll"><table class="plain">
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td><code>man</code></td><td>Manual page for a command: <code>man chmod</code>. Press q to quit.</td></tr>
-<tr><td><code>cat</code></td><td>Prints a file's contents to the screen (and concatenates files): <code>cat /etc/hosts</code>.</td></tr>
-<tr><td><code>top</code></td><td>Live view of processes sorted by CPU, with memory use and load average, like Task Manager. q to quit. (htop is a friendlier version.)</td></tr>
-<tr><td><code>ps</code></td><td>Snapshot of running processes: <code>ps aux</code> lists all with their process IDs. Stop one with <code>kill PID</code>.</td></tr>
-<tr><td><code>du</code></td><td>Disk usage of files and directories: <code>du -sh /var/log</code>. Finds what is filling a disk.</td></tr>
-<tr><td><code>df</code></td><td>Free space on each mounted file system: <code>df -h</code> (human-readable sizes).</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>ps</code></h4>
+<p>Snapshot of running processes: <code>ps aux</code> lists all with their process IDs. Stop one with <code>kill PID</code>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>du</code></h4>
+<p>Disk usage of files and directories: <code>du -sh /var/log</code>. Finds what is filling a disk.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4><code>df</code></h4>
+<p>Free space on each mounted file system: <code>df -h</code> (human-readable sizes).</p>
+</div>
+</div>
+</div>
+
 <p class="note">du shows how much space things use; df shows how much space is free.</p>
 
 <h3>Text editor</h3>
@@ -509,13 +903,22 @@
 </tbody></table></div>
 
 <h3>OS components</h3>
-<!--PHOTOS:grub-boot-menu-->
-<p>The <b>kernel</b> is the core of the OS: it manages the CPU, memory, devices and drivers, and every program talks to hardware through it. Linux technically refers to just the kernel. The <b>bootloader</b> (GRUB2 on most distributions) runs after the firmware, shows the boot menu, and loads the kernel into memory. <b>systemd</b> is the first process the kernel starts (process ID 1) on most modern distributions; it starts and manages services and logging. Manage services with <code>systemctl</code>: <code>sudo systemctl restart sshd</code>, <code>systemctl status sshd</code>, <code>sudo systemctl enable sshd</code> (start at boot).</p>
+
+<p>Follow the Linux startup sequence to identify where a failure occurs.</p>
+<ol class="steps">
+<li>The firmware starts the <b>bootloader</b>. GRUB can display a menu and load the selected kernel.<!--PHOTOS:grub-boot-menu--></li>
+<li>The <b>kernel</b> manages memory, CPU time and access to devices through drivers.</li>
+<li>On many distributions, <b>systemd</b> runs as process 1 and manages services and logging. Use <code>systemctl status sshd</code> to check an SSH service called sshd. The restart action restarts it now, while enable configures startup at boot.</li>
+</ol>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A file shows -rw-r-----. Who can change it using these permission bits?</summary>
+<p>The owner has read and write. The group has read only and others have no access. Only the first triplet contains w.</p></details>
 </section>
 
 <section class="obj" id="c2-1-10">
 <h2><span class="n">1.10</span>Installing applications</h2>
 <p class="goal">Official wording: given a scenario, install applications according to requirements.</p>
+<p class="overview">Check the application against the target system before running its installer. Consider architecture, memory, graphics, disk space and the effect on people who rely on the PC.</p>
 
 <h3>System requirements</h3>
 <div class="scroll"><table class="stack">
@@ -532,8 +935,9 @@
 </tbody></table></div>
 
 <h3>Distribution methods</h3>
-<!--PHOTOS:flatpak-install-->
+
 <p><b>Physical media vs mountable ISO:</b> software on DVD or USB, or as an .iso image file that Windows mounts as a virtual drive (double-click it). <b>Downloadable package:</b> an installer (.exe, .msi, .msix, .dmg, .pkg, .deb, .rpm) or an app store. Verify downloads came from the vendor's site and check the hash where published. <b>Image deployment:</b> the app is built into the OS image or pushed by management tools (Intune, Configuration Manager, Group Policy software installation).</p>
+<!--PHOTOS:flatpak-install-->
 
 <h3>Impact considerations for new applications</h3>
 <div class="scroll"><table class="stack">
@@ -544,22 +948,49 @@
 <tr><td data-l="Impact">Operation</td><td data-l="Ask">Do users need training? Does the help desk need to support it? Does it replace or break an existing workflow?</td></tr>
 <tr><td data-l="Impact">Business</td><td data-l="Ask">Licensing cost and compliance, security and data privacy risk, vendor reliability, regulatory issues. Unapproved apps ("shadow IT") can leak data.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A design app needs 6 GB of dedicated VRAM. The PC has 32 GB of system RAM. Is that enough information?</summary>
+<p>Check the graphics adapter separately. Dedicated VRAM is memory on the graphics card, so the system RAM figure cannot confirm this requirement.</p></details>
 </section>
 
 <section class="obj" id="c2-1-11">
 <h2><span class="n">1.11</span>Cloud-based productivity tools</h2>
 <p class="goal">Official wording: given a scenario, install and configure cloud-based productivity tools.</p>
+<p class="overview">Keep identity, licensing, sharing and sync separate. A successful sign-in proves the account works. Access to each service or file depends on additional settings.</p>
+<h3>Setting up a cloud workspace</h3>
 <p>Most organisations now run their email, files and collaboration in Microsoft 365 or Google Workspace. The technician's job is setting these up for users and fixing sync and access problems.</p>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Email systems</h4>
+<p>Exchange Online (Outlook) and Gmail. Configure clients with the account's email address; modern clients use autodiscover to find servers automatically. Legacy protocol settings: IMAP 993, SMTP 587, both over TLS. Shared mailboxes, distribution lists and mailbox size limits are set by admins.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Storage: sync and folder settings</h4>
+<p>OneDrive, Google Drive, Dropbox, SharePoint. Choose which folders sync to which device ("selective sync"). <b>Files On-Demand</b> keeps placeholders locally and downloads files only when opened, saving disk space (cloud icon = online only, green tick = available locally). <b>Known Folder Move</b> redirects Desktop, Documents and Pictures into OneDrive so they are backed up. Sync conflicts create duplicate copies with the computer name added.</p>
+</div>
 <!--PHOTOS:nextcloud-files-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Area</th><th>What to know</th></tr></thead>
-<tbody>
-<tr><td data-l="Area">Email systems</td><td data-l="Know">Exchange Online (Outlook) and Gmail. Configure clients with the account's email address; modern clients use autodiscover to find servers automatically. Legacy protocol settings: IMAP 993, SMTP 587, both over TLS. Shared mailboxes, distribution lists and mailbox size limits are set by admins.</td></tr>
-<tr><td data-l="Area">Storage: sync and folder settings</td><td data-l="Know">OneDrive, Google Drive, Dropbox, SharePoint. Choose which folders sync to which device ("selective sync"). <b>Files On-Demand</b> keeps placeholders locally and downloads files only when opened, saving disk space (cloud icon = online only, green tick = available locally). <b>Known Folder Move</b> redirects Desktop, Documents and Pictures into OneDrive so they are backed up. Sync conflicts create duplicate copies with the computer name added.</td></tr>
-<tr><td data-l="Area">Collaboration tools</td><td data-l="Know">Spreadsheets (Excel, Google Sheets), word processing (Word, Docs), presentation tools (PowerPoint, Slides), videoconferencing (Teams, Zoom, Google Meet), instant messaging (Teams chat, Slack, Google Chat). Several people can co-author one file at once because it lives in the cloud. Permissions are set by sharing links (anyone, organisation only, specific people).</td></tr>
-<tr><td data-l="Area">Identity synchronization</td><td data-l="Know">Keeps on-premises Active Directory accounts and the cloud directory (Microsoft Entra ID, formerly Azure AD) in step, using Entra Connect, so users have one username and password for both (hybrid identity). Enables single sign-on to cloud apps.</td></tr>
-<tr><td data-l="Area">Licensing assignment</td><td data-l="Know">Cloud subscriptions are licensed per user. An admin assigns a licence (for example Microsoft 365 E3 or Business Standard) in the admin centre, which turns on the mailbox, OneDrive and Office apps for that user. Licences can be assigned to groups. When someone leaves, remove the licence (after preserving data) so it can be reused. "User has no mailbox" or "Office shows unlicensed product" usually means no licence assigned.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Collaboration tools</h4>
+<p>Spreadsheets (Excel, Google Sheets), word processing (Word, Docs), presentation tools (PowerPoint, Slides), videoconferencing (Teams, Zoom, Google Meet), instant messaging (Teams chat, Slack, Google Chat). Several people can co-author one file at once because it lives in the cloud. Permissions are set by sharing links (anyone, organisation only, specific people).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Identity synchronization</h4>
+<p>Keeps on-premises Active Directory accounts and the cloud directory (Microsoft Entra ID, formerly Azure AD) in step, using Entra Connect, so users have one username and password for both (hybrid identity). Enables single sign-on to cloud apps.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Licensing assignment</h4>
+<p>Cloud subscriptions are licensed per user. An admin assigns a licence (for example Microsoft 365 E3 or Business Standard) in the admin centre, which turns on the mailbox, OneDrive and Office apps for that user. Licences can be assigned to groups. When someone leaves, remove the licence (after preserving data) so it can be reused. "User has no mailbox" or "Office shows unlicensed product" usually means no licence assigned.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A teammate sees the latest proposal online but an old copy on the laptop. Where should you look?</summary>
+<p>The online copy confirms the change reached the service. Check which account and folder the local sync client uses and look for paused sync or conflicts.</p></details>
 </section>
 
 </article>

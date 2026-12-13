@@ -117,32 +117,62 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.10</li></ol></nav><section class="obj" id="c2-2-10">
 <h1><span class="n">2.10</span> Securing SOHO networks</h1>
-
-<p class="goal">Official wording: given a scenario, apply security settings on SOHO wireless and wired networks.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A router has separate controls for administration, joining Wi-Fi and reaching other devices. Review each boundary when securing a small network.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Router settings</a><a href="#part-2">Wireless-specific settings</a><a href="#part-3">Firewall settings</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-stack"><figcaption>Secure the SOHO network in layers</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Router admin</b><span>Change default credentials and update firmware</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Wireless access</b><span>Use strong encryption and a strong passphrase</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Network separation</b><span>Keep guest or IoT devices separate</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"><figcaption>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 
-<h2>Router settings</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/router-dashboard.webp" aria-label="Open full-size screenshot. OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" title="Open full-size screenshot"><img width="1250" height="920" loading="lazy" decoding="async" alt="OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" src="../assets/visuals/router-dashboard.webp"></a><figcaption>OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.<small><a href="https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png">OpenWrt LuCI contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Setting</th><th>What to do and why</th></tr></thead>
-<tbody>
-<tr><td data-l="Setting">Change default passwords</td><td data-l="Do">The first step on any new router. Default admin credentials (admin/admin, admin/password) are published online.</td></tr>
-<tr><td data-l="Setting">IP filtering</td><td data-l="Do">Allow or block traffic from specific IP addresses or ranges.</td></tr>
-<tr><td data-l="Setting">Firmware updates</td><td data-l="Do">Fix security vulnerabilities; check regularly or enable automatic updates. Replace routers that no longer receive firmware.</td></tr>
-<tr><td data-l="Setting">Content filtering</td><td data-l="Do">Block categories of websites (adult, gambling, malware) or specific URLs/keywords; parental controls.</td></tr>
-<tr><td data-l="Setting">Physical placement / secure locations</td><td data-l="Do">Put the router in a locked or central place where visitors can't press the reset button or plug in. Central placement also stops the signal leaking far outside the building.</td></tr>
-<tr><td data-l="Setting">Universal Plug and Play (UPnP)</td><td data-l="Do">Lets devices and apps open ports on the router automatically without asking. Convenient for game consoles, but malware can use it to open ports too. Disable unless needed.</td></tr>
-<tr><td data-l="Setting">Screened subnet</td><td data-l="Do">A separate network segment (formerly called a DMZ) for servers that must be reachable from the internet, isolated from the internal LAN. On consumer routers the "DMZ host" setting forwards all ports to one device, which exposes it fully; avoid it.</td></tr>
-<tr><td data-l="Setting">Configure secure management access</td><td data-l="Do">Manage the router over HTTPS only, disable remote (WAN-side) administration, restrict management to wired connections or specific IPs.</td></tr>
-</tbody></table></div>
+<h2 id="part-1">Router settings</h2>
 
-<h2>Wireless-specific settings</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Change default passwords</h3>
+<p>The first step on any new router. Default admin credentials (admin/admin, admin/password) are published online.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>IP filtering</h3>
+<p>Allow or block traffic from specific IP addresses or ranges.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Firmware updates</h3>
+<p>Fix security vulnerabilities; check regularly or enable automatic updates. Replace routers that no longer receive firmware.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Content filtering</h3>
+<p>Block categories of websites (adult, gambling, malware) or specific URLs/keywords; parental controls.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Physical placement / secure locations</h3>
+<p>Put the router in a locked or central place where visitors can't press the reset button or plug in. Central placement also stops the signal leaking far outside the building.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/router.webp" aria-label="Enlarge Router ports" title="Open full size"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"></a><figcaption><strong>Router ports</strong>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Universal Plug and Play (UPnP)</h3>
+<p>Lets devices and apps open ports on the router automatically without asking. Convenient for game consoles, but malware can use it to open ports too. Disable unless needed.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Screened subnet</h3>
+<p>A separate network segment (formerly called a DMZ) for servers that must be reachable from the internet, isolated from the internal LAN. On consumer routers the "DMZ host" setting forwards all ports to one device, which exposes it fully; avoid it.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Configure secure management access</h3>
+<p>Manage the router over HTTPS only, disable remote (WAN-side) administration, restrict management to wired connections or specific IPs.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/router-dashboard.webp" aria-label="Enlarge Router dashboard" title="Open full size"><img width="1250" height="920" loading="lazy" decoding="async" alt="OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" src="../assets/visuals/router-dashboard.webp"></a><figcaption><strong>Router dashboard</strong>OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.<small><a href="https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png">OpenWrt LuCI contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">Wireless-specific settings</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Setting</th><th>What to do and why</th></tr></thead>
 <tbody>
@@ -152,17 +182,23 @@
 <tr><td data-l="Setting">Configure guest access</td><td data-l="Do">A separate guest SSID that reaches the internet but is isolated from the internal network and its devices. Use client isolation and bandwidth limits.</td></tr>
 </tbody></table></div>
 
-<h2>Firewall settings</h2>
-<p><b>Disable unused ports</b>: close any open inbound ports not needed, and disable unused physical switch ports so nobody can plug in. <b>Port forwarding/mapping</b>: sends incoming traffic on a specific external port to a specific internal device and port (for example external TCP 8443 to a camera system at 192.168.1.50:443). Requires that device to have a static IP or DHCP reservation. Forward only the exact ports required; every forwarded port is a door into the network. <b>Port triggering</b> opens an inbound port only after an internal device sends outbound traffic on a trigger port, and closes it afterwards.</p>
-<div class="trap"><b>Trap.</b> Port forwarding stops working after a power cut: the target device got a new IP from DHCP. Fix it with a DHCP reservation or static IP.</div>
+<h2 id="part-3">Firewall settings</h2>
+<ul>
+<li><b>Unused ports.</b> Close unnecessary inbound network services. Disable unused physical switch ports when appropriate.</li>
+<li><b>Port forwarding.</b> A fixed rule directs specific incoming traffic to an internal service. The destination needs a stable address, often supplied by a DHCP reservation.</li>
+<li><b>Port triggering.</b> A matching outbound connection activates a temporary inbound rule that expires later.</li>
+</ul>
+<div class="trap"><b>Common mistake.</b> Port forwarding stops working after a power cut: the target device got a new IP from DHCP. Fix it with a DHCP reservation or static IP.</div>
 <p class="note">MAC address filtering (allowing only listed MAC addresses) also appears in older material. It's easily bypassed because MAC addresses can be spoofed.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>The owner changes the Wi-Fi passphrase. Has the router’s management password changed too?</summary>
+<p>These credentials serve different purposes. The Wi-Fi passphrase grants network access. The administrator password controls changes to the router.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-10"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.10</summary><p class="goal">Official wording: given a scenario, apply security settings on SOHO wireless and wired networks.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-10"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-9.html">← 2.9 Data destruction and disposal</a><a rel="next" href="../learn/c2-2-11.html">2.11 Browser security →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-9.html">← 2.9 Data destruction and disposal</a><a rel="next" href="../learn/c2-2-11.html">2.11 Browser security →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which router feature lets devices open inbound ports automatically and should usually be disabled?","o":["UPnP","DHCP","NAT","QoS"],"a":0,"e":"Universal Plug and Play lets any device, including malware, open ports without authorisation.","topic":"c2-2-10"},{"q":"A home user wants visitors to have internet access without reaching their computers and NAS. What should be configured?","o":["A guest Wi-Fi network isolated from the main LAN","SSID broadcast disabled","A DMZ host","Port forwarding"],"a":0,"e":"A guest network gives internet access while isolating visitors from internal devices.","topic":"c2-2-10"},{"q":"Which setting makes a home router's admin interface reachable from the internet and should be turned off when unneeded?","o":["WAN remote administration","Guest network isolation","Automatic firmware updates","DHCP reservation"],"a":0,"e":"WAN remote administration exposes the management interface beyond the local network. Turning it off when unneeded reduces exposure.","topic":"c2-2-10"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which router feature lets devices open inbound ports automatically and should usually be disabled?","o":["UPnP","DHCP","NAT","QoS"],"a":0,"e":"Universal Plug and Play lets any device, including malware, open ports without authorisation.","topic":"c2-2-10"},{"q":"A home user wants visitors to have internet access without reaching their computers and NAS. What should be configured?","o":["A guest Wi-Fi network isolated from the main LAN","SSID broadcast disabled","A DMZ host","Port forwarding"],"a":0,"e":"A guest network gives internet access while isolating visitors from internal devices.","topic":"c2-2-10"},{"q":"Which setting makes a home router's admin interface reachable from the internet and should be turned off when unneeded?","o":["WAN remote administration","Guest network isolation","Automatic firmware updates","DHCP reservation"],"a":0,"e":"WAN remote administration exposes the management interface beyond the local network. Turning it off when unneeded reduces exposure.","topic":"c2-2-10"},{"q":"A vendor publishes a fix for a defect in a router’s built-in software. What applies the fix?","o":["Firmware update","WPS","Router administrator password","SSID"],"a":0,"e":"Firmware contains the software the router runs. An appropriate vendor update replaces affected code.","topic":"c2-2-10"},{"q":"Which feature offers simplified wireless enrolment using a push button or PIN and can be turned off if unused?","o":["Firmware update","WPS","Router administrator password","SSID"],"a":1,"e":"Wi-Fi Protected Setup is designed to simplify adding devices to the wireless network.","topic":"c2-2-10"},{"q":"Which credential controls changes to the router’s management settings independently of the wireless passphrase?","o":["Firmware update","WPS","Router administrator password","SSID"],"a":2,"e":"The administrator credential protects the management interface and its configuration controls.","topic":"c2-2-10"}]}</script>
 </body>
 </html>

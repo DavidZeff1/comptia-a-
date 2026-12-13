@@ -117,47 +117,150 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d5.html">5.0 Hardware and network troubleshooting</a></li><li aria-current="page">5.3</li></ol></nav><section class="obj" id="c1-5-3">
 <h1><span class="n">5.3</span> Video, projector and display</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot video, projector, and display issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Trace the picture from source to cable to display. Use the screen’s own menu to separate a panel fault from an incoming signal problem.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Incorrect input source</a><a href="#part-2">Physical cabling issues</a><a href="#part-3">Burnt-out bulb</a><a href="#part-4">Fuzzy image</a><a href="#part-5">Display burn-in</a><a href="#part-6">Dead pixels</a><a href="#part-7">Flashing screen</a><a href="#part-8">Incorrect colour display</a><a href="#part-9">Audio issues</a><a href="#part-10">Dim image</a><a href="#part-11">Intermittent projector shutdown</a><a href="#part-12">Sizing issues</a><a href="#part-13">Distorted image</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Trace a blank screen from display to source</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Display power</b><span>Check the power light</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Input setting</b><span>Select the right source</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Cable and port</b><span>Try known-good parts</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Video output</b><span>Check the computer or GPU</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="487" height="650" loading="lazy" decoding="async" alt="An HDMI cable with tapered metal plugs" src="../assets/visuals/hdmi.webp"><figcaption>Standard HDMI cable.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI_Kabel.jpg">Brützlschnätz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="447" loading="lazy" decoding="async" alt="The rear of a projector with several video inputs" src="../assets/visuals/projector-ports.webp"><figcaption>An older projector with both analog and digital inputs. Match the cable to the selected input.<small><a href="https://commons.wikimedia.org/wiki/File:Optoma_HD65_-_Rear.jpg">William Hook</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="446" loading="lazy" decoding="async" alt="A laptop display showing visual artifacts from a faulty connector" src="../assets/visuals/faulty-display-connector.webp"><figcaption>A bad display connection can distort the picture. A known-good external display helps isolate the internal panel and cable.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_LCD_with_a_faulty_connector.jpg">Atomicdragon136</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="376" loading="lazy" decoding="async" alt="A small LCD module with a crack visible across part of the display" src="../assets/visuals/cracked-lcd.webp"><figcaption>An internal LCD crack can distort part of the picture.<small><a href="https://commons.wikimedia.org/wiki/File:Cracked_Lcd_screen.jpg">Gulraize1</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="A faint image from a previous screen still visible on an IPS display" src="../assets/visuals/lcd-image-retention.webp"><figcaption>An example of image persistence on an IPS LCD. A residual image can fade after the display content changes.<small><a href="https://commons.wikimedia.org/wiki/File:Image_persistance_GW2765HT.jpg">UkrainianSSR</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Incorrect input source</td><td data-l="Cause">Monitor or projector set to HDMI 1 while the cable is in HDMI 2 or DisplayPort. Shows "No signal."</td><td data-l="Do">Select the right input with the source button. Check this first.</td></tr>
-<tr><td data-l="Symptom">Physical cabling issues</td><td data-l="Cause">Loose, damaged or bent-pin cables; adapter not supported; cable too long or too old a version for the resolution.</td><td data-l="Do">Reseat, swap with a known-good cable, inspect pins.</td></tr>
-<tr><td data-l="Symptom">Burnt-out bulb</td><td data-l="Cause">Projector lamps last a few thousand hours. The lamp indicator lights, and there's no image though the fan runs.</td><td data-l="Do">Let the projector cool, replace the lamp (don't touch the glass; skin oil creates hot spots that shatter it), reset the lamp-hour counter.</td></tr>
-<tr><td data-l="Symptom">Fuzzy image</td><td data-l="Cause">Not set to native resolution, projector out of focus, wrong distance, analog VGA cable at high resolution.</td><td data-l="Do">Set native resolution; adjust projector focus; use a digital connection.</td></tr>
-<tr><td data-l="Symptom">Display burn-in</td><td data-l="Cause">A static image (taskbar, logo, ticker) displayed for a long time leaves a permanent ghost. Mainly OLED and old plasma/CRT. Temporary "image retention" on LCDs fades.</td><td data-l="Do">Prevent with screen savers, auto-hiding taskbars, pixel shifting and lower brightness. Permanent burn-in means replacing the panel.</td></tr>
-<tr><td data-l="Symptom">Dead pixels</td><td data-l="Cause">A pixel always black (dead) or always lit in one colour (stuck).</td><td data-l="Do">Stuck pixels can sometimes be fixed with pixel-flashing software or gentle pressure. Dead pixels need warranty replacement; check the manufacturer's dead-pixel policy.</td></tr>
-<tr><td data-l="Symptom">Flashing screen</td><td data-l="Cause">Loose cable, wrong refresh rate, failing backlight or inverter, driver problem.</td><td data-l="Do">Reseat cables, set the correct refresh rate, update or roll back the display driver.</td></tr>
-<tr><td data-l="Symptom">Incorrect colour display</td><td data-l="Cause">Loose cable or bent pin (a missing colour, such as everything pink, is classic with VGA), wrong colour profile, colour settings or night-light mode.</td><td data-l="Do">Check cable and pins, reset monitor settings, recalibrate.</td></tr>
-<tr><td data-l="Symptom">Audio issues</td><td data-l="Cause">Sound sent to the wrong output: HDMI and DisplayPort carry audio, so Windows may switch output to a monitor with no speakers. Or the monitor's speakers are muted.</td><td data-l="Do">Choose the correct default playback device in Sound settings.</td></tr>
-<tr><td data-l="Symptom">Dim image</td><td data-l="Cause">Brightness turned down, power-saving mode, failed backlight or inverter (image visible with a flashlight), ageing projector lamp.</td><td data-l="Do">Check brightness and power settings; replace backlight, inverter or lamp.</td></tr>
-<tr><td data-l="Symptom">Intermittent projector shutdown</td><td data-l="Cause">Overheating: blocked vents, clogged air filter, failed fan. Projectors shut down to protect the lamp.</td><td data-l="Do">Clean or replace the air filter, clear the vents, check the fan, give it space.</td></tr>
-<tr><td data-l="Symptom">Sizing issues</td><td data-l="Cause">Wrong resolution or scaling, overscan on TVs cutting off the edges, wrong aspect ratio setting.</td><td data-l="Do">Set the native resolution and correct scaling; turn off overscan or set "just scan" on the TV.</td></tr>
-<tr><td data-l="Symptom">Distorted image</td><td data-l="Cause">Keystone effect: a projector angled up or down produces a trapezoid image. Also wrong resolution or aspect ratio, damaged cable, failing GPU (artifacts, coloured blocks).</td><td data-l="Do">Use the projector's keystone correction or level it; fix resolution; test with another GPU.</td></tr>
-</tbody></table></div>
+<h2>Display and projector symptoms</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Incorrect input source</h3>
+<b class="prompt">Likely cause</b>
+<p>Monitor or projector set to HDMI 1 while the cable is in HDMI 2 or DisplayPort. Shows "No signal."</p>
+<b class="prompt">First checks</b>
+<p>Select the right input with the source button. Check this first.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="Magnified LCD subpixels with a dark spot near the center" src="../assets/visuals/dead-lcd-pixel.webp"><figcaption>The dark spot near the center shows a display defect that stays in one position.<small><a href="https://commons.wikimedia.org/wiki/File:Lcd_display_dead_pixel.jpg">Selçuk Oral</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="428" height="540" loading="lazy" decoding="async" alt="An AMOLED display with yellow discoloration along its lower edge" src="../assets/visuals/oled-burn-in.webp"><figcaption>This AMOLED display shows visible damage along the bottom edge.<small><a href="https://commons.wikimedia.org/wiki/File:Screen_burn_in_in_Amoled.png">Gannu03</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A removed Sony projector lamp module" src="../assets/visuals/projector-lamp-module.webp"><figcaption>Some projectors use a replaceable lamp module. Its shape and connector depend on the projector model.<small><a href="https://commons.wikimedia.org/wiki/File:Sony_VPL-HS1_-_projector_lamp-92409.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="311" loading="lazy" decoding="async" alt="Pink, green, and blue audio jacks on a PC rear panel" src="../assets/visuals/audio-jacks.webp"><figcaption>On many PCs, pink marks microphone input, green marks audio output, and blue marks line input.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_mike%2C_audio_out%2C_and_audio_in_jacks.jpg">Jud McCranie</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/projector-ports.webp" aria-label="Enlarge Projector inputs" title="Open full size"><img width="670" height="447" loading="lazy" decoding="async" alt="The rear of a projector with several video inputs" src="../assets/visuals/projector-ports.webp"></a><figcaption><strong>Projector inputs</strong>An older projector with both analog and digital inputs. Match the cable to the selected input.<small><a href="https://commons.wikimedia.org/wiki/File:Optoma_HD65_-_Rear.jpg">William Hook</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-5-3"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Physical cabling issues</h3>
+<b class="prompt">Likely cause</b>
+<p>Loose, damaged or bent-pin cables; adapter not supported; cable too long or too old a version for the resolution.</p>
+<b class="prompt">First checks</b>
+<p>Reseat, swap with a known-good cable, inspect pins.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hdmi.webp" aria-label="Enlarge HDMI cable" title="Open full size"><img width="487" height="650" loading="lazy" decoding="async" alt="An HDMI cable with tapered metal plugs" src="../assets/visuals/hdmi.webp"></a><figcaption><strong>HDMI cable</strong>Standard HDMI cable.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI_Kabel.jpg">Brützlschnätz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/faulty-display-connector.webp" aria-label="Enlarge Faulty display connection" title="Open full size"><img width="700" height="446" loading="lazy" decoding="async" alt="A laptop display showing visual artifacts from a faulty connector" src="../assets/visuals/faulty-display-connector.webp"></a><figcaption><strong>Faulty display connection</strong>A bad display connection can distort the picture. A known-good external display helps isolate the internal panel and cable.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_LCD_with_a_faulty_connector.jpg">Atomicdragon136</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Burnt-out bulb</h3>
+<b class="prompt">Likely cause</b>
+<p>Projector lamps last a few thousand hours. The lamp indicator lights, and there's no image though the fan runs.</p>
+<b class="prompt">First checks</b>
+<p>Let the projector cool, replace the lamp (don't touch the glass; skin oil creates hot spots that shatter it), reset the lamp-hour counter.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/projector-lamp-module.webp" aria-label="Enlarge Projector lamp" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A removed Sony projector lamp module" src="../assets/visuals/projector-lamp-module.webp"></a><figcaption><strong>Projector lamp</strong>Some projectors use a replaceable lamp module. Its shape and connector depend on the projector model.<small><a href="https://commons.wikimedia.org/wiki/File:Sony_VPL-HS1_-_projector_lamp-92409.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Fuzzy image</h3>
+<b class="prompt">Likely cause</b>
+<p>Not set to native resolution, projector out of focus, wrong distance, analog VGA cable at high resolution.</p>
+<b class="prompt">First checks</b>
+<p>Set native resolution; adjust projector focus; use a digital connection.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Display burn-in</h3>
+<b class="prompt">Likely cause</b>
+<p>A static image (taskbar, logo, ticker) displayed for a long time leaves a permanent ghost. Mainly OLED and old plasma/CRT. Temporary "image retention" on LCDs fades.</p>
+<b class="prompt">First checks</b>
+<p>Prevent with screen savers, auto-hiding taskbars, pixel shifting and lower brightness. Permanent burn-in means replacing the panel.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lcd-image-retention.webp" aria-label="Enlarge LCD image retention" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="A faint image from a previous screen still visible on an IPS display" src="../assets/visuals/lcd-image-retention.webp"></a><figcaption><strong>LCD image retention</strong>An example of image persistence on an IPS LCD. A residual image can fade after the display content changes.<small><a href="https://commons.wikimedia.org/wiki/File:Image_persistance_GW2765HT.jpg">UkrainianSSR</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/oled-burn-in.webp" aria-label="Enlarge OLED burn-in" title="Open full size"><img width="428" height="540" loading="lazy" decoding="async" alt="An AMOLED display with yellow discoloration along its lower edge" src="../assets/visuals/oled-burn-in.webp"></a><figcaption><strong>OLED burn-in</strong>This AMOLED display shows visible damage along the bottom edge.<small><a href="https://commons.wikimedia.org/wiki/File:Screen_burn_in_in_Amoled.png">Gannu03</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Dead pixels</h3>
+<b class="prompt">Likely cause</b>
+<p>A pixel always black (dead) or always lit in one colour (stuck).</p>
+<b class="prompt">First checks</b>
+<p>Stuck pixels can sometimes be fixed with pixel-flashing software or gentle pressure. Dead pixels need warranty replacement; check the manufacturer's dead-pixel policy.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dead-lcd-pixel.webp" aria-label="Enlarge Dead pixel" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="Magnified LCD subpixels with a dark spot near the center" src="../assets/visuals/dead-lcd-pixel.webp"></a><figcaption><strong>Dead pixel</strong>The dark spot near the center shows a display defect that stays in one position.<small><a href="https://commons.wikimedia.org/wiki/File:Lcd_display_dead_pixel.jpg">Selçuk Oral</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Flashing screen</h3>
+<b class="prompt">Likely cause</b>
+<p>Loose cable, wrong refresh rate, failing backlight or inverter, driver problem.</p>
+<b class="prompt">First checks</b>
+<p>Reseat cables, set the correct refresh rate, update or roll back the display driver.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Incorrect colour display</h3>
+<b class="prompt">Likely cause</b>
+<p>Loose cable or bent pin (a missing colour, such as everything pink, is classic with VGA), wrong colour profile, colour settings or night-light mode.</p>
+<b class="prompt">First checks</b>
+<p>Check cable and pins, reset monitor settings, recalibrate.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Audio issues</h3>
+<b class="prompt">Likely cause</b>
+<p>Sound sent to the wrong output: HDMI and DisplayPort carry audio, so Windows may switch output to a monitor with no speakers. Or the monitor's speakers are muted.</p>
+<b class="prompt">First checks</b>
+<p>Choose the correct default playback device in Sound settings.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/audio-jacks.webp" aria-label="Enlarge Audio jacks" title="Open full size"><img width="700" height="311" loading="lazy" decoding="async" alt="Pink, green, and blue audio jacks on a PC rear panel" src="../assets/visuals/audio-jacks.webp"></a><figcaption><strong>Audio jacks</strong>On many PCs, pink marks microphone input, green marks audio output, and blue marks line input.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_mike%2C_audio_out%2C_and_audio_in_jacks.jpg">Jud McCranie</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Dim image</h3>
+<b class="prompt">Likely cause</b>
+<p>Brightness turned down, power-saving mode, failed backlight or inverter (image visible with a flashlight), ageing projector lamp.</p>
+<b class="prompt">First checks</b>
+<p>Check brightness and power settings; replace backlight, inverter or lamp.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-11">Intermittent projector shutdown</h3>
+<b class="prompt">Likely cause</b>
+<p>Overheating: blocked vents, clogged air filter, failed fan. Projectors shut down to protect the lamp.</p>
+<b class="prompt">First checks</b>
+<p>Clean or replace the air filter, clear the vents, check the fan, give it space.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-12">Sizing issues</h3>
+<b class="prompt">Likely cause</b>
+<p>Wrong resolution or scaling, overscan on TVs cutting off the edges, wrong aspect ratio setting.</p>
+<b class="prompt">First checks</b>
+<p>Set the native resolution and correct scaling; turn off overscan or set "just scan" on the TV.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-13">Distorted image</h3>
+<b class="prompt">Likely cause</b>
+<p>Keystone effect: a projector angled up or down produces a trapezoid image. Also wrong resolution or aspect ratio, damaged cable, failing GPU (artifacts, coloured blocks).</p>
+<b class="prompt">First checks</b>
+<p>Use the projector's keystone correction or level it; fix resolution; test with another GPU.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cracked-lcd.webp" aria-label="Enlarge Cracked LCD" title="Open full size"><img width="700" height="376" loading="lazy" decoding="async" alt="A small LCD module with a crack visible across part of the display" src="../assets/visuals/cracked-lcd.webp"></a><figcaption><strong>Cracked LCD</strong>An internal LCD crack can distort part of the picture.<small><a href="https://commons.wikimedia.org/wiki/File:Cracked_Lcd_screen.jpg">Gulraize1</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A vertical line crosses the monitor’s own menu even when the video cable is unplugged. Where is the fault likely to be?</summary>
+<p>The monitor draws that menu internally. A defect visible there points to the monitor’s panel or electronics.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 5.3</summary><p class="goal">Official wording: given a scenario, troubleshoot video, projector, and display issues.</p></details><label class="done"><input type="checkbox" data-learn="c1-5-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-2.html">← 5.2 Drives and RAID</a><a rel="next" href="../learn/c1-5-4.html">5.4 Mobile device hardware issues →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-2.html">← 5.2 Drives and RAID</a><a rel="next" href="../learn/c1-5-4.html">5.4 Mobile device hardware issues →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A projector image is shaped like a trapezoid, wider at the top. What should be adjusted?","o":["Keystone correction","Resolution","Refresh rate","Lamp brightness"],"a":0,"e":"Angling a projector up or down produces the keystone effect. Use keystone correction or level the projector.","topic":"c1-5-3"},{"q":"A projector shuts off intermittently after about 20 minutes. What is the most likely cause?","o":["Overheating from a clogged air filter or blocked vents","A burnt-out bulb","Incorrect input source","Wrong resolution"],"a":0,"e":"Projectors shut down to protect the lamp when they overheat. Clean the filter, clear the vents and check the fan.","topic":"c1-5-3"},{"q":"A monitor connected by HDMI works, but there's no sound from the PC's desktop speakers anymore. What is the most likely cause?","o":["Windows switched the default playback device to the HDMI monitor","The HDMI cable is faulty","The speakers' drivers are corrupt","The monitor's refresh rate is wrong"],"a":0,"e":"HDMI carries audio, so Windows may route sound to the monitor. Set the correct default playback device.","topic":"c1-5-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A projector image is shaped like a trapezoid, wider at the top. What should be adjusted?","o":["Keystone correction","Resolution","Refresh rate","Lamp brightness"],"a":0,"e":"Angling a projector up or down produces the keystone effect. Use keystone correction or level the projector.","topic":"c1-5-3"},{"q":"A projector shuts off intermittently after about 20 minutes. What is the most likely cause?","o":["Overheating from a clogged air filter or blocked vents","A burnt-out bulb","Incorrect input source","Wrong resolution"],"a":0,"e":"Projectors shut down to protect the lamp when they overheat. Clean the filter, clear the vents and check the fan.","topic":"c1-5-3"},{"q":"A monitor connected by HDMI works, but there's no sound from the PC's desktop speakers anymore. What is the most likely cause?","o":["Windows switched the default playback device to the HDMI monitor","The HDMI cable is faulty","The speakers' drivers are corrupt","The monitor's refresh rate is wrong"],"a":0,"e":"HDMI carries audio, so Windows may route sound to the monitor. Set the correct default playback device.","topic":"c1-5-3"},{"q":"A projector is set to VGA while the laptop is connected to HDMI. Which setting should be changed?","o":["Input source","Native resolution","Lamp module","Audio output"],"a":0,"e":"A projector displays the selected input even when another connected port carries video.","topic":"c1-5-3"},{"q":"An LCD looks fuzzy after a user chose a lower pixel count with the same aspect ratio. What should be restored?","o":["Input source","Native resolution","Lamp module","Audio output"],"a":1,"e":"The native resolution maps the signal to the physical pixel grid without rescaling.","topic":"c1-5-3"},{"q":"A lamp-based projector reports the light source has reached its rated life and the image is increasingly dim. Which part is implicated?","o":["Input source","Native resolution","Lamp module","Audio output"],"a":2,"e":"A worn projection lamp can lose brightness. Check the manufacturer’s service guidance for that model.","topic":"c1-5-3"}]}</script>
 </body>
 </html>

@@ -117,13 +117,12 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.2</li></ol></nav><section class="obj" id="c2-4-2">
 <h1><span class="n">4.2</span> Change management</h1>
-
-<p class="goal">Official wording: given a scenario, apply change management procedures.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A change plan connects the proposed work to its risks, approval, test and rollback. Decide what success looks like before the change starts.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Documented business processes</a><a href="#part-2">The change request</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>A normal change from request to closure</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Propose</b><span>Record scope, risk and rollback</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Test</b><span>Validate in a sandbox</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Approve</b><span>Get the required review</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Implement</b><span>Use the maintenance window</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Verify</b><span>Confirm acceptance or roll back</span></span></li></ol></figure>
 <div class="lesson-content">
 <p>Most outages are caused by changes: a patch, a firewall rule, a new server. Change management doesn't stop changes; it makes sure each one is planned, reviewed, approved, scheduled and reversible, so a mistake is caught before it happens or undone quickly after.</p>
 
-<h2>Documented business processes</h2>
+<h2 id="part-1">Documented business processes</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Element</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -133,30 +132,75 @@
 <tr><td data-l="Element">Responsible staff members</td><td data-l="Meaning">Named owner of the change, who implements it, who approves it, who is on call if it fails.</td></tr>
 </tbody></table></div>
 
-<h2>The change request</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Element</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Element">Request forms</td><td data-l="Meaning">A formal request for change (RFC) that captures everything below.</td></tr>
-<tr><td data-l="Element">Purpose of the change</td><td data-l="Meaning">Why it's needed: the business reason or problem it fixes.</td></tr>
-<tr><td data-l="Element">Scope of the change</td><td data-l="Meaning">Exactly what will and won't be changed: which systems, how many devices, which users.</td></tr>
-<tr><td data-l="Element">Change type</td><td data-l="Meaning"><b>Standard</b>: low-risk, routine, pre-approved (password reset, adding a user). <b>Normal</b>: needs assessment and change board approval. <b>Emergency</b>: must happen immediately to fix or prevent a serious incident (urgent security patch); approved quickly by a smaller group and documented afterwards.</td></tr>
-<tr><td data-l="Element">Date and time of change</td><td data-l="Meaning">Scheduled in a <b>maintenance window</b>, a pre-agreed low-impact time such as a weekend night. A <b>change freeze</b> is a period when no changes are allowed (year-end close, peak sales season, a big launch).</td></tr>
-<tr><td data-l="Element">Affected systems / impact</td><td data-l="Meaning">What depends on the changed system and who will notice downtime.</td></tr>
-<tr><td data-l="Element">Risk analysis</td><td data-l="Meaning">What could go wrong, how likely, how bad, assigned a <b>risk level</b> (low, medium, high) that decides how much review is needed.</td></tr>
-<tr><td data-l="Element">Change board approvals</td><td data-l="Meaning">The change advisory board (CAB), representatives from IT and the business, reviews and approves or rejects normal changes.</td></tr>
-<tr><td data-l="Element">Implementation</td><td data-l="Meaning">Carry out the change as planned, within the approved window and scope.</td></tr>
-<tr><td data-l="Element">Peer review</td><td data-l="Meaning">Another technician checks the plan (and often the work) to catch mistakes.</td></tr>
-<tr><td data-l="Element">End-user acceptance</td><td data-l="Meaning">Users confirm the system works as needed after the change, before the change is closed.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> A technician discovers that fixing the approved change needs an extra, unplanned change. The answer is to stop and submit that additional change for approval, not to "just do it" because they're already working on the system. Scope creep is exactly what change management prevents.</div>
+<h2 id="part-2">The change request</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Request forms</h3>
+<p>A formal request for change (RFC) that captures everything below.</p>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-2"> I know this objective</label>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Purpose of the change</h3>
+<p>Why it's needed: the business reason or problem it fixes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Scope of the change</h3>
+<p>Exactly what will and won't be changed: which systems, how many devices, which users.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Change type</h3>
+<p><b>Standard</b>: low-risk, routine, pre-approved (password reset, adding a user). <b>Normal</b>: needs assessment and change board approval. <b>Emergency</b>: must happen immediately to fix or prevent a serious incident (urgent security patch); approved quickly by a smaller group and documented afterwards.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Date and time of change</h3>
+<p>Scheduled in a <b>maintenance window</b>, a pre-agreed low-impact time such as a weekend night. A <b>change freeze</b> is a period when no changes are allowed (year-end close, peak sales season, a big launch).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Affected systems / impact</h3>
+<p>What depends on the changed system and who will notice downtime.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Risk analysis</h3>
+<p>What could go wrong, how likely, how bad, assigned a <b>risk level</b> (low, medium, high) that decides how much review is needed.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Change board approvals</h3>
+<p>The change advisory board (CAB), representatives from IT and the business, reviews and approves or rejects normal changes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Implementation</h3>
+<p>Carry out the change as planned, within the approved window and scope.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Peer review</h3>
+<p>Another technician checks the plan (and often the work) to catch mistakes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>End-user acceptance</h3>
+<p>Users confirm the system works as needed after the change, before the change is closed.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> A technician discovers that fixing the approved change needs an extra, unplanned change. The answer is to stop and submit that additional change for approval, not to "just do it" because they're already working on the system. Scope creep is exactly what change management prevents.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A patch installs successfully, but users can no longer submit orders. Did the change pass validation?</summary>
+<p>The business function failed. Compare the result with the agreed success criteria and follow the approved rollback or escalation plan.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 4.2</summary><p class="goal">Official wording: given a scenario, apply change management procedures.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-2"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-1.html">← 4.1 Documentation and support systems</a><a rel="next" href="../learn/c2-4-3.html">4.3 Backup and recovery →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-1.html">← 4.1 Documentation and support systems</a><a rel="next" href="../learn/c2-4-3.html">4.3 Backup and recovery →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"An urgent security patch must be applied today to stop an active attack. Which change type is this?","o":["Emergency change","Standard change","Normal change","Change freeze"],"a":0,"e":"Emergency changes are approved quickly by a small group and documented afterwards.","topic":"c2-4-2"},{"q":"What must be in place before a change is approved, so the system can be returned to its previous state if the change fails?","o":["A rollback plan","End-user acceptance","A change freeze","A knowledge base article"],"a":0,"e":"The rollback plan describes exactly how to undo the change.","topic":"c2-4-2"},{"q":"Midway through an approved change, a technician realises an additional unplanned configuration change is needed. What should they do?","o":["Stop and submit the additional change for approval","Make the extra change because they're already working on the system","Ask the end user for permission","Make the change and document it next month"],"a":0,"e":"Changes outside the approved scope need their own approval. Scope creep is what change management prevents.","topic":"c2-4-2"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"An urgent security patch must be applied today to stop an active attack. Which change type is this?","o":["Emergency change","Standard change","Normal change","Change freeze"],"a":0,"e":"Emergency changes are approved quickly by a small group and documented afterwards.","topic":"c2-4-2"},{"q":"What must be in place before a change is approved, so the system can be returned to its previous state if the change fails?","o":["A rollback plan","End-user acceptance","A change freeze","A knowledge base article"],"a":0,"e":"The rollback plan describes exactly how to undo the change.","topic":"c2-4-2"},{"q":"Midway through an approved change, a technician realises an additional unplanned configuration change is needed. What should they do?","o":["Stop and submit the additional change for approval","Make the extra change because they're already working on the system","Ask the end user for permission","Make the change and document it next month"],"a":0,"e":"Changes outside the approved scope need their own approval. Scope creep is what change management prevents.","topic":"c2-4-2"},{"q":"An approved upgrade must run between 01:00 and 03:00 to reduce disruption. What is this time period called?","o":["Maintenance window","Impact assessment","Post-change validation","Rollback plan"],"a":0,"e":"A maintenance window defines when planned work may occur.","topic":"c2-4-2"},{"q":"Before approving a database change, a team identifies which applications and departments might lose service. What is this activity?","o":["Maintenance window","Impact assessment","Post-change validation","Rollback plan"],"a":1,"e":"Impact assessment identifies dependencies and consequences for users and services.","topic":"c2-4-2"},{"q":"A technician tests order processing and verifies monitoring after an update. Which change activity is this?","o":["Maintenance window","Impact assessment","Post-change validation","Rollback plan"],"a":2,"e":"Post-change validation checks the actual result against the success criteria.","topic":"c2-4-2"}]}</script>
 </body>
 </html>

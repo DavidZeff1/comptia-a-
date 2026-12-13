@@ -117,35 +117,97 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.9</li></ol></nav><section class="obj" id="c2-1-9">
 <h1><span class="n">1.9</span> Linux</h1>
-
-<p class="goal">Official wording: identify common features and tools of the Linux client/desktop operating system.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Read Linux commands as an action followed by a target. For file permissions, read three groups in order, starting with the owner, then the group, then everyone else.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">File management</a><a href="#part-2">Permissions and chmod</a><a href="#part-3">Filesystem management</a><a href="#part-4">Administrative</a><a href="#part-5">Package management</a><a href="#part-6">Network</a><a href="#part-7">Informational</a><a href="#part-8">Text editor</a><a href="#part-9">Common configuration files</a><a href="#part-10">OS components</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Read Linux permission groups</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Owner</b><span>First permission triplet</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Group</b><span>Second permission triplet</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Others</b><span>Third permission triplet</span></span></li></ul></figure>
 <div class="lesson-content">
 <p>Linux commands are case-sensitive and follow the pattern <code>command -options arguments</code>. <code>man command</code> explains any of them.</p>
 
-<h2>File management</h2>
+<h2 id="part-1">File management</h2>
+<p>A graphical file manager and the shell show the same folders. Compare the names in the window with the output of <code>ls</code>.</p>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-file-manager.webp" aria-label="Open full-size screenshot. GNOME Files screenshot showing a folder with files and navigation links" title="Open full-size screenshot"><img width="762" height="583" loading="lazy" decoding="async" alt="GNOME Files screenshot showing a folder with files and navigation links" src="../assets/visuals/linux-file-manager.webp"></a><figcaption>A graphical file manager lets you browse directories without using terminal commands.<small><a href="https://commons.wikimedia.org/wiki/File:Nautilus_screenshot.png">The GNOME Project</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-file-manager.webp" aria-label="Enlarge File manager" title="Open full size"><img width="762" height="583" loading="lazy" decoding="async" alt="GNOME Files screenshot showing a folder with files and navigation links" src="../assets/visuals/linux-file-manager.webp"></a><figcaption><strong>File manager</strong>A graphical file manager lets you browse directories without using terminal commands.<small><a href="https://commons.wikimedia.org/wiki/File:Nautilus_screenshot.png">The GNOME Project</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="plain">
-<thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td><code>ls</code></td><td>List directory contents. <code>-l</code> long format with permissions, owner, size, date; <code>-a</code> include hidden (dot) files.</td><td><code>ls -la /etc</code></td></tr>
-<tr><td><code>pwd</code></td><td>Print working directory: where am I?</td><td><code>pwd</code> → /home/david</td></tr>
-<tr><td><code>mv</code></td><td>Move or rename a file or directory.</td><td><code>mv report.txt old_report.txt</code></td></tr>
-<tr><td><code>cp</code></td><td>Copy. <code>-r</code> copies directories recursively.</td><td><code>cp -r docs /backup/</code></td></tr>
-<tr><td><code>rm</code></td><td>Remove files. <code>-r</code> removes directories and contents; <code>-f</code> forces without asking. There is no Recycle Bin.</td><td><code>rm -r oldfolder</code></td></tr>
-<tr><td><code>chmod</code></td><td>Change permissions (mode). See below.</td><td><code>chmod 755 script.sh</code></td></tr>
-<tr><td><code>chown</code></td><td>Change owner (and group) of a file.</td><td><code>sudo chown david:staff file.txt</code></td></tr>
-<tr><td><code>grep</code></td><td>Search inside files or output for text matching a pattern. <code>-i</code> ignore case, <code>-r</code> recurse into directories.</td><td><code>grep -i error /var/log/syslog</code></td></tr>
-<tr><td><code>find</code></td><td>Search for files by name, size, date, type.</td><td><code>find /home -name "*.pdf"</code></td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3><code>ls</code></h3>
+<b class="prompt">What it does</b>
+<p>List directory contents. <code>-l</code> long format with permissions, owner, size, date; <code>-a</code> include hidden (dot) files.</p>
+<b class="prompt">Example</b>
+<p><code>ls -la /etc</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>pwd</code></h3>
+<b class="prompt">What it does</b>
+<p>Print working directory: where am I?</p>
+<b class="prompt">Example</b>
+<p><code>pwd</code> → /home/david</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>mv</code></h3>
+<b class="prompt">What it does</b>
+<p>Move or rename a file or directory.</p>
+<b class="prompt">Example</b>
+<p><code>mv report.txt old_report.txt</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>cp</code></h3>
+<b class="prompt">What it does</b>
+<p>Copy. <code>-r</code> copies directories recursively.</p>
+<b class="prompt">Example</b>
+<p><code>cp -r docs /backup/</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>rm</code></h3>
+<b class="prompt">What it does</b>
+<p>Remove files. <code>-r</code> removes directories and contents; <code>-f</code> forces without asking. There is no Recycle Bin.</p>
+<b class="prompt">Example</b>
+<p><code>rm -r oldfolder</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>chmod</code></h3>
+<b class="prompt">What it does</b>
+<p>Change permissions (mode). See below.</p>
+<b class="prompt">Example</b>
+<p><code>chmod 755 script.sh</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>chown</code></h3>
+<b class="prompt">What it does</b>
+<p>Change owner (and group) of a file.</p>
+<b class="prompt">Example</b>
+<p><code>sudo chown david:staff file.txt</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>grep</code></h3>
+<b class="prompt">What it does</b>
+<p>Search inside files or output for text matching a pattern. <code>-i</code> ignore case, <code>-r</code> recurse into directories.</p>
+<b class="prompt">Example</b>
+<p><code>grep -i error /var/log/syslog</code></p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>find</code></h3>
+<b class="prompt">What it does</b>
+<p>Search for files by name, size, date, type.</p>
+<b class="prompt">Example</b>
+<p><code>find /home -name "*.pdf"</code></p>
+</div>
+</div>
+</div>
 
-<h2>Permissions and chmod</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-permissions.webp" aria-label="Open full-size screenshot. A Linux terminal screenshot of an ls listing with permissions and ownership columns" title="Open full-size screenshot"><img width="1120" height="920" loading="lazy" decoding="async" alt="A Linux terminal screenshot of an ls listing with permissions and ownership columns" src="../assets/visuals/linux-permissions.webp"></a><figcaption>In a long directory listing, the mode field at the left describes the file type and permissions.<small><a href="https://commons.wikimedia.org/wiki/File:Ls_--color%3Dauto_-ls_linux.png">DGerman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-2">Permissions and chmod</h2>
+
 <p>Every file has three sets of permissions, for the <b>owner</b> (user), the <b>group</b>, and <b>others</b> (everyone else). Each set has read (r = 4), write (w = 2) and execute (x = 1). Add the numbers for each set to get one digit.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-permissions.webp" aria-label="Enlarge Linux permission bits" title="Open full size"><img width="1120" height="920" loading="lazy" decoding="async" alt="A Linux terminal screenshot of an ls listing with permissions and ownership columns" src="../assets/visuals/linux-permissions.webp"></a><figcaption><strong>Linux permission bits</strong>In a long directory listing, the mode field at the left describes the file type and permissions.<small><a href="https://commons.wikimedia.org/wiki/File:Ls_--color%3Dauto_-ls_linux.png">DGerman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th>ls -l shows</th><th>Owner</th><th>Group</th><th>Others</th><th>Number</th></tr></thead>
 <tbody>
@@ -156,21 +218,23 @@
 </tbody></table></div>
 <p>The first character is the file type: <code>-</code> file, <code>d</code> directory, <code>l</code> link. Symbolic form also works: <code>chmod u+x script.sh</code> adds execute for the owner; <code>chmod o-w file</code> removes write from others.</p>
 
-<h2>Filesystem management</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-disks.webp" aria-label="Open full-size screenshot. GNOME Disks displaying storage devices and the partitions on a selected disk" title="Open full-size screenshot"><img width="1280" height="587" loading="lazy" decoding="async" alt="GNOME Disks displaying storage devices and the partitions on a selected disk" src="../assets/visuals/linux-disks.webp"></a><figcaption>GNOME Disks shows physical drives and their volumes in a graphical interface.<small><a href="https://commons.wikimedia.org/wiki/File:GNOME_Disks_3.32_screenshot.png">The GNOME Project and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-</div>
-<p><code>fsck</code> checks and repairs a Linux file system, like chkdsk. Run it on an unmounted file system. <code>mount</code> attaches a file system (a USB drive, a partition, a network share) to a directory so it can be used: <code>sudo mount /dev/sdb1 /mnt/usb</code>. <code>umount</code> detaches it. Linux has no drive letters; everything appears under the single tree starting at <code>/</code>.</p>
+<h2 id="part-3">Filesystem management</h2>
 
-<h2>Administrative</h2>
+<p><code>fsck</code> checks and repairs a Linux file system, like chkdsk. Run it on an unmounted file system. <code>mount</code> attaches a file system (a USB drive, a partition, a network share) to a directory so it can be used: <code>sudo mount /dev/sdb1 /mnt/usb</code>. <code>umount</code> detaches it. Linux has no drive letters; everything appears under the single tree starting at <code>/</code>.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-disks.webp" aria-label="Enlarge GNOME Disks" title="Open full size"><img width="1280" height="587" loading="lazy" decoding="async" alt="GNOME Disks displaying storage devices and the partitions on a selected disk" src="../assets/visuals/linux-disks.webp"></a><figcaption><strong>GNOME Disks</strong>GNOME Disks shows physical drives and their volumes in a graphical interface.<small><a href="https://commons.wikimedia.org/wiki/File:GNOME_Disks_3.32_screenshot.png">The GNOME Project and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
+
+<h2 id="part-4">Administrative</h2>
 <p><code>su</code> (switch user) starts a shell as another user, by default root, and needs <i>that</i> user's password. <code>sudo</code> runs one command with root privileges and needs <i>your own</i> password; your account must be in the sudoers list (or the sudo/wheel group). sudo is preferred because each command is logged and the root password doesn't need to be shared.</p>
 <p>The <b>root account</b> is the all-powerful superuser (user ID 0). Logging in as root for everyday work is risky: one mistaken command can destroy the system and any malware runs with full rights. Many distributions (Ubuntu) disable direct root login and rely on sudo.</p>
 
-<h2>Package management</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/package-manager.webp" aria-label="Open full-size screenshot. Synaptic Package Manager displaying Linux packages and descriptions" title="Open full-size screenshot"><img width="929" height="506" loading="lazy" decoding="async" alt="Synaptic Package Manager displaying Linux packages and descriptions" src="../assets/visuals/package-manager.webp"></a><figcaption>Synaptic provides a graphical way to select packages from configured Linux repositories.<small><a href="https://commons.wikimedia.org/wiki/File:Synaptic_screenshot.png">Alfredo Kojima, Gustavo Niemeyer, and Michael Vogt</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-</div>
+<h2 id="part-5">Package management</h2>
+
 <p>Linux installs software from repositories through a package manager, which also resolves dependencies and handles updates.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/package-manager.webp" aria-label="Enlarge Package manager" title="Open full size"><img width="929" height="506" loading="lazy" decoding="async" alt="Synaptic Package Manager displaying Linux packages and descriptions" src="../assets/visuals/package-manager.webp"></a><figcaption><strong>Package manager</strong>Synaptic provides a graphical way to select packages from configured Linux repositories.<small><a href="https://commons.wikimedia.org/wiki/File:Synaptic_screenshot.png">Alfredo Kojima, Gustavo Niemeyer, and Michael Vogt</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Manager</th><th>Distributions</th><th>Examples</th></tr></thead>
 <tbody>
@@ -178,7 +242,7 @@
 <tr><td><code>dnf</code></td><td>Fedora, Red Hat Enterprise Linux, Rocky, Alma (.rpm packages); replaced yum</td><td><code>sudo dnf install nmap</code>, <code>sudo dnf upgrade</code></td></tr>
 </tbody></table></div>
 
-<h2>Network</h2>
+<h2 id="part-6">Network</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -189,27 +253,51 @@
 <tr><td><code>traceroute</code></td><td>Shows each hop to a destination, like tracert on Windows.</td></tr>
 </tbody></table></div>
 
-<h2>Informational</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/system-monitor.webp" aria-label="Open full-size screenshot. GNOME System Monitor showing CPU, memory, and network graphs" title="Open full-size screenshot"><img width="1178" height="613" loading="lazy" decoding="async" alt="GNOME System Monitor showing CPU, memory, and network graphs" src="../assets/visuals/system-monitor.webp"></a><figcaption>GNOME System Monitor plots CPU load, memory use, and network activity.<small><a href="https://commons.wikimedia.org/wiki/File:GNOME_System_Monitor_3.32_screenshot.png">The GNOME Project and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-htop.webp" aria-label="Open full-size screenshot. htop showing CPU and memory bars above a list of Linux processes" title="Open full-size screenshot"><img width="960" height="438" loading="lazy" decoding="async" alt="htop showing CPU and memory bars above a list of Linux processes" src="../assets/visuals/linux-htop.webp"></a><figcaption>The htop process list shows per-process CPU and memory use alongside system totals.<small><a href="https://commons.wikimedia.org/wiki/File:Htop_3.0.1_screenshot.png">htop development team (software), VulcanSphere (screenshot)</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<h2 id="part-7">Informational</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3><code>man</code></h3>
+<p>Manual page for a command: <code>man chmod</code>. Press q to quit.</p>
 </div>
-<div class="scroll"><table class="plain">
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td><code>man</code></td><td>Manual page for a command: <code>man chmod</code>. Press q to quit.</td></tr>
-<tr><td><code>cat</code></td><td>Prints a file's contents to the screen (and concatenates files): <code>cat /etc/hosts</code>.</td></tr>
-<tr><td><code>top</code></td><td>Live view of processes sorted by CPU, with memory use and load average, like Task Manager. q to quit. (htop is a friendlier version.)</td></tr>
-<tr><td><code>ps</code></td><td>Snapshot of running processes: <code>ps aux</code> lists all with their process IDs. Stop one with <code>kill PID</code>.</td></tr>
-<tr><td><code>du</code></td><td>Disk usage of files and directories: <code>du -sh /var/log</code>. Finds what is filling a disk.</td></tr>
-<tr><td><code>df</code></td><td>Free space on each mounted file system: <code>df -h</code> (human-readable sizes).</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>cat</code></h3>
+<p>Prints a file's contents to the screen (and concatenates files): <code>cat /etc/hosts</code>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>top</code></h3>
+<p>Live view of processes sorted by CPU, with memory use and load average, like Task Manager. q to quit. (htop is a friendlier version.)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/system-monitor.webp" aria-label="Enlarge System Monitor" title="Open full size"><img width="1178" height="613" loading="lazy" decoding="async" alt="GNOME System Monitor showing CPU, memory, and network graphs" src="../assets/visuals/system-monitor.webp"></a><figcaption><strong>System Monitor</strong>GNOME System Monitor plots CPU load, memory use, and network activity.<small><a href="https://commons.wikimedia.org/wiki/File:GNOME_System_Monitor_3.32_screenshot.png">The GNOME Project and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-htop.webp" aria-label="Enlarge htop" title="Open full size"><img width="960" height="438" loading="lazy" decoding="async" alt="htop showing CPU and memory bars above a list of Linux processes" src="../assets/visuals/linux-htop.webp"></a><figcaption><strong>htop</strong>The htop process list shows per-process CPU and memory use alongside system totals.<small><a href="https://commons.wikimedia.org/wiki/File:Htop_3.0.1_screenshot.png">htop development team (software), VulcanSphere (screenshot)</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>ps</code></h3>
+<p>Snapshot of running processes: <code>ps aux</code> lists all with their process IDs. Stop one with <code>kill PID</code>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>du</code></h3>
+<p>Disk usage of files and directories: <code>du -sh /var/log</code>. Finds what is filling a disk.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3><code>df</code></h3>
+<p>Free space on each mounted file system: <code>df -h</code> (human-readable sizes).</p>
+</div>
+</div>
+</div>
+
 <p class="note">du shows how much space things use; df shows how much space is free.</p>
 
-<h2>Text editor</h2>
+<h2 id="part-8">Text editor</h2>
 <p><code>nano</code> is a simple terminal editor: <code>nano /etc/hosts</code>. Shortcuts are listed at the bottom (^ means Ctrl): Ctrl+O saves ("write Out"), Ctrl+X exits, Ctrl+W searches. vi/vim is the more powerful but harder alternative.</p>
 
-<h2>Common configuration files</h2>
+<h2 id="part-9">Common configuration files</h2>
 <div class="scroll"><table class="plain">
 <tbody>
 <tr><td><code>/etc/passwd</code></td><td>List of user accounts: username, user ID, group ID, home directory, login shell. Readable by everyone; passwords are <i>not</i> stored here (an "x" points to /etc/shadow).</td></tr>
@@ -219,18 +307,26 @@
 <tr><td><code>/etc/resolv.conf</code></td><td>DNS servers the system uses (nameserver lines) and search domains.</td></tr>
 </tbody></table></div>
 
-<h2>OS components</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/grub-boot-menu.webp" aria-label="Open full-size screenshot. A GNU GRUB boot menu listing Ubuntu startup choices" title="Open full-size screenshot"><img width="580" height="320" loading="lazy" decoding="async" alt="A GNU GRUB boot menu listing Ubuntu startup choices" src="../assets/visuals/grub-boot-menu.webp"></a><figcaption>GRUB lets you choose an operating system or recovery entry at startup.<small><a href="https://commons.wikimedia.org/wiki/File:GRUB_screenshot.png">GNU GRUB contributors and SF007</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<h2 id="part-10">OS components</h2>
+
+<p>Follow the Linux startup sequence to identify where a failure occurs.</p>
+<ol class="steps">
+<li>The firmware starts the <b>bootloader</b>. GRUB can display a menu and load the selected kernel.<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/grub-boot-menu.webp" aria-label="Enlarge GRUB boot menu" title="Open full size"><img width="580" height="320" loading="lazy" decoding="async" alt="A GNU GRUB boot menu listing Ubuntu startup choices" src="../assets/visuals/grub-boot-menu.webp"></a><figcaption><strong>GRUB boot menu</strong>GRUB lets you choose an operating system or recovery entry at startup.<small><a href="https://commons.wikimedia.org/wiki/File:GRUB_screenshot.png">GNU GRUB contributors and SF007</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div></li>
+<li>The <b>kernel</b> manages memory, CPU time and access to devices through drivers.</li>
+<li>On many distributions, <b>systemd</b> runs as process 1 and manages services and logging. Use <code>systemctl status sshd</code> to check an SSH service called sshd. The restart action restarts it now, while enable configures startup at boot.</li>
+</ol>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A file shows -rw-r-----. Who can change it using these permission bits?</summary>
+<p>The owner has read and write. The group has read only and others have no access. Only the first triplet contains w.</p></details>
 </div>
-<p>The <b>kernel</b> is the core of the OS: it manages the CPU, memory, devices and drivers, and every program talks to hardware through it. Linux technically refers to just the kernel. The <b>bootloader</b> (GRUB2 on most distributions) runs after the firmware, shows the boot menu, and loads the kernel into memory. <b>systemd</b> is the first process the kernel starts (process ID 1) on most modern distributions; it starts and manages services and logging. Manage services with <code>systemctl</code>: <code>sudo systemctl restart sshd</code>, <code>systemctl status sshd</code>, <code>sudo systemctl enable sshd</code> (start at boot).</p>
-</div>
-<label class="done"><input type="checkbox" data-learn="c2-1-9"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.9</summary><p class="goal">Official wording: identify common features and tools of the Linux client/desktop operating system.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-9"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-8.html">← 1.8 macOS</a><a rel="next" href="../learn/c2-1-10.html">1.10 Installing applications →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-8.html">← 1.8 macOS</a><a rel="next" href="../learn/c2-1-10.html">1.10 Installing applications →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"On Linux, a script must be readable and executable by everyone but writable only by its owner. Which command sets this?","o":["chmod 755 script.sh","chmod 644 script.sh","chmod 777 script.sh","chown 755 script.sh"],"a":0,"e":"7 (rwx) for owner, 5 (r-x) for group and others. 644 isn't executable; 777 lets everyone write.","topic":"c2-1-9"},{"q":"Which Linux command shows how much free space is left on each mounted file system?","o":["df -h","du -sh","ps aux","top"],"a":0,"e":"df shows free and used space per file system. du shows how much space specific files and directories use.","topic":"c2-1-9"},{"q":"Which Linux file stores hashed user passwords and is readable only by root?","o":["/etc/shadow","/etc/passwd","/etc/hosts","/etc/fstab"],"a":0,"e":"/etc/shadow holds password hashes. /etc/passwd lists accounts and is readable by everyone.","topic":"c2-1-9"},{"q":"Which command installs a package on Ubuntu?","o":["sudo apt install packagename","sudo dnf install packagename","sudo mount packagename","sudo systemctl install packagename"],"a":0,"e":"Ubuntu and Debian use apt. dnf is used on Fedora and Red Hat-based distributions.","topic":"c2-1-9"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"On Linux, a script must be readable and executable by everyone but writable only by its owner. Which command sets this?","o":["chmod 755 script.sh","chmod 644 script.sh","chmod 777 script.sh","chown 755 script.sh"],"a":0,"e":"7 (rwx) for owner, 5 (r-x) for group and others. 644 isn't executable; 777 lets everyone write.","topic":"c2-1-9"},{"q":"Which Linux command shows how much free space is left on each mounted file system?","o":["df -h","du -sh","ps aux","top"],"a":0,"e":"df shows free and used space per file system. du shows how much space specific files and directories use.","topic":"c2-1-9"},{"q":"Which Linux file stores hashed user passwords and is readable only by root?","o":["/etc/shadow","/etc/passwd","/etc/hosts","/etc/fstab"],"a":0,"e":"/etc/shadow holds password hashes. /etc/passwd lists accounts and is readable by everyone.","topic":"c2-1-9"},{"q":"Which command installs a package on Ubuntu?","o":["sudo apt install packagename","sudo dnf install packagename","sudo mount packagename","sudo systemctl install packagename"],"a":0,"e":"Ubuntu and Debian use apt. dnf is used on Fedora and Red Hat-based distributions.","topic":"c2-1-9"},{"q":"Which command prints the absolute path of the current Linux working directory?","o":["pwd","du","man","mv"],"a":0,"e":"pwd means print working directory. It reports where the shell is currently located.","topic":"c2-1-9"},{"q":"A Linux disk is almost full. Which command measures the storage used by a particular directory tree?","o":["pwd","du","man","mv"],"a":1,"e":"du totals space used by files and directories. df reports capacity across file systems.","topic":"c2-1-9"},{"q":"Which command displays a locally installed manual page for another command?","o":["pwd","du","man","mv"],"a":2,"e":"man opens the relevant manual entry, including syntax and supported options.","topic":"c2-1-9"}]}</script>
 </body>
 </html>

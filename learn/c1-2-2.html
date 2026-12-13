@@ -117,13 +117,15 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.2</li></ol></nav><section class="obj" id="c1-2-2">
 <h1><span class="n">2.2</span> Wireless networking technologies</h1>
-
-<p class="goal">Official wording: explain wireless networking technologies.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Separate the band, channel and channel width. The band affects reach, the channel selects a slice of spectrum and the width sets how much of it a transmission uses.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Frequencies</a><a href="#part-2">Channels, widths and regulations</a><a href="#part-3">802.11 standards</a><a href="#part-4">Other wireless technologies</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Wi-Fi bands and their trade-offs</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>2.4 GHz</b><span>Longer reach, more congestion</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:100.0000%"></span><span class="study-node-text"><b>5 GHz</b><span>More channel choices, shorter reach</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:100.0000%"></span><span class="study-node-text"><b>6 GHz</b><span>More clean spectrum, compatible devices only</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Frequencies</h2>
+<h2 id="part-1">Frequencies</h2>
 <p>Wi-Fi uses three radio bands. Lower frequencies travel further and pass through walls better; higher frequencies carry more data but fade faster. That single trade-off explains most Wi-Fi exam questions.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ceiling-ap.webp" aria-label="Enlarge Ceiling access point" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A round Ubiquiti wireless access point" src="../assets/visuals/ceiling-ap.webp"></a><figcaption><strong>Ceiling access point</strong>A wireless access point bridges Wi-Fi clients onto a wired network.<small><a href="https://commons.wikimedia.org/wiki/File:Ubiquiti_Unifi_AP.jpg">L3u</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Band</th><th>Range and walls</th><th>Speed and crowding</th><th>Usable channels</th></tr></thead>
 <tbody>
@@ -132,16 +134,16 @@
 <tr><td data-l="Band">6 GHz</td><td data-l="Range">Shortest range</td><td data-l="Speed">Fastest and cleanest; only Wi-Fi 6E and Wi-Fi 7 devices can use it, so no older devices slow it down</td><td data-l="Channels">Up to 1,200 MHz of spectrum in the US: 59 channels at 20 MHz, room for 160 MHz and 320 MHz channels</td></tr>
 </tbody></table></div>
 
-<h2>Channels, widths and regulations</h2>
+<h2 id="part-2">Channels, widths and regulations</h2>
 <p>A channel is a slice of the band. Two nearby access points on the same or overlapping channels interfere and slow each other down, so channel selection is mostly about avoiding your neighbours. On 2.4 GHz, put neighbouring access points on 1, 6 and 11.</p>
+<p><b>Mesh Wi-Fi</b> uses multiple linked nodes to extend coverage. Plan their placement so each node has a reliable connection back to the network.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/mesh-wifi.webp" aria-label="Enlarge Mesh Wi-Fi node" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="One black mesh Wi-Fi node on a tabletop" src="../assets/visuals/mesh-wifi.webp"></a><figcaption><strong>Mesh Wi-Fi node</strong>A mesh Wi-Fi node can work with other nodes to extend wireless coverage.<small><a href="https://commons.wikimedia.org/wiki/File:Mesh_wifi_jun_2023.jpg">EEIM</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <p><b>Channel width</b> is how wide a slice each connection uses: 20, 40, 80, 160 or (Wi-Fi 7) 320 MHz. Wider channels carry more data, the way a wider pipe carries more water, but there are fewer of them, so they collide with neighbours more often. In a crowded building, narrower channels are often faster in practice. Keep 2.4 GHz at 20 MHz.</p>
 <p><b>Regulations</b> differ by country: which channels are legal, how much transmit power is allowed, and whether radar detection (DFS) is required. Set the router's correct country or region so it uses only legal channels. A device from another country may not see a network on a channel it isn't allowed to use.</p>
 
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="One black mesh Wi-Fi node on a tabletop" src="../assets/visuals/mesh-wifi.webp"><figcaption>A mesh Wi-Fi node can work with other nodes to extend wireless coverage.<small><a href="https://commons.wikimedia.org/wiki/File:Mesh_wifi_jun_2023.jpg">EEIM</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
-
-<h2>802.11 standards</h2>
+<h2 id="part-3">802.11 standards</h2>
 <div class="scroll"><table>
 <thead><tr><th>Standard</th><th>Wi-Fi name</th><th>Band(s)</th><th>Max theoretical speed</th><th>What it added</th></tr></thead>
 <tbody>
@@ -153,28 +155,53 @@
 <tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>2.4, 5 GHz (6E adds 6 GHz)</td><td>About 9.6 Gbps</td><td>OFDMA, which splits a channel among many clients; better in crowded places; target wake time saves battery</td></tr>
 <tr><td>802.11be</td><td>Wi-Fi 7</td><td>2.4, 5 and 6 GHz</td><td>About 46 Gbps</td><td>320 MHz channels, multi-link operation (uses several bands at once)</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> 802.11ac is 5 GHz only. A dual-band "AC" router still runs 802.11n on its 2.4 GHz radio.</div>
+<div class="trap"><b>Common mistake.</b> 802.11ac is 5 GHz only. A dual-band "AC" router still runs 802.11n on its 2.4 GHz radio.</div>
 
-<h2>Other wireless technologies</h2>
+<h2 id="part-4">Other wireless technologies</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Bluetooth</h3>
+<b class="prompt">Range</b>
+<p>About 10 m (Class 2)</p>
+<b class="prompt">What it is for</b>
+<p>Short-range personal area network at 2.4 GHz: headsets, keyboards, wearables. Bluetooth Low Energy (BLE) is used for trackers and sensors that run for months on a coin cell.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A round Ubiquiti wireless access point" src="../assets/visuals/ceiling-ap.webp"><figcaption>A wireless access point bridges Wi-Fi clients onto a wired network.<small><a href="https://commons.wikimedia.org/wiki/File:Ubiquiti_Unifi_AP.jpg">L3u</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="445" loading="lazy" decoding="async" alt="A compact Bluetooth USB adapter with a Type-A plug" src="../assets/visuals/bluetooth-adapter.webp"><figcaption>A Bluetooth dongle adds Bluetooth connectivity through USB.<small><a href="https://commons.wikimedia.org/wiki/File:USB_Bluetooth-Dongle.jpg">VSchagow</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="Front and internal views of a contactless card reader" src="../assets/visuals/contactless-terminal.webp"><figcaption>The contactless symbol marks the tap area on the reader.<small><a href="https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg">SirRuddy</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/bluetooth-adapter.webp" aria-label="Enlarge Bluetooth adapter" title="Open full size"><img width="670" height="445" loading="lazy" decoding="async" alt="A compact Bluetooth USB adapter with a Type-A plug" src="../assets/visuals/bluetooth-adapter.webp"></a><figcaption><strong>Bluetooth adapter</strong>A Bluetooth dongle adds Bluetooth connectivity through USB.<small><a href="https://commons.wikimedia.org/wiki/File:USB_Bluetooth-Dongle.jpg">VSchagow</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Technology</th><th>Range</th><th>What it is for</th></tr></thead>
-<tbody>
-<tr><td data-l="Tech">Bluetooth</td><td data-l="Range">About 10 m (Class 2)</td><td data-l="For">Short-range personal area network at 2.4 GHz: headsets, keyboards, wearables. Bluetooth Low Energy (BLE) is used for trackers and sensors that run for months on a coin cell.</td></tr>
-<tr><td data-l="Tech">NFC</td><td data-l="Range">About 4 cm</td><td data-l="For">Two-way communication by touch: payments, badges, pairing. Both sides can talk.</td></tr>
-<tr><td data-l="Tech">RFID</td><td data-l="Range">Centimetres to many metres depending on type</td><td data-l="For">One-way identification of tagged items: inventory, pallets, toll tags, pet microchips, access cards. Passive tags have no battery; they are powered by the reader's radio signal. NFC is a specialised short-range form of RFID.</td></tr>
-</tbody></table></div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-2"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3>NFC</h3>
+<b class="prompt">Range</b>
+<p>About 4 cm</p>
+<b class="prompt">What it is for</b>
+<p>Two-way communication by touch: payments, badges, pairing. Both sides can talk.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/contactless-terminal.webp" aria-label="Enlarge NFC reader" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="Front and internal views of a contactless card reader" src="../assets/visuals/contactless-terminal.webp"></a><figcaption><strong>NFC reader</strong>The contactless symbol marks the tap area on the reader.<small><a href="https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg">SirRuddy</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>RFID</h3>
+<b class="prompt">Range</b>
+<p>Centimetres to many metres depending on type</p>
+<b class="prompt">What it is for</b>
+<p>One-way identification of tagged items: inventory, pallets, toll tags, pet microchips, access cards. Passive tags have no battery; they are powered by the reader's radio signal. NFC is a specialised short-range form of RFID.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Why might a narrower channel work better in a crowded building?</summary>
+<p>It overlaps fewer neighbouring transmissions. A wider channel can move more data under good conditions, but interference can erase that advantage.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.2</summary><p class="goal">Official wording: explain wireless networking technologies.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-2"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-1.html">← 2.1 TCP and UDP ports and protocols</a><a rel="next" href="../learn/c1-2-3.html">2.3 Services provided by networked hosts →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-1.html">← 2.1 TCP and UDP ports and protocols</a><a rel="next" href="../learn/c1-2-3.html">2.3 Services provided by networked hosts →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which three 2.4 GHz channels do not overlap in North America?","o":["1, 6 and 11","1, 5 and 9","2, 7 and 12","3, 6 and 9"],"a":0,"e":"At 20 MHz width, 2.4 GHz channels 1, 6 and 11 don't overlap. Neighbouring access points should use these.","topic":"c1-2-2"},{"q":"Which 802.11 standard operates only in the 5 GHz band?","o":["802.11ac","802.11n","802.11g","802.11ax"],"a":0,"e":"802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax use both 2.4 and 5 GHz; 802.11g is 2.4 GHz only.","topic":"c1-2-2"},{"q":"A new wireless access point advertises Wi-Fi 6E. What spectrum does that designation add to Wi-Fi 6?","o":["6 GHz","900 MHz","60 GHz","The entire FM broadcast band"],"a":0,"e":"Wi-Fi 6E extends Wi-Fi 6 into the 6 GHz band. Both the access point and client need support for it.","topic":"c1-2-2"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which three 2.4 GHz channels do not overlap in North America?","o":["1, 6 and 11","1, 5 and 9","2, 7 and 12","3, 6 and 9"],"a":0,"e":"At 20 MHz width, 2.4 GHz channels 1, 6 and 11 don't overlap. Neighbouring access points should use these.","topic":"c1-2-2"},{"q":"Which 802.11 standard operates only in the 5 GHz band?","o":["802.11ac","802.11n","802.11g","802.11ax"],"a":0,"e":"802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax use both 2.4 and 5 GHz; 802.11g is 2.4 GHz only.","topic":"c1-2-2"},{"q":"A new wireless access point advertises Wi-Fi 6E. What spectrum does that designation add to Wi-Fi 6?","o":["6 GHz","900 MHz","60 GHz","The entire FM broadcast band"],"a":0,"e":"Wi-Fi 6E extends Wi-Fi 6 into the 6 GHz band. Both the access point and client need support for it.","topic":"c1-2-2"},{"q":"Which band typically reaches through more walls than 5 GHz under similar conditions?","o":["2.4 GHz Wi-Fi","A 20 MHz channel","Wi-Fi Direct","A 160 MHz channel"],"a":0,"e":"Lower-frequency 2.4 GHz signals generally experience less loss through obstacles.","topic":"c1-2-2"},{"q":"Which of these channel widths occupies the least spectrum?","o":["20 MHz","40 MHz","80 MHz","160 MHz"],"a":0,"e":"A 20 MHz channel leaves more spectrum for nearby networks and reduces overlap.","topic":"c1-2-2"},{"q":"Two compatible devices need a peer Wi-Fi connection without an existing access point. Which feature fits?","o":["2.4 GHz Wi-Fi","A 20 MHz channel","Wi-Fi Direct","A 160 MHz channel"],"a":2,"e":"Wi-Fi Direct lets compatible devices form a direct wireless group.","topic":"c1-2-2"}]}</script>
 </body>
 </html>

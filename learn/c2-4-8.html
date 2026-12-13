@@ -117,29 +117,71 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.8</li></ol></nav><section class="obj" id="c2-4-8">
 <h1><span class="n">4.8</span> Scripting basics</h1>
-
-<p class="goal">Official wording: explain the basics of scripting.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A script repeats instructions. Identify the interpreter, the input, the expected change and how to check the result before using it widely.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Script file types</a><a href="#part-2">Use cases</a><a href="#part-3">Other considerations</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>A safe scripting workflow</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Define</b><span>Specify inputs and intended changes</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Test</b><span>Use a safe environment and sample data</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Run</b><span>Use the needed permissions</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Review</b><span>Check logs and errors</span></span></li></ol></figure>
 <div class="lesson-content">
 <p>A script is a plain-text file of commands that an interpreter runs in order, so a task you would otherwise click through on fifty PCs runs the same way, every time, unattended. The exam asks you to recognise script types by extension and to know what scripts are used for and what can go wrong. You won't be asked to write code.</p>
 
-<h2>Script file types</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-terminal.webp" aria-label="Open full-size screenshot. A Bash session in GNOME Terminal with command output" title="Open full-size screenshot"><img width="1024" height="768" loading="lazy" decoding="async" alt="A Bash session in GNOME Terminal with command output" src="../assets/visuals/linux-terminal.webp"></a><figcaption>A Bash session showing commands and their output. Shell scripts use the same command language to automate tasks.<small><a href="https://commons.wikimedia.org/wiki/File:Linux_command-line._Bash._GNOME_Terminal._screenshot.png">The GNOME Project</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/powershell-core.webp" aria-label="Open full-size screenshot. PowerShell 7.4 running in Windows Terminal with command output above the prompt" title="Open full-size screenshot"><img width="1115" height="628" loading="lazy" decoding="async" alt="PowerShell 7.4 running in Windows Terminal with command output above the prompt" src="../assets/visuals/powershell-core.webp"></a><figcaption>PowerShell is the shell that interprets commands and .ps1 scripts. This example runs inside Windows Terminal.<small><a href="https://commons.wikimedia.org/wiki/File:PowerShell_7.4.0_Core_on_Windows_11%2C_23H2.png">Microsoft Corporation (software), Paowee (screenshot)</a> · <a href="https://opensource.org/license/mit/">MIT</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Extension</th><th>Language</th><th>Runs on</th></tr></thead>
-<tbody>
-<tr><td data-l="Extension">.bat</td><td data-l="Language">Windows batch file: Command Prompt commands</td><td data-l="Runs">Windows</td></tr>
-<tr><td data-l="Extension">.ps1</td><td data-l="Language">PowerShell: Microsoft's object-based shell and scripting language, the main admin automation tool for Windows and Microsoft 365. Execution policy may block unsigned scripts.</td><td data-l="Runs">Windows (PowerShell 7 also on macOS and Linux)</td></tr>
-<tr><td data-l="Extension">.vbs</td><td data-l="Language">VBScript: older Windows scripting, run by Windows Script Host. Being deprecated by Microsoft; common in older login scripts and in malware.</td><td data-l="Runs">Windows</td></tr>
-<tr><td data-l="Extension">.sh</td><td data-l="Language">Shell script (Bash, zsh). First line is the "shebang," for example <code>#!/bin/bash</code>; needs execute permission (<code>chmod +x</code>).</td><td data-l="Runs">Linux, macOS</td></tr>
-<tr><td data-l="Extension">.js</td><td data-l="Language">JavaScript: runs in browsers and, with Node.js, on servers and desktops. On Windows, a .js file double-clicked may run through Windows Script Host, which is why it's a common malware attachment.</td><td data-l="Runs">Browsers, Node.js, Windows Script Host</td></tr>
-<tr><td data-l="Extension">.py</td><td data-l="Language">Python: general-purpose, readable, cross-platform. Needs the Python interpreter installed.</td><td data-l="Runs">Windows, macOS, Linux</td></tr>
-</tbody></table></div>
+<h2 id="part-1">Script file types</h2>
 
-<h2>Use cases</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>.bat</h3>
+<b class="prompt">Language</b>
+<p>Windows batch file: Command Prompt commands</p>
+<b class="prompt">Runs on</b>
+<p>Windows</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>.ps1</h3>
+<b class="prompt">Language</b>
+<p>PowerShell: Microsoft's object-based shell and scripting language, the main admin automation tool for Windows and Microsoft 365. Execution policy may block unsigned scripts.</p>
+<b class="prompt">Runs on</b>
+<p>Windows (PowerShell 7 also on macOS and Linux)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/powershell-core.webp" aria-label="Enlarge PowerShell" title="Open full size"><img width="1115" height="628" loading="lazy" decoding="async" alt="PowerShell 7.4 running in Windows Terminal with command output above the prompt" src="../assets/visuals/powershell-core.webp"></a><figcaption><strong>PowerShell</strong>PowerShell is the shell that interprets commands and .ps1 scripts. This example runs inside Windows Terminal.<small><a href="https://commons.wikimedia.org/wiki/File:PowerShell_7.4.0_Core_on_Windows_11%2C_23H2.png">Microsoft Corporation (software), Paowee (screenshot)</a> · <a href="https://opensource.org/license/mit/">MIT</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>.vbs</h3>
+<b class="prompt">Language</b>
+<p>VBScript: older Windows scripting, run by Windows Script Host. Being deprecated by Microsoft; common in older login scripts and in malware.</p>
+<b class="prompt">Runs on</b>
+<p>Windows</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>.sh</h3>
+<b class="prompt">Language</b>
+<p>Shell script (Bash, zsh). First line is the "shebang," for example <code>#!/bin/bash</code>; needs execute permission (<code>chmod +x</code>).</p>
+<b class="prompt">Runs on</b>
+<p>Linux, macOS</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/linux-terminal.webp" aria-label="Enlarge Bash terminal" title="Open full size"><img width="1024" height="768" loading="lazy" decoding="async" alt="A Bash session in GNOME Terminal with command output" src="../assets/visuals/linux-terminal.webp"></a><figcaption><strong>Bash terminal</strong>A Bash session showing commands and their output. Shell scripts use the same command language to automate tasks.<small><a href="https://commons.wikimedia.org/wiki/File:Linux_command-line._Bash._GNOME_Terminal._screenshot.png">The GNOME Project</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>.js</h3>
+<b class="prompt">Language</b>
+<p>JavaScript: runs in browsers and, with Node.js, on servers and desktops. On Windows, a .js file double-clicked may run through Windows Script Host, which is why it's a common malware attachment.</p>
+<b class="prompt">Runs on</b>
+<p>Browsers, Node.js, Windows Script Host</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>.py</h3>
+<b class="prompt">Language</b>
+<p>Python: general-purpose, readable, cross-platform. Needs the Python interpreter installed.</p>
+<b class="prompt">Runs on</b>
+<p>Windows, macOS, Linux</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">Use cases</h2>
 <p>Basic automation of repetitive tasks; restarting machines on a schedule; remapping network drives at login; installing applications silently across many PCs; automated backups (a scheduled robocopy or rsync job); gathering information (inventory of installed software, disk space reports, logs); initiating updates.</p>
 <pre><code>REM map.bat: remap the shared drive at login
 net use S: /delete /y
@@ -148,20 +190,22 @@ net use S: \\fileserver\shared /persistent:yes</code></pre>
 Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></pre>
 <p>Scripts are built from a few concepts: <b>variables</b> (named values, such as <code>$name</code> in PowerShell), <b>loops</b> (repeat for each item), <b>conditionals</b> (if/else), and <b>comments</b> (notes that don't run: <code>#</code> in PowerShell, Python and shell scripts; <code>REM</code> or <code>::</code> in batch; <code>'</code> in VBScript; <code>//</code> in JavaScript).</p>
 
-<h2>Other considerations</h2>
+<h2 id="part-3">Other considerations</h2>
 <p>Scripts run with whatever permissions the account running them has, so mistakes spread at machine speed:</p>
 <ul>
 <li><b>Unintentionally introducing malware</b>: scripts copied from the internet may contain malicious commands. Read and understand any script before running it; only use trusted sources; sign scripts.</li>
 <li><b>Inadvertently changing system settings</b>: a script that edits the registry or deletes files can break systems. Test in a sandbox or on one machine first, and keep backups.</li>
 <li><b>Browser or system crashes due to mishandling of resources</b>: an endless loop or a script that never releases memory can exhaust CPU, memory or disk and crash the system.</li>
 </ul>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A script worked on one PC. Why try it on a small group next?</summary>
+<p>Machines may differ in permissions, file locations and installed versions. A small pilot can reveal those differences while limiting the impact of mistakes.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-8"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 4.8</summary><p class="goal">Official wording: explain the basics of scripting.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-8"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-7.html">← 4.7 Communication and professionalism</a><a rel="next" href="../learn/c2-4-9.html">4.9 Remote access technologies →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-7.html">← 4.7 Communication and professionalism</a><a rel="next" href="../learn/c2-4-9.html">4.9 Remote access technologies →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which file extension identifies a PowerShell script?","o":[".ps1",".bat",".vbs",".sh"],"a":0,"e":".ps1 is PowerShell. .bat is a batch file, .vbs VBScript, .sh a Linux/macOS shell script.","topic":"c2-4-8"},{"q":"What is a risk of running a script downloaded from an online forum without reviewing it?","o":["It could introduce malware or change system settings","It will always be blocked by UAC","It will use too little memory","It can only run on Linux"],"a":0,"e":"Scripts run with your permissions. Read and test them in a sandbox first.","topic":"c2-4-8"},{"q":"A script will change settings on 50 workstations. What should the technician do before deploying it widely?","o":["Review it and test it on a small representative group","Run it on every workstation at the same time","Give the script permanent administrator rights","Delete the existing configuration first"],"a":0,"e":"A pilot test exposes incorrect assumptions and unexpected changes before they reach every machine.","topic":"c2-4-8"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which file extension identifies a PowerShell script?","o":[".ps1",".bat",".vbs",".sh"],"a":0,"e":".ps1 is PowerShell. .bat is a batch file, .vbs VBScript, .sh a Linux/macOS shell script.","topic":"c2-4-8"},{"q":"What is a risk of running a script downloaded from an online forum without reviewing it?","o":["It could introduce malware or change system settings","It will always be blocked by UAC","It will use too little memory","It can only run on Linux"],"a":0,"e":"Scripts run with your permissions. Read and test them in a sandbox first.","topic":"c2-4-8"},{"q":"A script will change settings on 50 workstations. What should the technician do before deploying it widely?","o":["Review it and test it on a small representative group","Run it on every workstation at the same time","Give the script permanent administrator rights","Delete the existing configuration first"],"a":0,"e":"A pilot test exposes incorrect assumptions and unexpected changes before they reach every machine.","topic":"c2-4-8"},{"q":"Which extension commonly identifies a Unix shell script used with a shell such as Bash?","o":["A .sh file","A .bat file","A .py file","A .js file"],"a":0,"e":"The .sh convention signals a shell script. Its interpreter and permissions also affect execution.","topic":"c2-4-8"},{"q":"Which file is traditionally used for a Windows Command Prompt batch job?","o":["A .sh file","A .bat file","A .py file","A .js file"],"a":1,"e":"A .bat file contains a sequence of commands interpreted by the Windows command processor.","topic":"c2-4-8"},{"q":"A team wrote a cross-platform report generator in Python. Which extension would you normally expect?","o":["A .sh file","A .bat file","A .py file","A .js file"],"a":2,"e":"Python source files conventionally use .py and need a compatible interpreter.","topic":"c2-4-8"}]}</script>
 </body>
 </html>

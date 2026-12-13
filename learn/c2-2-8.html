@@ -117,34 +117,77 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.8</li></ol></nav><section class="obj" id="c2-2-8">
 <h1><span class="n">2.8</span> Securing mobile devices</h1>
-
-<p class="goal">Official wording: given a scenario, apply common methods for securing mobile devices.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Plan for three situations. Protect the device during use, restrict access when it is lost and keep a recoverable copy of important data.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Device encryption</a><a href="#part-2">Screen locks</a><a href="#part-3">Configuration profiles</a><a href="#part-4">Patch management</a><a href="#part-5">Endpoint security software</a><a href="#part-6">Locator applications</a><a href="#part-7">Remote wipes</a><a href="#part-8">Remote backup applications</a><a href="#part-9">Failed log-in attempts restrictions</a><a href="#part-10">Policies and procedures</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>Mobile device management applies organization policies</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:71.4286%"></span><span class="study-node-text"><b>MDM</b><span>Centralizes device configuration</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Enforce</b><span>Require locks and approved settings</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Check</b><span>Evaluate device compliance</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Respond</b><span>Lock or wipe a managed device if needed</span></span></li></ul></figure>
 <div class="lesson-content">
+<h2>Protecting a phone and its data</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Device encryption</h3>
+<p>On by default on modern iPhones and Android devices once a screen lock is set; the lock code is part of the key. Can be required by MDM.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Screen locks</h3>
+<p>From weakest to strongest: swipe (no security), pattern (smudge marks reveal it; easy to shoulder-surf), PIN code (6+ digits), fingerprint and facial recognition (convenient; backed by a PIN or password), long alphanumeric password.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-lock-screen.webp" aria-label="Open full-size screenshot. Android 11 lock screen on a Google Pixel 4a" title="Open full-size screenshot"><img width="425" height="920" loading="lazy" decoding="async" alt="Android 11 lock screen on a Google Pixel 4a" src="../assets/visuals/android-lock-screen.webp"></a><figcaption>The lock screen is the point where a device can require a PIN, password or biometric check before granting access.<small><a href="https://commons.wikimedia.org/wiki/File:Android_11_Lock_Screen.png">Android Open Source Project (software), Megamanfan3 (screenshot)</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-lock-screen.webp" aria-label="Enlarge Android lock screen" title="Open full size"><img width="425" height="920" loading="lazy" decoding="async" alt="Android 11 lock screen on a Google Pixel 4a" src="../assets/visuals/android-lock-screen.webp"></a><figcaption><strong>Android lock screen</strong>The lock screen is the point where a device can require a PIN, password or biometric check before granting access.<small><a href="https://commons.wikimedia.org/wiki/File:Android_11_Lock_Screen.png">Android Open Source Project (software), Megamanfan3 (screenshot)</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>Details</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">Device encryption</td><td data-l="Details">On by default on modern iPhones and Android devices once a screen lock is set; the lock code is part of the key. Can be required by MDM.</td></tr>
-<tr><td data-l="Method">Screen locks</td><td data-l="Details">From weakest to strongest: swipe (no security), pattern (smudge marks reveal it; easy to shoulder-surf), PIN code (6+ digits), fingerprint and facial recognition (convenient; backed by a PIN or password), long alphanumeric password.</td></tr>
-<tr><td data-l="Method">Configuration profiles</td><td data-l="Details">Bundles of settings pushed to a device (Wi-Fi, VPN, email accounts, certificates, restrictions), usually by MDM. On iOS they install as .mobileconfig profiles.</td></tr>
-<tr><td data-l="Method">Patch management</td><td data-l="Details">Install OS updates and application updates promptly; MDM can enforce minimum OS versions. Android devices stop getting updates when the manufacturer ends support.</td></tr>
-<tr><td data-l="Method">Endpoint security software</td><td data-l="Details">Mobile antivirus/anti-malware (more relevant on Android, which allows sideloading), and content filtering to block malicious or inappropriate sites.</td></tr>
-<tr><td data-l="Method">Locator applications</td><td data-l="Details">Find My (Apple) and Find My Device (Google) locate a lost device, play a sound, or lock it remotely.</td></tr>
-<tr><td data-l="Method">Remote wipes</td><td data-l="Details">Erase a lost or stolen device remotely. Full wipe for corporate devices; selective (enterprise) wipe removes only company data from BYOD devices.</td></tr>
-<tr><td data-l="Method">Remote backup applications</td><td data-l="Details">iCloud Backup, Google One backup, OneDrive camera upload: data survives loss or a remote wipe.</td></tr>
-<tr><td data-l="Method">Failed log-in attempts restrictions</td><td data-l="Details">After repeated wrong codes, the device imposes increasing delays and can be set to erase itself (iOS: after 10 failed attempts).</td></tr>
-<tr><td data-l="Method">Policies and procedures</td><td data-l="Details">MDM enforcement; BYOD vs corporate-owned policies (who can wipe what, what monitoring is allowed); profile security requirements (minimum passcode, encryption, no jailbreak/root, approved apps only).</td></tr>
-</tbody></table></div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-8"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Configuration profiles</h3>
+<p>Bundles of settings pushed to a device (Wi-Fi, VPN, email accounts, certificates, restrictions), usually by MDM. On iOS they install as .mobileconfig profiles.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Patch management</h3>
+<p>Install OS updates and application updates promptly; MDM can enforce minimum OS versions. Android devices stop getting updates when the manufacturer ends support.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Endpoint security software</h3>
+<p>Mobile antivirus/anti-malware (more relevant on Android, which allows sideloading), and content filtering to block malicious or inappropriate sites.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Locator applications</h3>
+<p>Find My (Apple) and Find My Device (Google) locate a lost device, play a sound, or lock it remotely.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Remote wipes</h3>
+<p>Erase a lost or stolen device remotely. Full wipe for corporate devices; selective (enterprise) wipe removes only company data from BYOD devices.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Remote backup applications</h3>
+<p>iCloud Backup, Google One backup, OneDrive camera upload: data survives loss or a remote wipe.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Failed log-in attempts restrictions</h3>
+<p>After repeated wrong codes, the device imposes increasing delays and can be set to erase itself (iOS: after 10 failed attempts).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Policies and procedures</h3>
+<p>MDM enforcement; BYOD vs corporate-owned policies (who can wipe what, what monitoring is allowed); profile security requirements (minimum passcode, encryption, no jailbreak/root, approved apps only).</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A company can remotely wipe a lost phone. Why does it still need a local screen lock?</summary>
+<p>A wipe command may wait until the device reconnects. A local lock can protect the device while it is offline.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.8</summary><p class="goal">Official wording: given a scenario, apply common methods for securing mobile devices.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-8"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-7.html">← 2.7 Workstation hardening</a><a rel="next" href="../learn/c2-2-9.html">2.9 Data destruction and disposal →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-7.html">← 2.7 Workstation hardening</a><a rel="next" href="../learn/c2-2-9.html">2.9 Data destruction and disposal →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which screen lock is the least secure on a mobile device?","o":["Swipe","6-digit PIN","Fingerprint","Long alphanumeric password"],"a":0,"e":"Swipe provides no authentication at all. Patterns are also weak because of smudges and shoulder surfing.","topic":"c2-2-8"},{"q":"A company needs to enforce screen-lock rules and apply security policies across its fleet of phones. What should it use?","o":["Mobile device management","A separate printer queue for each user","A guest Wi-Fi password","A shared contact list"],"a":0,"e":"Mobile device management applies device policies centrally and can assess whether enrolled devices meet them.","topic":"c2-2-8"},{"q":"A managed device has been reported stolen. Which feature lets authorized staff erase company data from it remotely?","o":["MDM remote wipe","Bluetooth discoverable mode","Screen mirroring","A local USB file browser"],"a":0,"e":"Remote wipe can erase data from a managed device when it can receive the command. Available wipe scope depends on its enrollment mode and management policy.","topic":"c2-2-8"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which screen lock is the least secure on a mobile device?","o":["Swipe","6-digit PIN","Fingerprint","Long alphanumeric password"],"a":0,"e":"Swipe provides no authentication at all. Patterns are also weak because of smudges and shoulder surfing.","topic":"c2-2-8"},{"q":"A company needs to enforce screen-lock rules and apply security policies across its fleet of phones. What should it use?","o":["Mobile device management","A separate printer queue for each user","A guest Wi-Fi password","A shared contact list"],"a":0,"e":"Mobile device management applies device policies centrally and can assess whether enrolled devices meet them.","topic":"c2-2-8"},{"q":"A managed device has been reported stolen. Which feature lets authorized staff erase company data from it remotely?","o":["MDM remote wipe","Bluetooth discoverable mode","Screen mirroring","A local USB file browser"],"a":0,"e":"Remote wipe can erase data from a managed device when it can receive the command. Available wipe scope depends on its enrollment mode and management policy.","topic":"c2-2-8"},{"q":"IT must remove the managed work environment from a personal phone while preserving family photos. What operation fits?","o":["Selective wipe","A configuration profile","Remote backup","Location services"],"a":0,"e":"A selective wipe removes managed data within the supported work environment.","topic":"c2-2-8"},{"q":"Which managed package can deliver Wi-Fi settings, certificates and restrictions to a phone?","o":["Selective wipe","A configuration profile","Remote backup","Location services"],"a":1,"e":"Configuration profiles bundle settings so enrolled devices receive consistent policies.","topic":"c2-2-8"},{"q":"A user needs to recover phone data even if the entire device is lost. Which capability supplies a separate copy?","o":["Selective wipe","A configuration profile","Remote backup","Location services"],"a":2,"e":"A remote backup stores a recoverable copy away from the device.","topic":"c2-2-8"}]}</script>
 </body>
 </html>

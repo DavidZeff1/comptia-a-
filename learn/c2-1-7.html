@@ -117,29 +117,42 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.7</li></ol></nav><section class="obj" id="c2-1-7">
 <h1><span class="n">1.7</span> Windows networking on a client</h1>
-
-<p class="goal">Official wording: given a scenario, configure Microsoft Windows networking features on a client/desktop.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">To open a share, the PC needs a network path to the server, a way to find it and permission to use the resource. Test those in order.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Domain-joined vs workgroup and shared resources</a><a href="#part-2">Local OS firewall settings</a><a href="#part-3">Client network configuration</a><a href="#part-4">Establishing connections</a><a href="#part-5">Proxy settings</a><a href="#part-6">Public vs private network</a><a href="#part-7">File Explorer network paths</a><a href="#part-8">Metered connections</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Access a shared Windows folder</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Get connected</b><span>Join the network or remote VPN</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Find the server</b><span>Resolve the name or use its address</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Open a UNC path</b><span>Use the server and share name</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Authenticate</b><span>Share and file permissions apply</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Domain-joined vs workgroup and shared resources</h2>
+<h2 id="part-1">Domain-joined vs workgroup and shared resources</h2>
 <p>To join a domain: Settings → System → About → "Domain or workgroup" (or System Properties → Computer Name → Change), enter the domain name, provide domain admin credentials, restart. The PC must use the domain's DNS servers, because it finds the domain controllers through DNS. The most common reason a join fails is DNS pointing at the router or a public server instead of the domain controller.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Resource</th><th>How it works</th></tr></thead>
-<tbody>
-<tr><td data-l="Resource">Shared folders</td><td data-l="Works">Right-click a folder → Properties → Sharing → Advanced Sharing; set share permissions. Access with a UNC path: <code>\\computername\sharename</code>. A <code>$</code> at the end of the share name (<code>Payroll$</code>) hides it from browsing. Administrative shares such as <code>C$</code> and <code>ADMIN$</code> exist by default.</td></tr>
-<tr><td data-l="Resource">Printers</td><td data-l="Works">Share from printer properties, or deploy from a print server; in a domain, Group Policy can push printers to users.</td></tr>
-<tr><td data-l="Resource">File servers</td><td data-l="Works">Central servers hosting shares with NTFS and share permissions, backed up centrally.</td></tr>
-<tr><td data-l="Resource">Mapped drives</td><td data-l="Works">Assign a drive letter to a share so users see it as Z: in File Explorer. File Explorer → This PC → Map network drive, or <code>net use</code>, or Group Policy/logon script. "Reconnect at sign-in" makes it persistent.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Shared folders</h3>
+<p>Right-click a folder → Properties → Sharing → Advanced Sharing; set share permissions. Access with a UNC path: <code>\\computername\sharename</code>. A <code>$</code> at the end of the share name (<code>Payroll$</code>) hides it from browsing. Administrative shares such as <code>C$</code> and <code>ADMIN$</code> exist by default.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Printers</h3>
+<p>Share from printer properties, or deploy from a print server; in a domain, Group Policy can push printers to users.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>File servers</h3>
+<p>Central servers hosting shares with NTFS and share permissions, backed up centrally.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Mapped drives</h3>
+<p>Assign a drive letter to a share so users see it as Z: in File Explorer. File Explorer → This PC → Map network drive, or <code>net use</code>, or Group Policy/logon script. "Reconnect at sign-in" makes it persistent.</p>
+</div>
+</div>
+</div>
 
-<h2>Local OS firewall settings</h2>
+<h2 id="part-2">Local OS firewall settings</h2>
 <p>Windows Defender Firewall blocks unsolicited inbound connections by default and allows outbound ones. <b>Application exceptions</b>: "Allow an app through firewall" lets a specific program receive connections. <b>Port exceptions</b>: in Windows Defender Firewall with Advanced Security, create an inbound rule for a port (for example TCP 3389). Rules can apply to Domain, Private or Public profiles separately, so a rule that works at the office may not apply on hotel Wi-Fi.</p>
 
-<h2>Client network configuration</h2>
+<h2 id="part-3">Client network configuration</h2>
 <p>Set in Settings → Network &amp; internet → adapter → Edit IP settings, or in the adapter's IPv4 properties in Control Panel. <b>Dynamic</b> (DHCP) gets everything automatically. <b>Static</b> requires: IP address, subnet mask, default gateway, and preferred/alternate DNS servers. An <b>alternate configuration</b> tab lets a laptop use a static address when no DHCP server answers, instead of APIPA. See Core 1 objective <a href="../learn/c1-2-6.html">2.6</a> for what each value does.</p>
 
-<h2>Establishing connections</h2>
+<h2 id="part-4">Establishing connections</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Connection</th><th>How</th></tr></thead>
 <tbody>
@@ -149,24 +162,26 @@
 <tr><td data-l="Connection">WWAN / cellular</td><td data-l="How">Laptops with a cellular modem and SIM/eSIM connect through Settings → Network &amp; internet → Cellular. May need the carrier's APN settings.</td></tr>
 </tbody></table></div>
 
-<h2>Proxy settings</h2>
+<h2 id="part-5">Proxy settings</h2>
 <p>Set in Settings → Network &amp; internet → Proxy, or Internet Options → Connections → LAN settings. Options: automatically detect settings (WPAD), use a setup script (PAC file URL), or manual proxy address and port with exceptions. A wrong proxy setting, sometimes planted by malware, makes the browser fail while other network apps still work.</p>
 
-<h2>Public vs private network</h2>
+<h2 id="part-6">Public vs private network</h2>
 <p>When joining a new network, Windows asks whether it is public or private. <b>Public</b> (the safe default for cafés, hotels and airports) turns off network discovery and file and printer sharing, and applies stricter firewall rules. <b>Private</b> (home, trusted office) allows discovery and sharing. A third profile, <b>Domain</b>, applies automatically when a domain controller is reachable. "I can't see other computers on my home network" is often a network set to Public.</p>
 
-<h2>File Explorer network paths</h2>
+<h2 id="part-7">File Explorer network paths</h2>
 <p>Type a UNC path in the address bar: <code>\\server\share\folder</code> or <code>\\192.168.1.20\share</code>. The <b>Network</b> section lists discovered computers when network discovery is on.</p>
 
-<h2>Metered connections</h2>
+<h2 id="part-8">Metered connections</h2>
 <p>Marking a connection as metered (Settings → Network → connection properties) tells Windows the data is limited or costs money. Windows then delays most updates, stops OneDrive and other background syncing, and limits app tile and Store downloads. Use it on mobile hotspots and capped cellular plans. Side effect: "my updates aren't installing" or "OneDrive isn't syncing" can be a forgotten metered setting.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user can open a share by entering its full path but cannot see it under Network. Which part already works?</summary>
+<p>The path and the user’s permissions work. Discovery controls whether Windows lists the server automatically.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-7"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.7</summary><p class="goal">Official wording: given a scenario, configure Microsoft Windows networking features on a client/desktop.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-7"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-6.html">← 1.6 Windows settings and Control Panel</a><a rel="next" href="../learn/c2-1-8.html">1.8 macOS →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-6.html">← 1.6 Windows settings and Control Panel</a><a rel="next" href="../learn/c2-1-8.html">1.8 macOS →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user complains Windows Update isn't installing and OneDrive isn't syncing on their hotspot connection. What setting is likely responsible?","o":["The connection is set as metered","The network is set to private","Fast startup is enabled","USB selective suspend is enabled"],"a":0,"e":"Metered connections defer most updates and background sync to save data.","topic":"c2-1-7"},{"q":"A user can't see other computers on their home network after joining it. What is the most likely cause?","o":["The network profile is set to Public","The DNS server is wrong","Fast startup is on","BitLocker is enabled"],"a":0,"e":"The Public profile turns off network discovery and file sharing. Set a trusted home network to Private.","topic":"c2-1-7"},{"q":"A workgroup computer needs to open the shared folder named Reports on a server named FILES. Which format is appropriate?","o":["A UNC path with the server and share names","A local drive path on the client","A Bluetooth device address","An email address for the server"],"a":0,"e":"A UNC path uses the server name followed by the share name. The client also needs the correct network connectivity and access permissions.","topic":"c2-1-7"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user complains Windows Update isn't installing and OneDrive isn't syncing on their hotspot connection. What setting is likely responsible?","o":["The connection is set as metered","The network is set to private","Fast startup is enabled","USB selective suspend is enabled"],"a":0,"e":"Metered connections defer most updates and background sync to save data.","topic":"c2-1-7"},{"q":"A user can't see other computers on their home network after joining it. What is the most likely cause?","o":["The network profile is set to Public","The DNS server is wrong","Fast startup is on","BitLocker is enabled"],"a":0,"e":"The Public profile turns off network discovery and file sharing. Set a trusted home network to Private.","topic":"c2-1-7"},{"q":"A workgroup computer needs to open the shared folder named Reports on a server named FILES. Which format is appropriate?","o":["A UNC path with the server and share names","A local drive path on the client","A Bluetooth device address","An email address for the server"],"a":0,"e":"A UNC path uses the server name followed by the share name. The client also needs the correct network connectivity and access permissions.","topic":"c2-1-7"},{"q":"A company requires browser traffic to pass through a specific intermediary server. Which client setting supplies its address?","o":["Proxy settings","A mapped network drive","VPN","A public network profile"],"a":0,"e":"A proxy handles requests on behalf of the client using the configured server and port.","topic":"c2-1-7"},{"q":"Users want a shared folder to appear as drive R: each time they sign in. Which Windows feature fits?","o":["Proxy settings","A mapped network drive","VPN","A public network profile"],"a":1,"e":"Mapping gives a network path a local drive letter and can reconnect it at sign-in.","topic":"c2-1-7"},{"q":"An employee at home needs an encrypted network path into the organisation before using private shares. What should they establish?","o":["Proxy settings","A mapped network drive","VPN","A public network profile"],"a":2,"e":"A VPN creates a protected path into the remote network. Share access still requires permission.","topic":"c2-1-7"}]}</script>
 </body>
 </html>

@@ -22,7 +22,7 @@ OBJECTIVE = re.compile(
     r'<section class="obj" id="([^"]+)">\s*<h2><span class="n">([^<]+)</span>([^<]+)</h2>'
     r'(.*?)</section>', re.S
 )
-GOAL = re.compile(r'\s*<p class="goal">.*?</p>', re.S)
+GOAL = re.compile(r'\s*(<p class="goal">.*?</p>)\s*(<p class="overview">.*?</p>)', re.S)
 FRAGMENT = re.compile(r'href="#([a-z0-9-]+)"')
 
 
@@ -194,14 +194,32 @@ def render_lesson(domain, lesson, root, visuals, questions, neighbors):
         raise ValueError(f"Missing goal for {lesson.id}")
     details = re.sub(r'<(/?)h([34])\b',
                      lambda m: f'<{m[1]}h{int(m[2])-1}', lesson.content[goal.end():])
+    # For a single topic with many entries, index the individual terms or symptoms.
+    heading = "h3" if details.count("<h2>") == 1 and "<h3>" in details else "h2"
+    sections = []
+
+    def anchor(match):
+        title = match[1]
+        target = f"part-{len(sections) + 1}"
+        sections.append(f'<a href="#{target}">{title}</a>')
+        return f'<{heading} id="{target}">{title}</{heading}>'
+
+    details = re.sub(f"<{heading}>(.*?)</{heading}>", anchor, details)
+    outline = ""
+    if len(sections) > 1:
+        outline = ('<details class="outline"><summary>In this lesson</summary>'
+                   '<nav aria-label="Lesson sections">' + "".join(sections) + '</nav></details>')
     return (
         '<article class="view">\n' + breadcrumbs(domain, root, lesson) +
         f'<section class="obj" id="{lesson.id}">\n'
         f'<h1><span class="n">{lesson.number}</span> {escape(lesson.title)}</h1>\n'
-        + goal[0] +
-        '<div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>\n'
+        + goal[2] +
+        '<div class="lesson-actions">' + outline +
+        '<a href="#recall">Recall exercise</a>'
+        f'<a href="#quiz">Quiz · {len(questions)} questions</a></div>\n'
         + visuals.render_diagram(lesson.id, root) +
         f'\n<div class="lesson-content">{details}</div>\n'
+        f'<details class="exam-goal"><summary>Exam objective {lesson.number}</summary>{goal[1]}</details>'
         f'<label class="done"><input type="checkbox" data-learn="{lesson.id}"> '
         'I know this objective</label>\n</section>\n'
         + question_panel("Lesson quiz", len(questions)) +

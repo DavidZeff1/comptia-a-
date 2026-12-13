@@ -117,13 +117,12 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.5</li></ol></nav><section class="obj" id="c2-1-5">
 <h1><span class="n">1.5</span> Windows command-line tools</h1>
-
-<p class="goal">Official wording: given a scenario, use the appropriate Microsoft command-line tools.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Pick a command for one question at a time. Read the local settings, test reachability and then check name resolution or the route.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Navigation</a><a href="#part-2">Network</a><a href="#part-3">Disk management</a><a href="#part-4">File management</a><a href="#part-5">Informational</a><a href="#part-6">OS management</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>A command-line path for network diagnosis</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:85.7143%"></span><span class="study-node-text"><b>ipconfig</b><span>Read the local IP configuration</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>ping</b><span>Test basic reachability</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>tracert</b><span>See the route and responding hops</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>nslookup</b><span>Test name resolution</span></span></li></ol></figure>
 <div class="lesson-content">
 <p>Many of these need an elevated prompt (right-click Command Prompt or Terminal and choose Run as administrator). Add <code>/?</code> to any command to see its help, for example <code>robocopy /?</code>; that is on the objective too.</p>
 
-<h2>Navigation</h2>
+<h2 id="part-1">Navigation</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -131,7 +130,7 @@
 <tr><td><code>dir</code></td><td>List files and folders. <code>dir /a</code> shows hidden and system files, <code>dir /s</code> includes subfolders, <code>dir /p</code> pauses each screen.</td></tr>
 </tbody></table></div>
 
-<h2>Network</h2>
+<h2 id="part-2">Network</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -144,7 +143,7 @@
 <tr><td><code>net use</code></td><td>Maps or disconnects network drives: <code>net use Z: \\server\share /persistent:yes</code>; <code>net use Z: /delete</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Disk management</h2>
+<h2 id="part-3">Disk management</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -153,7 +152,7 @@
 <tr><td><code>diskpart</code></td><td>Interactive partitioning tool, the command-line version of Disk Management. Typical sequence: <code>list disk</code>, <code>select disk 1</code>, <code>clean</code>, <code>convert gpt</code>, <code>create partition primary</code>, <code>format fs=ntfs quick</code>, <code>assign letter=E</code>. <code>clean</code> wipes the selected disk's partitions, so check the disk number twice.</td></tr>
 </tbody></table></div>
 
-<h2>File management</h2>
+<h2 id="part-4">File management</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -162,7 +161,7 @@
 <tr><td><code>robocopy</code></td><td>"Robust file copy": copies whole folder trees, retries on network errors, resumes, keeps permissions and timestamps, logs. <code>robocopy C:\Data \\nas\backup /e</code> copies all subfolders including empty ones. <code>/mir</code> mirrors (also deletes files at the destination that are gone from the source). <code>/z</code> restartable mode. Replaced xcopy.</td></tr>
 </tbody></table></div>
 
-<h2>Informational</h2>
+<h2 id="part-5">Informational</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -173,7 +172,7 @@
 <tr><td><code>[command] /?</code></td><td>Shows help and switches for any command.</td></tr>
 </tbody></table></div>
 
-<h2>OS management</h2>
+<h2 id="part-6">OS management</h2>
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -182,13 +181,15 @@
 <tr><td><code>sfc</code></td><td>System File Checker. <code>sfc /scannow</code> scans protected Windows system files and replaces corrupted ones from a cached copy. Run as administrator. If it can't fix them, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code> first to repair the source, then sfc again.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>Typical troubleshooting order.</b> <code>ipconfig</code> (do I have a valid address?) → <code>ping 127.0.0.1</code> (is TCP/IP working?) → <code>ping</code> the gateway (is the local network fine?) → <code>ping 8.8.8.8</code> (is the internet reachable?) → <code>nslookup</code> a name (is DNS working?) → <code>tracert</code> (where does the path fail?).</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A PC reaches a server by IP but the name fails. What would nslookup add to your diagnosis?</summary>
+<p>It asks DNS for the name and reports the answer or error. Compare the returned address with the working address to spot a missing or outdated record.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-5"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.5</summary><p class="goal">Official wording: given a scenario, use the appropriate Microsoft command-line tools.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-5"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-4.html">← 1.4 Windows tools and MMC snap-ins</a><a rel="next" href="../learn/c2-1-6.html">1.6 Windows settings and Control Panel →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-4.html">← 1.4 Windows tools and MMC snap-ins</a><a rel="next" href="../learn/c2-1-6.html">1.6 Windows settings and Control Panel →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which command repairs corrupted protected Windows system files?","o":["sfc /scannow","chkdsk /f","gpupdate /force","ipconfig /flushdns"],"a":0,"e":"System File Checker replaces corrupted system files. chkdsk fixes file system errors on the disk, not Windows files.","topic":"c2-1-5"},{"q":"A technician changed a Group Policy setting and wants a workstation to apply it immediately. Which command should be used?","o":["gpupdate /force","gpresult /r","sfc /scannow","net use"],"a":0,"e":"gpupdate /force reapplies all policies now. gpresult shows which policies are applied.","topic":"c2-1-5"},{"q":"Which command shows a PC's MAC address, DHCP server and DNS servers?","o":["ipconfig /all","ping","hostname","tracert"],"a":0,"e":"ipconfig /all adds physical address, DHCP and DNS details to the basic IP information.","topic":"c2-1-5"},{"q":"Which command copies a folder tree to a backup server, retrying on network errors and preserving permissions?","o":["robocopy","md","format","diskpart"],"a":0,"e":"robocopy (robust file copy) handles whole trees, retries, logging and permissions; /mir mirrors source to destination.","topic":"c2-1-5"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which command repairs corrupted protected Windows system files?","o":["sfc /scannow","chkdsk /f","gpupdate /force","ipconfig /flushdns"],"a":0,"e":"System File Checker replaces corrupted system files. chkdsk fixes file system errors on the disk, not Windows files.","topic":"c2-1-5"},{"q":"A technician changed a Group Policy setting and wants a workstation to apply it immediately. Which command should be used?","o":["gpupdate /force","gpresult /r","sfc /scannow","net use"],"a":0,"e":"gpupdate /force reapplies all policies now. gpresult shows which policies are applied.","topic":"c2-1-5"},{"q":"Which command shows a PC's MAC address, DHCP server and DNS servers?","o":["ipconfig /all","ping","hostname","tracert"],"a":0,"e":"ipconfig /all adds physical address, DHCP and DNS details to the basic IP information.","topic":"c2-1-5"},{"q":"Which command copies a folder tree to a backup server, retrying on network errors and preserving permissions?","o":["robocopy","md","format","diskpart"],"a":0,"e":"robocopy (robust file copy) handles whole trees, retries, logging and permissions; /mir mirrors source to destination.","topic":"c2-1-5"},{"q":"Which command lists responding hops along the route to a destination on Windows?","o":["tracert","gpresult","whoami","chkdsk"],"a":0,"e":"tracert reveals intermediate routers that respond to its probes. Some hops may withhold replies.","topic":"c2-1-5"},{"q":"Which Windows command reports the Group Policy settings applied to a user or machine?","o":["tracert","gpresult","whoami","chkdsk"],"a":1,"e":"gpresult reports the resulting policy. Updating policy and reporting the result are separate jobs.","topic":"c2-1-5"},{"q":"Which command prints the identity under which the current Windows shell is running?","o":["tracert","gpresult","whoami","chkdsk"],"a":2,"e":"whoami returns the current account identity, useful when checking which user launched a console.","topic":"c2-1-5"}]}</script>
 </body>
 </html>

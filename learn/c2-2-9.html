@@ -117,17 +117,17 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.9</li></ol></nav><section class="obj" id="c2-2-9">
 <h1><span class="n">2.9</span> Data destruction and disposal</h1>
-
-<p class="goal">Official wording: compare and contrast common data destruction and disposal methods.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Start with the media type, sensitivity of the data and whether the device will be reused. Choose an approved method and verify the result.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Physical destruction (drive will not be reused)</a><a href="#part-2">Recycling or repurposing (drive will be reused)</a><a href="#part-3">Outsourcing</a><a href="#part-4">Regulatory and environmental requirements</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>Choose a sanitization method for the drive&#x27;s next use</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Assess the drive</b><span>Consider media type and required assurance</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Reuse</b><span>Use an approved clear or purge method</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Dispose</b><span>Destroy when required and record disposal</span></span></li></ul></figure>
 <div class="lesson-content">
 <p>Deleting a file or formatting a drive normally removes only the index entries pointing to the data; the data itself stays on the disk until overwritten, and recovery tools can read it. The method you choose depends on whether the drive will be reused.</p>
 
-<h2>Physical destruction (drive will not be reused)</h2>
+<h2 id="part-1">Physical destruction (drive will not be reused)</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="670" height="444" loading="lazy" decoding="async" alt="An opened hard drive with a shattered platter" src="../assets/visuals/damaged-platter.webp"><figcaption>Fragments of a damaged hard-drive platter.<small><a href="https://commons.wikimedia.org/wiki/File:Shattered%21_-_Destroyed_HDD.jpg">Simon Yeo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="463" height="540" loading="lazy" decoding="async" alt="A hard drive damaged by a data-destruction device" src="../assets/visuals/destroyed-drive.webp"><figcaption>An example of physical drive destruction. Organizations document and verify how retired drives are sanitized.<small><a href="https://commons.wikimedia.org/wiki/File:Hard_drive_destroyed_using_a_data_destroying_device.jpg">Dimawik</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/damaged-platter.webp" aria-label="Enlarge Damaged platter" title="Open full size"><img width="670" height="444" loading="lazy" decoding="async" alt="An opened hard drive with a shattered platter" src="../assets/visuals/damaged-platter.webp"></a><figcaption><strong>Damaged platter</strong>Fragments of a damaged hard-drive platter.<small><a href="https://commons.wikimedia.org/wiki/File:Shattered%21_-_Destroyed_HDD.jpg">Simon Yeo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/destroyed-drive.webp" aria-label="Enlarge Destroyed drive" title="Open full size"><img width="463" height="540" loading="lazy" decoding="async" alt="A hard drive damaged by a data-destruction device" src="../assets/visuals/destroyed-drive.webp"></a><figcaption><strong>Destroyed drive</strong>An example of physical drive destruction. Organizations document and verify how retired drives are sanitized.<small><a href="https://commons.wikimedia.org/wiki/File:Hard_drive_destroyed_using_a_data_destroying_device.jpg">Dimawik</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Method</th><th>How</th><th>Notes</th></tr></thead>
 <tbody>
@@ -137,27 +137,48 @@
 <tr><td data-l="Method">Incineration</td><td data-l="How">Burning the media completely.</td><td data-l="Notes">Total destruction; done by specialised facilities with environmental controls.</td></tr>
 </tbody></table></div>
 
-<h2>Recycling or repurposing (drive will be reused)</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>What it does</th><th>Secure?</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">Standard formatting</td><td data-l="Does">Creates a new empty file system. A quick format leaves data recoverable. (Windows full format zeroes the data.)</td><td data-l="Secure">No (quick format)</td></tr>
-<tr><td data-l="Method">Low-level formatting</td><td data-l="Does">Originally the factory process of creating tracks and sectors. Today it usually means "zero-fill": overwriting every sector with zeros using the manufacturer's tool.</td><td data-l="Secure">Generally yes for HDDs</td></tr>
-<tr><td data-l="Method">Erasing / wiping</td><td data-l="Does">Software overwrites every sector one or more times (DBAN, <code>diskpart clean all</code>, <code>cipher /w</code>). For SSDs use the drive's built-in ATA Secure Erase / NVMe Sanitize or cryptographic erase, because wear levelling means overwriting files doesn't reach every flash cell.</td><td data-l="Secure">Yes, when done properly</td></tr>
-</tbody></table></div>
+<h2 id="part-2">Recycling or repurposing (drive will be reused)</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Standard formatting</h3>
+<b class="prompt">What it does</b>
+<p>Creates a new empty file system. A quick format leaves data recoverable. (Windows full format zeroes the data.)</p>
+<b class="prompt">Secure?</b>
+<p>No (quick format)</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Low-level formatting</h3>
+<b class="prompt">What it does</b>
+<p>Originally the factory process of creating tracks and sectors. Today it usually means "zero-fill": overwriting every sector with zeros using the manufacturer's tool.</p>
+<b class="prompt">Secure?</b>
+<p>Generally yes for HDDs</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Erasing / wiping</h3>
+<b class="prompt">What it does</b>
+<p>Software overwrites every sector one or more times (DBAN, <code>diskpart clean all</code>, <code>cipher /w</code>). For SSDs use the drive's built-in ATA Secure Erase / NVMe Sanitize or cryptographic erase, because wear levelling means overwriting files doesn't reach every flash cell.</p>
+<b class="prompt">Secure?</b>
+<p>Yes, when done properly</p>
+</div>
+</div>
+</div>
 
-<h2>Outsourcing</h2>
+<h2 id="part-3">Outsourcing</h2>
 <p>Many organisations hire a <b>third-party vendor</b> for destruction or recycling. The vendor should provide a <b>certificate of destruction or recycling</b> listing each device (by serial number), the method used and the date. The certificate is the organisation's proof of compliance if data later turns up.</p>
-<h2>Regulatory and environmental requirements</h2>
+<h2 id="part-4">Regulatory and environmental requirements</h2>
 <p>Laws and regulations (HIPAA, GDPR, PCI DSS, government standards) can dictate how data must be destroyed and how long records must be kept first. Electronics contain lead, mercury and other hazardous materials, so e-waste must go to certified recyclers, not landfill.</p>
 <div class="tip"><b>Picking a method.</b> Reusing the drive in-house: wipe or secure erase. Donating or reselling: wipe and verify. Highly sensitive data, or SSD from a classified system: physical shredding with a certificate. Old HDDs and tapes in bulk: degauss then shred.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>An old drive disappears from inventory after a contractor collects it. What information would help prove disposal?</summary>
+<p>Match the drive’s serial number and transfer record to the destruction certificate. This connects the specific asset to the documented outcome.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-9"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.9</summary><p class="goal">Official wording: compare and contrast common data destruction and disposal methods.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-9"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-8.html">← 2.8 Securing mobile devices</a><a rel="next" href="../learn/c2-2-10.html">2.10 Securing SOHO networks →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-8.html">← 2.8 Securing mobile devices</a><a rel="next" href="../learn/c2-2-10.html">2.10 Securing SOHO networks →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A company is disposing of SSDs and wants to make sure the data can't be recovered. Which method is NOT effective?","o":["Degaussing","Shredding","Incineration","Drive's built-in secure erase"],"a":0,"e":"Degaussing uses magnetism and only affects magnetic media such as HDDs and tapes. SSDs store data in flash chips.","topic":"c2-2-9"},{"q":"What proof should an organisation obtain when a vendor destroys its old hard drives?","o":["A certificate of destruction","An SLA","An NDA","A EULA"],"a":0,"e":"A certificate of destruction lists the devices, method and date, documenting compliance.","topic":"c2-2-9"},{"q":"A company plans to give a used SSD to another department. What should happen before it leaves the current department?","o":["Use an approved sanitization method appropriate for the SSD and record the result","Remove the desktop shortcuts","Delete the file listing without verification","Replace the SATA cable"],"a":0,"e":"A drive being repurposed still needs an approved sanitization method selected for the media and sensitivity of the data.","topic":"c2-2-9"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A company is disposing of SSDs and wants to make sure the data can't be recovered. Which method is NOT effective?","o":["Degaussing","Shredding","Incineration","Drive's built-in secure erase"],"a":0,"e":"Degaussing uses magnetism and only affects magnetic media such as HDDs and tapes. SSDs store data in flash chips.","topic":"c2-2-9"},{"q":"What proof should an organisation obtain when a vendor destroys its old hard drives?","o":["A certificate of destruction","An SLA","An NDA","A EULA"],"a":0,"e":"A certificate of destruction lists the devices, method and date, documenting compliance.","topic":"c2-2-9"},{"q":"A company plans to give a used SSD to another department. What should happen before it leaves the current department?","o":["Use an approved sanitization method appropriate for the SSD and record the result","Remove the desktop shortcuts","Delete the file listing without verification","Replace the SATA cable"],"a":0,"e":"A drive being repurposed still needs an approved sanitization method selected for the media and sensitivity of the data.","topic":"c2-2-9"},{"q":"A fully encrypted device supports a validated process that sanitises all copies of its encryption keys. What method is this?","o":["Cryptographic erase","A quick format","Degaussing","Physical destruction"],"a":0,"e":"Cryptographic erase makes encrypted data inaccessible by sanitising its keys when all required conditions are met.","topic":"c2-2-9"},{"q":"Which routine operation recreates file-system structures while potentially leaving recoverable file contents?","o":["Cryptographic erase","A quick format","Degaussing","Physical destruction"],"a":1,"e":"A quick format prepares the file system for use but does not establish that old content was sanitised.","topic":"c2-2-9"},{"q":"Which disposal method depends on magnetic media and therefore does not address flash memory?","o":["Cryptographic erase","A quick format","Degaussing","Physical destruction"],"a":2,"e":"Degaussing acts on magnetic storage. Flash uses semiconductor cells.","topic":"c2-2-9"}]}</script>
 </body>
 </html>

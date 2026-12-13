@@ -117,50 +117,122 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.1</li></ol></nav><section class="obj" id="c2-2-1">
 <h1><span class="n">2.1</span> Security measures and their purposes</h1>
-
-<p class="goal">Official wording: summarize various security measures and their purposes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Group controls by what they protect. A lock restricts physical access, authentication verifies identity and permissions determine what that identity can do.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Physical security</a><a href="#part-2">Physical access security</a><a href="#part-3">Logical security</a><a href="#part-4">MFA methods</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-stack"><figcaption>Three layers protect a workstation</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Physical access</b><span>Locks, badges and secured rooms</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Identity</b><span>User accounts and MFA</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Device and data</b><span>Permissions, encryption and monitoring</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Physical security</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="A security cable lock attached to a laptop chassis" src="../assets/visuals/laptop-lock.webp"><figcaption>A cable lock fits a compatible laptop security slot.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_Kensington_lock.jpg">Santeri Viinamäki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Rows of server racks viewed through a glass server-room door" src="../assets/visuals/secured-server-racks.webp"><figcaption>A locked room and locked equipment racks provide two layers of physical access control.<small><a href="https://commons.wikimedia.org/wiki/File:HP_server_racks_behind_glass_-_IMG_3670.jpg">Jemimus</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-1">Physical security</h2>
+
 <p>If an attacker can touch a computer, most software security can be bypassed: they can boot from USB, pull the drive, or plug in a keylogger. Physical controls keep people away from equipment.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Control</th><th>Purpose</th></tr></thead>
-<tbody>
-<tr><td data-l="Control">Bollards</td><td data-l="Purpose">Short, sturdy posts that stop vehicles from being driven into a building's entrance while letting people walk through.</td></tr>
-<tr><td data-l="Control">Access control vestibule</td><td data-l="Purpose">Two doors with a small space between; the second opens only after the first closes and the person is verified. Stops tailgating and piggybacking. Formerly called a mantrap.</td></tr>
-<tr><td data-l="Control">Badge reader</td><td data-l="Purpose">Unlocks doors with an ID badge (proximity/RFID or smart card) and logs who entered when.</td></tr>
-<tr><td data-l="Control">Video surveillance</td><td data-l="Purpose">Cameras deter, detect and record incidents for investigation.</td></tr>
-<tr><td data-l="Control">Alarm systems</td><td data-l="Purpose">Alert security or police on intrusion, forced doors, fire.</td></tr>
-<tr><td data-l="Control">Motion sensors</td><td data-l="Purpose">Detect movement in areas that should be empty; trigger alarms, lights or cameras.</td></tr>
-<tr><td data-l="Control">Door locks</td><td data-l="Purpose">Keyed, combination/keypad, electronic or biometric locks on server rooms and offices.</td></tr>
-<tr><td data-l="Control">Equipment locks</td><td data-l="Purpose">Cable locks for laptops (Kensington slot), locked server racks and cabinets, locking cases.</td></tr>
-<tr><td data-l="Control">Security guards</td><td data-l="Purpose">Check IDs, escort visitors, respond to incidents, and make judgement calls no machine can.</td></tr>
-<tr><td data-l="Control">Fences</td><td data-l="Purpose">Mark and protect the perimeter and funnel people to controlled entrances.</td></tr>
-</tbody></table></div>
-
-<h2>Physical access security</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="450" height="600" loading="lazy" decoding="async" alt="A wall-mounted smart-card reader beside an entry door" src="../assets/visuals/badge-reader.webp"><figcaption>A wall-mounted card reader is a physical access control.<small><a href="https://commons.wikimedia.org/wiki/File:Damaged_smart_card_reader.jpg">Sgconlaw</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="606" height="540" loading="lazy" decoding="async" alt="A glass access-control portal at a building entrance" src="../assets/visuals/security-entry-portal.webp"><figcaption>An access-control vestibule manages entry by controlling when its doors unlock, helping prevent tailgating.<small><a href="https://commons.wikimedia.org/wiki/File:Security_Mantrap_Portal.jpg">McGov1258</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Bollards</h3>
+<p>Short, sturdy posts that stop vehicles from being driven into a building's entrance while letting people walk through.</p>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>How it works</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">Key fobs</td><td data-l="Works">Small RFID tokens held near a reader to unlock doors. (Also the name for hardware OTP tokens.)</td></tr>
-<tr><td data-l="Method">Smart cards</td><td data-l="Works">Cards with an embedded chip that stores certificates; used for door access and for logging in to computers with a PIN (two factors: the card you have and the PIN you know). US government CAC and PIV cards are smart cards.</td></tr>
-<tr><td data-l="Method">Mobile digital key</td><td data-l="Works">A phone or smartwatch acts as the key using NFC or Bluetooth.</td></tr>
-<tr><td data-l="Method">Keys</td><td data-l="Works">Traditional keys: simple, but can be copied and give no audit trail. Use key management and logs.</td></tr>
-<tr><td data-l="Method">Biometrics</td><td data-l="Works">Something you are. Retina scanner (blood vessel pattern at the back of the eye; very accurate, intrusive), fingerprint scanner, palm print scanner, facial recognition technology (FRT), voice recognition technology. Biometrics can't be forgotten, but they can't be changed if compromised, and they have false acceptance and false rejection rates.</td></tr>
-<tr><td data-l="Method">Lighting</td><td data-l="Works">Well-lit entrances and car parks deter intruders and help cameras.</td></tr>
-<tr><td data-l="Method">Magnetometers</td><td data-l="Works">Walk-through or handheld metal detectors at entrances.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Access control vestibule</h3>
+<p>Two doors with a small space between; the second opens only after the first closes and the person is verified. Stops tailgating and piggybacking. Formerly called a mantrap.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/security-entry-portal.webp" aria-label="Enlarge Access control vestibule" title="Open full size"><img width="606" height="540" loading="lazy" decoding="async" alt="A glass access-control portal at a building entrance" src="../assets/visuals/security-entry-portal.webp"></a><figcaption><strong>Access control vestibule</strong>An access-control vestibule manages entry by controlling when its doors unlock, helping prevent tailgating.<small><a href="https://commons.wikimedia.org/wiki/File:Security_Mantrap_Portal.jpg">McGov1258</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Badge reader</h3>
+<p>Unlocks doors with an ID badge (proximity/RFID or smart card) and logs who entered when.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/badge-reader.webp" aria-label="Enlarge Badge reader" title="Open full size"><img width="450" height="600" loading="lazy" decoding="async" alt="A wall-mounted smart-card reader beside an entry door" src="../assets/visuals/badge-reader.webp"></a><figcaption><strong>Badge reader</strong>A wall-mounted card reader is a physical access control.<small><a href="https://commons.wikimedia.org/wiki/File:Damaged_smart_card_reader.jpg">Sgconlaw</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Video surveillance</h3>
+<p>Cameras deter, detect and record incidents for investigation.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Alarm systems</h3>
+<p>Alert security or police on intrusion, forced doors, fire.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Motion sensors</h3>
+<p>Detect movement in areas that should be empty; trigger alarms, lights or cameras.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Door locks</h3>
+<p>Keyed, combination/keypad, electronic or biometric locks on server rooms and offices.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/secured-server-racks.webp" aria-label="Enlarge Secured server racks" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="Rows of server racks viewed through a glass server-room door" src="../assets/visuals/secured-server-racks.webp"></a><figcaption><strong>Secured server racks</strong>A locked room and locked equipment racks provide two layers of physical access control.<small><a href="https://commons.wikimedia.org/wiki/File:HP_server_racks_behind_glass_-_IMG_3670.jpg">Jemimus</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Equipment locks</h3>
+<p>Cable locks for laptops (Kensington slot), locked server racks and cabinets, locking cases.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-lock.webp" aria-label="Enlarge Laptop cable lock" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="A security cable lock attached to a laptop chassis" src="../assets/visuals/laptop-lock.webp"></a><figcaption><strong>Laptop cable lock</strong>A cable lock fits a compatible laptop security slot.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_Kensington_lock.jpg">Santeri Viinamäki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Security guards</h3>
+<p>Check IDs, escort visitors, respond to incidents, and make judgement calls no machine can.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Fences</h3>
+<p>Mark and protect the perimeter and funnel people to controlled entrances.</p>
+</div>
+</div>
+</div>
 
-<h2>Logical security</h2>
+<h2 id="part-2">Physical access security</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Key fobs</h3>
+<p>Small RFID tokens held near a reader to unlock doors. (Also the name for hardware OTP tokens.)</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Smart cards</h3>
+<p>Cards with an embedded chip that stores certificates; used for door access and for logging in to computers with a PIN (two factors: the card you have and the PIN you know). US government CAC and PIV cards are smart cards.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Mobile digital key</h3>
+<p>A phone or smartwatch acts as the key using NFC or Bluetooth.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Keys</h3>
+<p>Traditional keys: simple, but can be copied and give no audit trail. Use key management and logs.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Biometrics</h3>
+<p>Something you are. Retina scanner (blood vessel pattern at the back of the eye; very accurate, intrusive), fingerprint scanner, palm print scanner, facial recognition technology (FRT), voice recognition technology. Biometrics can't be forgotten, but they can't be changed if compromised, and they have false acceptance and false rejection rates.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fingerprint-reader.webp" aria-label="Enlarge Fingerprint reader" title="Open full size"><img width="348" height="520" loading="lazy" decoding="async" alt="A fingerprint scanner integrated into a tablet PC" src="../assets/visuals/fingerprint-reader.webp"></a><figcaption><strong>Fingerprint reader</strong>An integrated fingerprint reader provides a biometric factor.<small><a href="https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg">thomy_pc</a> · Copyrighted free use</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Lighting</h3>
+<p>Well-lit entrances and car parks deter intruders and help cameras.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Magnetometers</h3>
+<p>Walk-through or handheld metal detectors at entrances.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-3">Logical security</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -177,31 +249,84 @@
 <tr><td data-l="Concept">Directory services</td><td data-l="Meaning">A central database of users, groups, computers and policies that other systems query for authentication: Active Directory, Entra ID, OpenLDAP. Queried with LDAP.</td></tr>
 </tbody></table></div>
 
-<h2>MFA methods</h2>
+<h2 id="part-4">MFA methods</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Email</h3>
+<b class="prompt">How it works</b>
+<p>Code or link sent to an email address.</p>
+<b class="prompt">Strength</b>
+<p>Weak: if the email account is compromised, so is the second factor.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SMS</h3>
+<b class="prompt">How it works</b>
+<p>Code sent by text message.</p>
+<b class="prompt">Strength</b>
+<p>Weak: vulnerable to SIM swapping and interception. Better than nothing.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Voice call</h3>
+<b class="prompt">How it works</b>
+<p>An automated call reads a code or asks you to press a key.</p>
+<b class="prompt">Strength</b>
+<p>Weak, same reasons as SMS.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>OTP (one-time password)</h3>
+<b class="prompt">How it works</b>
+<p>A code valid for one login only. HOTP codes are based on a counter.</p>
+<b class="prompt">Strength</b>
+<p>Moderate</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>TOTP (time-based OTP)</h3>
+<b class="prompt">How it works</b>
+<p>A 6-digit code that changes every 30 seconds, generated from a shared secret and the current time. Used by authenticator apps.</p>
+<b class="prompt">Strength</b>
+<p>Good. Needs the device clock to be correct.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Authenticator application</h3>
+<b class="prompt">How it works</b>
+<p>Microsoft Authenticator, Google Authenticator, Duo. Shows TOTP codes or push notifications to approve, ideally with number matching.</p>
+<b class="prompt">Strength</b>
+<p>Good. Push "fatigue" attacks spam approval requests hoping the user taps Approve; number matching defeats them.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="780" height="573" loading="lazy" decoding="async" alt="A small YubiKey hardware authenticator with a USB connector" src="../assets/visuals/security-key.webp"><figcaption>A USB hardware authenticator is a possession factor.<small><a href="https://commons.wikimedia.org/wiki/File:YubiKey.jpg">Warfieldian</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="348" height="520" loading="lazy" decoding="async" alt="A fingerprint scanner integrated into a tablet PC" src="../assets/visuals/fingerprint-reader.webp"><figcaption>An integrated fingerprint reader provides a biometric factor.<small><a href="https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg">thomy_pc</a> · Copyrighted free use</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="389" loading="lazy" decoding="async" alt="Small YubiKey 5 NFC hardware security key with a USB plug" src="../assets/visuals/fido2-usb-key.webp"><figcaption>A FIDO2 security key is something you have. This example supports USB and NFC.<small><a href="https://commons.wikimedia.org/wiki/File:FIDO2_USB_token.png">Yubinerd123</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/freeotp-codes.webp" aria-label="Open full-size screenshot. FreeOTP for Android displaying one-time codes and account entries" title="Open full-size screenshot"><img width="507" height="900" loading="lazy" decoding="async" alt="FreeOTP for Android displaying one-time codes and account entries" src="../assets/visuals/freeotp-codes.webp"></a><figcaption>An authenticator app can supply short-lived codes for a sign-in. The codes in this historical screenshot have expired.<small><a href="https://commons.wikimedia.org/wiki/File:FreeOTP_Android_screenshot.png">Nathaniel McCallum</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/freeotp-codes.webp" aria-label="Enlarge One-time codes" title="Open full size"><img width="507" height="900" loading="lazy" decoding="async" alt="FreeOTP for Android displaying one-time codes and account entries" src="../assets/visuals/freeotp-codes.webp"></a><figcaption><strong>One-time codes</strong>An authenticator app can supply short-lived codes for a sign-in. The codes in this historical screenshot have expired.<small><a href="https://commons.wikimedia.org/wiki/File:FreeOTP_Android_screenshot.png">Nathaniel McCallum</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>How it works</th><th>Strength</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">Email</td><td data-l="Works">Code or link sent to an email address.</td><td data-l="Strength">Weak: if the email account is compromised, so is the second factor.</td></tr>
-<tr><td data-l="Method">SMS</td><td data-l="Works">Code sent by text message.</td><td data-l="Strength">Weak: vulnerable to SIM swapping and interception. Better than nothing.</td></tr>
-<tr><td data-l="Method">Voice call</td><td data-l="Works">An automated call reads a code or asks you to press a key.</td><td data-l="Strength">Weak, same reasons as SMS.</td></tr>
-<tr><td data-l="Method">OTP (one-time password)</td><td data-l="Works">A code valid for one login only. HOTP codes are based on a counter.</td><td data-l="Strength">Moderate</td></tr>
-<tr><td data-l="Method">TOTP (time-based OTP)</td><td data-l="Works">A 6-digit code that changes every 30 seconds, generated from a shared secret and the current time. Used by authenticator apps.</td><td data-l="Strength">Good. Needs the device clock to be correct.</td></tr>
-<tr><td data-l="Method">Authenticator application</td><td data-l="Works">Microsoft Authenticator, Google Authenticator, Duo. Shows TOTP codes or push notifications to approve, ideally with number matching.</td><td data-l="Strength">Good. Push "fatigue" attacks spam approval requests hoping the user taps Approve; number matching defeats them.</td></tr>
-<tr><td data-l="Method">Hardware token</td><td data-l="Works">A physical device: a key fob displaying codes, or a FIDO2/U2F security key (YubiKey) plugged in or tapped.</td><td data-l="Strength">Strongest. FIDO2 keys are phishing-resistant because they check the website's real address.</td></tr>
-</tbody></table></div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-1"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3>Hardware token</h3>
+<b class="prompt">How it works</b>
+<p>A physical device: a key fob displaying codes, or a FIDO2/U2F security key (YubiKey) plugged in or tapped.</p>
+<b class="prompt">Strength</b>
+<p>Strongest. FIDO2 keys are phishing-resistant because they check the website's real address.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/security-key.webp" aria-label="Enlarge Hardware security key" title="Open full size"><img width="780" height="573" loading="lazy" decoding="async" alt="A small YubiKey hardware authenticator with a USB connector" src="../assets/visuals/security-key.webp"></a><figcaption><strong>Hardware security key</strong>A USB hardware authenticator is a possession factor.<small><a href="https://commons.wikimedia.org/wiki/File:YubiKey.jpg">Warfieldian</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fido2-usb-key.webp" aria-label="Enlarge FIDO2 key" title="Open full size"><img width="700" height="389" loading="lazy" decoding="async" alt="Small YubiKey 5 NFC hardware security key with a USB plug" src="../assets/visuals/fido2-usb-key.webp"></a><figcaption><strong>FIDO2 key</strong>A FIDO2 security key is something you have. This example supports USB and NFC.<small><a href="https://commons.wikimedia.org/wiki/File:FIDO2_USB_token.png">Yubinerd123</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user enters a password and a PIN. Why does that still count as one factor type?</summary>
+<p>Both are things the user knows. A registered security key adds possession, while a fingerprint adds a biometric factor.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.1</summary><p class="goal">Official wording: summarize various security measures and their purposes.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-11.html">← 1.11 Cloud-based productivity tools</a><a rel="next" href="../learn/c2-2-2.html">2.2 Windows OS security settings →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-11.html">← 1.11 Cloud-based productivity tools</a><a rel="next" href="../learn/c2-2-2.html">2.2 Windows OS security settings →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which physical security control uses two interlocking doors to stop tailgating?","o":["Access control vestibule","Bollards","Badge reader","Motion sensor"],"a":0,"e":"An access control vestibule (formerly mantrap) lets only one verified person through at a time.","topic":"c2-2-1"},{"q":"Which combination is true multifactor authentication?","o":["A password and a code from an authenticator app","A password and a PIN","A fingerprint and a face scan","A username and a password"],"a":0,"e":"MFA requires different factor types: something you know (password) and something you have (phone with authenticator). Two passwords or two biometrics are the same type.","topic":"c2-2-1"},{"q":"Which MFA method is most resistant to phishing?","o":["FIDO2 hardware security key","SMS code","Email code","Voice call"],"a":0,"e":"FIDO2 keys verify the real website address, so they won't authenticate to a look-alike site. SMS is vulnerable to SIM swapping.","topic":"c2-2-1"},{"q":"Administrators receive elevated rights only for a limited time when they request them, and the access is logged. What is this?","o":["Just-in-time access through privileged access management","Single sign-on","Zero Trust","Data loss prevention"],"a":0,"e":"PAM with just-in-time access removes standing admin rights, reducing what an attacker can steal.","topic":"c2-2-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which physical security control uses two interlocking doors to stop tailgating?","o":["Access control vestibule","Bollards","Badge reader","Motion sensor"],"a":0,"e":"An access control vestibule (formerly mantrap) lets only one verified person through at a time.","topic":"c2-2-1"},{"q":"Which combination is true multifactor authentication?","o":["A password and a code from an authenticator app","A password and a PIN","A fingerprint and a face scan","A username and a password"],"a":0,"e":"MFA requires different factor types: something you know (password) and something you have (phone with authenticator). Two passwords or two biometrics are the same type.","topic":"c2-2-1"},{"q":"Which MFA method is most resistant to phishing?","o":["FIDO2 hardware security key","SMS code","Email code","Voice call"],"a":0,"e":"FIDO2 keys verify the real website address, so they won't authenticate to a look-alike site. SMS is vulnerable to SIM swapping.","topic":"c2-2-1"},{"q":"Administrators receive elevated rights only for a limited time when they request them, and the access is logged. What is this?","o":["Just-in-time access through privileged access management","Single sign-on","Zero Trust","Data loss prevention"],"a":0,"e":"PAM with just-in-time access removes standing admin rights, reducing what an attacker can steal.","topic":"c2-2-1"},{"q":"A payroll clerk receives access only to the records needed for current duties. Which principle is being applied?","o":["Least privilege","A bollard","Single sign-on","A badge reader"],"a":0,"e":"Least privilege limits access to the actions and data required for the role.","topic":"c2-2-1"},{"q":"Which physical control is a short sturdy post used to restrict vehicle access near an entrance?","o":["Least privilege","A bollard","Single sign-on","A badge reader"],"a":1,"e":"Bollards create a physical boundary for vehicles while leaving paths for pedestrians.","topic":"c2-2-1"},{"q":"A user authenticates once and gains access to several approved applications through the same identity service. What feature provides this?","o":["Least privilege","A bollard","Single sign-on","A badge reader"],"a":2,"e":"Single sign-on reuses an authenticated identity across participating applications.","topic":"c2-2-1"}]}</script>
 </body>
 </html>

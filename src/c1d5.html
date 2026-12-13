@@ -3,144 +3,723 @@
 <section class="obj" id="c1-5-1">
 <h2><span class="n">5.1</span>Motherboards, RAM, CPUs and power</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot motherboards, RAM, CPUs, and power.</p>
-<p>This is the biggest domain on Core 1, and every question in it is the same shape: a symptom, and a choice of causes or fixes. The skill is to work from the cheapest, most likely cause to the most expensive. Check power and cables before parts, and swap in a known-good part before replacing a motherboard.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Most likely causes</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">POST beeps</td><td data-l="Causes">The firmware found a hardware fault before the video worked, so it reports with a beep pattern. Patterns differ by BIOS maker (AMI, Award/Phoenix, Dell, HP). One short beep usually means POST passed. Continuous or repeating long beeps usually mean RAM; long-short-short often means video.</td><td data-l="Do">Look up the pattern in the motherboard manual. Many modern boards use debug LEDs (CPU, DRAM, VGA, BOOT) or two-digit POST codes instead.</td></tr>
-<tr><td data-l="Symptom">Proprietary crash screens</td><td data-l="Causes">Windows blue screen (BSOD) with a stop code; macOS kernel panic (restart with a message); Linux kernel panic. Common causes: faulty RAM, bad drivers, overheating, failing storage.</td><td data-l="Do">Record the stop code, check Event Viewer and minidump files, test RAM (Windows Memory Diagnostic, MemTest86), roll back recent drivers.</td></tr>
-<tr><td data-l="Symptom">Blank screen</td><td data-l="Causes">Monitor off or on the wrong input, loose video cable, monitor plugged into the motherboard instead of the graphics card, failed GPU, RAM not seated (the PC powers on but never POSTs).</td><td data-l="Do">Check monitor power and input; try another cable and monitor; reseat RAM and GPU; listen for beeps.</td></tr>
-<tr><td data-l="Symptom">No power</td><td data-l="Causes">Unplugged or switched-off outlet or power strip, PSU switch off or wrong voltage, failed PSU, front-panel power button cable disconnected from the header, short circuit (a missing standoff or loose screw under the board).</td><td data-l="Do">Check the outlet with another device, test the PSU with a power supply tester or multimeter, check front-panel connectors.</td></tr>
-<tr><td data-l="Symptom">Sluggish performance</td><td data-l="Causes">Not enough RAM (heavy paging), CPU thermal throttling because of heat, failing drive, too many startup programs, malware.</td><td data-l="Do">Check Task Manager for what is at 100%; check temperatures; add RAM; clean the cooler.</td></tr>
-<tr><td data-l="Symptom">Overheating</td><td data-l="Causes">Dust-clogged heat sinks and fans, failed fan, dried thermal paste, blocked vents (laptop on a bed or carpet), poor case airflow.</td><td data-l="Do">Clean with compressed air (hold fans still so they don't spin and generate current), replace thermal paste, replace fans, fix airflow.</td></tr>
-<tr><td data-l="Symptom">Burning smell</td><td data-l="Causes">A component has burned or is overheating: PSU, capacitor, VRM, a shorted cable.</td><td data-l="Do">Power off and unplug immediately. Do not power on again until the source is found. Replace the PSU or failed part.</td></tr>
-<tr><td data-l="Symptom">Random shutdowns</td><td data-l="Causes">Overheating (the system protects itself), failing or underpowered PSU, bad RAM, power problems from the outlet.</td><td data-l="Do">Check temperatures and Event Viewer (Kernel-Power event 41 means an unexpected shutdown); test or replace the PSU; use a UPS.</td></tr>
-<tr><td data-l="Symptom">Application crashes</td><td data-l="Causes">Faulty RAM, overheating, overclocking, corrupt application files, driver issues.</td><td data-l="Do">Test RAM, reset overclocking to defaults, repair or reinstall the application.</td></tr>
-<tr><td data-l="Symptom">Unusual noise</td><td data-l="Causes">Grinding or rattling fan bearing, cable touching a fan blade, clicking hard drive (see 5.2), whining coil in the PSU or GPU.</td><td data-l="Do">Find the source; replace the failing fan; tie back cables.</td></tr>
-<tr><td data-l="Symptom">Capacitor swelling</td><td data-l="Causes">Failed electrolytic capacitors bulge at the top or leak brown residue. Causes instability, random reboots, failure to boot.</td><td data-l="Do">Replace the motherboard (or the PSU if it is in there). Repairing capacitors is not a technician-level fix.</td></tr>
-<tr><td data-l="Symptom">Inaccurate system date/time</td><td data-l="Causes">Dead CMOS battery (CR2032), so the clock resets every time power is removed. Also causes lost BIOS settings.</td><td data-l="Do">Replace the CMOS battery, then reset the time and BIOS settings. Configure NTP time sync.</td></tr>
-</tbody></table></div>
-<div class="tip"><b>Exam tip.</b> The clock resetting to a date years in the past after every shutdown is always the CMOS battery.</div>
+<p class="overview">Find the last startup stage that worked. Power, hardware checks and OS loading each narrow the list of possible faults.</p>
+<h3>Startup and stability symptoms</h3>
+<p>Check the outlet, cables and indicators first. Change one thing at a time, then retest so you know which change mattered.</p>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>POST beeps</h4>
+<b class="prompt">Likely causes</b>
+<p>During the power-on self-test (POST), the computer may have to signal a fault before the screen works. Beep patterns depend on the board and firmware.</p>
+<b class="prompt">First checks</b>
+<p>Look up the pattern in the motherboard manual. Many modern boards use debug LEDs (CPU, DRAM, VGA, BOOT) or two-digit POST codes instead.</p>
+</div>
+<!--PHOTOS:post-display-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Proprietary crash screens</h4>
+<b class="prompt">Likely causes</b>
+<p>Windows blue screen (BSOD) with a stop code; macOS kernel panic (restart with a message); Linux kernel panic. Common causes: faulty RAM, bad drivers, overheating, failing storage.</p>
+<b class="prompt">First checks</b>
+<p>Record the stop code, check Event Viewer and minidump files, test RAM (Windows Memory Diagnostic, MemTest86), roll back recent drivers.</p>
+</div>
 <!--PHOTOS:memory-test-errors-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Blank screen</h4>
+<b class="prompt">Likely causes</b>
+<p>Monitor off or on the wrong input, loose video cable, monitor plugged into the motherboard instead of the graphics card, failed GPU, RAM not seated (the PC powers on but never POSTs).</p>
+<b class="prompt">First checks</b>
+<p>Check monitor power and input; try another cable and monitor; reseat RAM and GPU; listen for beeps.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>No power</h4>
+<b class="prompt">Likely causes</b>
+<p>Unplugged or switched-off outlet or power strip, PSU switch off or wrong voltage, failed PSU, front-panel power button cable disconnected from the header, short circuit (a missing standoff or loose screw under the board).</p>
+<b class="prompt">First checks</b>
+<p>Check the outlet with another device, test the PSU with a power supply tester or multimeter, check front-panel connectors.</p>
+</div>
+<!--PHOTOS:power-supply,psu-tester-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Sluggish performance</h4>
+<b class="prompt">Likely causes</b>
+<p>Not enough RAM (heavy paging), CPU thermal throttling because of heat, failing drive, too many startup programs, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check Task Manager for what is at 100%; check temperatures; add RAM; clean the cooler.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Overheating</h4>
+<b class="prompt">Likely causes</b>
+<p>Dust-clogged heat sinks and fans, failed fan, dried thermal paste, blocked vents (laptop on a bed or carpet), poor case airflow.</p>
+<b class="prompt">First checks</b>
+<p>Clean with compressed air (hold fans still so they don't spin and generate current), replace thermal paste, replace fans, fix airflow.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Burning smell</h4>
+<b class="prompt">Likely causes</b>
+<p>A component has burned or is overheating: PSU, capacitor, VRM, a shorted cable.</p>
+<b class="prompt">First checks</b>
+<p>Power off and unplug immediately. Do not power on again until the source is found. Replace the PSU or failed part.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Random shutdowns</h4>
+<b class="prompt">Likely causes</b>
+<p>Overheating (the system protects itself), failing or underpowered PSU, bad RAM, power problems from the outlet.</p>
+<b class="prompt">First checks</b>
+<p>Check temperatures and Event Viewer (Kernel-Power event 41 means an unexpected shutdown); test or replace the PSU; use a UPS.</p>
+</div>
+<!--PHOTOS:repair-toolkit-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application crashes</h4>
+<b class="prompt">Likely causes</b>
+<p>Faulty RAM, overheating, overclocking, corrupt application files, driver issues.</p>
+<b class="prompt">First checks</b>
+<p>Test RAM, reset overclocking to defaults, repair or reinstall the application.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Unusual noise</h4>
+<b class="prompt">Likely causes</b>
+<p>Grinding or rattling fan bearing, cable touching a fan blade, clicking hard drive (see 5.2), whining coil in the PSU or GPU.</p>
+<b class="prompt">First checks</b>
+<p>Find the source; replace the failing fan; tie back cables.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Capacitor swelling</h4>
+<b class="prompt">Likely causes</b>
+<p>Failed electrolytic capacitors bulge at the top or leak brown residue. Causes instability, random reboots, failure to boot.</p>
+<b class="prompt">First checks</b>
+<p>Replace the motherboard (or the PSU if it is in there). Repairing capacitors is not a technician-level fix.</p>
+</div>
+<!--PHOTOS:failed-capacitors-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Inaccurate system date/time</h4>
+<b class="prompt">Likely causes</b>
+<p>Dead CMOS battery (CR2032), so the clock resets every time power is removed. Also causes lost BIOS settings.</p>
+<b class="prompt">First checks</b>
+<p>Replace the CMOS battery, then reset the time and BIOS settings. Configure NTP time sync.</p>
+</div>
+</div>
+</div>
+
+<div class="tip"><b>Exam tip.</b> The clock resetting to a date years in the past after every shutdown is always the CMOS battery.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>The fans turn and a DRAM light stays on before any logo appears. What does that tell you?</summary>
+<p>The board received power and reached its memory checks. Consult the board’s indicator guide and check memory compatibility and seating before investigating Windows.</p></details>
 </section>
 
 <section class="obj" id="c1-5-2">
 <h2><span class="n">5.2</span>Drives and RAID</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot drive and RAID issues.</p>
+<p class="overview">Protect the data before testing a failing drive. Then check which layer can still see it, from the controller to the operating system.</p>
+<h3>Drive and array symptoms</h3>
 <p>Before touching a failing drive, think about the data. A drive that is clicking or reporting S.M.A.R.T. errors may die at any moment, so the first action is to back up what can be copied, not to run long repair scans that stress it.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">LED status indicators</td><td data-l="Cause">Drive bays and RAID enclosures show health by LED: green or blue is normal/activity, amber or red means failed or predicted failure, flashing may mean rebuilding.</td><td data-l="Do">Identify the drive with the amber LED and replace it. Check the controller software to confirm before pulling anything.</td></tr>
-<tr><td data-l="Symptom">Grinding noise</td><td data-l="Cause">Physical damage in an HDD: the head touching platters or bearing failure.</td><td data-l="Do">Stop using it, back up immediately if possible, replace. Professional data recovery if no backup exists.</td></tr>
-<tr><td data-l="Symptom">Clicking sounds</td><td data-l="Cause">"Click of death": the HDD's head repeatedly failing to read and resetting.</td><td data-l="Do">Same as grinding: back up now, replace.</td></tr>
-<tr><td data-l="Symptom">Bootable device not found</td><td data-l="Cause">Wrong boot order (a USB stick plugged in), loose or failed data/power cable, drive failed, damaged boot sector or partition table, UEFI/legacy mode mismatch.</td><td data-l="Do">Remove media, check boot order in UEFI, reseat cables, check if the drive appears in firmware, repair boot with Windows Recovery Environment.</td></tr>
-<tr><td data-l="Symptom">Data loss / corruption</td><td data-l="Cause">Bad sectors, sudden power loss, failing drive, malware, improper removal of USB drives.</td><td data-l="Do">Restore from backup, run <code>chkdsk /r</code> (Windows) or <code>fsck</code> (Linux), replace the drive if errors keep returning.</td></tr>
-<tr><td data-l="Symptom">RAID failure</td><td data-l="Cause">More drives failed than the level tolerates, controller failure, or a drive failed during a rebuild.</td><td data-l="Do">Replace the failed drive and let the array rebuild. If the array is lost, restore from backup. Use drives from different batches so they don't all fail together.</td></tr>
-<tr><td data-l="Symptom">S.M.A.R.T. failure</td><td data-l="Cause">The drive's own self-monitoring (reallocated sectors, pending sectors, read errors, wear level on SSDs) predicts failure soon.</td><td data-l="Do">Back up and replace proactively. Don't wait for it to die.</td></tr>
-<tr><td data-l="Symptom">Extended read/write times</td><td data-l="Cause">HDD with bad sectors being retried, heavy fragmentation on an HDD, nearly full SSD, failing drive, RAID rebuilding in the background.</td><td data-l="Do">Check S.M.A.R.T., free up space, defragment HDDs (never routinely defragment SSDs; Windows sends TRIM to them instead).</td></tr>
-<tr><td data-l="Symptom">Low IOPS</td><td data-l="Cause">Input/output operations per second is lower than expected: a slow HDD where an SSD is needed, degraded RAID, wrong controller mode (IDE instead of AHCI), controller cache disabled.</td><td data-l="Do">Use SSDs for busy workloads; fix the array; set AHCI/RAID mode correctly.</td></tr>
-<tr><td data-l="Symptom">Missing drives in OS</td><td data-l="Cause">New drive not initialised or partitioned, no drive letter assigned, disconnected cable, SATA port disabled (an M.2 drive sharing its lanes), missing storage driver (common when installing Windows on RAID or NVMe).</td><td data-l="Do">Open Disk Management: initialise, create a volume, assign a letter. Check UEFI to see if the drive is detected at all. Load the storage driver during setup.</td></tr>
-<tr><td data-l="Symptom">Array missing</td><td data-l="Cause">RAID controller failure, controller reset to defaults (RAID mode switched to AHCI in UEFI), missing RAID driver after an OS reinstall.</td><td data-l="Do">Check controller settings and the RAID utility; import the foreign configuration; install the driver. Never initialise the array, which erases it.</td></tr>
-<tr><td data-l="Symptom">Audible alarms</td><td data-l="Cause">Hardware RAID controllers and NAS units beep when an array is degraded or a drive has failed.</td><td data-l="Do">Check the management console, identify and replace the failed drive, then silence the alarm.</td></tr>
-</tbody></table></div>
-<!--PHOTOS:hot-swap-drive-bay,bent-usb-flash-drive-->
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>LED status indicators</h4>
+<b class="prompt">Likely cause</b>
+<p>Drive bays and RAID enclosures show health by LED: green or blue is normal/activity, amber or red means failed or predicted failure, flashing may mean rebuilding.</p>
+<b class="prompt">First checks</b>
+<p>Identify the drive with the amber LED and replace it. Check the controller software to confirm before pulling anything.</p>
+</div>
+<!--PHOTOS:hot-swap-drive-bay-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Grinding noise</h4>
+<b class="prompt">Likely cause</b>
+<p>Physical damage in an HDD: the head touching platters or bearing failure.</p>
+<b class="prompt">First checks</b>
+<p>Stop using it, back up immediately if possible, replace. Professional data recovery if no backup exists.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Clicking sounds</h4>
+<b class="prompt">Likely cause</b>
+<p>"Click of death": the HDD's head repeatedly failing to read and resetting.</p>
+<b class="prompt">First checks</b>
+<p>Same as grinding: back up now, replace.</p>
+</div>
+<!--PHOTOS:hard-drive-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Bootable device not found</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong boot order (a USB stick plugged in), loose or failed data/power cable, drive failed, damaged boot sector or partition table, UEFI/legacy mode mismatch.</p>
+<b class="prompt">First checks</b>
+<p>Remove media, check boot order in UEFI, reseat cables, check if the drive appears in firmware, repair boot with Windows Recovery Environment.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Data loss / corruption</h4>
+<b class="prompt">Likely cause</b>
+<p>Bad sectors, sudden power loss, failing drive, malware, improper removal of USB drives.</p>
+<b class="prompt">First checks</b>
+<p>Restore from backup, run <code>chkdsk /r</code> (Windows) or <code>fsck</code> (Linux), replace the drive if errors keep returning.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>RAID failure</h4>
+<b class="prompt">Likely cause</b>
+<p>More drives failed than the level tolerates, controller failure, or a drive failed during a rebuild.</p>
+<b class="prompt">First checks</b>
+<p>Replace the failed drive and let the array rebuild. If the array is lost, restore from backup. Use drives from different batches so they don't all fail together.</p>
+</div>
+<!--PHOTOS:nas-bays-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>S.M.A.R.T. failure</h4>
+<b class="prompt">Likely cause</b>
+<p>The drive's own self-monitoring (reallocated sectors, pending sectors, read errors, wear level on SSDs) predicts failure soon.</p>
+<b class="prompt">First checks</b>
+<p>Back up and replace proactively. Don't wait for it to die.</p>
+</div>
 <!--PHOTOS:drive-error-log-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Extended read/write times</h4>
+<b class="prompt">Likely cause</b>
+<p>HDD with bad sectors being retried, heavy fragmentation on an HDD, nearly full SSD, failing drive, RAID rebuilding in the background.</p>
+<b class="prompt">First checks</b>
+<p>Check S.M.A.R.T., free up space, defragment HDDs (never routinely defragment SSDs; Windows sends TRIM to them instead).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Low IOPS</h4>
+<b class="prompt">Likely cause</b>
+<p>Input/output operations per second is lower than expected: a slow HDD where an SSD is needed, degraded RAID, wrong controller mode (IDE instead of AHCI), controller cache disabled.</p>
+<b class="prompt">First checks</b>
+<p>Use SSDs for busy workloads; fix the array; set AHCI/RAID mode correctly.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Missing drives in OS</h4>
+<b class="prompt">Likely cause</b>
+<p>New drive not initialised or partitioned, no drive letter assigned, disconnected cable, SATA port disabled (an M.2 drive sharing its lanes), missing storage driver (common when installing Windows on RAID or NVMe).</p>
+<b class="prompt">First checks</b>
+<p>Open Disk Management: initialise, create a volume, assign a letter. Check UEFI to see if the drive is detected at all. Load the storage driver during setup.</p>
+</div>
+<!--PHOTOS:bent-usb-flash-drive-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Array missing</h4>
+<b class="prompt">Likely cause</b>
+<p>RAID controller failure, controller reset to defaults (RAID mode switched to AHCI in UEFI), missing RAID driver after an OS reinstall.</p>
+<b class="prompt">First checks</b>
+<p>Check controller settings and the RAID utility; import the foreign configuration; install the driver. Never initialise the array, which erases it.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Audible alarms</h4>
+<b class="prompt">Likely cause</b>
+<p>Hardware RAID controllers and NAS units beep when an array is degraded or a drive has failed.</p>
+<b class="prompt">First checks</b>
+<p>Check the management console, identify and replace the failed drive, then silence the alarm.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A disk appears in firmware and Disk Management but its healthy data volume is missing from File Explorer. What would you inspect?</summary>
+<p>Check whether the volume has a drive letter. The lower layers already recognise it, so formatting the volume would risk its data unnecessarily.</p></details>
 </section>
 
 <section class="obj" id="c1-5-3">
 <h2><span class="n">5.3</span>Video, projector and display</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot video, projector, and display issues.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Incorrect input source</td><td data-l="Cause">Monitor or projector set to HDMI 1 while the cable is in HDMI 2 or DisplayPort. Shows "No signal."</td><td data-l="Do">Select the right input with the source button. Check this first.</td></tr>
-<tr><td data-l="Symptom">Physical cabling issues</td><td data-l="Cause">Loose, damaged or bent-pin cables; adapter not supported; cable too long or too old a version for the resolution.</td><td data-l="Do">Reseat, swap with a known-good cable, inspect pins.</td></tr>
-<tr><td data-l="Symptom">Burnt-out bulb</td><td data-l="Cause">Projector lamps last a few thousand hours. The lamp indicator lights, and there's no image though the fan runs.</td><td data-l="Do">Let the projector cool, replace the lamp (don't touch the glass; skin oil creates hot spots that shatter it), reset the lamp-hour counter.</td></tr>
-<tr><td data-l="Symptom">Fuzzy image</td><td data-l="Cause">Not set to native resolution, projector out of focus, wrong distance, analog VGA cable at high resolution.</td><td data-l="Do">Set native resolution; adjust projector focus; use a digital connection.</td></tr>
-<tr><td data-l="Symptom">Display burn-in</td><td data-l="Cause">A static image (taskbar, logo, ticker) displayed for a long time leaves a permanent ghost. Mainly OLED and old plasma/CRT. Temporary "image retention" on LCDs fades.</td><td data-l="Do">Prevent with screen savers, auto-hiding taskbars, pixel shifting and lower brightness. Permanent burn-in means replacing the panel.</td></tr>
-<tr><td data-l="Symptom">Dead pixels</td><td data-l="Cause">A pixel always black (dead) or always lit in one colour (stuck).</td><td data-l="Do">Stuck pixels can sometimes be fixed with pixel-flashing software or gentle pressure. Dead pixels need warranty replacement; check the manufacturer's dead-pixel policy.</td></tr>
-<tr><td data-l="Symptom">Flashing screen</td><td data-l="Cause">Loose cable, wrong refresh rate, failing backlight or inverter, driver problem.</td><td data-l="Do">Reseat cables, set the correct refresh rate, update or roll back the display driver.</td></tr>
-<tr><td data-l="Symptom">Incorrect colour display</td><td data-l="Cause">Loose cable or bent pin (a missing colour, such as everything pink, is classic with VGA), wrong colour profile, colour settings or night-light mode.</td><td data-l="Do">Check cable and pins, reset monitor settings, recalibrate.</td></tr>
-<tr><td data-l="Symptom">Audio issues</td><td data-l="Cause">Sound sent to the wrong output: HDMI and DisplayPort carry audio, so Windows may switch output to a monitor with no speakers. Or the monitor's speakers are muted.</td><td data-l="Do">Choose the correct default playback device in Sound settings.</td></tr>
-<tr><td data-l="Symptom">Dim image</td><td data-l="Cause">Brightness turned down, power-saving mode, failed backlight or inverter (image visible with a flashlight), ageing projector lamp.</td><td data-l="Do">Check brightness and power settings; replace backlight, inverter or lamp.</td></tr>
-<tr><td data-l="Symptom">Intermittent projector shutdown</td><td data-l="Cause">Overheating: blocked vents, clogged air filter, failed fan. Projectors shut down to protect the lamp.</td><td data-l="Do">Clean or replace the air filter, clear the vents, check the fan, give it space.</td></tr>
-<tr><td data-l="Symptom">Sizing issues</td><td data-l="Cause">Wrong resolution or scaling, overscan on TVs cutting off the edges, wrong aspect ratio setting.</td><td data-l="Do">Set the native resolution and correct scaling; turn off overscan or set "just scan" on the TV.</td></tr>
-<tr><td data-l="Symptom">Distorted image</td><td data-l="Cause">Keystone effect: a projector angled up or down produces a trapezoid image. Also wrong resolution or aspect ratio, damaged cable, failing GPU (artifacts, coloured blocks).</td><td data-l="Do">Use the projector's keystone correction or level it; fix resolution; test with another GPU.</td></tr>
-</tbody></table></div>
-<!--PHOTOS:dead-lcd-pixel,oled-burn-in,projector-lamp-module,audio-jacks-->
+<p class="overview">Trace the picture from source to cable to display. Use the screen’s own menu to separate a panel fault from an incoming signal problem.</p>
+<h3>Display and projector symptoms</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Incorrect input source</h4>
+<b class="prompt">Likely cause</b>
+<p>Monitor or projector set to HDMI 1 while the cable is in HDMI 2 or DisplayPort. Shows "No signal."</p>
+<b class="prompt">First checks</b>
+<p>Select the right input with the source button. Check this first.</p>
+</div>
+<!--PHOTOS:projector-ports-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Physical cabling issues</h4>
+<b class="prompt">Likely cause</b>
+<p>Loose, damaged or bent-pin cables; adapter not supported; cable too long or too old a version for the resolution.</p>
+<b class="prompt">First checks</b>
+<p>Reseat, swap with a known-good cable, inspect pins.</p>
+</div>
+<!--PHOTOS:hdmi,faulty-display-connector-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Burnt-out bulb</h4>
+<b class="prompt">Likely cause</b>
+<p>Projector lamps last a few thousand hours. The lamp indicator lights, and there's no image though the fan runs.</p>
+<b class="prompt">First checks</b>
+<p>Let the projector cool, replace the lamp (don't touch the glass; skin oil creates hot spots that shatter it), reset the lamp-hour counter.</p>
+</div>
+<!--PHOTOS:projector-lamp-module-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Fuzzy image</h4>
+<b class="prompt">Likely cause</b>
+<p>Not set to native resolution, projector out of focus, wrong distance, analog VGA cable at high resolution.</p>
+<b class="prompt">First checks</b>
+<p>Set native resolution; adjust projector focus; use a digital connection.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Display burn-in</h4>
+<b class="prompt">Likely cause</b>
+<p>A static image (taskbar, logo, ticker) displayed for a long time leaves a permanent ghost. Mainly OLED and old plasma/CRT. Temporary "image retention" on LCDs fades.</p>
+<b class="prompt">First checks</b>
+<p>Prevent with screen savers, auto-hiding taskbars, pixel shifting and lower brightness. Permanent burn-in means replacing the panel.</p>
+</div>
+<!--PHOTOS:lcd-image-retention,oled-burn-in-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Dead pixels</h4>
+<b class="prompt">Likely cause</b>
+<p>A pixel always black (dead) or always lit in one colour (stuck).</p>
+<b class="prompt">First checks</b>
+<p>Stuck pixels can sometimes be fixed with pixel-flashing software or gentle pressure. Dead pixels need warranty replacement; check the manufacturer's dead-pixel policy.</p>
+</div>
+<!--PHOTOS:dead-lcd-pixel-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Flashing screen</h4>
+<b class="prompt">Likely cause</b>
+<p>Loose cable, wrong refresh rate, failing backlight or inverter, driver problem.</p>
+<b class="prompt">First checks</b>
+<p>Reseat cables, set the correct refresh rate, update or roll back the display driver.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Incorrect colour display</h4>
+<b class="prompt">Likely cause</b>
+<p>Loose cable or bent pin (a missing colour, such as everything pink, is classic with VGA), wrong colour profile, colour settings or night-light mode.</p>
+<b class="prompt">First checks</b>
+<p>Check cable and pins, reset monitor settings, recalibrate.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Audio issues</h4>
+<b class="prompt">Likely cause</b>
+<p>Sound sent to the wrong output: HDMI and DisplayPort carry audio, so Windows may switch output to a monitor with no speakers. Or the monitor's speakers are muted.</p>
+<b class="prompt">First checks</b>
+<p>Choose the correct default playback device in Sound settings.</p>
+</div>
+<!--PHOTOS:audio-jacks-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Dim image</h4>
+<b class="prompt">Likely cause</b>
+<p>Brightness turned down, power-saving mode, failed backlight or inverter (image visible with a flashlight), ageing projector lamp.</p>
+<b class="prompt">First checks</b>
+<p>Check brightness and power settings; replace backlight, inverter or lamp.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Intermittent projector shutdown</h4>
+<b class="prompt">Likely cause</b>
+<p>Overheating: blocked vents, clogged air filter, failed fan. Projectors shut down to protect the lamp.</p>
+<b class="prompt">First checks</b>
+<p>Clean or replace the air filter, clear the vents, check the fan, give it space.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Sizing issues</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong resolution or scaling, overscan on TVs cutting off the edges, wrong aspect ratio setting.</p>
+<b class="prompt">First checks</b>
+<p>Set the native resolution and correct scaling; turn off overscan or set "just scan" on the TV.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Distorted image</h4>
+<b class="prompt">Likely cause</b>
+<p>Keystone effect: a projector angled up or down produces a trapezoid image. Also wrong resolution or aspect ratio, damaged cable, failing GPU (artifacts, coloured blocks).</p>
+<b class="prompt">First checks</b>
+<p>Use the projector's keystone correction or level it; fix resolution; test with another GPU.</p>
+</div>
+<!--PHOTOS:cracked-lcd-->
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A vertical line crosses the monitor’s own menu even when the video cable is unplugged. Where is the fault likely to be?</summary>
+<p>The monitor draws that menu internally. A defect visible there points to the monitor’s panel or electronics.</p></details>
 </section>
 
 <section class="obj" id="c1-5-4">
 <h2><span class="n">5.4</span>Mobile device hardware issues</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot common mobile device issues.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Poor battery health</td><td data-l="Cause">Lithium batteries lose capacity with charge cycles and heat. Battery health below about 80% means noticeably shorter runtime.</td><td data-l="Do">Check battery health (iOS Settings, Windows <code>powercfg /batteryreport</code>), reduce screen brightness and background apps, replace the battery.</td></tr>
-<tr><td data-l="Symptom">Swollen battery</td><td data-l="Cause">Gas building up inside a damaged or aged lithium cell. The screen lifts, the case bulges, the trackpad won't click.</td><td data-l="Do">Stop using and charging the device. Do not puncture or press it. Replace the battery and dispose of it as hazardous waste.</td></tr>
-<tr><td data-l="Symptom">Broken screen</td><td data-l="Cause">Physical damage to the glass, digitizer or display.</td><td data-l="Do">Back up data while the device still works; replace the screen assembly.</td></tr>
-<tr><td data-l="Symptom">Improper charging</td><td data-l="Cause">Faulty or underpowered charger or cable, lint in the charging port, damaged port, worn battery, software/firmware issue.</td><td data-l="Do">Try a known-good charger and cable, clean the port carefully with a non-metallic tool, update the OS.</td></tr>
-<tr><td data-l="Symptom">Poor / no connectivity</td><td data-l="Cause">Airplane mode on, radio switched off, weak signal, disconnected antenna after a repair, network settings corrupted.</td><td data-l="Do">Check airplane mode and radio toggles, forget and rejoin the network, reset network settings, check antenna connection.</td></tr>
-<tr><td data-l="Symptom">Liquid damage</td><td data-l="Cause">Water or other liquid inside. Liquid contact indicators (small white stickers) turn red or pink.</td><td data-l="Do">Power off immediately, don't charge it, remove the battery if possible, dry it. Rice doesn't help much. Corrosion often means board or device replacement. Usually not covered by warranty.</td></tr>
-<tr><td data-l="Symptom">Overheating</td><td data-l="Cause">Heavy apps or games, charging while in use, direct sunlight, blocked vents on a laptop, malware, failing battery.</td><td data-l="Do">Close apps, remove the case, stop charging, check battery health and for malware.</td></tr>
-<tr><td data-l="Symptom">Digitizer issues</td><td data-l="Cause">Touch not registering, registering in the wrong place or by itself (ghost touches). Cracked digitizer, screen protector, dirt, faulty replacement screen.</td><td data-l="Do">Clean the screen, remove the screen protector, restart, recalibrate, replace the digitizer.</td></tr>
-<tr><td data-l="Symptom">Physically damaged ports</td><td data-l="Cause">Bent pins, loose port from cable strain, debris.</td><td data-l="Do">Use wireless charging as a workaround; replace the port or charging board.</td></tr>
-<tr><td data-l="Symptom">Malware</td><td data-l="Cause">Apps from untrusted sources. Symptoms: pop-ups, battery drain, high data use, overheating.</td><td data-l="Do">See Core 2 objective <a href="#c2-3-3">3.3</a>.</td></tr>
-<tr><td data-l="Symptom">Cursor drift / touch calibration</td><td data-l="Cause">The pointer moves on its own (laptop trackpad or track point) or touches land in the wrong place. Dirt, driver issues, a swollen battery pressing on the trackpad, calibration.</td><td data-l="Do">Clean, update drivers, recalibrate (Windows "Calibrate the screen for pen or touch input"), check the battery.</td></tr>
-<tr><td data-l="Symptom">Unable to install new applications</td><td data-l="Cause">Storage full, OS too old for the app, account or payment issue, MDM policy blocking installs, app store restrictions.</td><td data-l="Do">Free up space, update the OS, check account and MDM policies.</td></tr>
-<tr><td data-l="Symptom">Stylus does not work</td><td data-l="Cause">Active stylus not charged or not paired, wrong stylus for the device, worn nib, palm rejection settings, passive stylus on a screen that needs an active pen.</td><td data-l="Do">Charge and re-pair, replace the nib, check compatibility.</td></tr>
-<tr><td data-l="Symptom">Degraded performance</td><td data-l="Cause">Storage nearly full, too many background apps, old OS, worn battery (phones throttle the CPU to stop shutdowns), overheating.</td><td data-l="Do">Free space, close apps, update, restart, replace battery, and as a last resort factory reset after a backup.</td></tr>
-</tbody></table></div>
+<p class="overview">Separate what the device displays, what input it senses and how it gets power. A phone can have a working display and a broken touch sensor.</p>
+<h3>Phone and laptop symptoms</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Poor battery health</h4>
+<b class="prompt">Likely cause</b>
+<p>Lithium batteries lose capacity with charge cycles and heat. Battery health below about 80% means noticeably shorter runtime.</p>
+<b class="prompt">First checks</b>
+<p>Check battery health (iOS Settings, Windows <code>powercfg /batteryreport</code>), reduce screen brightness and background apps, replace the battery.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Swollen battery</h4>
+<b class="prompt">Likely cause</b>
+<p>Gas building up inside a damaged or aged lithium cell. The screen lifts, the case bulges, the trackpad won't click.</p>
+<b class="prompt">First checks</b>
+<p>Stop using and charging the device. Do not puncture or press it. Replace the battery and dispose of it as hazardous waste.</p>
+</div>
+<!--PHOTOS:swollen-battery-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Broken screen</h4>
+<b class="prompt">Likely cause</b>
+<p>Physical damage to the glass, digitizer or display.</p>
+<b class="prompt">First checks</b>
+<p>Back up data while the device still works; replace the screen assembly.</p>
+</div>
+<!--PHOTOS:cracked-phone-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Improper charging</h4>
+<b class="prompt">Likely cause</b>
+<p>Faulty or underpowered charger or cable, lint in the charging port, damaged port, worn battery, software/firmware issue.</p>
+<b class="prompt">First checks</b>
+<p>Try a known-good charger and cable, clean the port carefully with a non-metallic tool, update the OS.</p>
+</div>
 <!--PHOTOS:laptop-ac-adapter,usb-pd-power-meter-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Poor / no connectivity</h4>
+<b class="prompt">Likely cause</b>
+<p>Airplane mode on, radio switched off, weak signal, disconnected antenna after a repair, network settings corrupted.</p>
+<b class="prompt">First checks</b>
+<p>Check airplane mode and radio toggles, forget and rejoin the network, reset network settings, check antenna connection.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Liquid damage</h4>
+<b class="prompt">Likely cause</b>
+<p>Water or other liquid inside. Liquid contact indicators (small white stickers) turn red or pink.</p>
+<b class="prompt">First checks</b>
+<p>Power off immediately, don't charge it, remove the battery if possible, dry it. Rice doesn't help much. Corrosion often means board or device replacement. Usually not covered by warranty.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Overheating</h4>
+<b class="prompt">Likely cause</b>
+<p>Heavy apps or games, charging while in use, direct sunlight, blocked vents on a laptop, malware, failing battery.</p>
+<b class="prompt">First checks</b>
+<p>Close apps, remove the case, stop charging, check battery health and for malware.</p>
+</div>
+<!--PHOTOS:centrifugal-fan-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Digitizer issues</h4>
+<b class="prompt">Likely cause</b>
+<p>Touch not registering, registering in the wrong place or by itself (ghost touches). Cracked digitizer, screen protector, dirt, faulty replacement screen.</p>
+<b class="prompt">First checks</b>
+<p>Clean the screen, remove the screen protector, restart, recalibrate, replace the digitizer.</p>
+</div>
+<!--PHOTOS:phone-internals-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Physically damaged ports</h4>
+<b class="prompt">Likely cause</b>
+<p>Bent pins, loose port from cable strain, debris.</p>
+<b class="prompt">First checks</b>
+<p>Use wireless charging as a workaround; replace the port or charging board.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Malware</h4>
+<b class="prompt">Likely cause</b>
+<p>Apps from untrusted sources. Symptoms: pop-ups, battery drain, high data use, overheating.</p>
+<b class="prompt">First checks</b>
+<p>See Core 2 objective <a href="#c2-3-3">3.3</a>.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cursor drift / touch calibration</h4>
+<b class="prompt">Likely cause</b>
+<p>The pointer moves on its own (laptop trackpad or track point) or touches land in the wrong place. Dirt, driver issues, a swollen battery pressing on the trackpad, calibration.</p>
+<b class="prompt">First checks</b>
+<p>Clean, update drivers, recalibrate (Windows "Calibrate the screen for pen or touch input"), check the battery.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Unable to install new applications</h4>
+<b class="prompt">Likely cause</b>
+<p>Storage full, OS too old for the app, account or payment issue, MDM policy blocking installs, app store restrictions.</p>
+<b class="prompt">First checks</b>
+<p>Free up space, update the OS, check account and MDM policies.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Stylus does not work</h4>
+<b class="prompt">Likely cause</b>
+<p>Active stylus not charged or not paired, wrong stylus for the device, worn nib, palm rejection settings, passive stylus on a screen that needs an active pen.</p>
+<b class="prompt">First checks</b>
+<p>Charge and re-pair, replace the nib, check compatibility.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Degraded performance</h4>
+<b class="prompt">Likely cause</b>
+<p>Storage nearly full, too many background apps, old OS, worn battery (phones throttle the CPU to stop shutdowns), overheating.</p>
+<b class="prompt">First checks</b>
+<p>Free space, close apps, update, restart, replace battery, and as a last resort factory reset after a backup.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A stylus works in one app, but another app ignores pressure. What should you check first?</summary>
+<p>The pen can report pressure in at least one app. Check whether the second app and selected brush support pressure input.</p></details>
 </section>
 
 <section class="obj" id="c1-5-5">
 <h2><span class="n">5.5</span>Network issues</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot network issues.</p>
+<p class="overview">Test nearby connections first. A working link, a valid IP address, a reachable gateway and a successful name lookup each rule out different faults.</p>
+<h3>Network symptoms</h3>
 <p>Work from the bottom up: is there a physical link (cable, Wi-Fi signal, link lights)? Is there a valid IP address? Can the gateway be reached? Does DNS resolve? The commands for each step are in Core 2 objective <a href="#c2-1-5">1.5</a>.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Intermittent wireless connectivity</td><td data-l="Cause">Weak signal (too far, walls, metal), interference, overlapping channels with neighbours, roaming between access points, power-saving on the adapter.</td><td data-l="Do">Use a Wi-Fi analyzer, move closer or add an AP, change channel, use 5 GHz, update the adapter driver, turn off adapter power saving.</td></tr>
-<tr><td data-l="Symptom">Slow network speeds</td><td data-l="Cause">Bandwidth saturation (backups, streaming, updates), duplex mismatch, bad or low-category cable, link negotiated at 100 Mbps instead of 1 Gbps, too many Wi-Fi clients, malware.</td><td data-l="Do">Check link speed, test the cable, check for heavy users, apply QoS, upgrade the equipment.</td></tr>
-<tr><td data-l="Symptom">Limited connectivity</td><td data-l="Cause">Connected to the local network but no internet. Often an APIPA 169.254.x.x address (no DHCP), or a wrong gateway.</td><td data-l="Do"><code>ipconfig</code>: check address, mask and gateway; <code>ipconfig /release</code> and <code>/renew</code>; check the DHCP server and router.</td></tr>
-<tr><td data-l="Symptom">Jitter</td><td data-l="Cause">Variation in packet delay: packets arrive unevenly. Caused by congestion and Wi-Fi interference.</td><td data-l="Do">Use wired connections, apply QoS to prioritise voice and video, reduce congestion.</td></tr>
-<tr><td data-l="Symptom">Poor VoIP quality</td><td data-l="Cause">Jitter, latency and packet loss: choppy, robotic or delayed audio, dropped calls.</td><td data-l="Do">QoS prioritising voice traffic, a separate voice VLAN, more bandwidth, wired phones.</td></tr>
-<tr><td data-l="Symptom">Port flapping</td><td data-l="Cause">A switch port repeatedly goes up and down. Bad cable or connector, failing NIC, speed/duplex negotiation problems, or a loop.</td><td data-l="Do">Replace the cable, test the NIC, set speed and duplex manually, check switch logs.</td></tr>
-<tr><td data-l="Symptom">High latency</td><td data-l="Cause">Long delay before data arrives: satellite links, congestion, long routes, overloaded devices.</td><td data-l="Do"><code>ping</code> to measure, <code>tracert</code>/<code>pathping</code> to find which hop adds delay, change connection type.</td></tr>
-<tr><td data-l="Symptom">External interference</td><td data-l="Cause">Microwaves, cordless phones, baby monitors, Bluetooth (all 2.4 GHz); neighbouring networks; electrical noise near cables (motors, fluorescent lights).</td><td data-l="Do">Switch to 5 or 6 GHz, change channel, move the AP, use shielded cable near noise sources.</td></tr>
-<tr><td data-l="Symptom">Authentication failures</td><td data-l="Cause">Wrong Wi-Fi password, mismatched security type (WPA3 on the AP with a WPA2-only client), expired certificate or account in 802.1X/RADIUS, clock out of sync.</td><td data-l="Do">Re-enter the passphrase, forget and rejoin, check the security mode and the RADIUS server and account.</td></tr>
-<tr><td data-l="Symptom">Intermittent internet connectivity</td><td data-l="Cause">ISP outage, failing modem or router, overheating router, DHCP lease problems, IP address conflict.</td><td data-l="Do">Check whether all devices are affected, power-cycle modem then router, check the ISP status, update router firmware.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> "Can ping 8.8.8.8 but can't open websites" is DNS, not the gateway, cable or DHCP.</div>
+<!--PHOTOS:tone-probe-->
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Intermittent wireless connectivity</h4>
+<b class="prompt">Likely cause</b>
+<p>Weak signal (too far, walls, metal), interference, overlapping channels with neighbours, roaming between access points, power-saving on the adapter.</p>
+<b class="prompt">First checks</b>
+<p>Use a Wi-Fi analyzer, move closer or add an AP, change channel, use 5 GHz, update the adapter driver, turn off adapter power saving.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Slow network speeds</h4>
+<b class="prompt">Likely cause</b>
+<p>Bandwidth saturation (backups, streaming, updates), duplex mismatch, bad or low-category cable, link negotiated at 100 Mbps instead of 1 Gbps, too many Wi-Fi clients, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check link speed, test the cable, check for heavy users, apply QoS, upgrade the equipment.</p>
+</div>
+<!--PHOTOS:ethernet-switch-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Limited connectivity</h4>
+<b class="prompt">Likely cause</b>
+<p>Connected to the local network but no internet. Often an APIPA 169.254.x.x address (no DHCP), or a wrong gateway.</p>
+<b class="prompt">First checks</b>
+<p><code>ipconfig</code>: check address, mask and gateway; <code>ipconfig /release</code> and <code>/renew</code>; check the DHCP server and router.</p>
+</div>
 <!--PHOTOS:switch-indicators-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Jitter</h4>
+<b class="prompt">Likely cause</b>
+<p>Variation in packet delay: packets arrive unevenly. Caused by congestion and Wi-Fi interference.</p>
+<b class="prompt">First checks</b>
+<p>Use wired connections, apply QoS to prioritise voice and video, reduce congestion.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Poor VoIP quality</h4>
+<b class="prompt">Likely cause</b>
+<p>Jitter, latency and packet loss: choppy, robotic or delayed audio, dropped calls.</p>
+<b class="prompt">First checks</b>
+<p>QoS prioritising voice traffic, a separate voice VLAN, more bandwidth, wired phones.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Port flapping</h4>
+<b class="prompt">Likely cause</b>
+<p>A switch port repeatedly goes up and down. Bad cable or connector, failing NIC, speed/duplex negotiation problems, or a loop.</p>
+<b class="prompt">First checks</b>
+<p>Replace the cable, test the NIC, set speed and duplex manually, check switch logs.</p>
+</div>
+<!--PHOTOS:rj45-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>High latency</h4>
+<b class="prompt">Likely cause</b>
+<p>Long delay before data arrives: satellite links, congestion, long routes, overloaded devices.</p>
+<b class="prompt">First checks</b>
+<p><code>ping</code> to measure, <code>tracert</code>/<code>pathping</code> to find which hop adds delay, change connection type.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>External interference</h4>
+<b class="prompt">Likely cause</b>
+<p>Microwaves, cordless phones, baby monitors, Bluetooth (all 2.4 GHz); neighbouring networks; electrical noise near cables (motors, fluorescent lights).</p>
+<b class="prompt">First checks</b>
+<p>Switch to 5 or 6 GHz, change channel, move the AP, use shielded cable near noise sources.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Authentication failures</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong Wi-Fi password, mismatched security type (WPA3 on the AP with a WPA2-only client), expired certificate or account in 802.1X/RADIUS, clock out of sync.</p>
+<b class="prompt">First checks</b>
+<p>Re-enter the passphrase, forget and rejoin, check the security mode and the RADIUS server and account.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Intermittent internet connectivity</h4>
+<b class="prompt">Likely cause</b>
+<p>ISP outage, failing modem or router, overheating router, DHCP lease problems, IP address conflict.</p>
+<b class="prompt">First checks</b>
+<p>Check whether all devices are affected, power-cycle modem then router, check the ISP status, update router firmware.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> "Can ping 8.8.8.8 but can't open websites" is DNS, not the gateway, cable or DHCP.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Calls sound uneven even though average latency is low. What else should you measure?</summary>
+<p>Check jitter, the variation in packet arrival time. Averages can hide bursts of late audio that disrupt playback.</p></details>
 </section>
 
 <section class="obj" id="c1-5-6">
 <h2><span class="n">5.6</span>Printer issues</h2>
 <p class="goal">Official wording: given a scenario, troubleshoot printer issues.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Lines down the printed pages</td><td data-l="Cause">Laser: scratched or dirty drum, dirty charge roller or corona wire, debris. Inkjet: clogged nozzles cause white lines or missing colour bands.</td><td data-l="Do">Laser: replace the toner/drum cartridge, clean the printer. Inkjet: run head cleaning, align heads.</td></tr>
-<tr><td data-l="Symptom">Garbled print</td><td data-l="Cause">Wrong or corrupt driver, wrong printer language (PCL vs PostScript), corrupt job, faulty cable.</td><td data-l="Do">Reinstall the correct driver, clear the queue, reprint.</td></tr>
-<tr><td data-l="Symptom">Paper jams</td><td data-l="Cause">Wrong paper type or weight, damp or curled paper, overfilled tray, worn pickup rollers, debris in the path.</td><td data-l="Do">Remove paper in the direction of travel; use correct, dry paper; fan the stack; replace or clean rollers.</td></tr>
-<tr><td data-l="Symptom">Faded prints</td><td data-l="Cause">Low toner or ink, toner-save/draft mode, dirty transfer roller, wrong density setting.</td><td data-l="Do">Replace toner or ink, check quality settings, run calibration.</td></tr>
-<tr><td data-l="Symptom">Paper not feeding</td><td data-l="Cause">Worn or dirty pickup rollers, wrong tray selected, paper guides too tight or loose, tray not seated.</td><td data-l="Do">Clean or replace pickup rollers, check tray settings and guides.</td></tr>
-<tr><td data-l="Symptom">Multipage misfeed</td><td data-l="Cause">Several sheets pulled at once: worn separation pad, humid paper sticking together, overfilled tray.</td><td data-l="Do">Fan the paper, use fresh dry paper, replace the separation pad.</td></tr>
-<tr><td data-l="Symptom">Multiple prints pending in queue</td><td data-l="Cause">Printer offline, out of paper, error state, or one stuck job blocking the rest.</td><td data-l="Do">Check the printer's display, delete the stuck job, bring the printer online.</td></tr>
-<tr><td data-l="Symptom">Speckling on printed pages</td><td data-l="Cause">Laser: loose toner inside the printer, leaking cartridge, failing cleaning blade.</td><td data-l="Do">Clean with a toner vacuum, replace the cartridge.</td></tr>
-<tr><td data-l="Symptom">Double / echo images</td><td data-l="Cause">Laser: the drum isn't cleaned properly between rotations (failing cleaning blade or erase step), or the fuser is faulty, so a faint copy of the image repeats further down the page.</td><td data-l="Do">Replace the toner/drum cartridge; if it continues, replace the fuser.</td></tr>
-<tr><td data-l="Symptom">Grinding noise</td><td data-l="Cause">Stripped or failing gears, obstruction in the paper path, failing fuser or drum motor.</td><td data-l="Do">Remove obstructions; replace the worn gear assembly, fuser or other part.</td></tr>
-<tr><td data-l="Symptom">Finishing issues: staple jams, hole punch</td><td data-l="Cause">Wrong staple cartridge, too many sheets for the stapler, full hole-punch waste bin, finisher misaligned.</td><td data-l="Do">Clear the jam, use the correct cartridge, empty the punch waste bin, respect the sheet limit.</td></tr>
-<tr><td data-l="Symptom">Incorrect page orientation</td><td data-l="Cause">Orientation setting differs between the application, the driver and the printer defaults.</td><td data-l="Do">Set orientation in the print dialog and driver preferences.</td></tr>
-<tr><td data-l="Symptom">Tray not recognized</td><td data-l="Cause">Tray not installed in the driver's device settings, not seated properly, failed sensor.</td><td data-l="Do">Enable the tray under printer properties (Device Settings / installable options), reseat it.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues</td><td data-l="Cause">Printer's IP address changed (DHCP), cable unplugged, Wi-Fi dropped, wrong port in the driver, firewall blocking.</td><td data-l="Do">Give the printer a static IP or reservation, print a configuration page to check its address, update the port in the driver.</td></tr>
-<tr><td data-l="Symptom">Frozen print queue</td><td data-l="Cause">The Windows Print Spooler service is stuck on a corrupt job; nothing can be deleted.</td><td data-l="Do">Stop the Print Spooler service (services.msc or <code>net stop spooler</code>), delete files in <code>C:\Windows\System32\spool\PRINTERS</code>, start the service again.</td></tr>
-</tbody></table></div>
-<div class="tip"><b>Laser defects by cause.</b> Toner smears or rubs off the page: the fuser isn't hot enough or has failed. Blank pages: no toner, transfer roller failed, or laser not firing. Black pages: the primary charge step failed. Repeating marks at regular intervals: a damaged roller or drum; the spacing between marks equals that roller's circumference.</div>
+<p class="overview">Use the printer’s own test page to divide the problem into two paths. A faulty test page points inside the printer. A clean one shifts attention to the client and connection.</p>
+<h3>Print quality, paper and queue symptoms</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Lines down the printed pages</h4>
+<b class="prompt">Likely cause</b>
+<p>Laser: scratched or dirty drum, dirty charge roller or corona wire, debris. Inkjet: clogged nozzles cause white lines or missing colour bands.</p>
+<b class="prompt">First checks</b>
+<p>Laser: replace the toner/drum cartridge, clean the printer. Inkjet: run head cleaning, align heads.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Garbled print</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong or corrupt driver, wrong printer language (PCL vs PostScript), corrupt job, faulty cable.</p>
+<b class="prompt">First checks</b>
+<p>Reinstall the correct driver, clear the queue, reprint.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Paper jams</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong paper type or weight, damp or curled paper, overfilled tray, worn pickup rollers, debris in the path.</p>
+<b class="prompt">First checks</b>
+<p>Remove paper in the direction of travel; use correct, dry paper; fan the stack; replace or clean rollers.</p>
+</div>
+<!--PHOTOS:paper-jam-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Faded prints</h4>
+<b class="prompt">Likely cause</b>
+<p>Low toner or ink, toner-save/draft mode, dirty transfer roller, wrong density setting.</p>
+<b class="prompt">First checks</b>
+<p>Replace toner or ink, check quality settings, run calibration.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Paper not feeding</h4>
+<b class="prompt">Likely cause</b>
+<p>Worn or dirty pickup rollers, wrong tray selected, paper guides too tight or loose, tray not seated.</p>
+<b class="prompt">First checks</b>
+<p>Clean or replace pickup rollers, check tray settings and guides.</p>
+</div>
+<!--PHOTOS:open-printer-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Multipage misfeed</h4>
+<b class="prompt">Likely cause</b>
+<p>Several sheets pulled at once: worn separation pad, humid paper sticking together, overfilled tray.</p>
+<b class="prompt">First checks</b>
+<p>Fan the paper, use fresh dry paper, replace the separation pad.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Multiple prints pending in queue</h4>
+<b class="prompt">Likely cause</b>
+<p>Printer offline, out of paper, error state, or one stuck job blocking the rest.</p>
+<b class="prompt">First checks</b>
+<p>Check the printer's display, delete the stuck job, bring the printer online.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Speckling on printed pages</h4>
+<b class="prompt">Likely cause</b>
+<p>Laser: loose toner inside the printer, leaking cartridge, failing cleaning blade.</p>
+<b class="prompt">First checks</b>
+<p>Clean with a toner vacuum, replace the cartridge.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Double / echo images</h4>
+<b class="prompt">Likely cause</b>
+<p>Laser: the drum isn't cleaned properly between rotations (failing cleaning blade or erase step), or the fuser is faulty, so a faint copy of the image repeats further down the page.</p>
+<b class="prompt">First checks</b>
+<p>Replace the toner/drum cartridge; if it continues, replace the fuser.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Grinding noise</h4>
+<b class="prompt">Likely cause</b>
+<p>Stripped or failing gears, obstruction in the paper path, failing fuser or drum motor.</p>
+<b class="prompt">First checks</b>
+<p>Remove obstructions; replace the worn gear assembly, fuser or other part.</p>
+</div>
 <!--PHOTOS:printer-pressure-roller-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Finishing issues: staple jams, hole punch</h4>
+<b class="prompt">Likely cause</b>
+<p>Wrong staple cartridge, too many sheets for the stapler, full hole-punch waste bin, finisher misaligned.</p>
+<b class="prompt">First checks</b>
+<p>Clear the jam, use the correct cartridge, empty the punch waste bin, respect the sheet limit.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Incorrect page orientation</h4>
+<b class="prompt">Likely cause</b>
+<p>Orientation setting differs between the application, the driver and the printer defaults.</p>
+<b class="prompt">First checks</b>
+<p>Set orientation in the print dialog and driver preferences.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Tray not recognized</h4>
+<b class="prompt">Likely cause</b>
+<p>Tray not installed in the driver's device settings, not seated properly, failed sensor.</p>
+<b class="prompt">First checks</b>
+<p>Enable the tray under printer properties (Device Settings / installable options), reseat it.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Connectivity issues</h4>
+<b class="prompt">Likely cause</b>
+<p>Printer's IP address changed (DHCP), cable unplugged, Wi-Fi dropped, wrong port in the driver, firewall blocking.</p>
+<b class="prompt">First checks</b>
+<p>Give the printer a static IP or reservation, print a configuration page to check its address, update the port in the driver.</p>
+</div>
+<!--PHOTOS:multifunction-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Frozen print queue</h4>
+<b class="prompt">Likely cause</b>
+<p>The Windows Print Spooler service is stuck on a corrupt job; nothing can be deleted.</p>
+<b class="prompt">First checks</b>
+<p>Stop the Print Spooler service (services.msc or <code>net stop spooler</code>), delete files in <code>C:\Windows\System32\spool\PRINTERS</code>, start the service again.</p>
+</div>
+</div>
+</div>
+
+<div class="tip"><b>Laser defects by cause.</b> Toner smears or rubs off the page: the fuser isn't hot enough or has failed. Blank pages: no toner, transfer roller failed, or laser not firing. Black pages: the primary charge step failed. Repeating marks at regular intervals: a damaged roller or drum; the spacing between marks equals that roller's circumference.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A streak appears only when copying through the document feeder. Prints and flatbed copies are clean. Where should you look?</summary>
+<p>The narrow scan strip used by the feeder is unique to that path. A speck there can produce a line along every moving page.</p></details>
 </section>
 
 </article>

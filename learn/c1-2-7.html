@@ -117,32 +117,91 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.7</li></ol></nav><section class="obj" id="c1-2-7">
 <h1><span class="n">2.7</span> Internet connection types and network types</h1>
-
-<p class="goal">Official wording: compare and contrast internet connection types, network types, and their characteristics.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Ask two questions. What carries the connection into the building? How far does the network extend once connected?</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Internet connection types</a><a href="#part-2">Network types, by size</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Four ways the internet reaches a building</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Cable</b><span>Carries signals over coax</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Fiber</b><span>Sends light through optical fiber</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Cellular</b><span>Uses a nearby cellular tower</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Satellite</b><span>Connects via a spacecraft</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Internet connection types</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="349" height="520" loading="lazy" decoding="async" alt="A Motorola SurfBoard cable modem" src="../assets/visuals/cable-modem.webp"><figcaption>A DOCSIS cable modem connects the cable company&#x27;s coax network to your equipment.<small><a href="https://commons.wikimedia.org/wiki/File:Cable.modem.arp.500pix.jpg">Adrian Pingstone</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="ADSL modem-router ports including the DSL line jack and Ethernet ports" src="../assets/visuals/dsl-modem-ports.webp"><figcaption>The telephone line connects to DSL. Ethernet ports connect computers or other local equipment.<small><a href="https://commons.wikimedia.org/wiki/File:Adsl_connections.jpg">Asim18</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="An ADSL filter between a telephone plug and a French wall jack" src="../assets/visuals/dsl-filter.webp"><figcaption>An ADSL filter keeps the DSL signal out of a phone connected to the same line.<small><a href="https://commons.wikimedia.org/wiki/File:Filtre_ADSL_sur_prise_t%C3%A9l%C3%A9phonique_fran%C3%A7aise.jpg">Nbrouard</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="The inside of an installed Tellabs optical network terminal" src="../assets/visuals/optical-terminal.webp"><figcaption>An optical network terminal ends the provider&#x27;s incoming fiber connection.<small><a href="https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_inside.jpeg">Zuzu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A Starlink user antenna installed outdoors" src="../assets/visuals/satellite-terminal.webp"><figcaption>A satellite internet user terminal.<small><a href="https://commons.wikimedia.org/wiki/File:Antenne_Starlink.jpg">AdamLynnMcGill007</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Type</th><th>How it reaches you</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">Fibre</td><td data-l="How">Light through glass fibre to an ONT in the home</td><td data-l="Strengths">Fastest (1–10 Gbps), symmetric upload and download, low latency</td><td data-l="Weak">Not available everywhere; expensive to install</td></tr>
-<tr><td data-l="Type">Cable</td><td data-l="How">Coaxial cable TV network to a cable modem (DOCSIS)</td><td data-l="Strengths">Fast downloads (hundreds of Mbps to over 1 Gbps), widely available</td><td data-l="Weak">Bandwidth is shared with neighbours, so it slows at busy times; upload much slower than download</td></tr>
-<tr><td data-l="Type">DSL</td><td data-l="How">Existing copper telephone line to a DSL modem (RJ11)</td><td data-l="Strengths">Available wherever there are phone lines; voice and data on one line</td><td data-l="Weak">Speed drops with distance from the telephone exchange; usually asymmetric (ADSL)</td></tr>
-<tr><td data-l="Type">Satellite</td><td data-l="How">Dish to a satellite</td><td data-l="Strengths">Works almost anywhere, including remote rural areas</td><td data-l="Weak">Geostationary satellites have high latency (about 600 ms round trip), bad for VoIP and gaming; rain fade. Low-earth-orbit services such as Starlink cut latency to roughly 25–60 ms.</td></tr>
-<tr><td data-l="Type">Cellular</td><td data-l="How">4G/5G mobile network to a phone, hotspot or fixed cellular router</td><td data-l="Strengths">Mobile, quick to set up, good backup link</td><td data-l="Weak">Data caps, variable speed depending on signal</td></tr>
-<tr><td data-l="Type">WISP (wireless ISP)</td><td data-l="How">Fixed point-to-point radio from a tower to an antenna on the building</td><td data-l="Strengths">Serves rural areas with no cable or fibre</td><td data-l="Weak">Needs line of sight; weather and obstacles affect it</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> If a remote office needs VoIP or video calls, geostationary satellite is the wrong answer because of latency, even if it is the only option listed that "works anywhere." Look for cellular, WISP or LEO satellite.</div>
+<h2 id="part-1">Internet connection types</h2>
 
-<h2>Network types, by size</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Fibre</h3>
+<b class="prompt">How it reaches you</b>
+<p>Light through glass fibre to an ONT in the home</p>
+<b class="prompt">Strengths</b>
+<p>Fastest (1–10 Gbps), symmetric upload and download, low latency</p>
+<b class="prompt">Weaknesses</b>
+<p>Not available everywhere; expensive to install</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/optical-terminal.webp" aria-label="Enlarge Optical network terminal" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="The inside of an installed Tellabs optical network terminal" src="../assets/visuals/optical-terminal.webp"></a><figcaption><strong>Optical network terminal</strong>An optical network terminal ends the provider&#x27;s incoming fiber connection.<small><a href="https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_inside.jpeg">Zuzu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Cable</h3>
+<b class="prompt">How it reaches you</b>
+<p>Coaxial cable TV network to a cable modem (DOCSIS)</p>
+<b class="prompt">Strengths</b>
+<p>Fast downloads (hundreds of Mbps to over 1 Gbps), widely available</p>
+<b class="prompt">Weaknesses</b>
+<p>Bandwidth is shared with neighbours, so it slows at busy times; upload much slower than download</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cable-modem.webp" aria-label="Enlarge Cable modem" title="Open full size"><img width="349" height="520" loading="lazy" decoding="async" alt="A Motorola SurfBoard cable modem" src="../assets/visuals/cable-modem.webp"></a><figcaption><strong>Cable modem</strong>A DOCSIS cable modem connects the cable company&#x27;s coax network to your equipment.<small><a href="https://commons.wikimedia.org/wiki/File:Cable.modem.arp.500pix.jpg">Adrian Pingstone</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DSL</h3>
+<b class="prompt">How it reaches you</b>
+<p>Existing copper telephone line to a DSL modem (RJ11)</p>
+<b class="prompt">Strengths</b>
+<p>Available wherever there are phone lines; voice and data on one line</p>
+<b class="prompt">Weaknesses</b>
+<p>Speed drops with distance from the telephone exchange; usually asymmetric (ADSL)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dsl-modem-ports.webp" aria-label="Enlarge DSL modem ports" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="ADSL modem-router ports including the DSL line jack and Ethernet ports" src="../assets/visuals/dsl-modem-ports.webp"></a><figcaption><strong>DSL modem ports</strong>The telephone line connects to DSL. Ethernet ports connect computers or other local equipment.<small><a href="https://commons.wikimedia.org/wiki/File:Adsl_connections.jpg">Asim18</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dsl-filter.webp" aria-label="Enlarge DSL filter" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="An ADSL filter between a telephone plug and a French wall jack" src="../assets/visuals/dsl-filter.webp"></a><figcaption><strong>DSL filter</strong>An ADSL filter keeps the DSL signal out of a phone connected to the same line.<small><a href="https://commons.wikimedia.org/wiki/File:Filtre_ADSL_sur_prise_t%C3%A9l%C3%A9phonique_fran%C3%A7aise.jpg">Nbrouard</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Satellite</h3>
+<b class="prompt">How it reaches you</b>
+<p>Dish to a satellite</p>
+<b class="prompt">Strengths</b>
+<p>Works almost anywhere, including remote rural areas</p>
+<b class="prompt">Weaknesses</b>
+<p>Geostationary satellites have high latency (about 600 ms round trip), bad for VoIP and gaming; rain fade. Low-earth-orbit services such as Starlink cut latency to roughly 25–60 ms.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/satellite-terminal.webp" aria-label="Enlarge Satellite terminal" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A Starlink user antenna installed outdoors" src="../assets/visuals/satellite-terminal.webp"></a><figcaption><strong>Satellite terminal</strong>A satellite internet user terminal.<small><a href="https://commons.wikimedia.org/wiki/File:Antenne_Starlink.jpg">AdamLynnMcGill007</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Cellular</h3>
+<b class="prompt">How it reaches you</b>
+<p>4G/5G mobile network to a phone, hotspot or fixed cellular router</p>
+<b class="prompt">Strengths</b>
+<p>Mobile, quick to set up, good backup link</p>
+<b class="prompt">Weaknesses</b>
+<p>Data caps, variable speed depending on signal</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>WISP (wireless ISP)</h3>
+<b class="prompt">How it reaches you</b>
+<p>Fixed point-to-point radio from a tower to an antenna on the building</p>
+<b class="prompt">Strengths</b>
+<p>Serves rural areas with no cable or fibre</p>
+<b class="prompt">Weaknesses</b>
+<p>Needs line of sight; weather and obstacles affect it</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> If a remote office needs VoIP or video calls, geostationary satellite is the wrong answer because of latency, even if it is the only option listed that "works anywhere." Look for cellular, WISP or LEO satellite.</div>
+
+<h2 id="part-2">Network types, by size</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Scale</th><th>Example</th></tr></thead>
 <tbody>
@@ -154,13 +213,15 @@
 <tr><td data-l="Type">SAN (storage area network)</td><td data-l="Scale">A data centre</td><td data-l="Example">A dedicated high-speed network (Fibre Channel or iSCSI) giving servers block-level access to shared disk arrays. Servers see SAN storage as local disks.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>SAN vs NAS.</b> A NAS (network attached storage) is a file server box that shares folders over SMB or NFS on the normal LAN. A SAN is a separate network that presents raw disk blocks to servers.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A small shop has fibre service and Wi-Fi inside. Is its network fibre or wireless?</summary>
+<p>Both descriptions fit different parts. Fibre carries the provider connection. A wireless LAN connects devices inside the shop.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-7"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.7</summary><p class="goal">Official wording: compare and contrast internet connection types, network types, and their characteristics.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-7"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-6.html">← 2.6 Configuring SOHO networks and IP addressing</a><a rel="next" href="../learn/c1-2-8.html">2.8 Networking tools →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-6.html">← 2.6 Configuring SOHO networks and IP addressing</a><a rel="next" href="../learn/c1-2-8.html">2.8 Networking tools →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which internet connection type is least suitable for VoIP because of high latency?","o":["Geostationary satellite","Fibre","Cable","Cellular 5G"],"a":0,"e":"Geostationary satellites are about 36,000 km up, giving roughly 600 ms round-trip latency, which disrupts voice and video calls.","topic":"c1-2-7"},{"q":"Which network type gives servers block-level access to shared disk storage over a dedicated high-speed network?","o":["SAN","PAN","MAN","WLAN"],"a":0,"e":"A storage area network (SAN) presents raw disk blocks to servers over Fibre Channel or iSCSI; the servers see them as local disks.","topic":"c1-2-7"},{"q":"Which type of network connects devices within one office building under a single organization?","o":["LAN","WAN","SAN","PAN"],"a":0,"e":"A local area network connects devices over a limited site. A WAN connects locations over a larger geographic area.","topic":"c1-2-7"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which internet connection type is least suitable for VoIP because of high latency?","o":["Geostationary satellite","Fibre","Cable","Cellular 5G"],"a":0,"e":"Geostationary satellites are about 36,000 km up, giving roughly 600 ms round-trip latency, which disrupts voice and video calls.","topic":"c1-2-7"},{"q":"Which network type gives servers block-level access to shared disk storage over a dedicated high-speed network?","o":["SAN","PAN","MAN","WLAN"],"a":0,"e":"A storage area network (SAN) presents raw disk blocks to servers over Fibre Channel or iSCSI; the servers see them as local disks.","topic":"c1-2-7"},{"q":"Which type of network connects devices within one office building under a single organization?","o":["LAN","WAN","SAN","PAN"],"a":0,"e":"A local area network connects devices over a limited site. A WAN connects locations over a larger geographic area.","topic":"c1-2-7"},{"q":"A subscriber gets internet over an existing copper telephone pair. Which service fits?","o":["DSL","Cable broadband","PAN","WAN"],"a":0,"e":"DSL transmits data over telephone wiring and may use filters to separate voice service.","topic":"c1-2-7"},{"q":"A modem uses DOCSIS and connects to a coaxial wall outlet. Which service is this?","o":["DSL","Cable broadband","PAN","WAN"],"a":1,"e":"DOCSIS carries broadband data over cable infrastructure.","topic":"c1-2-7"},{"q":"A phone, a watch and a headset communicate within a few metres using Bluetooth. What network size does this describe?","o":["DSL","Cable broadband","PAN","WAN"],"a":2,"e":"A personal area network links nearby personal devices.","topic":"c1-2-7"}]}</script>
 </body>
 </html>

@@ -117,62 +117,124 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.6</li></ol></nav><section class="obj" id="c2-4-6">
 <h1><span class="n">4.6</span> Prohibited content, privacy, licensing and policy</h1>
-
-<p class="goal">Official wording: explain the importance of prohibited content/activity and privacy, licensing, and policy concepts.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">When handling sensitive information, identify the policy, the authorised people and the records that must be kept. Limit access to the work required.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Incident response</a><a href="#part-2">Licensing, DRM and EULA</a><a href="#part-3">NDA and MNDA</a><a href="#part-4">Regulated data</a><a href="#part-5">Acceptable use policy and compliance</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 8 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Handle a policy incident without losing evidence</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Identify</b><span>Recognize the issue</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Escalate</b><span>Notify the designated contact</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Preserve</b><span>Protect evidence and document custody</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Document</b><span>Follow policy and record actions</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Incident response</h2>
+<h2 id="part-1">Incident response</h2>
 <p>When a technician finds prohibited content (illegal material, evidence of a crime, policy violations) or a security incident, the first job is to preserve evidence and report it, not to investigate alone or delete anything.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Step / concept</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Concept">Informing management / law enforcement</td><td data-l="Meaning">Report to your supervisor or the designated contact under company policy; they (with legal counsel) decide whether law enforcement is needed. Don't confront the user.</td></tr>
-<tr><td data-l="Concept">Chain of custody</td><td data-l="Meaning">A documented record of everyone who handled the evidence, when, where and why, from collection to court. Any gap means the evidence may be inadmissible. Secure the device and log each handover.</td></tr>
-<tr><td data-l="Concept">Copy of drive (data integrity and preservation)</td><td data-l="Meaning">Forensic investigators work on a bit-for-bit image of the drive, made with a write blocker, never on the original. Hashes of the original and the copy prove they're identical and unaltered.</td></tr>
-<tr><td data-l="Concept">Incident documentation</td><td data-l="Meaning">Record what you saw, when, what you did and didn't do, and who you told, factually and promptly.</td></tr>
-<tr><td data-l="Concept">Order of volatility</td><td data-l="Meaning">Collect evidence that disappears fastest first: CPU registers and cache, then RAM (running processes, network connections), then temporary files and swap, then disk, then remote logs and backups, then archived media. Powering off a PC loses everything in RAM.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Informing management / law enforcement</h3>
+<p>Report to your supervisor or the designated contact under company policy; they (with legal counsel) decide whether law enforcement is needed. Don't confront the user.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Chain of custody</h3>
+<p>A documented record of everyone who handled the evidence, when, where and why, from collection to court. Any gap means the evidence may be inadmissible. Secure the device and log each handover.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Copy of drive (data integrity and preservation)</h3>
+<p>Forensic investigators work on a bit-for-bit image of the drive, made with a write blocker, never on the original. Hashes of the original and the copy prove they're identical and unaltered.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Incident documentation</h3>
+<p>Record what you saw, when, what you did and didn't do, and who you told, factually and promptly.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Order of volatility</h3>
+<p>Collect evidence that disappears fastest first: CPU registers and cache, then RAM (running processes, network connections), then temporary files and swap, then disk, then remote logs and backups, then archived media. Powering off a PC loses everything in RAM.</p>
+</div>
+</div>
+</div>
 
-<h2>Licensing, DRM and EULA</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Concept">Valid licences</td><td data-l="Meaning">Every installed copy must be covered by a licence; unlicensed software exposes the company to audits and fines and is often a malware source.</td></tr>
-<tr><td data-l="Concept">EULA (end-user license agreement)</td><td data-l="Meaning">The terms the user accepts when installing software: how many devices, whether commercial use is allowed, restrictions on copying.</td></tr>
-<tr><td data-l="Concept">DRM (digital rights management)</td><td data-l="Meaning">Technical controls that enforce licence terms by restricting copying, sharing or playback (activation, online checks, encrypted media).</td></tr>
-<tr><td data-l="Concept">Perpetual licence</td><td data-l="Meaning">Pay once, use that version indefinitely. Upgrades and support may cost extra. Contrast with subscription licences, which stop working if payment stops.</td></tr>
-<tr><td data-l="Concept">Personal-use vs corporate-use licence</td><td data-l="Meaning">Personal (home, non-commercial) licences are cheaper or free but may not legally be used for business. Corporate licences (volume, per seat, site licences) cover commercial use and add management features.</td></tr>
-<tr><td data-l="Concept">Open-source licence</td><td data-l="Meaning">Source code is available to view, modify and redistribute under the licence's terms. Permissive licences (MIT, Apache) allow almost anything; copyleft licences (GPL) require derivative works to be released under the same licence. Free to use does not mean no obligations.</td></tr>
-</tbody></table></div>
+<h2 id="part-2">Licensing, DRM and EULA</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Valid licences</h3>
+<p>Every installed copy must be covered by a licence; unlicensed software exposes the company to audits and fines and is often a malware source.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>EULA (end-user license agreement)</h3>
+<p>The terms the user accepts when installing software: how many devices, whether commercial use is allowed, restrictions on copying.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DRM (digital rights management)</h3>
+<p>Technical controls that enforce licence terms by restricting copying, sharing or playback (activation, online checks, encrypted media).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Perpetual licence</h3>
+<p>Pay once, use that version indefinitely. Upgrades and support may cost extra. Contrast with subscription licences, which stop working if payment stops.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Personal-use vs corporate-use licence</h3>
+<p>Personal (home, non-commercial) licences are cheaper or free but may not legally be used for business. Corporate licences (volume, per seat, site licences) cover commercial use and add management features.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Open-source licence</h3>
+<p>Source code is available to view, modify and redistribute under the licence's terms. Permissive licences (MIT, Apache) allow almost anything; copyleft licences (GPL) require derivative works to be released under the same licence. Free to use does not mean no obligations.</p>
+</div>
+</div>
+</div>
 
-<h2>NDA and MNDA</h2>
+<h2 id="part-3">NDA and MNDA</h2>
 <p>A <b>non-disclosure agreement</b> legally binds one party not to share the other's confidential information; a technician working on a client's systems may sign one. A <b>mutual NDA</b> binds both parties, for example two companies discussing a partnership.</p>
 
-<h2>Regulated data</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="681" height="540" loading="lazy" decoding="async" alt="A display viewed from the side through a privacy filter" src="../assets/visuals/privacy-filter.webp"><figcaption>A privacy filter limits what someone can see when viewing the screen from the side.<small><a href="https://commons.wikimedia.org/wiki/File:3M_Black_Privacy_Filter_-_angle.jpg">Andy: Life In Video</a> · CC BY 4.0</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="446" loading="lazy" decoding="async" alt="Interlocking metal blades inside a cross-cut paper shredder" src="../assets/visuals/paper-shredder-blades.webp"><figcaption>A cross-cut shredder cuts paper in two directions. Follow the organization’s retention and disposal procedures for sensitive printouts.<small><a href="https://commons.wikimedia.org/wiki/File:Cutting_head_of_a_paper_shredder.jpg">wdwd</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Data type</th><th>Examples and rules</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">Credit card payment information</td><td data-l="Rules">Card numbers, expiry dates, security codes. Governed by PCI DSS (Payment Card Industry Data Security Standard): never store the security code, encrypt card data, restrict access.</td></tr>
-<tr><td data-l="Type">Personal government-issued information</td><td data-l="Rules">Social Security numbers, passport and driver's licence numbers, national ID numbers. Prime target for identity theft.</td></tr>
-<tr><td data-l="Type">PII (personally identifiable information)</td><td data-l="Rules">Any data that identifies a person: name with address, date of birth, phone, email, biometrics. Protected by privacy laws such as GDPR (EU) and state laws such as CCPA (California).</td></tr>
-<tr><td data-l="Type">Healthcare data</td><td data-l="Rules">Medical records, diagnoses, insurance details (PHI, protected health information). In the US governed by HIPAA.</td></tr>
-<tr><td data-l="Type">Data retention requirements</td><td data-l="Rules">Laws and policies set how long records must be kept (financial records often 7 years) and when they must be deleted. Destroying data that must be kept, or keeping data longer than allowed, are both violations. A legal hold suspends deletion when litigation is expected.</td></tr>
-</tbody></table></div>
+<h2 id="part-4">Regulated data</h2>
 
-<h2>Acceptable use policy and compliance</h2>
-<p>An <b>acceptable use policy (AUP)</b> sets what users may and may not do with company systems, networks and data: personal use, prohibited sites, software installs, monitoring. Users sign it at onboarding. <b>Regulatory and business compliance requirements</b> mean following the laws and contracts that apply. <b>Splash screens</b> (logon banners) display a legal notice before login, such as "this system is for authorised use only and activity is monitored." They support legal action against misuse and inform users they have no expectation of privacy.</p>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Credit card payment information</h3>
+<p>Card numbers, expiry dates, security codes. Governed by PCI DSS (Payment Card Industry Data Security Standard): never store the security code, encrypt card data, restrict access.</p>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-6"> I know this objective</label>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Personal government-issued information</h3>
+<p>Social Security numbers, passport and driver's licence numbers, national ID numbers. Prime target for identity theft.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>PII (personally identifiable information)</h3>
+<p>Any data that identifies a person: name with address, date of birth, phone, email, biometrics. Protected by privacy laws such as GDPR (EU) and state laws such as CCPA (California).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/privacy-filter.webp" aria-label="Enlarge Privacy filter" title="Open full size"><img width="681" height="540" loading="lazy" decoding="async" alt="A display viewed from the side through a privacy filter" src="../assets/visuals/privacy-filter.webp"></a><figcaption><strong>Privacy filter</strong>A privacy filter limits what someone can see when viewing the screen from the side.<small><a href="https://commons.wikimedia.org/wiki/File:3M_Black_Privacy_Filter_-_angle.jpg">Andy: Life In Video</a> · CC BY 4.0</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Healthcare data</h3>
+<p>Medical records, diagnoses, insurance details (PHI, protected health information). In the US governed by HIPAA.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Data retention requirements</h3>
+<p>Laws and policies set how long records must be kept (financial records often 7 years) and when they must be deleted. Destroying data that must be kept, or keeping data longer than allowed, are both violations. A legal hold suspends deletion when litigation is expected.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/paper-shredder-blades.webp" aria-label="Enlarge Cross-cut shredder" title="Open full size"><img width="700" height="446" loading="lazy" decoding="async" alt="Interlocking metal blades inside a cross-cut paper shredder" src="../assets/visuals/paper-shredder-blades.webp"></a><figcaption><strong>Cross-cut shredder</strong>A cross-cut shredder cuts paper in two directions. Follow the organization’s retention and disposal procedures for sensitive printouts.<small><a href="https://commons.wikimedia.org/wiki/File:Cutting_head_of_a_paper_shredder.jpg">wdwd</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<h2 id="part-5">Acceptable use policy and compliance</h2>
+<p>An <b>acceptable use policy (AUP)</b> sets what users may and may not do with company systems, networks and data: personal use, prohibited sites, software installs, monitoring. Users sign it at onboarding. <b>Regulatory and business compliance requirements</b> mean following the laws and contracts that apply. <b>Splash screens</b> (logon banners) display a legal notice before login, such as "this system is for authorised use only and activity is monitored." They support legal action against misuse and inform users they have no expectation of privacy.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A technician transfers an evidence drive to a supervisor. What should the handover establish?</summary>
+<p>Record the item identifier, who released and received it, the time and the purpose. Later reviewers can then trace who held the item at each stage.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 4.6</summary><p class="goal">Official wording: explain the importance of prohibited content/activity and privacy, licensing, and policy concepts.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-6"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">5 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-5.html">← 4.5 Environmental impacts and controls</a><a rel="next" href="../learn/c2-4-7.html">4.7 Communication and professionalism →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">8 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-5.html">← 4.5 Environmental impacts and controls</a><a rel="next" href="../learn/c2-4-7.html">4.7 Communication and professionalism →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A technician finds illegal content on a company laptop during a repair. What should they do first?","o":["Stop, secure the device and report it to their supervisor following policy","Delete the files","Confront the user","Copy the files to a USB drive for evidence"],"a":0,"e":"Preserve evidence and report it. Don't alter, copy or investigate alone; chain of custody must start now.","topic":"c2-4-6"},{"q":"What does chain of custody document?","o":["Everyone who handled the evidence, when and why","The order of volatility","The license terms of software","The approvals for a change"],"a":0,"e":"Chain of custody proves the evidence wasn't tampered with, so it remains admissible.","topic":"c2-4-6"},{"q":"Which should be collected first according to the order of volatility?","o":["Contents of RAM","Data on the hard drive","Backup tapes","Remote logs"],"a":0,"e":"Collect the most volatile evidence first. RAM is lost when the machine powers off.","topic":"c2-4-6"},{"q":"Which law governs the protection of patient health records in the US?","o":["HIPAA","PCI DSS","GDPR","EULA"],"a":0,"e":"HIPAA covers protected health information. PCI DSS covers payment card data; GDPR covers EU personal data.","topic":"c2-4-6"},{"q":"What is the purpose of a logon splash screen (banner)?","o":["Warn users the system is for authorised use and activity is monitored","Speed up login","Display the IT help desk's opening hours only","Show the user's license count"],"a":0,"e":"Legal banners inform users of monitoring and support legal action against misuse.","topic":"c2-4-6"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A technician finds illegal content on a company laptop during a repair. What should they do first?","o":["Stop, secure the device and report it to their supervisor following policy","Delete the files","Confront the user","Copy the files to a USB drive for evidence"],"a":0,"e":"Preserve evidence and report it. Don't alter, copy or investigate alone; chain of custody must start now.","topic":"c2-4-6"},{"q":"What does chain of custody document?","o":["Everyone who handled the evidence, when and why","The order of volatility","The license terms of software","The approvals for a change"],"a":0,"e":"Chain of custody proves the evidence wasn't tampered with, so it remains admissible.","topic":"c2-4-6"},{"q":"Which should be collected first according to the order of volatility?","o":["Contents of RAM","Data on the hard drive","Backup tapes","Remote logs"],"a":0,"e":"Collect the most volatile evidence first. RAM is lost when the machine powers off.","topic":"c2-4-6"},{"q":"Which law governs the protection of patient health records in the US?","o":["HIPAA","PCI DSS","GDPR","EULA"],"a":0,"e":"HIPAA covers protected health information. PCI DSS covers payment card data; GDPR covers EU personal data.","topic":"c2-4-6"},{"q":"What is the purpose of a logon splash screen (banner)?","o":["Warn users the system is for authorised use and activity is monitored","Speed up login","Display the IT help desk's opening hours only","Show the user's license count"],"a":0,"e":"Legal banners inform users of monitoring and support legal action against misuse.","topic":"c2-4-6"},{"q":"A contractor promises to keep a client’s confidential designs private. Which agreement records that obligation?","o":["Non-disclosure agreement","Acceptable use policy","Data retention policy","Software licence"],"a":0,"e":"An NDA defines confidentiality obligations for protected information.","topic":"c2-4-6"},{"q":"Which document describes permitted personal use of an organisation’s network and devices?","o":["Non-disclosure agreement","Acceptable use policy","Data retention policy","Software licence"],"a":1,"e":"An acceptable use policy sets expectations for using organisational resources.","topic":"c2-4-6"},{"q":"A department needs to know how long archived records must be kept before approved disposal. Which policy should it consult?","o":["Non-disclosure agreement","Acceptable use policy","Data retention policy","Software licence"],"a":2,"e":"A retention policy defines how long different categories of records are kept and when disposal can occur.","topic":"c2-4-6"}]}</script>
 </body>
 </html>

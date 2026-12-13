@@ -117,12 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.1</li></ol></nav><section class="obj" id="c2-1-1">
 <h1><span class="n">1.1</span> Operating system types and file systems</h1>
-
-<p class="goal">Official wording: explain common operating system (OS) types and their purposes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">An operating system runs applications and manages hardware. A file system organises data on a volume. Check which systems must read and write the drive before choosing a format.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Operating systems</a><a href="#part-2">File systems</a><a href="#part-3">Vendor life-cycle limitations</a><a href="#part-4">Compatibility between operating systems</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Choose a file system for the intended device</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>NTFS</b><span>Typical Windows system drive with permissions</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>APFS</b><span>Typical modern macOS system drive</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:85.7143%"></span><span class="study-node-text"><b>ext4</b><span>Common Linux file system</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>exFAT</b><span>Removable drives shared across platforms</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Operating systems</h2>
+<h2 id="part-1">Operating systems</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>OS</th><th>Who makes it</th><th>Where it's used and why</th></tr></thead>
 <tbody>
@@ -135,11 +134,12 @@
 <tr><td data-l="OS">Android</td><td data-l="Maker">Google, with each phone maker customising it</td><td data-l="Used">Most phones worldwide. Open source base; apps from Google Play and other sources (sideloading). Updates depend on the phone manufacturer, so older phones often stop getting them.</td></tr>
 </tbody></table></div>
 
-<h2>File systems</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/partition-editor.webp" aria-label="Open full-size screenshot. GParted screenshot displaying a disk&#x27;s partitions and file systems" title="Open full-size screenshot"><img width="1280" height="539" loading="lazy" decoding="async" alt="GParted screenshot displaying a disk&#x27;s partitions and file systems" src="../assets/visuals/partition-editor.webp"></a><figcaption>GParted shows partition order and file-system types on a selected disk.<small><a href="https://commons.wikimedia.org/wiki/File:GParted_1.0_screenshot.png">GParted developers and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-</div>
+<h2 id="part-2">File systems</h2>
+
 <p>A file system is the way an OS organises data on a drive: how files are named, stored, located and protected. The exam tests which file system suits which OS and which limits matter.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/partition-editor.webp" aria-label="Enlarge Partition editor" title="Open full size"><img width="1280" height="539" loading="lazy" decoding="async" alt="GParted screenshot displaying a disk&#x27;s partitions and file systems" src="../assets/visuals/partition-editor.webp"></a><figcaption><strong>Partition editor</strong>GParted shows partition order and file-system types on a selected disk.<small><a href="https://commons.wikimedia.org/wiki/File:GParted_1.0_screenshot.png">GParted developers and VulcanSphere</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>File system</th><th>Native to</th><th>Key facts</th></tr></thead>
 <tbody>
@@ -153,18 +153,21 @@
 </tbody></table></div>
 <div class="tip"><b>Exam tip.</b> "A user can't copy an 8 GB video to a USB drive that has 50 GB free": the drive is FAT32. Reformat it as exFAT (for Windows and Mac) or NTFS (Windows only).</div>
 
-<h2>Vendor life-cycle limitations</h2>
-<p>Every OS version has an <b>end-of-life (EOL)</b> date, after which the vendor stops releasing security patches. An EOL system keeps running but each newly discovered vulnerability stays open forever, which is why EOL systems are listed as a security vulnerability in Core 2 objective 2.5. Windows 10 reached end of support on 14 October 2025 (paid Extended Security Updates are available). <b>Update limitations</b> also arise when hardware is too old for a new OS version: Windows 11 requires TPM 2.0 and a supported CPU; phones stop receiving Android or iOS updates after a set number of years.</p>
+<h2 id="part-3">Vendor life-cycle limitations</h2>
+<p><b>End of life (EOL)</b> marks the end of regular vendor support. A system can keep running while newly discovered flaws go unpatched. Windows 10’s general support ended on 14 October 2025, with extended security updates available for eligible systems.</p>
+<p><b>Upgrade limits</b> also matter. Windows 11 requires a supported CPU and TPM 2.0. A phone’s update window depends on its model and vendor.</p>
 
-<h2>Compatibility between operating systems</h2>
+<h2 id="part-4">Compatibility between operating systems</h2>
 <p>Applications are written for one OS (and often one CPU architecture), so Windows .exe programs don't run on macOS or Linux without help (virtual machines, Wine, or cross-platform versions). File systems differ (NTFS is read-only on a Mac). Documents are usually portable if a common format is used (PDF, Office formats, JPEG). Line endings, file path separators (<code>\</code> on Windows, <code>/</code> elsewhere) and case-sensitive file names on Linux also cause surprises. Cloud and web apps avoid most of these problems because they run in a browser.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A flash drive needs to carry a 9 GB movie between a Mac and a Windows PC. What rules out FAT32?</summary>
+<p>FAT32 limits each file to just under 4 GiB. Extra free space cannot change that limit. exFAT supports larger files and both systems can write to it.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-1"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.1</summary><p class="goal">Official wording: explain common operating system (OS) types and their purposes.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-6.html">← 5.6 Printer issues</a><a rel="next" href="../learn/c2-1-2.html">1.2 OS installations and upgrades →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-6.html">← 5.6 Printer issues</a><a rel="next" href="../learn/c2-1-2.html">1.2 OS installations and upgrades →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user can't copy a 6 GB video file to a USB drive that has 32 GB free. Which file system is the drive most likely using?","o":["FAT32","exFAT","NTFS","APFS"],"a":0,"e":"FAT32 has a 4 GB maximum file size. Reformat as exFAT for Windows/Mac compatibility or NTFS for Windows only.","topic":"c2-1-1"},{"q":"Which file system is the best choice for a USB flash drive shared between Windows and macOS computers, with files larger than 4 GB?","o":["exFAT","FAT32","NTFS","ext4"],"a":0,"e":"exFAT has no 4 GB limit and is read/write on both Windows and macOS. macOS can't write to NTFS by default.","topic":"c2-1-1"},{"q":"Which file system is the usual choice for a modern Mac's internal startup drive?","o":["APFS","FAT32","NTFS","ext4"],"a":0,"e":"Apple File System is the native choice for modern macOS startup drives. exFAT is often used for removable drives shared across platforms.","topic":"c2-1-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user can't copy a 6 GB video file to a USB drive that has 32 GB free. Which file system is the drive most likely using?","o":["FAT32","exFAT","NTFS","APFS"],"a":0,"e":"FAT32 has a 4 GB maximum file size. Reformat as exFAT for Windows/Mac compatibility or NTFS for Windows only.","topic":"c2-1-1"},{"q":"Which file system is the best choice for a USB flash drive shared between Windows and macOS computers, with files larger than 4 GB?","o":["exFAT","FAT32","NTFS","ext4"],"a":0,"e":"exFAT has no 4 GB limit and is read/write on both Windows and macOS. macOS can't write to NTFS by default.","topic":"c2-1-1"},{"q":"Which file system is the usual choice for a modern Mac's internal startup drive?","o":["APFS","FAT32","NTFS","ext4"],"a":0,"e":"Apple File System is the native choice for modern macOS startup drives. exFAT is often used for removable drives shared across platforms.","topic":"c2-1-1"},{"q":"A Windows team needs file-level access control lists on a local volume. Which file system fits best?","o":["NTFS","ext4","Android","FAT32"],"a":0,"e":"NTFS supports permissions for individual files and folders on Windows.","topic":"c2-1-1"},{"q":"A technician is preparing a typical native Linux data volume with journaling. Which option is a common choice?","o":["NTFS","ext4","Android","FAT32"],"a":1,"e":"ext4 is a Linux file system that supports journaling and standard Linux permissions.","topic":"c2-1-1"},{"q":"Which mobile operating system uses a Linux kernel and is available on phones from many manufacturers?","o":["NTFS","ext4","Android","FAT32"],"a":2,"e":"Android uses a Linux kernel beneath its mobile application framework.","topic":"c2-1-1"}]}</script>
 </body>
 </html>

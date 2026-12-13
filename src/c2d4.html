@@ -3,10 +3,12 @@
 <section class="obj" id="c2-4-1">
 <h2><span class="n">4.1</span>Documentation and support systems</h2>
 <p class="goal">Official wording: given a scenario, implement best practices associated with documentation and support systems information management.</p>
+<p class="overview">A useful ticket tells the next technician who is affected, which asset is involved, what happened and what has already been tried.</p>
 
 <h3>Ticketing systems</h3>
-<!--PHOTOS:glpi-helpdesk-->
+
 <p>Every request or problem gets a ticket so nothing is forgotten, work can be handed between technicians, and patterns can be spotted later. ServiceNow, Jira Service Management, Zendesk and Freshservice are common examples. A good ticket records:</p>
+<!--PHOTOS:glpi-helpdesk-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Field</th><th>What goes in it</th></tr></thead>
 <tbody>
@@ -20,17 +22,41 @@
 <p><b>Clear, concise written communication</b> is on the objective. The <b>issue description</b> states the problem factually. <b>Progress notes</b> record each step taken and its result, with timestamps, so the next technician doesn't repeat work. The <b>issue resolution</b> records what fixed it and how it was verified, so the ticket becomes a searchable answer for next time. Write for a reader who wasn't there; avoid slang and blame.</p>
 
 <h3>Asset management</h3>
-<!--PHOTOS:barcode-scanner,equipment-asset-tag-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Item</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Item">Inventory lists</td><td data-l="Meaning">A record of every hardware and software asset the organisation owns, where it is and who has it.</td></tr>
-<tr><td data-l="Item">Configuration management database (CMDB)</td><td data-l="Meaning">A database of configuration items (servers, PCs, software, network devices, services) and the relationships between them, so you can see what a change or failure will affect. Often part of the ticketing system.</td></tr>
-<tr><td data-l="Item">Asset tags and IDs</td><td data-l="Meaning">A unique label (barcode, QR, RFID) on each device, linking it to its record.</td></tr>
-<tr><td data-l="Item">Procurement life cycle</td><td data-l="Meaning">The stages an asset goes through: request and approval, purchase, receipt, deployment, maintenance, retirement and secure disposal.</td></tr>
-<tr><td data-l="Item">Warranty and licensing</td><td data-l="Meaning">Track warranty expiry dates (for repair decisions) and software licence counts and renewals (to stay legal and avoid paying for unused seats).</td></tr>
-<tr><td data-l="Item">Assigned users</td><td data-l="Meaning">Who is responsible for each device, so it can be recovered when they leave.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Inventory lists</h4>
+<p>A record of every hardware and software asset the organisation owns, where it is and who has it.</p>
+</div>
+<!--PHOTOS:barcode-scanner-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Configuration management database (CMDB)</h4>
+<p>A database of configuration items (servers, PCs, software, network devices, services) and the relationships between them, so you can see what a change or failure will affect. Often part of the ticketing system.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Asset tags and IDs</h4>
+<p>A unique label (barcode, QR, RFID) on each device, linking it to its record.</p>
+</div>
+<!--PHOTOS:equipment-asset-tag-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Procurement life cycle</h4>
+<p>The stages an asset goes through: request and approval, purchase, receipt, deployment, maintenance, retirement and secure disposal.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Warranty and licensing</h4>
+<p>Track warranty expiry dates (for repair decisions) and software licence counts and renewals (to stay legal and avoid paying for unused seats).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Assigned users</h4>
+<p>Who is responsible for each device, so it can be recovered when they leave.</p>
+</div>
+</div>
+</div>
 
 <h3>Types of documents</h3>
 <div class="scroll"><table class="stack">
@@ -43,11 +69,14 @@
 <tr><td data-l="Document">Service-level agreement (SLA)</td><td data-l="Purpose">A commitment to a level of service: response time, resolution time, uptime. <b>Internal</b> SLAs are between IT and other departments; <b>external/third-party</b> SLAs are contracts with vendors and providers, often with penalties if missed.</td></tr>
 <tr><td data-l="Document">Knowledge base / articles</td><td data-l="Purpose">Searchable articles describing known problems and solutions, for technicians and for users to help themselves. Written from resolved tickets.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user reports that printing is broken. What detail could change the ticket’s priority immediately?</summary>
+<p>Find out how many people are blocked and whether another printer is available. A whole department with no workaround has greater impact than one affected workstation.</p></details>
 </section>
 
 <section class="obj" id="c2-4-2">
 <h2><span class="n">4.2</span>Change management</h2>
 <p class="goal">Official wording: given a scenario, apply change management procedures.</p>
+<p class="overview">A change plan connects the proposed work to its risks, approval, test and rollback. Decide what success looks like before the change starts.</p>
 <p>Most outages are caused by changes: a patch, a firewall rule, a new server. Change management doesn't stop changes; it makes sure each one is planned, reviewed, approved, scheduled and reversible, so a mistake is caught before it happens or undone quickly after.</p>
 
 <h3>Documented business processes</h3>
@@ -61,31 +90,78 @@
 </tbody></table></div>
 
 <h3>The change request</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Element</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Element">Request forms</td><td data-l="Meaning">A formal request for change (RFC) that captures everything below.</td></tr>
-<tr><td data-l="Element">Purpose of the change</td><td data-l="Meaning">Why it's needed: the business reason or problem it fixes.</td></tr>
-<tr><td data-l="Element">Scope of the change</td><td data-l="Meaning">Exactly what will and won't be changed: which systems, how many devices, which users.</td></tr>
-<tr><td data-l="Element">Change type</td><td data-l="Meaning"><b>Standard</b>: low-risk, routine, pre-approved (password reset, adding a user). <b>Normal</b>: needs assessment and change board approval. <b>Emergency</b>: must happen immediately to fix or prevent a serious incident (urgent security patch); approved quickly by a smaller group and documented afterwards.</td></tr>
-<tr><td data-l="Element">Date and time of change</td><td data-l="Meaning">Scheduled in a <b>maintenance window</b>, a pre-agreed low-impact time such as a weekend night. A <b>change freeze</b> is a period when no changes are allowed (year-end close, peak sales season, a big launch).</td></tr>
-<tr><td data-l="Element">Affected systems / impact</td><td data-l="Meaning">What depends on the changed system and who will notice downtime.</td></tr>
-<tr><td data-l="Element">Risk analysis</td><td data-l="Meaning">What could go wrong, how likely, how bad, assigned a <b>risk level</b> (low, medium, high) that decides how much review is needed.</td></tr>
-<tr><td data-l="Element">Change board approvals</td><td data-l="Meaning">The change advisory board (CAB), representatives from IT and the business, reviews and approves or rejects normal changes.</td></tr>
-<tr><td data-l="Element">Implementation</td><td data-l="Meaning">Carry out the change as planned, within the approved window and scope.</td></tr>
-<tr><td data-l="Element">Peer review</td><td data-l="Meaning">Another technician checks the plan (and often the work) to catch mistakes.</td></tr>
-<tr><td data-l="Element">End-user acceptance</td><td data-l="Meaning">Users confirm the system works as needed after the change, before the change is closed.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> A technician discovers that fixing the approved change needs an extra, unplanned change. The answer is to stop and submit that additional change for approval, not to "just do it" because they're already working on the system. Scope creep is exactly what change management prevents.</div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Request forms</h4>
+<p>A formal request for change (RFC) that captures everything below.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Purpose of the change</h4>
+<p>Why it's needed: the business reason or problem it fixes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Scope of the change</h4>
+<p>Exactly what will and won't be changed: which systems, how many devices, which users.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Change type</h4>
+<p><b>Standard</b>: low-risk, routine, pre-approved (password reset, adding a user). <b>Normal</b>: needs assessment and change board approval. <b>Emergency</b>: must happen immediately to fix or prevent a serious incident (urgent security patch); approved quickly by a smaller group and documented afterwards.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Date and time of change</h4>
+<p>Scheduled in a <b>maintenance window</b>, a pre-agreed low-impact time such as a weekend night. A <b>change freeze</b> is a period when no changes are allowed (year-end close, peak sales season, a big launch).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Affected systems / impact</h4>
+<p>What depends on the changed system and who will notice downtime.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Risk analysis</h4>
+<p>What could go wrong, how likely, how bad, assigned a <b>risk level</b> (low, medium, high) that decides how much review is needed.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Change board approvals</h4>
+<p>The change advisory board (CAB), representatives from IT and the business, reviews and approves or rejects normal changes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Implementation</h4>
+<p>Carry out the change as planned, within the approved window and scope.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Peer review</h4>
+<p>Another technician checks the plan (and often the work) to catch mistakes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>End-user acceptance</h4>
+<p>Users confirm the system works as needed after the change, before the change is closed.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> A technician discovers that fixing the approved change needs an extra, unplanned change. The answer is to stop and submit that additional change for approval, not to "just do it" because they're already working on the system. Scope creep is exactly what change management prevents.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A patch installs successfully, but users can no longer submit orders. Did the change pass validation?</summary>
+<p>The business function failed. Compare the result with the agreed success criteria and follow the approved rollback or escalation plan.</p></details>
 </section>
 
 <section class="obj" id="c2-4-3">
 <h2><span class="n">4.3</span>Backup and recovery</h2>
 <p class="goal">Official wording: given a scenario, implement workstation backup and recovery methods.</p>
+<p class="overview">Think backwards from the restore. An incremental backup depends on earlier backups in the chain. A differential collects changes since the full backup.</p>
 
 <h3>Backup types</h3>
-<!--PHOTOS:grsync-backup,rugged-portable-ssd-->
+
 <p>The types differ in what each backup copies, which changes how long the backup takes and how many pieces you need to restore. Files carry an <b>archive bit</b> that is set when they change; full and incremental backups clear it, differential backups don't.</p>
+<!--PHOTOS:grsync-backup-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Copies</th><th>Backup speed and size</th><th>To restore you need</th></tr></thead>
 <tbody>
@@ -97,48 +173,100 @@
 <div class="tip"><b>Worked example.</b> Full backup Sunday, failure Thursday morning. With incrementals you restore Sunday + Mon + Tue + Wed (four sets). With differentials you restore Sunday + Wednesday (two sets).</div>
 
 <h3>Recovery</h3>
-<!--PHOTOS:clonezilla-menu-->
+
 <p><b>In-place / overwrite</b> restores files to their original location, replacing the current versions; quick, but whatever is there now is lost. <b>Alternative location</b> restores to a different folder or machine so you can compare versions or recover selected files without overwriting anything; safer when unsure.</p>
+<!--PHOTOS:clonezilla-menu-->
 
 <h3>Backup testing</h3>
 <p>A backup that has never been restored is an assumption, not a backup. Test restores regularly (the <b>frequency</b> depends on how critical the data is: monthly or quarterly is common) and after any change to the backup system, and verify the restored files open correctly.</p>
 
 <h3>Rotation schemes</h3>
-<!--PHOTOS:nas-bays,portable-backup-drive,backup-tape,lto-library-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Scheme</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Scheme">Onsite vs offsite</td><td data-l="Meaning">Onsite copies restore quickly. Offsite copies (another building, a vault, the cloud) survive fire, flood and theft at the main site. You need both.</td></tr>
-<tr><td data-l="Scheme">Grandfather-father-son (GFS)</td><td data-l="Meaning">Daily backups (son) kept for a week, weekly backups (father) kept for a month, monthly backups (grandfather) kept for a year or more. Gives many restore points without keeping every daily backup forever.</td></tr>
-<tr><td data-l="Scheme">3-2-1 backup rule</td><td data-l="Meaning"><b>3</b> copies of the data (the original plus two backups), on <b>2</b> different types of media, with <b>1</b> copy offsite. Many now add "1 offline or immutable copy" to resist ransomware, which encrypts any backup it can reach.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Onsite vs offsite</h4>
+<p>Onsite copies restore quickly. Offsite copies (another building, a vault, the cloud) survive fire, flood and theft at the main site. You need both.</p>
+</div>
+<!--PHOTOS:rugged-portable-ssd,nas-bays-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Grandfather-father-son (GFS)</h4>
+<p>Daily backups (son) kept for a week, weekly backups (father) kept for a month, monthly backups (grandfather) kept for a year or more. Gives many restore points without keeping every daily backup forever.</p>
+</div>
+<!--PHOTOS:backup-tape-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Tape drive and tape library</h4>
+<p>The drive reads and writes one cartridge. The library stores cartridges and loads the selected one into a drive. That makes it practical to rotate many backup sets.</p>
+</div>
+<!--PHOTOS:lto-drive-mechanism,lto-library-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>3-2-1 backup rule</h4>
+<p><b>3</b> copies of the data (the original plus two backups), on <b>2</b> different types of media, with <b>1</b> copy offsite. Many now add "1 offline or immutable copy" to resist ransomware, which encrypts any backup it can reach.</p>
+</div>
+<!--PHOTOS:portable-backup-drive-->
+</div>
+</div>
+
 <p class="note">Built-in tools: Windows File History (personal files), Windows Backup (to OneDrive), System Image Backup (legacy), and macOS Time Machine.</p>
-<!--PHOTOS:lto-drive-mechanism-->
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A full backup ran Sunday and incrementals ran Monday through Wednesday. Which copies recover Wednesday night’s data?</summary>
+<p>Restore Sunday, Monday, Tuesday and Wednesday in order. Each incremental contains only changes since the preceding backup.</p></details>
 </section>
 
 <section class="obj" id="c2-4-4">
 <h2><span class="n">4.4</span>Safety procedures</h2>
 <p class="goal">Official wording: given a scenario, use common safety procedures.</p>
+<p class="overview">Identify who or what is at risk first. Static threatens components, live power threatens the technician and loose cables threaten people walking through the room.</p>
 
 <h3>Protecting the equipment: ESD</h3>
-<!--PHOTOS:wrist-strap,esd,esd-bench-->
+
 <p>Electrostatic discharge is the spark when static built up on your body jumps to a component. You feel a discharge only above about 3,000 volts, but as little as a few hundred volts can damage or weaken a chip, sometimes so it fails weeks later.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Tool</th><th>How it protects</th></tr></thead>
-<tbody>
-<tr><td data-l="Tool">ESD strap</td><td data-l="Protects">A wrist strap connected to ground (the computer's bare metal chassis or a ground point) through a resistor of about 1 megohm, keeping you at the same potential as the equipment. The resistor slows any discharge so it's safe for you.</td></tr>
-<tr><td data-l="Tool">ESD mat</td><td data-l="Protects">A grounded work surface for placing components on; often used together with a strap.</td></tr>
-<tr><td data-l="Tool">Antistatic bags</td><td data-l="Protects">Store and transport components in them. The shielding is on the outside, so put components inside the bag, never work on top of one.</td></tr>
-<tr><td data-l="Tool">Proper handling and storage</td><td data-l="Protects">Hold cards by the edges, don't touch contacts or chips, keep humidity moderate (dry air increases static), store in antistatic packaging. Without a strap, touch the bare metal of the case first.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>ESD strap</h4>
+<p>A wrist strap connected to ground (the computer's bare metal chassis or a ground point) through a resistor of about 1 megohm, keeping you at the same potential as the equipment. The resistor slows any discharge so it's safe for you.</p>
+</div>
+<!--PHOTOS:wrist-strap,esd-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>ESD mat</h4>
+<p>A grounded work surface for placing components on; often used together with a strap.</p>
+</div>
+<!--PHOTOS:esd-bench-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Antistatic bags</h4>
+<p>Store and transport components in them. The shielding is on the outside, so put components inside the bag, never work on top of one.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Proper handling and storage</h4>
+<p>Hold cards by the edges, don't touch contacts or chips, keep humidity moderate (dry air increases static), store in antistatic packaging. Without a strap, touch the bare metal of the case first.</p>
+</div>
+</div>
+</div>
 
 <h3>Electrical safety</h3>
-<!--PHOTOS:multimeter-test-->
+
 <p><b>Equipment grounding</b>: the ground pin on a plug gives fault current a safe path to earth instead of through a person. Never remove a ground pin or use a cheater plug. Unplug and wait before working inside a PC. Never open a power supply or CRT monitor: their capacitors store a lethal charge after unplugging. Never wear an ESD strap when working on high-voltage equipment, because it would ground you through your body.</p>
+<!--PHOTOS:multimeter-test-->
 
 <h3>Cable management</h3>
-<!--PHOTOS:rack-patch,switches,cable-trip-hazard-->
-<p>Route cables away from walkways, use cable covers or ties, label both ends. Prevents trip hazards, accidental disconnections and airflow blockage.</p>
+
+<div class="concept">
+<div class="explanation"><h4>Patch cables</h4>
+<p>Label both ends and route short leads through cable managers. Leave the switch ports visible and keep vents clear.</p>
+</div>
+<!--PHOTOS:rack-patch,switches-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Trip hazards</h4>
+<p>Keep cables out of walking routes. Use proper covers where a cable must cross a walkway to reduce trips and accidental disconnections.</p>
+</div>
+<!--PHOTOS:cable-trip-hazard-->
+</div>
 
 <h3>Personal safety</h3>
 <ul>
@@ -149,127 +277,332 @@
 <li><b>Air filter mask</b>: when cleaning toner or heavy dust.</li>
 </ul>
 <p><b>Compliance with government regulations</b>: follow local workplace safety rules (OSHA in the US) and electrical codes. Where company policy and regulations differ, follow the stricter.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Does a grounded wrist strap make it safe to service powered electrical equipment?</summary>
+<p>The strap controls static charge. Electrical isolation is a separate safety step. Disconnect power as required by the service procedure.</p></details>
 </section>
 
 <section class="obj" id="c2-4-5">
 <h2><span class="n">4.5</span>Environmental impacts and controls</h2>
 <p class="goal">Official wording: summarize environmental impacts and local environment controls.</p>
+<p class="overview">Match the symptom to the environment. Airflow carries heat away, humidity affects static and condensation, and power protection depends on the type of interruption.</p>
 
 <h3>Safety data sheets and disposal</h3>
-<!--PHOTOS:computer-recycling-->
+
 <p>A <b>material safety data sheet</b> (MSDS, now called a safety data sheet or SDS) accompanies every hazardous product: toner, batteries, cleaning chemicals. It lists ingredients, hazards, safe handling, storage, protective equipment, first aid, spill response and disposal. Check it whenever handling, spilling or disposing of something unfamiliar.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Item</th><th>Proper disposal</th></tr></thead>
-<tbody>
-<tr><td data-l="Item">Batteries</td><td data-l="Disposal">Never in regular trash. Lithium-ion batteries can start fires in garbage trucks; others contain toxic metals (lead, cadmium, mercury). Use battery recycling programmes. Tape the terminals of lithium batteries.</td></tr>
-<tr><td data-l="Item">Toner</td><td data-l="Disposal">Return cartridges to the manufacturer's recycling programme or a recycler. Toner powder is a fine particulate that is an irritant and can ignite. Don't burn it.</td></tr>
-<tr><td data-l="Item">Other devices and assets</td><td data-l="Disposal">Computers, monitors, phones and CRTs contain lead, mercury, cadmium and other hazards. Use certified e-waste recyclers, following local regulations, after data destruction (see Security objective <a href="#c2-2-9">2.9</a>).</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Batteries</h4>
+<p>Never in regular trash. Lithium-ion batteries can start fires in garbage trucks; others contain toxic metals (lead, cadmium, mercury). Use battery recycling programmes. Tape the terminals of lithium batteries.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Toner</h4>
+<p>Return cartridges to the manufacturer's recycling programme or a recycler. Toner powder is a fine particulate that is an irritant and can ignite. Don't burn it.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Other devices and assets</h4>
+<p>Computers, monitors, phones and CRTs contain lead, mercury, cadmium and other hazards. Use certified e-waste recyclers, following local regulations, after data destruction (see Security objective <a href="#c2-2-9">2.9</a>).</p>
+</div>
+<!--PHOTOS:computer-recycling-->
+</div>
+</div>
 
 <h3>Temperature, humidity and ventilation</h3>
-<!--PHOTOS:dusty-fan,clogged-laptop-heatsink,temp-humidity-meter,infrared-thermometer-->
-<p>Heat shortens component life and causes shutdowns. <b>Humidity</b> matters both ways: too low (below about 40%) increases static electricity; too high causes condensation and corrosion. Data centres aim for about 40–60% relative humidity and 18–27 °C. <b>Location and equipment placement</b>: keep equipment out of direct sunlight, away from heaters, with clear airflow around vents; servers in racks use hot-aisle/cold-aisle layouts. <b>Dust cleanup</b>: dust insulates components and clogs fans. Use <b>compressed air</b> (outdoors or with a mask; hold fans still) or an <b>ESD-safe vacuum</b>, not a household vacuum, which can generate static.</p>
 
+<div class="concept">
+<div class="explanation"><h4>Temperature and humidity</h4>
+<p>Very dry air encourages static buildup. Excess moisture can cause corrosion or condensation. Monitor room conditions against the equipment guidelines. Many sites aim for 18–27 °C and 40–60% relative humidity.</p>
+</div>
+<!--PHOTOS:temp-humidity-meter,infrared-thermometer-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Airflow</h4>
+<p>Keep vents clear and place equipment away from heaters and direct sunlight. Hot and cold aisles separate exhaust from intake air in server rooms. Dust and lint can obstruct either path.</p>
+</div>
+<!--PHOTOS:dusty-fan,clogged-laptop-heatsink-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cleaning vents</h4>
+<p>Follow the service manual. Use an ESD-safe vacuum or appropriate compressed air and keep fans from spinning during cleaning. Household vacuums can build up static.</p>
+</div>
 <!--PHOTOS:cleaning-pc-vents-->
+</div>
 
 <h3>Power problems</h3>
-<!--PHOTOS:desktop-ups,ups,surge-protector,ups-battery-bank-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Problem</th><th>What it is</th><th>Protection</th></tr></thead>
-<tbody>
-<tr><td data-l="Problem">Surge / spike</td><td data-l="Is">A sudden brief jump in voltage (lightning, large equipment switching off).</td><td data-l="Protection">Surge suppressor, UPS</td></tr>
-<tr><td data-l="Problem">Brownout (sag)</td><td data-l="Is">A drop in voltage for a period; lights dim. Can cause crashes and stress PSUs.</td><td data-l="Protection">UPS (line-interactive or online models correct low voltage)</td></tr>
-<tr><td data-l="Problem">Blackout</td><td data-l="Is">Complete loss of power.</td><td data-l="Protection">UPS for minutes of runtime to save work and shut down cleanly; generator for longer outages</td></tr>
-</tbody></table></div>
-<p>A <b>surge suppressor</b> diverts excess voltage away from equipment; it does nothing for brownouts or blackouts. Ratings: joules (how much energy it can absorb; higher is better), clamping voltage (lower is better), and a UL 1449 listing. A plain power strip is not a surge suppressor. An <b>uninterruptible power supply (UPS)</b> contains a battery that takes over instantly when power fails or sags. Size it by VA/watts and required runtime; connect its USB cable so the PC shuts down automatically when the battery runs low. Don't plug laser printers into a UPS, because their fuser's high current draw can overload it.</p>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Surge / spike</h4>
+<b class="prompt">What it is</b>
+<p>A sudden brief jump in voltage (lightning, large equipment switching off).</p>
+<b class="prompt">Protection</b>
+<p>Surge suppressor, UPS</p>
+</div>
+<!--PHOTOS:surge-protector-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Brownout (sag)</h4>
+<b class="prompt">What it is</b>
+<p>A drop in voltage for a period; lights dim. Can cause crashes and stress PSUs.</p>
+<b class="prompt">Protection</b>
+<p>UPS (line-interactive or online models correct low voltage)</p>
+</div>
+<!--PHOTOS:ups-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Blackout</h4>
+<b class="prompt">What it is</b>
+<p>Complete loss of power.</p>
+<b class="prompt">Protection</b>
+<p>UPS for minutes of runtime to save work and shut down cleanly; generator for longer outages</p>
+</div>
+<!--PHOTOS:desktop-ups,ups-battery-bank-->
+</div>
+</div>
+
+<p><b>Surge suppressor.</b> Check the energy rating in joules, clamping voltage and safety listing. A plain strip of outlets may offer no surge protection.</p>
+<p><b>Uninterruptible power supply (UPS).</b> Match both the watt and VA ratings to the load, then check runtime. Supported monitoring software can shut down a PC before its battery runs out. Check peak demand before connecting a laser printer because its fuser can overload the UPS.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A computer shuts down during a brief outage despite having a surge protector. Why?</summary>
+<p>A surge protector limits voltage spikes. Keeping equipment running through an outage requires stored energy, such as a suitably sized UPS battery.</p></details>
 </section>
 
 <section class="obj" id="c2-4-6">
 <h2><span class="n">4.6</span>Prohibited content, privacy, licensing and policy</h2>
 <p class="goal">Official wording: explain the importance of prohibited content/activity and privacy, licensing, and policy concepts.</p>
+<p class="overview">When handling sensitive information, identify the policy, the authorised people and the records that must be kept. Limit access to the work required.</p>
 
 <h3>Incident response</h3>
 <p>When a technician finds prohibited content (illegal material, evidence of a crime, policy violations) or a security incident, the first job is to preserve evidence and report it, not to investigate alone or delete anything.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Step / concept</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Concept">Informing management / law enforcement</td><td data-l="Meaning">Report to your supervisor or the designated contact under company policy; they (with legal counsel) decide whether law enforcement is needed. Don't confront the user.</td></tr>
-<tr><td data-l="Concept">Chain of custody</td><td data-l="Meaning">A documented record of everyone who handled the evidence, when, where and why, from collection to court. Any gap means the evidence may be inadmissible. Secure the device and log each handover.</td></tr>
-<tr><td data-l="Concept">Copy of drive (data integrity and preservation)</td><td data-l="Meaning">Forensic investigators work on a bit-for-bit image of the drive, made with a write blocker, never on the original. Hashes of the original and the copy prove they're identical and unaltered.</td></tr>
-<tr><td data-l="Concept">Incident documentation</td><td data-l="Meaning">Record what you saw, when, what you did and didn't do, and who you told, factually and promptly.</td></tr>
-<tr><td data-l="Concept">Order of volatility</td><td data-l="Meaning">Collect evidence that disappears fastest first: CPU registers and cache, then RAM (running processes, network connections), then temporary files and swap, then disk, then remote logs and backups, then archived media. Powering off a PC loses everything in RAM.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Informing management / law enforcement</h4>
+<p>Report to your supervisor or the designated contact under company policy; they (with legal counsel) decide whether law enforcement is needed. Don't confront the user.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Chain of custody</h4>
+<p>A documented record of everyone who handled the evidence, when, where and why, from collection to court. Any gap means the evidence may be inadmissible. Secure the device and log each handover.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Copy of drive (data integrity and preservation)</h4>
+<p>Forensic investigators work on a bit-for-bit image of the drive, made with a write blocker, never on the original. Hashes of the original and the copy prove they're identical and unaltered.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Incident documentation</h4>
+<p>Record what you saw, when, what you did and didn't do, and who you told, factually and promptly.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Order of volatility</h4>
+<p>Collect evidence that disappears fastest first: CPU registers and cache, then RAM (running processes, network connections), then temporary files and swap, then disk, then remote logs and backups, then archived media. Powering off a PC loses everything in RAM.</p>
+</div>
+</div>
+</div>
 
 <h3>Licensing, DRM and EULA</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Concept">Valid licences</td><td data-l="Meaning">Every installed copy must be covered by a licence; unlicensed software exposes the company to audits and fines and is often a malware source.</td></tr>
-<tr><td data-l="Concept">EULA (end-user license agreement)</td><td data-l="Meaning">The terms the user accepts when installing software: how many devices, whether commercial use is allowed, restrictions on copying.</td></tr>
-<tr><td data-l="Concept">DRM (digital rights management)</td><td data-l="Meaning">Technical controls that enforce licence terms by restricting copying, sharing or playback (activation, online checks, encrypted media).</td></tr>
-<tr><td data-l="Concept">Perpetual licence</td><td data-l="Meaning">Pay once, use that version indefinitely. Upgrades and support may cost extra. Contrast with subscription licences, which stop working if payment stops.</td></tr>
-<tr><td data-l="Concept">Personal-use vs corporate-use licence</td><td data-l="Meaning">Personal (home, non-commercial) licences are cheaper or free but may not legally be used for business. Corporate licences (volume, per seat, site licences) cover commercial use and add management features.</td></tr>
-<tr><td data-l="Concept">Open-source licence</td><td data-l="Meaning">Source code is available to view, modify and redistribute under the licence's terms. Permissive licences (MIT, Apache) allow almost anything; copyleft licences (GPL) require derivative works to be released under the same licence. Free to use does not mean no obligations.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Valid licences</h4>
+<p>Every installed copy must be covered by a licence; unlicensed software exposes the company to audits and fines and is often a malware source.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>EULA (end-user license agreement)</h4>
+<p>The terms the user accepts when installing software: how many devices, whether commercial use is allowed, restrictions on copying.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>DRM (digital rights management)</h4>
+<p>Technical controls that enforce licence terms by restricting copying, sharing or playback (activation, online checks, encrypted media).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Perpetual licence</h4>
+<p>Pay once, use that version indefinitely. Upgrades and support may cost extra. Contrast with subscription licences, which stop working if payment stops.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Personal-use vs corporate-use licence</h4>
+<p>Personal (home, non-commercial) licences are cheaper or free but may not legally be used for business. Corporate licences (volume, per seat, site licences) cover commercial use and add management features.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Open-source licence</h4>
+<p>Source code is available to view, modify and redistribute under the licence's terms. Permissive licences (MIT, Apache) allow almost anything; copyleft licences (GPL) require derivative works to be released under the same licence. Free to use does not mean no obligations.</p>
+</div>
+</div>
+</div>
 
 <h3>NDA and MNDA</h3>
 <p>A <b>non-disclosure agreement</b> legally binds one party not to share the other's confidential information; a technician working on a client's systems may sign one. A <b>mutual NDA</b> binds both parties, for example two companies discussing a partnership.</p>
 
 <h3>Regulated data</h3>
-<!--PHOTOS:privacy-filter,paper-shredder-blades-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Data type</th><th>Examples and rules</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">Credit card payment information</td><td data-l="Rules">Card numbers, expiry dates, security codes. Governed by PCI DSS (Payment Card Industry Data Security Standard): never store the security code, encrypt card data, restrict access.</td></tr>
-<tr><td data-l="Type">Personal government-issued information</td><td data-l="Rules">Social Security numbers, passport and driver's licence numbers, national ID numbers. Prime target for identity theft.</td></tr>
-<tr><td data-l="Type">PII (personally identifiable information)</td><td data-l="Rules">Any data that identifies a person: name with address, date of birth, phone, email, biometrics. Protected by privacy laws such as GDPR (EU) and state laws such as CCPA (California).</td></tr>
-<tr><td data-l="Type">Healthcare data</td><td data-l="Rules">Medical records, diagnoses, insurance details (PHI, protected health information). In the US governed by HIPAA.</td></tr>
-<tr><td data-l="Type">Data retention requirements</td><td data-l="Rules">Laws and policies set how long records must be kept (financial records often 7 years) and when they must be deleted. Destroying data that must be kept, or keeping data longer than allowed, are both violations. A legal hold suspends deletion when litigation is expected.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Credit card payment information</h4>
+<p>Card numbers, expiry dates, security codes. Governed by PCI DSS (Payment Card Industry Data Security Standard): never store the security code, encrypt card data, restrict access.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Personal government-issued information</h4>
+<p>Social Security numbers, passport and driver's licence numbers, national ID numbers. Prime target for identity theft.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>PII (personally identifiable information)</h4>
+<p>Any data that identifies a person: name with address, date of birth, phone, email, biometrics. Protected by privacy laws such as GDPR (EU) and state laws such as CCPA (California).</p>
+</div>
+<!--PHOTOS:privacy-filter-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Healthcare data</h4>
+<p>Medical records, diagnoses, insurance details (PHI, protected health information). In the US governed by HIPAA.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Data retention requirements</h4>
+<p>Laws and policies set how long records must be kept (financial records often 7 years) and when they must be deleted. Destroying data that must be kept, or keeping data longer than allowed, are both violations. A legal hold suspends deletion when litigation is expected.</p>
+</div>
+<!--PHOTOS:paper-shredder-blades-->
+</div>
+</div>
 
 <h3>Acceptable use policy and compliance</h3>
 <p>An <b>acceptable use policy (AUP)</b> sets what users may and may not do with company systems, networks and data: personal use, prohibited sites, software installs, monitoring. Users sign it at onboarding. <b>Regulatory and business compliance requirements</b> mean following the laws and contracts that apply. <b>Splash screens</b> (logon banners) display a legal notice before login, such as "this system is for authorised use only and activity is monitored." They support legal action against misuse and inform users they have no expectation of privacy.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A technician transfers an evidence drive to a supervisor. What should the handover establish?</summary>
+<p>Record the item identifier, who released and received it, the time and the purpose. Later reviewers can then trace who held the item at each stage.</p></details>
 </section>
 
 <section class="obj" id="c2-4-7">
 <h2><span class="n">4.7</span>Communication and professionalism</h2>
 <p class="goal">Official wording: given a scenario, use proper communication techniques and professionalism.</p>
-<!--PHOTOS:helpdesk-phone-->
+<p class="overview">Listen first, confirm your understanding and explain the next action in everyday language. Agree on a time for the next update.</p>
+<h3>From the first call to follow-up</h3>
+
 <p>These questions describe a situation with a customer and ask for the most professional response. The right answer is almost always the one that is respectful, listens, keeps the customer informed, and protects their privacy.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Behaviour</th><th>What it looks like in practice</th></tr></thead>
-<tbody>
-<tr><td data-l="Behaviour">Professional appearance and attire</td><td data-l="Practice">Match the environment: <b>formal</b> (suit) at a law firm or executive meeting, <b>business casual</b> in most offices. Clean and tidy either way.</td></tr>
-<tr><td data-l="Behaviour">Proper language</td><td data-l="Practice">Avoid jargon, acronyms and slang with non-technical users. Say "the cable that connects to the internet," not "the Cat 6 run to the switch."</td></tr>
-<tr><td data-l="Behaviour">Positive attitude, project confidence</td><td data-l="Practice">Be calm and reassuring even when you don't yet know the answer: "I'll find out and get back to you by 3 p.m."</td></tr>
-<tr><td data-l="Behaviour">Active listening, don't interrupt</td><td data-l="Practice">Let the customer finish, take notes, and show you've understood. They often mention the key clue in passing.</td></tr>
-<tr><td data-l="Behaviour">Cultural sensitivity</td><td data-l="Practice">Respect differences in communication style and customs; use appropriate professional titles and designations (Dr., Professor) when applicable.</td></tr>
-<tr><td data-l="Behaviour">Punctuality</td><td data-l="Practice">Be on time. If you'll be late, contact the customer before the appointment time.</td></tr>
-<tr><td data-l="Behaviour">Avoid distractions</td><td data-l="Practice">No personal calls, texting or social media while with a customer; avoid personal interruptions. Take a personal call only in an emergency, and apologise.</td></tr>
-<tr><td data-l="Behaviour">Difficult customers or situations</td><td data-l="Practice">Don't argue or get defensive. Don't dismiss the problem or minimise it ("that's not a big deal"). Don't be judgemental about how it happened. Clarify by asking open-ended questions ("What were you doing when the error appeared?") to narrow the scope, restate the issue to verify understanding ("So the printer works for others but not from your laptop?"). Don't post about customer encounters on social media; use discretion when discussing experiences.</td></tr>
-<tr><td data-l="Behaviour">Set and meet expectations</td><td data-l="Practice">Give a realistic timeline and update the customer on status. Offer repair or replacement options with costs and trade-offs and let them choose. Provide documentation of the services performed. Follow up later to confirm they're satisfied.</td></tr>
-<tr><td data-l="Behaviour">Confidential and private materials</td><td data-l="Practice">Don't read, copy or comment on documents, email, files or printouts you see on a customer's computer, desk or printer. If you must access their files, ask first.</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Professional appearance and attire</h4>
+<p>Match the environment: <b>formal</b> (suit) at a law firm or executive meeting, <b>business casual</b> in most offices. Clean and tidy either way.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Proper language</h4>
+<p>Avoid jargon, acronyms and slang with non-technical users. Say "the cable that connects to the internet," not "the Cat 6 run to the switch."</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Positive attitude, project confidence</h4>
+<p>Be calm and reassuring even when you don't yet know the answer: "I'll find out and get back to you by 3 p.m."</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Active listening, don't interrupt</h4>
+<p>Let the customer finish, take notes, and show you've understood. They often mention the key clue in passing.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cultural sensitivity</h4>
+<p>Respect differences in communication style and customs; use appropriate professional titles and designations (Dr., Professor) when applicable.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Punctuality</h4>
+<p>Be on time. If you'll be late, contact the customer before the appointment time.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Avoid distractions</h4>
+<p>No personal calls, texting or social media while with a customer; avoid personal interruptions. Take a personal call only in an emergency, and apologise.</p>
+</div>
+<!--PHOTOS:helpdesk-phone-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Difficult customers or situations</h4>
+<p>Don't argue or get defensive. Don't dismiss the problem or minimise it ("that's not a big deal"). Don't be judgemental about how it happened. Clarify by asking open-ended questions ("What were you doing when the error appeared?") to narrow the scope, restate the issue to verify understanding ("So the printer works for others but not from your laptop?"). Don't post about customer encounters on social media; use discretion when discussing experiences.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Set and meet expectations</h4>
+<p>Give a realistic timeline and update the customer on status. Offer repair or replacement options with costs and trade-offs and let them choose. Provide documentation of the services performed. Follow up later to confirm they're satisfied.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Confidential and private materials</h4>
+<p>Don't read, copy or comment on documents, email, files or printouts you see on a customer's computer, desk or printer. If you must access their files, ask first.</p>
+</div>
+</div>
+</div>
+
 <div class="tip"><b>Open vs closed questions.</b> Open questions ("Tell me what happens when you start the computer") gather information at the start. Closed yes/no questions ("Does the power light come on?") confirm specific details once you're narrowing down.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user says the internet is broken. What question helps you narrow that down without suggesting an answer?</summary>
+<p>Ask what they were trying to do and what appeared on screen. Then use a specific follow-up to check whether other sites and devices are affected.</p></details>
 </section>
 
 <section class="obj" id="c2-4-8">
 <h2><span class="n">4.8</span>Scripting basics</h2>
 <p class="goal">Official wording: explain the basics of scripting.</p>
+<p class="overview">A script repeats instructions. Identify the interpreter, the input, the expected change and how to check the result before using it widely.</p>
 <p>A script is a plain-text file of commands that an interpreter runs in order, so a task you would otherwise click through on fifty PCs runs the same way, every time, unattended. The exam asks you to recognise script types by extension and to know what scripts are used for and what can go wrong. You won't be asked to write code.</p>
 
 <h3>Script file types</h3>
-<!--PHOTOS:linux-terminal,powershell-core-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Extension</th><th>Language</th><th>Runs on</th></tr></thead>
-<tbody>
-<tr><td data-l="Extension">.bat</td><td data-l="Language">Windows batch file: Command Prompt commands</td><td data-l="Runs">Windows</td></tr>
-<tr><td data-l="Extension">.ps1</td><td data-l="Language">PowerShell: Microsoft's object-based shell and scripting language, the main admin automation tool for Windows and Microsoft 365. Execution policy may block unsigned scripts.</td><td data-l="Runs">Windows (PowerShell 7 also on macOS and Linux)</td></tr>
-<tr><td data-l="Extension">.vbs</td><td data-l="Language">VBScript: older Windows scripting, run by Windows Script Host. Being deprecated by Microsoft; common in older login scripts and in malware.</td><td data-l="Runs">Windows</td></tr>
-<tr><td data-l="Extension">.sh</td><td data-l="Language">Shell script (Bash, zsh). First line is the "shebang," for example <code>#!/bin/bash</code>; needs execute permission (<code>chmod +x</code>).</td><td data-l="Runs">Linux, macOS</td></tr>
-<tr><td data-l="Extension">.js</td><td data-l="Language">JavaScript: runs in browsers and, with Node.js, on servers and desktops. On Windows, a .js file double-clicked may run through Windows Script Host, which is why it's a common malware attachment.</td><td data-l="Runs">Browsers, Node.js, Windows Script Host</td></tr>
-<tr><td data-l="Extension">.py</td><td data-l="Language">Python: general-purpose, readable, cross-platform. Needs the Python interpreter installed.</td><td data-l="Runs">Windows, macOS, Linux</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>.bat</h4>
+<b class="prompt">Language</b>
+<p>Windows batch file: Command Prompt commands</p>
+<b class="prompt">Runs on</b>
+<p>Windows</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>.ps1</h4>
+<b class="prompt">Language</b>
+<p>PowerShell: Microsoft's object-based shell and scripting language, the main admin automation tool for Windows and Microsoft 365. Execution policy may block unsigned scripts.</p>
+<b class="prompt">Runs on</b>
+<p>Windows (PowerShell 7 also on macOS and Linux)</p>
+</div>
+<!--PHOTOS:powershell-core-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>.vbs</h4>
+<b class="prompt">Language</b>
+<p>VBScript: older Windows scripting, run by Windows Script Host. Being deprecated by Microsoft; common in older login scripts and in malware.</p>
+<b class="prompt">Runs on</b>
+<p>Windows</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>.sh</h4>
+<b class="prompt">Language</b>
+<p>Shell script (Bash, zsh). First line is the "shebang," for example <code>#!/bin/bash</code>; needs execute permission (<code>chmod +x</code>).</p>
+<b class="prompt">Runs on</b>
+<p>Linux, macOS</p>
+</div>
+<!--PHOTOS:linux-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>.js</h4>
+<b class="prompt">Language</b>
+<p>JavaScript: runs in browsers and, with Node.js, on servers and desktops. On Windows, a .js file double-clicked may run through Windows Script Host, which is why it's a common malware attachment.</p>
+<b class="prompt">Runs on</b>
+<p>Browsers, Node.js, Windows Script Host</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>.py</h4>
+<b class="prompt">Language</b>
+<p>Python: general-purpose, readable, cross-platform. Needs the Python interpreter installed.</p>
+<b class="prompt">Runs on</b>
+<p>Windows, macOS, Linux</p>
+</div>
+</div>
+</div>
 
 <h3>Use cases</h3>
 <p>Basic automation of repetitive tasks; restarting machines on a schedule; remapping network drives at login; installing applications silently across many PCs; automated backups (a scheduled robocopy or rsync job); gathering information (inventory of installed software, disk space reports, logs); initiating updates.</p>
@@ -287,25 +620,78 @@ Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></p
 <li><b>Inadvertently changing system settings</b>: a script that edits the registry or deletes files can break systems. Test in a sandbox or on one machine first, and keep backups.</li>
 <li><b>Browser or system crashes due to mishandling of resources</b>: an endless loop or a script that never releases memory can exhaust CPU, memory or disk and crash the system.</li>
 </ul>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A script worked on one PC. Why try it on a small group next?</summary>
+<p>Machines may differ in permissions, file locations and installed versions. A small pilot can reveal those differences while limiting the impact of mistakes.</p></details>
 </section>
 
 <section class="obj" id="c2-4-9">
 <h2><span class="n">4.9</span>Remote access technologies</h2>
 <p class="goal">Official wording: given a scenario, use remote access technologies.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>What it does</th><th>Security considerations</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">RDP (Remote Desktop Protocol)</td><td data-l="Does">Full graphical control of a Windows computer, TCP 3389. Host needs Pro or higher. Connect with <code>mstsc</code>.</td><td data-l="Security">Constantly attacked when exposed to the internet. Put it behind a VPN or RD Gateway, require Network Level Authentication, strong passwords, MFA and account lockout.</td></tr>
-<tr><td data-l="Method">VPN</td><td data-l="Does">Encrypted tunnel that puts the remote user's device on the company network, so they can then use internal resources.</td><td data-l="Security">Strong authentication with MFA; keep the VPN appliance patched (a frequent target); a compromised home PC on full-tunnel VPN is effectively inside the network.</td></tr>
-<tr><td data-l="Method">VNC (Virtual Network Computing)</td><td data-l="Does">Cross-platform screen sharing and remote control (TCP 5900). Shares the actual console session.</td><td data-l="Security">Older versions send traffic unencrypted and use weak passwords. Tunnel through SSH or VPN.</td></tr>
-<tr><td data-l="Method">SSH (Secure Shell)</td><td data-l="Does">Encrypted command-line access, mainly to Linux, macOS and network devices (TCP 22).</td><td data-l="Security">Use key-based authentication, disable root and password logins where possible, change default credentials on network gear.</td></tr>
-<tr><td data-l="Method">RMM (remote monitoring and management)</td><td data-l="Does">Software used by IT teams and managed service providers to monitor, patch, script and remote-control many endpoints from one console (NinjaOne, Datto RMM, ConnectWise Automate).</td><td data-l="Security">An RMM console controls every client, so a compromised RMM account or vendor is catastrophic (a supply chain attack). Protect it with MFA and least privilege.</td></tr>
-<tr><td data-l="Method">SPICE</td><td data-l="Does">Simple Protocol for Independent Computing Environments: remote display protocol for virtual machines, mainly in KVM/QEMU Linux virtualisation, with good video, audio and USB redirection.</td><td data-l="Security">Use TLS encryption; restrict who can connect to VM consoles.</td></tr>
-<tr><td data-l="Method">WinRM (Windows Remote Management)</td><td data-l="Does">Runs commands and PowerShell on remote Windows machines (PowerShell Remoting: <code>Enter-PSSession</code>), ports 5985 (HTTP) and 5986 (HTTPS). No graphical screen.</td><td data-l="Security">Use HTTPS or Kerberos within a domain; limit which admins and hosts can use it.</td></tr>
-</tbody></table></div>
+<p class="overview">Pick the remote tool by what the job needs. A network tunnel, a text session, a separate desktop and a shared user screen solve different problems.</p>
+<h3>Remote access methods</h3>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>RDP (Remote Desktop Protocol)</h4>
+<b class="prompt">What it does</b>
+<p>Full graphical control of a Windows computer, TCP 3389. Host needs Pro or higher. Connect with <code>mstsc</code>.</p>
+<b class="prompt">Security considerations</b>
+<p>Constantly attacked when exposed to the internet. Put it behind a VPN or RD Gateway, require Network Level Authentication, strong passwords, MFA and account lockout.</p>
+</div>
+<!--PHOTOS:remote-client-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>VPN</h4>
+<b class="prompt">What it does</b>
+<p>Encrypted tunnel that puts the remote user's device on the company network, so they can then use internal resources.</p>
+<b class="prompt">Security considerations</b>
+<p>Strong authentication with MFA; keep the VPN appliance patched (a frequent target); a compromised home PC on full-tunnel VPN is effectively inside the network.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>VNC (Virtual Network Computing)</h4>
+<b class="prompt">What it does</b>
+<p>Cross-platform screen sharing and remote control (TCP 5900). Shares the actual console session.</p>
+<b class="prompt">Security considerations</b>
+<p>Older versions send traffic unencrypted and use weak passwords. Tunnel through SSH or VPN.</p>
+</div>
+<!--PHOTOS:vnc-desktop-session-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>SSH (Secure Shell)</h4>
+<b class="prompt">What it does</b>
+<p>Encrypted command-line access, mainly to Linux, macOS and network devices (TCP 22).</p>
+<b class="prompt">Security considerations</b>
+<p>Use key-based authentication, disable root and password logins where possible, change default credentials on network gear.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>RMM (remote monitoring and management)</h4>
+<b class="prompt">What it does</b>
+<p>Software used by IT teams and managed service providers to monitor, patch, script and remote-control many endpoints from one console (NinjaOne, Datto RMM, ConnectWise Automate).</p>
+<b class="prompt">Security considerations</b>
+<p>An RMM console controls every client, so a compromised RMM account or vendor is catastrophic (a supply chain attack). Protect it with MFA and least privilege.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>SPICE</h4>
+<b class="prompt">What it does</b>
+<p>Simple Protocol for Independent Computing Environments: remote display protocol for virtual machines, mainly in KVM/QEMU Linux virtualisation, with good video, audio and USB redirection.</p>
+<b class="prompt">Security considerations</b>
+<p>Use TLS encryption; restrict who can connect to VM consoles.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>WinRM (Windows Remote Management)</h4>
+<b class="prompt">What it does</b>
+<p>Runs commands and PowerShell on remote Windows machines (PowerShell Remoting: <code>Enter-PSSession</code>), ports 5985 (HTTP) and 5986 (HTTPS). No graphical screen.</p>
+<b class="prompt">Security considerations</b>
+<p>Use HTTPS or Kerberos within a domain; limit which admins and hosts can use it.</p>
+</div>
+</div>
+</div>
 
 <h3>Third-party tools</h3>
-<!--PHOTOS:remote-client,vnc-desktop-session-->
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Examples and considerations</th></tr></thead>
 <tbody>
@@ -315,11 +701,14 @@ Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></p
 <tr><td data-l="Type">Desktop management software</td><td data-l="Examples">Microsoft Intune, Configuration Manager, Jamf: deploy software, enforce settings and sometimes remote control at scale.</td></tr>
 </tbody></table></div>
 <p>For every method, the same principles apply: encrypt the session, authenticate strongly with MFA, give only the access needed, get the user's consent before taking control of their screen, log sessions, and keep the tools patched.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A technician connects to the company VPN but sees no remote desktop. What is missing?</summary>
+<p>The VPN provides a network path. Viewing a desktop requires a separate authorised desktop or screen-sharing tool.</p></details>
 </section>
 
 <section class="obj" id="c2-4-10">
 <h2><span class="n">4.10</span>Artificial intelligence basics</h2>
 <p class="goal">Official wording: explain basic concepts related to artificial intelligence (AI).</p>
+<p class="overview">Treat AI output as a draft. Decide which data the tool may receive and how you will verify the result before it affects users.</p>
 <p>Generative AI tools (chat assistants, coding assistants, image generators) produce new text, code or images by predicting likely output from patterns learned in their training data. They are useful for drafting, summarising, explaining errors and writing scripts, but they don't check facts the way a person would. The exam focuses on using them safely at work.</p>
 
 <h3>Application integration</h3>
@@ -346,7 +735,9 @@ Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -lt 10GB }</code></p
 <tr><td>Data source</td><td>Trained on public data; may use your prompts to train future models depending on settings</td><td>Can be connected to (grounded in) the organisation's own documents so answers reflect internal information</td></tr>
 <tr><td>Data privacy</td><td>Entering PII or confidential data may breach privacy laws and NDAs</td><td>Suitable for internal data within policy; vendors typically commit not to train on customer data</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> A user pastes customer records into a free public chatbot to summarise them. That is a data privacy violation regardless of whether the output was useful. The answer involves policy, using an approved private tool, and reporting it under the data-handling procedure.</div>
+<div class="trap"><b>Common mistake.</b> A user pastes customer records into a free public chatbot to summarise them. That is a data privacy violation regardless of whether the output was useful. The answer involves policy, using an approved private tool, and reporting it under the data-handling procedure.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A chatbot summarises a ticket as resolved, but the last message says the user is still testing. Which record should you trust?</summary>
+<p>Check the original conversation. The summary turned a pending test into a conclusion. Keep the ticket open until the result is confirmed.</p></details>
 </section>
 
 </article>

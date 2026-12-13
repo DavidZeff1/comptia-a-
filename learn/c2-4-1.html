@@ -117,16 +117,16 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.1</li></ol></nav><section class="obj" id="c2-4-1">
 <h1><span class="n">4.1</span> Documentation and support systems</h1>
-
-<p class="goal">Official wording: given a scenario, implement best practices associated with documentation and support systems information management.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A useful ticket tells the next technician who is affected, which asset is involved, what happened and what has already been tried.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Ticketing systems</a><a href="#part-2">Asset management</a><a href="#part-3">Types of documents</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>The life of a support ticket</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Log</b><span>Capture the symptom and affected asset</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Prioritize</b><span>Assess impact and urgency</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Resolve</b><span>Record actions and results</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Close</b><span>Confirm resolution and document it</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Ticketing systems</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/glpi-helpdesk.webp" aria-label="Open full-size screenshot. French-language GLPI dashboard with category links in a sidebar" title="Open full-size screenshot"><img width="1136" height="769" loading="lazy" decoding="async" alt="French-language GLPI dashboard with category links in a sidebar" src="../assets/visuals/glpi-helpdesk.webp"></a><figcaption>GLPI is an example of a service desk system for support requests and equipment records.<small><a href="https://commons.wikimedia.org/wiki/File:Glpi_screenshot.png">Boubou du 40</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-1">Ticketing systems</h2>
+
 <p>Every request or problem gets a ticket so nothing is forgotten, work can be handed between technicians, and patterns can be spotted later. ServiceNow, Jira Service Management, Zendesk and Freshservice are common examples. A good ticket records:</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/glpi-helpdesk.webp" aria-label="Enlarge Support ticket system" title="Open full size"><img width="1136" height="769" loading="lazy" decoding="async" alt="French-language GLPI dashboard with category links in a sidebar" src="../assets/visuals/glpi-helpdesk.webp"></a><figcaption><strong>Support ticket system</strong>GLPI is an example of a service desk system for support requests and equipment records.<small><a href="https://commons.wikimedia.org/wiki/File:Glpi_screenshot.png">Boubou du 40</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Field</th><th>What goes in it</th></tr></thead>
 <tbody>
@@ -139,23 +139,48 @@
 </tbody></table></div>
 <p><b>Clear, concise written communication</b> is on the objective. The <b>issue description</b> states the problem factually. <b>Progress notes</b> record each step taken and its result, with timestamps, so the next technician doesn't repeat work. The <b>issue resolution</b> records what fixed it and how it was verified, so the ticket becomes a searchable answer for next time. Write for a reader who wasn't there; avoid slang and blame.</p>
 
-<h2>Asset management</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="670" height="501" loading="lazy" decoding="async" alt="A handheld Honeywell barcode scanner" src="../assets/visuals/barcode-scanner.webp"><figcaption>A barcode scanner reads asset tags so equipment can be matched to inventory records.<small><a href="https://commons.wikimedia.org/wiki/File:Honeywell_4600g-8665.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="Numbered equipment inventory stickers on sheets" src="../assets/visuals/equipment-asset-tag.webp"><figcaption>Each numbered asset tag can link a physical device to its inventory record.<small><a href="https://commons.wikimedia.org/wiki/File:Asset-label.jpg">Aminnooor</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Item</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Item">Inventory lists</td><td data-l="Meaning">A record of every hardware and software asset the organisation owns, where it is and who has it.</td></tr>
-<tr><td data-l="Item">Configuration management database (CMDB)</td><td data-l="Meaning">A database of configuration items (servers, PCs, software, network devices, services) and the relationships between them, so you can see what a change or failure will affect. Often part of the ticketing system.</td></tr>
-<tr><td data-l="Item">Asset tags and IDs</td><td data-l="Meaning">A unique label (barcode, QR, RFID) on each device, linking it to its record.</td></tr>
-<tr><td data-l="Item">Procurement life cycle</td><td data-l="Meaning">The stages an asset goes through: request and approval, purchase, receipt, deployment, maintenance, retirement and secure disposal.</td></tr>
-<tr><td data-l="Item">Warranty and licensing</td><td data-l="Meaning">Track warranty expiry dates (for repair decisions) and software licence counts and renewals (to stay legal and avoid paying for unused seats).</td></tr>
-<tr><td data-l="Item">Assigned users</td><td data-l="Meaning">Who is responsible for each device, so it can be recovered when they leave.</td></tr>
-</tbody></table></div>
+<h2 id="part-2">Asset management</h2>
 
-<h2>Types of documents</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Inventory lists</h3>
+<p>A record of every hardware and software asset the organisation owns, where it is and who has it.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/barcode-scanner.webp" aria-label="Enlarge Barcode scanner" title="Open full size"><img width="670" height="501" loading="lazy" decoding="async" alt="A handheld Honeywell barcode scanner" src="../assets/visuals/barcode-scanner.webp"></a><figcaption><strong>Barcode scanner</strong>A barcode scanner reads asset tags so equipment can be matched to inventory records.<small><a href="https://commons.wikimedia.org/wiki/File:Honeywell_4600g-8665.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Configuration management database (CMDB)</h3>
+<p>A database of configuration items (servers, PCs, software, network devices, services) and the relationships between them, so you can see what a change or failure will affect. Often part of the ticketing system.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Asset tags and IDs</h3>
+<p>A unique label (barcode, QR, RFID) on each device, linking it to its record.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/equipment-asset-tag.webp" aria-label="Enlarge Asset tag" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="Numbered equipment inventory stickers on sheets" src="../assets/visuals/equipment-asset-tag.webp"></a><figcaption><strong>Asset tag</strong>Each numbered asset tag can link a physical device to its inventory record.<small><a href="https://commons.wikimedia.org/wiki/File:Asset-label.jpg">Aminnooor</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Procurement life cycle</h3>
+<p>The stages an asset goes through: request and approval, purchase, receipt, deployment, maintenance, retirement and secure disposal.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Warranty and licensing</h3>
+<p>Track warranty expiry dates (for repair decisions) and software licence counts and renewals (to stay legal and avoid paying for unused seats).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Assigned users</h3>
+<p>Who is responsible for each device, so it can be recovered when they leave.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-3">Types of documents</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Document</th><th>Purpose</th></tr></thead>
 <tbody>
@@ -166,13 +191,15 @@
 <tr><td data-l="Document">Service-level agreement (SLA)</td><td data-l="Purpose">A commitment to a level of service: response time, resolution time, uptime. <b>Internal</b> SLAs are between IT and other departments; <b>external/third-party</b> SLAs are contracts with vendors and providers, often with penalties if missed.</td></tr>
 <tr><td data-l="Document">Knowledge base / articles</td><td data-l="Purpose">Searchable articles describing known problems and solutions, for technicians and for users to help themselves. Written from resolved tickets.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A user reports that printing is broken. What detail could change the ticket’s priority immediately?</summary>
+<p>Find out how many people are blocked and whether another printer is available. A whole department with no workaround has greater impact than one affected workstation.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-1"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 4.1</summary><p class="goal">Official wording: given a scenario, implement best practices associated with documentation and support systems information management.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-4.html">← 3.4 PC security problems</a><a rel="next" href="../learn/c2-4-2.html">4.2 Change management →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-4.html">← 3.4 PC security problems</a><a rel="next" href="../learn/c2-4-2.html">4.2 Change management →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which ticket field helps route a request to the right team and makes reports meaningful?","o":["Category","Progress notes","User's phone number","Resolution"],"a":0,"e":"Categories (hardware, software, network, access) drive routing and reporting.","topic":"c2-4-1"},{"q":"Which document lists step-by-step instructions so every technician performs a routine task the same way?","o":["Standard operating procedure","Incident report","Service-level agreement","Acceptable use policy"],"a":0,"e":"An SOP standardises routine work, such as a custom software installation procedure.","topic":"c2-4-1"},{"q":"Which database records configuration items and their relationships so the impact of a change can be assessed?","o":["CMDB","DHCP","Knowledge base","Syslog"],"a":0,"e":"A configuration management database maps systems and dependencies.","topic":"c2-4-1"},{"q":"An employee leaves the company today. What should be done with their account first?","o":["Disable it and revoke access, preserving their data","Delete it immediately along with their files","Leave it active until the end of the month","Give the password to their manager"],"a":0,"e":"Off-boarding disables access promptly while preserving files and mailbox for transfer or legal retention.","topic":"c2-4-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which ticket field helps route a request to the right team and makes reports meaningful?","o":["Category","Progress notes","User's phone number","Resolution"],"a":0,"e":"Categories (hardware, software, network, access) drive routing and reporting.","topic":"c2-4-1"},{"q":"Which document lists step-by-step instructions so every technician performs a routine task the same way?","o":["Standard operating procedure","Incident report","Service-level agreement","Acceptable use policy"],"a":0,"e":"An SOP standardises routine work, such as a custom software installation procedure.","topic":"c2-4-1"},{"q":"Which database records configuration items and their relationships so the impact of a change can be assessed?","o":["CMDB","DHCP","Knowledge base","Syslog"],"a":0,"e":"A configuration management database maps systems and dependencies.","topic":"c2-4-1"},{"q":"An employee leaves the company today. What should be done with their account first?","o":["Disable it and revoke access, preserving their data","Delete it immediately along with their files","Leave it active until the end of the month","Give the password to their manager"],"a":0,"e":"Off-boarding disables access promptly while preserving files and mailbox for transfer or legal retention.","topic":"c2-4-1"},{"q":"Which identifier on a laptop helps link a ticket to its inventory and warranty records?","o":["Asset tag","Service-level agreement","Knowledge base","Incident severity"],"a":0,"e":"The organisation’s asset tag connects the physical unit to its inventory record.","topic":"c2-4-1"},{"q":"Which document sets agreed response and resolution targets for a support service?","o":["Asset tag","Service-level agreement","Knowledge base","Incident severity"],"a":1,"e":"An SLA records service commitments and helps staff recognise approaching deadlines.","topic":"c2-4-1"},{"q":"An issue has been solved repeatedly. Where should staff publish the verified fix for reuse by other technicians?","o":["Asset tag","Service-level agreement","Knowledge base","Incident severity"],"a":2,"e":"A knowledge base makes tested solutions searchable across future tickets.","topic":"c2-4-1"}]}</script>
 </body>
 </html>

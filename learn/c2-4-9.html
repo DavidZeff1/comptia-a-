@@ -117,27 +117,77 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.9</li></ol></nav><section class="obj" id="c2-4-9">
 <h1><span class="n">4.9</span> Remote access technologies</h1>
-
-<p class="goal">Official wording: given a scenario, use remote access technologies.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Pick the remote tool by what the job needs. A network tunnel, a text session, a separate desktop and a shared user screen solve different problems.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Remote access methods</a><a href="#part-2">Third-party tools</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Choose a remote support method</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>RDP</b><span>Windows remote desktop session</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:85.7143%"></span><span class="study-node-text"><b>SSH</b><span>Encrypted command-line connection</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Quick Assist</b><span>User-approved remote assistance</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>VPN</b><span>Secure path into a remote network</span></span></li></ul></figure>
 <div class="lesson-content">
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>What it does</th><th>Security considerations</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">RDP (Remote Desktop Protocol)</td><td data-l="Does">Full graphical control of a Windows computer, TCP 3389. Host needs Pro or higher. Connect with <code>mstsc</code>.</td><td data-l="Security">Constantly attacked when exposed to the internet. Put it behind a VPN or RD Gateway, require Network Level Authentication, strong passwords, MFA and account lockout.</td></tr>
-<tr><td data-l="Method">VPN</td><td data-l="Does">Encrypted tunnel that puts the remote user's device on the company network, so they can then use internal resources.</td><td data-l="Security">Strong authentication with MFA; keep the VPN appliance patched (a frequent target); a compromised home PC on full-tunnel VPN is effectively inside the network.</td></tr>
-<tr><td data-l="Method">VNC (Virtual Network Computing)</td><td data-l="Does">Cross-platform screen sharing and remote control (TCP 5900). Shares the actual console session.</td><td data-l="Security">Older versions send traffic unencrypted and use weak passwords. Tunnel through SSH or VPN.</td></tr>
-<tr><td data-l="Method">SSH (Secure Shell)</td><td data-l="Does">Encrypted command-line access, mainly to Linux, macOS and network devices (TCP 22).</td><td data-l="Security">Use key-based authentication, disable root and password logins where possible, change default credentials on network gear.</td></tr>
-<tr><td data-l="Method">RMM (remote monitoring and management)</td><td data-l="Does">Software used by IT teams and managed service providers to monitor, patch, script and remote-control many endpoints from one console (NinjaOne, Datto RMM, ConnectWise Automate).</td><td data-l="Security">An RMM console controls every client, so a compromised RMM account or vendor is catastrophic (a supply chain attack). Protect it with MFA and least privilege.</td></tr>
-<tr><td data-l="Method">SPICE</td><td data-l="Does">Simple Protocol for Independent Computing Environments: remote display protocol for virtual machines, mainly in KVM/QEMU Linux virtualisation, with good video, audio and USB redirection.</td><td data-l="Security">Use TLS encryption; restrict who can connect to VM consoles.</td></tr>
-<tr><td data-l="Method">WinRM (Windows Remote Management)</td><td data-l="Does">Runs commands and PowerShell on remote Windows machines (PowerShell Remoting: <code>Enter-PSSession</code>), ports 5985 (HTTP) and 5986 (HTTPS). No graphical screen.</td><td data-l="Security">Use HTTPS or Kerberos within a domain; limit which admins and hosts can use it.</td></tr>
-</tbody></table></div>
-
-<h2>Third-party tools</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/remote-client.webp" aria-label="Open full-size screenshot. Remmina remote desktop connection configuration window" title="Open full-size screenshot"><img width="614" height="703" loading="lazy" decoding="async" alt="Remmina remote desktop connection configuration window" src="../assets/visuals/remote-client.webp"></a><figcaption>A remote desktop client uses the selected protocol and host details to start a session.<small><a href="https://commons.wikimedia.org/wiki/File:Remmina_setup.png">Flidster</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/vnc-desktop-session.webp" aria-label="Open full-size screenshot. VNC client window displaying a second KDE desktop with a document open" title="Open full-size screenshot"><img width="1024" height="768" loading="lazy" decoding="async" alt="VNC client window displaying a second KDE desktop with a document open" src="../assets/visuals/vnc-desktop-session.webp"></a><figcaption>In this older KDE example, the VNC window shows the remote desktop while the surrounding panels belong to the local desktop.<small><a href="https://commons.wikimedia.org/wiki/File:VNC_in_KDE.png">Sven (screenshot) and the depicted open-source projects</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<h2 id="part-1">Remote access methods</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>RDP (Remote Desktop Protocol)</h3>
+<b class="prompt">What it does</b>
+<p>Full graphical control of a Windows computer, TCP 3389. Host needs Pro or higher. Connect with <code>mstsc</code>.</p>
+<b class="prompt">Security considerations</b>
+<p>Constantly attacked when exposed to the internet. Put it behind a VPN or RD Gateway, require Network Level Authentication, strong passwords, MFA and account lockout.</p>
 </div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/remote-client.webp" aria-label="Enlarge Remote desktop client" title="Open full size"><img width="614" height="703" loading="lazy" decoding="async" alt="Remmina remote desktop connection configuration window" src="../assets/visuals/remote-client.webp"></a><figcaption><strong>Remote desktop client</strong>A remote desktop client uses the selected protocol and host details to start a session.<small><a href="https://commons.wikimedia.org/wiki/File:Remmina_setup.png">Flidster</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>VPN</h3>
+<b class="prompt">What it does</b>
+<p>Encrypted tunnel that puts the remote user's device on the company network, so they can then use internal resources.</p>
+<b class="prompt">Security considerations</b>
+<p>Strong authentication with MFA; keep the VPN appliance patched (a frequent target); a compromised home PC on full-tunnel VPN is effectively inside the network.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>VNC (Virtual Network Computing)</h3>
+<b class="prompt">What it does</b>
+<p>Cross-platform screen sharing and remote control (TCP 5900). Shares the actual console session.</p>
+<b class="prompt">Security considerations</b>
+<p>Older versions send traffic unencrypted and use weak passwords. Tunnel through SSH or VPN.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/vnc-desktop-session.webp" aria-label="Enlarge VNC session" title="Open full size"><img width="1024" height="768" loading="lazy" decoding="async" alt="VNC client window displaying a second KDE desktop with a document open" src="../assets/visuals/vnc-desktop-session.webp"></a><figcaption><strong>VNC session</strong>In this older KDE example, the VNC window shows the remote desktop while the surrounding panels belong to the local desktop.<small><a href="https://commons.wikimedia.org/wiki/File:VNC_in_KDE.png">Sven (screenshot) and the depicted open-source projects</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SSH (Secure Shell)</h3>
+<b class="prompt">What it does</b>
+<p>Encrypted command-line access, mainly to Linux, macOS and network devices (TCP 22).</p>
+<b class="prompt">Security considerations</b>
+<p>Use key-based authentication, disable root and password logins where possible, change default credentials on network gear.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>RMM (remote monitoring and management)</h3>
+<b class="prompt">What it does</b>
+<p>Software used by IT teams and managed service providers to monitor, patch, script and remote-control many endpoints from one console (NinjaOne, Datto RMM, ConnectWise Automate).</p>
+<b class="prompt">Security considerations</b>
+<p>An RMM console controls every client, so a compromised RMM account or vendor is catastrophic (a supply chain attack). Protect it with MFA and least privilege.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SPICE</h3>
+<b class="prompt">What it does</b>
+<p>Simple Protocol for Independent Computing Environments: remote display protocol for virtual machines, mainly in KVM/QEMU Linux virtualisation, with good video, audio and USB redirection.</p>
+<b class="prompt">Security considerations</b>
+<p>Use TLS encryption; restrict who can connect to VM consoles.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>WinRM (Windows Remote Management)</h3>
+<b class="prompt">What it does</b>
+<p>Runs commands and PowerShell on remote Windows machines (PowerShell Remoting: <code>Enter-PSSession</code>), ports 5985 (HTTP) and 5986 (HTTPS). No graphical screen.</p>
+<b class="prompt">Security considerations</b>
+<p>Use HTTPS or Kerberos within a domain; limit which admins and hosts can use it.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">Third-party tools</h2>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Examples and considerations</th></tr></thead>
 <tbody>
@@ -147,13 +197,15 @@
 <tr><td data-l="Type">Desktop management software</td><td data-l="Examples">Microsoft Intune, Configuration Manager, Jamf: deploy software, enforce settings and sometimes remote control at scale.</td></tr>
 </tbody></table></div>
 <p>For every method, the same principles apply: encrypt the session, authenticate strongly with MFA, give only the access needed, get the user's consent before taking control of their screen, log sessions, and keep the tools patched.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A technician connects to the company VPN but sees no remote desktop. What is missing?</summary>
+<p>The VPN provides a network path. Viewing a desktop requires a separate authorised desktop or screen-sharing tool.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-9"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 4.9</summary><p class="goal">Official wording: given a scenario, use remote access technologies.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-9"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-8.html">← 4.8 Scripting basics</a><a rel="next" href="../learn/c2-4-10.html">4.10 Artificial intelligence basics →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-8.html">← 4.8 Scripting basics</a><a rel="next" href="../learn/c2-4-10.html">4.10 Artificial intelligence basics →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which remote access method gives encrypted command-line access to a Linux server?","o":["SSH","RDP","VNC","Telnet"],"a":0,"e":"SSH (port 22) is the encrypted command-line method. Telnet is unencrypted; RDP and VNC are graphical.","topic":"c2-4-9"},{"q":"Which tool lets an MSP monitor, patch and remotely manage hundreds of client endpoints from one console?","o":["RMM","SPICE","WinRM","VPN"],"a":0,"e":"Remote monitoring and management platforms manage many endpoints centrally, so they must be heavily protected.","topic":"c2-4-9"},{"q":"A Windows technician must help a user by seeing the user's current desktop with the user's approval. What type of tool fits?","o":["Remote assistance","A scheduled file copy","A local disk partitioning tool","A network time client"],"a":0,"e":"Remote assistance provides a supported way to see or control the user's current session with permission, depending on the tool.","topic":"c2-4-9"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which remote access method gives encrypted command-line access to a Linux server?","o":["SSH","RDP","VNC","Telnet"],"a":0,"e":"SSH (port 22) is the encrypted command-line method. Telnet is unencrypted; RDP and VNC are graphical.","topic":"c2-4-9"},{"q":"Which tool lets an MSP monitor, patch and remotely manage hundreds of client endpoints from one console?","o":["RMM","SPICE","WinRM","VPN"],"a":0,"e":"Remote monitoring and management platforms manage many endpoints centrally, so they must be heavily protected.","topic":"c2-4-9"},{"q":"A Windows technician must help a user by seeing the user's current desktop with the user's approval. What type of tool fits?","o":["Remote assistance","A scheduled file copy","A local disk partitioning tool","A network time client"],"a":0,"e":"Remote assistance provides a supported way to see or control the user's current session with permission, depending on the tool.","topic":"c2-4-9"},{"q":"Which technology gives a remote user a protected network path to internal services without itself displaying a desktop?","o":["VPN","VNC","File transfer utility","SSH"],"a":0,"e":"A VPN carries network traffic through a tunnel. Individual applications use that path.","topic":"c2-4-9"},{"q":"Which remote display technology typically uses the Remote Framebuffer protocol and can share a graphical desktop across platforms?","o":["VPN","VNC","File transfer utility","SSH"],"a":1,"e":"VNC uses the Remote Framebuffer protocol to communicate screen changes and user input.","topic":"c2-4-9"},{"q":"A technician needs only to send an approved log archive to support. Which option avoids taking control of the desktop?","o":["VPN","VNC","File transfer utility","SSH"],"a":2,"e":"An authorised file transfer tool moves the selected data without a remote-control session.","topic":"c2-4-9"}]}</script>
 </body>
 </html>

@@ -8,7 +8,7 @@ Open `index.html` from the repository folder or use the [live study guide](https
 
 - 63 individual lesson pages with diagrams, reference photos, full-size software screenshots, exam traps, and an end-of-lesson quiz
 - Nine domain overviews with full domain quizzes, plus mixed practice sets
-- 218 practice questions with answer explanations
+- 407 practice questions with answer explanations
 - Collapsible contents on desktop and mobile, search across every lesson, and browser-saved progress
 - Exam blueprint, ports drill, and 200 acronyms
 

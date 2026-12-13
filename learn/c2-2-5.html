@@ -117,12 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.5</li></ol></nav><section class="obj" id="c2-2-5">
 <h1><span class="n">2.5</span> Social engineering, threats and vulnerabilities</h1>
-
-<p class="goal">Official wording: compare and contrast common social engineering attacks, threats, and vulnerabilities.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Look for the decision a message pressures someone to make. Urgency, secrecy and a sudden change of procedure are reasons to pause and verify.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Social engineering</a><a href="#part-2">Threats</a><a href="#part-3">Vulnerabilities</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Interrupt a suspicious request</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Receive</b><span>The message creates urgency</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Inspect</b><span>Recognize the unexpected request</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Verify</b><span>Use a known contact channel</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Report</b><span>Send it to the appropriate team</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Social engineering</h2>
+<h2 id="part-1">Social engineering</h2>
 <p>Social engineering attacks the person rather than the computer: it uses trust, urgency, fear or helpfulness to get someone to reveal information or take an action.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Attack</th><th>How it works</th></tr></thead>
@@ -139,7 +138,7 @@
 <tr><td data-l="Attack">Dumpster diving</td><td data-l="Works">Searching rubbish for documents, notes, hardware and org charts. Defence: shredding and secure disposal.</td></tr>
 </tbody></table></div>
 
-<h2>Threats</h2>
+<h2 id="part-2">Threats</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Threat</th><th>What happens</th></tr></thead>
 <tbody>
@@ -158,7 +157,7 @@
 <tr><td data-l="Threat">Supply chain / pipeline attack</td><td data-l="Happens">Compromising a trusted vendor, software update or development pipeline to reach many victims at once (SolarWinds in 2020, malicious open-source packages).</td></tr>
 </tbody></table></div>
 
-<h2>Vulnerabilities</h2>
+<h2 id="part-3">Vulnerabilities</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Vulnerability</th><th>Why it's a risk</th></tr></thead>
 <tbody>
@@ -168,13 +167,15 @@
 <tr><td data-l="Vuln">EOL systems</td><td data-l="Risk">No more patches will ever be released (for example Windows 7, or Windows 10 without paid extended updates). Replace, upgrade, or isolate them.</td></tr>
 <tr><td data-l="Vuln">BYOD</td><td data-l="Risk">Personal devices with unknown security state access company data. Mitigate with MDM, containerisation and conditional access.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A supplier emails new bank details and gives a number to call. How can you verify the change independently?</summary>
+<p>Use the supplier contact already on file and follow the approved change process. A phone number from the same message depends on the same unverified source.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-5"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.5</summary><p class="goal">Official wording: compare and contrast common social engineering attacks, threats, and vulnerabilities.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-5"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-4.html">← 2.4 Malware and how to fight it</a><a rel="next" href="../learn/c2-2-6.html">2.6 SOHO malware removal procedure →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-4.html">← 2.4 Malware and how to fight it</a><a rel="next" href="../learn/c2-2-6.html">2.6 SOHO malware removal procedure →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"An attacker sets up a Wi-Fi network with the same name as a coffee shop's network. What is this attack called?","o":["Evil twin","Whaling","Dumpster diving","SQL injection"],"a":0,"e":"An evil twin imitates a legitimate SSID so users connect through the attacker.","topic":"c2-2-5"},{"q":"The CFO receives a carefully researched email that appears to be from the company's lawyer asking for an urgent wire transfer. What is this?","o":["Whaling","Smishing","Vishing","Tailgating"],"a":0,"e":"Whaling targets senior executives. The wire-transfer request also makes it a business email compromise attempt.","topic":"c2-2-5"},{"q":"An attacker enters SQL commands into a website's login form to read the database. What is this?","o":["SQL injection","Cross-site scripting","On-path attack","Brute-force attack"],"a":0,"e":"SQL injection passes database commands through unvalidated input fields.","topic":"c2-2-5"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"An attacker sets up a Wi-Fi network with the same name as a coffee shop's network. What is this attack called?","o":["Evil twin","Whaling","Dumpster diving","SQL injection"],"a":0,"e":"An evil twin imitates a legitimate SSID so users connect through the attacker.","topic":"c2-2-5"},{"q":"The CFO receives a carefully researched email that appears to be from the company's lawyer asking for an urgent wire transfer. What is this?","o":["Whaling","Smishing","Vishing","Tailgating"],"a":0,"e":"Whaling targets senior executives. The wire-transfer request also makes it a business email compromise attempt.","topic":"c2-2-5"},{"q":"An attacker enters SQL commands into a website's login form to read the database. What is this?","o":["SQL injection","Cross-site scripting","On-path attack","Brute-force attack"],"a":0,"e":"SQL injection passes database commands through unvalidated input fields.","topic":"c2-2-5"},{"q":"A fake delivery notification arrives by SMS asking for payment details. Which term identifies the communication channel?","o":["Smishing","Vishing","Shoulder surfing","Tailgating"],"a":0,"e":"Smishing is phishing delivered through text messages.","topic":"c2-2-5"},{"q":"Someone claiming to be bank support calls and pressures a user to disclose a one-time code. What is this called?","o":["Smishing","Vishing","Shoulder surfing","Tailgating"],"a":1,"e":"Vishing uses a voice conversation to impersonate a trusted party.","topic":"c2-2-5"},{"q":"A commuter sees confidential information by looking over another person’s shoulder. What risk does this illustrate?","o":["Smishing","Vishing","Shoulder surfing","Tailgating"],"a":2,"e":"Shoulder surfing is visual observation of information intended for someone else.","topic":"c2-2-5"}]}</script>
 </body>
 </html>

@@ -117,12 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.4</li></ol></nav><section class="obj" id="c2-2-4">
 <h1><span class="n">2.4</span> Malware and how to fight it</h1>
-
-<p class="goal">Official wording: summarize types of malware and tools/methods for detection, removal, and prevention.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Describe the behaviour before naming malware. Spreading, collecting data and denying access point to different categories and help guide the response.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Types of malware</a><a href="#part-2">Tools and methods</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Malware categories by behavior</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Worm</b><span>Spreads on its own</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Ransomware</b><span>Locks data or threatens its release</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Spyware</b><span>Collects information covertly</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Trojan</b><span>Disguises itself as legitimate software</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Types of malware</h2>
+<h2 id="part-1">Types of malware</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>What defines it</th></tr></thead>
 <tbody>
@@ -139,31 +138,74 @@
 <tr><td data-l="Type">Adware / PUP</td><td data-l="Defines">Adware shows unwanted ads, pop-ups and redirects. A potentially unwanted program (PUP) is software the user technically agreed to, often bundled with a free download (toolbars, "PC optimisers"), that is unwanted and degrades the system.</td></tr>
 </tbody></table></div>
 
-<h2>Tools and methods</h2>
+<h2 id="part-2">Tools and methods</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Recovery console (WinRE)</h3>
+<p>Windows Recovery Environment: boots outside the normal OS to run startup repair, System Restore, command prompt, uninstall updates, reset the PC. Useful when malware stops Windows working.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Antivirus</h3>
+<p>Detects malware mainly by signatures (known patterns) plus heuristics. Must be kept updated.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/antivirus-results.webp" aria-label="Open full-size screenshot. A ClamTk scan result listing two possible threats" title="Open full-size screenshot"><img width="1189" height="657" loading="lazy" decoding="async" alt="A ClamTk scan result listing two possible threats" src="../assets/visuals/antivirus-results.webp"></a><figcaption>An antivirus scan report lists each finding and shows which action, if any, was taken.<small><a href="https://commons.wikimedia.org/wiki/File:ClamTk_5.27.png">Dave Mauroni</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/antivirus-results.webp" aria-label="Enlarge Antivirus scan results" title="Open full size"><img width="1189" height="657" loading="lazy" decoding="async" alt="A ClamTk scan result listing two possible threats" src="../assets/visuals/antivirus-results.webp"></a><figcaption><strong>Antivirus scan results</strong>An antivirus scan report lists each finding and shows which action, if any, was taken.<small><a href="https://commons.wikimedia.org/wiki/File:ClamTk_5.27.png">Dave Mauroni</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Tool or method</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td data-l="Tool">Recovery console (WinRE)</td><td data-l="Does">Windows Recovery Environment: boots outside the normal OS to run startup repair, System Restore, command prompt, uninstall updates, reset the PC. Useful when malware stops Windows working.</td></tr>
-<tr><td data-l="Tool">Antivirus</td><td data-l="Does">Detects malware mainly by signatures (known patterns) plus heuristics. Must be kept updated.</td></tr>
-<tr><td data-l="Tool">Anti-malware</td><td data-l="Does">Broader term that includes spyware, adware, PUPs and more. In practice modern products do both; on-demand scanners (such as Malwarebytes) are used as a second opinion.</td></tr>
-<tr><td data-l="Tool">EDR (endpoint detection and response)</td><td data-l="Does">Agents on each endpoint record behaviour (processes, connections, file changes), detect suspicious activity even without a signature, and let responders isolate the machine, kill processes and investigate. Microsoft Defender for Endpoint, CrowdStrike.</td></tr>
-<tr><td data-l="Tool">MDR (managed detection and response)</td><td data-l="Does">A third-party service whose security analysts watch your EDR alerts 24/7 and respond for you. For organisations without their own security team.</td></tr>
-<tr><td data-l="Tool">XDR (extended detection and response)</td><td data-l="Does">Extends EDR to correlate data from endpoints, network, email, cloud and identity in one platform, so an attack spread across several systems is seen as one incident.</td></tr>
-<tr><td data-l="Tool">Email security gateway</td><td data-l="Does">Filters incoming and outgoing email for spam, phishing, malicious links and attachments before delivery; can sandbox attachments.</td></tr>
-<tr><td data-l="Tool">Software firewalls</td><td data-l="Does">Host-based firewalls (Windows Defender Firewall) block unwanted inbound connections and can stop malware from calling out.</td></tr>
-<tr><td data-l="Tool">User education / antiphishing training</td><td data-l="Does">Most malware arrives because a person clicked. Training plus simulated phishing campaigns teach users to spot and report suspicious messages.</td></tr>
-<tr><td data-l="Tool">OS reinstallation</td><td data-l="Does">The only certain way to remove rootkits and deeply embedded malware: wipe and reinstall or reimage, then restore data from a backup taken before the infection.</td></tr>
-</tbody></table></div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-4"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3>Anti-malware</h3>
+<p>Broader term that includes spyware, adware, PUPs and more. In practice modern products do both; on-demand scanners (such as Malwarebytes) are used as a second opinion.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>EDR (endpoint detection and response)</h3>
+<p>Agents on each endpoint record behaviour (processes, connections, file changes), detect suspicious activity even without a signature, and let responders isolate the machine, kill processes and investigate. Microsoft Defender for Endpoint, CrowdStrike.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>MDR (managed detection and response)</h3>
+<p>A third-party service whose security analysts watch your EDR alerts 24/7 and respond for you. For organisations without their own security team.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>XDR (extended detection and response)</h3>
+<p>Extends EDR to correlate data from endpoints, network, email, cloud and identity in one platform, so an attack spread across several systems is seen as one incident.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Email security gateway</h3>
+<p>Filters incoming and outgoing email for spam, phishing, malicious links and attachments before delivery; can sandbox attachments.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Software firewalls</h3>
+<p>Host-based firewalls (Windows Defender Firewall) block unwanted inbound connections and can stop malware from calling out.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>User education / antiphishing training</h3>
+<p>Most malware arrives because a person clicked. Training plus simulated phishing campaigns teach users to spot and report suspicious messages.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>OS reinstallation</h3>
+<p>The only certain way to remove rootkits and deeply embedded malware: wipe and reinstall or reimage, then restore data from a backup taken before the infection.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A warning says a file was quarantined. Is the incident fully resolved?</summary>
+<p>Quarantine restricts the flagged item. Review the finding, check for related activity and verify system health before closing the incident.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.4</summary><p class="goal">Official wording: summarize types of malware and tools/methods for detection, removal, and prevention.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-3.html">← 2.3 Wireless security protocols and authentication</a><a rel="next" href="../learn/c2-2-5.html">2.5 Social engineering, threats and vulnerabilities →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-3.html">← 2.3 Wireless security protocols and authentication</a><a rel="next" href="../learn/c2-2-5.html">2.5 Social engineering, threats and vulnerabilities →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which malware hides itself from the operating system and antivirus by embedding in the kernel or firmware?","o":["Rootkit","Adware","Keylogger","Trojan"],"a":0,"e":"Rootkits conceal themselves deep in the system. Reimaging is often the only reliable removal.","topic":"c2-2-4"},{"q":"A PC's fans run constantly and CPU usage stays near 100% even when idle, with no visible programs open. What type of malware is most likely?","o":["Cryptominer","Ransomware","Spyware","Boot sector virus"],"a":0,"e":"Cryptominers use the CPU/GPU to mine cryptocurrency, causing constant high load, heat and slowness.","topic":"c2-2-4"},{"q":"Which security tool records endpoint behaviour, detects suspicious activity without signatures, and lets responders isolate a machine?","o":["EDR","Email security gateway","Spam filter","Proxy server"],"a":0,"e":"Endpoint detection and response monitors behaviour on each device and supports investigation and containment.","topic":"c2-2-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which malware hides itself from the operating system and antivirus by embedding in the kernel or firmware?","o":["Rootkit","Adware","Keylogger","Trojan"],"a":0,"e":"Rootkits conceal themselves deep in the system. Reimaging is often the only reliable removal.","topic":"c2-2-4"},{"q":"A PC's fans run constantly and CPU usage stays near 100% even when idle, with no visible programs open. What type of malware is most likely?","o":["Cryptominer","Ransomware","Spyware","Boot sector virus"],"a":0,"e":"Cryptominers use the CPU/GPU to mine cryptocurrency, causing constant high load, heat and slowness.","topic":"c2-2-4"},{"q":"Which security tool records endpoint behaviour, detects suspicious activity without signatures, and lets responders isolate a machine?","o":["EDR","Email security gateway","Spam filter","Proxy server"],"a":0,"e":"Endpoint detection and response monitors behaviour on each device and supports investigation and containment.","topic":"c2-2-4"},{"q":"A workstation displays a payment demand after its documents become encrypted. Which category best describes the behaviour?","o":["Ransomware","Spyware","A Trojan","A worm"],"a":0,"e":"Ransomware uses loss of access or threats of disclosure to demand payment.","topic":"c2-2-4"},{"q":"A security report describes covert collection of browsing activity and personal information. Which general category fits?","o":["Ransomware","Spyware","A Trojan","A worm"],"a":1,"e":"Spyware collects information about users or devices without informed approval.","topic":"c2-2-4"},{"q":"Users were told an installer was a legitimate utility, but it concealed a harmful program. Which term describes the disguise?","o":["Ransomware","Spyware","A Trojan","A worm"],"a":2,"e":"A Trojan presents itself as a useful or trusted program to mislead the user.","topic":"c2-2-4"}]}</script>
 </body>
 </html>

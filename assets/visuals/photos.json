@@ -7,7 +7,8 @@
     "alt": "An opened laptop with internal components and casing visible",
     "caption": "An example laptop with the case open.",
     "width": 487,
-    "height": 650
+    "height": 650,
+    "term": "Inside a laptop"
   },
   "usb-c": {
     "source": "https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp",
@@ -17,7 +18,8 @@
     "alt": "A USB-C cable plug beside a USB-C port",
     "caption": "USB-C plug and receptacle.",
     "width": 780,
-    "height": 438
+    "height": 438,
+    "term": "USB-C"
   },
   "switches": {
     "source": "https://commons.wikimedia.org/wiki/File:Network_switches.jpg",
@@ -27,7 +29,8 @@
     "alt": "Two switches with rows of Ethernet ports",
     "caption": "Ethernet switches with multiple ports.",
     "width": 780,
-    "height": 519
+    "height": 519,
+    "term": "Ethernet switches"
   },
   "hdmi": {
     "source": "https://commons.wikimedia.org/wiki/File:HDMI_Kabel.jpg",
@@ -37,7 +40,8 @@
     "alt": "An HDMI cable with tapered metal plugs",
     "caption": "Standard HDMI cable.",
     "width": 487,
-    "height": 650
+    "height": 650,
+    "term": "HDMI cable"
   },
   "m2": {
     "source": "https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png",
@@ -47,7 +51,8 @@
     "alt": "M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches",
     "caption": "M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.",
     "width": 516,
-    "height": 650
+    "height": 650,
+    "term": "M.2 SATA and NVMe"
   },
   "motherboard": {
     "source": "https://commons.wikimedia.org/wiki/File:Atx_computer_motherboard_with_cpu_and_fan.jpg",
@@ -57,7 +62,8 @@
     "alt": "An ATX motherboard with CPU fan, memory connectors and expansion slots",
     "caption": "An ATX motherboard with CPU cooling and expansion slots.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "ATX motherboard"
   },
   "multifunction": {
     "source": "https://commons.wikimedia.org/wiki/File:Imprimante_multifonction_A3_Brother.jpg",
@@ -67,7 +73,8 @@
     "alt": "A multifunction printer with an upper document feeder and lower paper tray",
     "caption": "A multifunction printer with document feeder and paper tray.",
     "width": 780,
-    "height": 526
+    "height": 526,
+    "term": "Multifunction printer"
   },
   "laser-drum": {
     "source": "https://commons.wikimedia.org/wiki/File:LaserPrinter-Writing.jpg",
@@ -77,7 +84,8 @@
     "alt": "A diagram showing how a laser and scanning mirror expose a photosensitive drum",
     "caption": "A laser printer imaging assembly and drum.",
     "width": 763,
-    "height": 650
+    "height": 650,
+    "term": "Imaging drum"
   },
   "thermal-head": {
     "source": "https://commons.wikimedia.org/wiki/File:Thermal_printhead.jpg",
@@ -87,7 +95,8 @@
     "alt": "A close-up of a thermal printer's printhead",
     "caption": "Thermal printhead that heats the paper or ribbon.",
     "width": 780,
-    "height": 440
+    "height": 440,
+    "term": "Thermal printhead"
   },
   "hard-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:Harddisk_opened.png",
@@ -97,7 +106,8 @@
     "alt": "An opened hard drive exposing the circular platter and actuator arm",
     "caption": "The platter and actuator arm inside a mechanical hard drive.",
     "width": 780,
-    "height": 508
+    "height": 508,
+    "term": "Hard disk drive"
   },
   "router": {
     "source": "https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg",
@@ -107,7 +117,8 @@
     "alt": "Rear panel of a broadband router showing its connections",
     "caption": "Rear ports on a broadband router.",
     "width": 780,
-    "height": 434
+    "height": 434,
+    "term": "Router ports"
   },
   "network-tools": {
     "source": "https://commons.wikimedia.org/wiki/File:Cable_stripper%2C_cable_tester_%28RJ45%2C_RJ11%29%2C_LSA-Tool_and_crimping_tool.jpg",
@@ -117,7 +128,8 @@
     "alt": "A cable stripper, cable tester, punch-down tool and crimper arranged together",
     "caption": "Cable stripper, cable tester, punch-down tool and crimper.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "Copper cabling tools"
   },
   "subpixels": {
     "source": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg",
@@ -127,7 +139,8 @@
     "alt": "Magnified rows of red, green and blue LCD subpixels",
     "caption": "A close-up of red, green and blue LCD subpixels.",
     "width": 780,
-    "height": 520
+    "height": 520,
+    "term": "LCD subpixels"
   },
   "rj45": {
     "source": "https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg",
@@ -137,7 +150,8 @@
     "alt": "A clear RJ45 plug showing its eight contacts and locking clip",
     "caption": "RJ45 plug with contacts and locking clip.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "RJ45 plug"
   },
   "ram": {
     "source": "https://commons.wikimedia.org/wiki/File:DDR2_DIMM_SODIMM_Comparison.jpg",
@@ -147,7 +161,8 @@
     "alt": "A full-size DDR2 DIMM and shorter DDR2 SO-DIMM side by side",
     "caption": "Full-size DIMM and shorter SO-DIMM, shown in DDR2.",
     "width": 780,
-    "height": 364
+    "height": 364,
+    "term": "DIMM and SO-DIMM"
   },
   "power-supply": {
     "source": "https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg",
@@ -157,7 +172,8 @@
     "alt": "An ATX power supply with cooling fan and output cables",
     "caption": "An ATX power supply with attached cables.",
     "width": 780,
-    "height": 554
+    "height": 554,
+    "term": "ATX power supply"
   },
   "esd": {
     "source": "https://commons.wikimedia.org/wiki/File:ESD_Monitor_Station_connected_to_Wrist_Strap.jpg",
@@ -167,7 +183,8 @@
     "alt": "An ESD monitoring station connected to a wrist strap",
     "caption": "An ESD monitoring station connected to a wrist strap.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "ESD monitor"
   },
   "displayport": {
     "source": "https://commons.wikimedia.org/wiki/File:DisplayPort_connector-male-front_PNr%C2%B00442.jpg",
@@ -177,7 +194,8 @@
     "alt": "Front view of a DisplayPort plug with one beveled corner",
     "caption": "DisplayPort plug. Look for the single beveled corner.",
     "width": 680,
-    "height": 261
+    "height": 261,
+    "term": "DisplayPort"
   },
   "vga": {
     "source": "https://commons.wikimedia.org/wiki/File:D_Sub_15pin.jpg",
@@ -187,7 +205,8 @@
     "alt": "VGA plug with three rows of five pins and two retaining screws",
     "caption": "VGA plug with 15 pins in three rows.",
     "width": 680,
-    "height": 425
+    "height": 425,
+    "term": "VGA"
   },
   "hdmi-plug": {
     "source": "https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg",
@@ -197,7 +216,8 @@
     "alt": "Close-up of the tapered metal end of a standard HDMI plug",
     "caption": "HDMI Type A plug. Both lower corners taper inward.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "HDMI Type A"
   },
   "lc-sc": {
     "source": "https://commons.wikimedia.org/wiki/File:Lc-sc-fiber-connectors.jpg",
@@ -207,7 +227,8 @@
     "alt": "Smaller LC fiber connector beside a larger SC fiber connector",
     "caption": "LC on the left and SC on the right. Compare the connector size and latch.",
     "width": 621,
-    "height": 600
+    "height": 600,
+    "term": "LC and SC connectors"
   },
   "sata-connectors": {
     "source": "https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg",
@@ -217,7 +238,8 @@
     "alt": "A drive with narrow SATA data and wide SATA power connectors",
     "caption": "SATA uses separate connectors for data and power. The power connector is wider.",
     "width": 680,
-    "height": 454
+    "height": 454,
+    "term": "SATA data and power"
   },
   "usb-family": {
     "source": "https://commons.wikimedia.org/wiki/File:Usb_connectors.JPG",
@@ -227,7 +249,8 @@
     "alt": "Six plugs and sockets side by side, including Micro-B, Mini-B, USB-A and USB-B",
     "caption": "From left to right: Micro-B, a proprietary camera connector, Mini-B, USB-A receptacle, USB-A plug, and USB-B plug.",
     "width": 780,
-    "height": 248
+    "height": 248,
+    "term": "USB plug shapes"
   },
   "lightning": {
     "source": "https://commons.wikimedia.org/wiki/File:Apple_Lightning_Connector.jpg",
@@ -237,7 +260,8 @@
     "alt": "Lightning charging port on the bottom edge of an iPhone",
     "caption": "Lightning receptacle on an iPhone.",
     "width": 780,
-    "height": 522
+    "height": 522,
+    "term": "Lightning port"
   },
   "wifi-module": {
     "source": "https://commons.wikimedia.org/wiki/File:Intel_Wi-Fi_6_AX200NGW_card_with_Mini_PCIe_to_M.2_adapters.jpg",
@@ -247,7 +271,8 @@
     "alt": "Intel M.2 Wi-Fi card at lower right next to two adapter boards",
     "caption": "M.2 Wi-Fi card at lower right. The small round terminals connect antenna leads.",
     "width": 594,
-    "height": 530
+    "height": 530,
+    "term": "Wi-Fi module"
   },
   "laptop-battery": {
     "source": "https://commons.wikimedia.org/wiki/File:Lithium-ion_battery_IBM_b.jpg",
@@ -257,7 +282,8 @@
     "alt": "A removable IBM laptop lithium-ion battery pack",
     "caption": "Example of a removable laptop battery pack.",
     "width": 780,
-    "height": 420
+    "height": 420,
+    "term": "Removable battery"
   },
   "cpu-cooler": {
     "source": "https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg",
@@ -267,7 +293,8 @@
     "alt": "A CPU fan mounted on top of a finned heatsink",
     "caption": "The heatsink conducts heat away from the CPU. The fan moves air across the fins.",
     "width": 680,
-    "height": 528
+    "height": 528,
+    "term": "CPU heatsink and fan"
   },
   "cpu-socket": {
     "source": "https://commons.wikimedia.org/wiki/File:CPU_Socket_%2849232191223%29.jpg",
@@ -277,7 +304,8 @@
     "alt": "A close-up of a CPU socket with its retention mechanism",
     "caption": "An LGA CPU socket. The contacts are in the socket.",
     "width": 530,
-    "height": 530
+    "height": 530,
+    "term": "LGA socket"
   },
   "graphics-card": {
     "source": "https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-7750.jpg",
@@ -287,7 +315,8 @@
     "alt": "A graphics card with a finned heatsink, output bracket, and gold PCIe edge contacts",
     "caption": "A PCIe graphics card. The gold edge plugs into the motherboard.",
     "width": 650,
-    "height": 530
+    "height": 530,
+    "term": "Graphics card"
   },
   "sfp": {
     "source": "https://commons.wikimedia.org/wiki/File:Modules_SFP.jpg",
@@ -297,7 +326,8 @@
     "alt": "Removable SFP network transceivers arranged in a row",
     "caption": "SFP transceivers plug into compatible switch slots.",
     "width": 780,
-    "height": 439
+    "height": 439,
+    "term": "SFP transceivers"
   },
   "rack-patch": {
     "source": "https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg",
@@ -307,7 +337,8 @@
     "alt": "Rack-mounted Ethernet switches and patch panels connected with short cables",
     "caption": "Short patch leads connect rack-mounted switches to patch panels.",
     "width": 680,
-    "height": 510
+    "height": 510,
+    "term": "Patch leads"
   },
   "f-connector": {
     "source": "https://commons.wikimedia.org/wiki/File:F_Connector_Side.jpg",
@@ -317,7 +348,8 @@
     "alt": "Coax cable ending in a threaded F connector with a protruding center conductor",
     "caption": "Threaded F connector used with coaxial cable.",
     "width": 680,
-    "height": 453
+    "height": 453,
+    "term": "F connector"
   },
   "st-fiber": {
     "source": "https://commons.wikimedia.org/wiki/File:ST_connector.jpg",
@@ -327,7 +359,8 @@
     "alt": "An ST fiber connector with a round metal body and bayonet mount",
     "caption": "ST fiber connector with a twist-lock body.",
     "width": 680,
-    "height": 416
+    "height": 416,
+    "term": "ST connector"
   },
   "laser-open": {
     "source": "https://commons.wikimedia.org/wiki/File:Laser_Printer_Top_Open.JPG",
@@ -337,7 +370,8 @@
     "alt": "An open laser printer with the cartridge removed",
     "caption": "The top of a laser printer opened for cartridge access.",
     "width": 450,
-    "height": 600
+    "height": 600,
+    "term": "Cartridge access"
   },
   "dot-paper": {
     "source": "https://commons.wikimedia.org/wiki/File:Paper_for_dot_matrix_printers.jpg",
@@ -347,7 +381,8 @@
     "alt": "Continuous printer paper with perforated holes along the edges",
     "caption": "Tractor-feed holes let an impact printer pull continuous paper through.",
     "width": 780,
-    "height": 439
+    "height": 439,
+    "term": "Tractor-feed paper"
   },
   "receipt-printer": {
     "source": "https://commons.wikimedia.org/wiki/File:Epson_TM-T88VI_Receipt_Printer.jpg",
@@ -357,7 +392,8 @@
     "alt": "Compact Epson thermal receipt printer with a paper exit slot",
     "caption": "A direct-thermal receipt printer. Paper exits through the slot at the top.",
     "width": 532,
-    "height": 600
+    "height": 600,
+    "term": "Receipt printer"
   },
   "laser-printer": {
     "source": "https://commons.wikimedia.org/wiki/File:HP_LaserJet_laser_printer.jpg",
@@ -367,7 +403,8 @@
     "alt": "A front view of an HP LaserJet printer",
     "caption": "An example of a laser printer that uses toner.",
     "width": 450,
-    "height": 600
+    "height": 600,
+    "term": "Laser printer"
   },
   "ups": {
     "source": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
@@ -377,7 +414,8 @@
     "alt": "A large UPS cabinet installed in an equipment room",
     "caption": "Facility UPS in an equipment room. The battery system supplies power during outages.",
     "width": 680,
-    "height": 453
+    "height": 453,
+    "term": "Facility UPS"
   },
   "phone-internals": {
     "source": "https://commons.wikimedia.org/wiki/File:iPhone_Internals.jpg",
@@ -387,7 +425,8 @@
     "alt": "An early iPhone opened to show the display assembly and connectors",
     "caption": "An opened phone showing how the display assembly connects to the main unit.",
     "width": 400,
-    "height": 600
+    "height": 600,
+    "term": "Display assembly"
   },
   "poe-injector": {
     "source": "https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg",
@@ -397,7 +436,8 @@
     "alt": "A PoE injector with two Ethernet jacks and a power input",
     "caption": "A PoE injector adds power to the Ethernet run feeding a compatible device.",
     "width": 780,
-    "height": 583
+    "height": 583,
+    "term": "PoE injector"
   },
   "laptop-lock": {
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_Kensington_lock.jpg",
@@ -407,7 +447,8 @@
     "alt": "A security cable lock attached to a laptop chassis",
     "caption": "A cable lock fits a compatible laptop security slot.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "Laptop cable lock"
   },
   "badge-reader": {
     "source": "https://commons.wikimedia.org/wiki/File:Damaged_smart_card_reader.jpg",
@@ -417,7 +458,8 @@
     "alt": "A wall-mounted smart-card reader beside an entry door",
     "caption": "A wall-mounted card reader is a physical access control.",
     "width": 450,
-    "height": 600
+    "height": 600,
+    "term": "Badge reader"
   },
   "dusty-fan": {
     "source": "https://commons.wikimedia.org/wiki/File:Computer_fan_aka_CPU_fan_with_dust_in_it.jpg",
@@ -427,7 +469,8 @@
     "alt": "Dust buildup in a computer cooling fan",
     "caption": "Dust buildup can restrict cooling airflow.",
     "width": 397,
-    "height": 530
+    "height": 530,
+    "term": "Dust buildup"
   },
   "nas-bays": {
     "source": "https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg",
@@ -437,7 +480,8 @@
     "alt": "A Synology NAS enclosure beside a removable drive tray",
     "caption": "A network-attached storage enclosure with a removable drive tray.",
     "width": 680,
-    "height": 510
+    "height": 510,
+    "term": "NAS drive bays"
   },
   "wrist-strap": {
     "source": "https://commons.wikimedia.org/wiki/File:Antistatic_wrist_strap.jpg",
@@ -447,7 +491,8 @@
     "alt": "An antistatic wrist band with a coiled lead and clip",
     "caption": "An ESD strap connects to a proper grounding point.",
     "width": 680,
-    "height": 510
+    "height": 510,
+    "term": "Grounding strap"
   },
   "impact-printer": {
     "source": "https://commons.wikimedia.org/wiki/File:Epson-lx800.png",
@@ -457,7 +502,8 @@
     "alt": "An Epson LX-800 desktop dot-matrix printer",
     "caption": "An impact printer. Pins strike an inked ribbon against the paper.",
     "width": 780,
-    "height": 477
+    "height": 477,
+    "term": "Impact printer"
   },
   "security-key": {
     "source": "https://commons.wikimedia.org/wiki/File:YubiKey.jpg",
@@ -467,7 +513,8 @@
     "alt": "A small YubiKey hardware authenticator with a USB connector",
     "caption": "A USB hardware authenticator is a possession factor.",
     "width": 780,
-    "height": 573
+    "height": 573,
+    "term": "Hardware security key"
   },
   "ssd-enclosure": {
     "source": "https://commons.wikimedia.org/wiki/File:Dual_SSD_SATA_adapter_with_Samsung_860_EVO_SSD_and_2.5-inch_enclosure.jpg",
@@ -477,7 +524,8 @@
     "alt": "An M.2 SATA SSD installed in a board next to a 2.5-inch enclosure",
     "caption": "An adapter lets this M.2 SATA SSD fit a 2.5-inch drive bay.",
     "width": 680,
-    "height": 493
+    "height": 493,
+    "term": "SSD adapter"
   },
   "rj11": {
     "source": "https://commons.wikimedia.org/wiki/File:6P2C_RJ-11.jpg",
@@ -487,7 +535,8 @@
     "alt": "A clear RJ11 telephone plug with two metal contacts in six positions",
     "caption": "RJ11 telephone plug with two contacts in a six-position housing.",
     "width": 680,
-    "height": 444
+    "height": 444,
+    "term": "RJ11 plug"
   },
   "ink-cartridge": {
     "source": "https://commons.wikimedia.org/wiki/File:Ink-jet-cartridge.jpg",
@@ -497,7 +546,8 @@
     "alt": "A black inkjet cartridge from an HP Deskjet printer",
     "caption": "A black inkjet cartridge. Some models include the printhead on the cartridge.",
     "width": 680,
-    "height": 493
+    "height": 493,
+    "term": "Ink cartridge"
   },
   "lightning-plug": {
     "source": "https://commons.wikimedia.org/wiki/File:Apple_Lightning_Cable_End_%2848727307142%29.jpg",
@@ -507,7 +557,8 @@
     "alt": "Apple Lightning cable ending in a flat connector with exposed contacts",
     "caption": "Lightning plug with exposed contacts on the flat blade.",
     "width": 780,
-    "height": 585
+    "height": 585,
+    "term": "Lightning plug"
   },
   "desktop-ups": {
     "source": "https://commons.wikimedia.org/wiki/File:Uninterruptible_power_supply.jpg",
@@ -517,7 +568,8 @@
     "alt": "A compact uninterruptible power supply for a computer",
     "caption": "A smaller UPS for a workstation or other local equipment.",
     "width": 337,
-    "height": 600
+    "height": 600,
+    "term": "Desktop UPS"
   },
   "dvi": {
     "source": "https://commons.wikimedia.org/wiki/File:DVI_D.jpg",
@@ -527,7 +579,8 @@
     "alt": "A DVI-D receptacle with a grid of contacts and a flat blade slot",
     "caption": "DVI-D receptacle. Look for the pin grid and flat slot beside it.",
     "width": 680,
-    "height": 349
+    "height": 349,
+    "term": "DVI-D port"
   },
   "molex": {
     "source": "https://commons.wikimedia.org/wiki/File:PC_4_pin_large_power_connector.jpg",
@@ -537,7 +590,8 @@
     "alt": "A white four-pin drive power connector with colored wires",
     "caption": "Legacy four-pin drive power connector, commonly called Molex.",
     "width": 679,
-    "height": 600
+    "height": 600,
+    "term": "Molex power"
   },
   "atx-board-power": {
     "source": "https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg",
@@ -547,7 +601,8 @@
     "alt": "Motherboard sockets for 24-pin main power and 8-pin and 4-pin CPU power",
     "caption": "Motherboard power sockets. The long 24-pin socket serves the board and the smaller sockets serve the CPU.",
     "width": 680,
-    "height": 505
+    "height": 505,
+    "term": "ATX power sockets"
   },
   "ceiling-ap": {
     "source": "https://commons.wikimedia.org/wiki/File:Ubiquiti_Unifi_AP.jpg",
@@ -557,7 +612,8 @@
     "alt": "A round Ubiquiti wireless access point",
     "caption": "A wireless access point bridges Wi-Fi clients onto a wired network.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Ceiling access point"
   },
   "contactless-terminal": {
     "source": "https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg",
@@ -567,7 +623,8 @@
     "alt": "Front and internal views of a contactless card reader",
     "caption": "The contactless symbol marks the tap area on the reader.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "NFC reader"
   },
   "bluetooth-adapter": {
     "source": "https://commons.wikimedia.org/wiki/File:USB_Bluetooth-Dongle.jpg",
@@ -577,7 +634,8 @@
     "alt": "A compact Bluetooth USB adapter with a Type-A plug",
     "caption": "A Bluetooth dongle adds Bluetooth connectivity through USB.",
     "width": 670,
-    "height": 445
+    "height": 445,
+    "term": "Bluetooth adapter"
   },
   "bluetooth-headset": {
     "source": "https://commons.wikimedia.org/wiki/File:Bluetooth_headset.jpg",
@@ -587,7 +645,8 @@
     "alt": "A small Bluetooth earpiece with a hook that fits over the ear",
     "caption": "A mono Bluetooth headset for hands-free calls.",
     "width": 670,
-    "height": 433
+    "height": 433,
+    "term": "Bluetooth headset"
   },
   "cell-site": {
     "source": "https://commons.wikimedia.org/wiki/File:Cellsite.jpg",
@@ -597,7 +656,8 @@
     "alt": "A cellular site with antenna panels mounted on a tower",
     "caption": "A cellular site uses panel antennas to reach devices in its coverage area.",
     "width": 390,
-    "height": 520
+    "height": 520,
+    "term": "Cellular antennas"
   },
   "satellite-terminal": {
     "source": "https://commons.wikimedia.org/wiki/File:Antenne_Starlink.jpg",
@@ -607,7 +667,8 @@
     "alt": "A Starlink user antenna installed outdoors",
     "caption": "A satellite internet user terminal.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Satellite terminal"
   },
   "cable-modem": {
     "source": "https://commons.wikimedia.org/wiki/File:Cable.modem.arp.500pix.jpg",
@@ -617,7 +678,8 @@
     "alt": "A Motorola SurfBoard cable modem",
     "caption": "A DOCSIS cable modem connects the cable company's coax network to your equipment.",
     "width": 349,
-    "height": 520
+    "height": 520,
+    "term": "Cable modem"
   },
   "dsl-filter": {
     "source": "https://commons.wikimedia.org/wiki/File:Filtre_ADSL_sur_prise_t%C3%A9l%C3%A9phonique_fran%C3%A7aise.jpg",
@@ -627,7 +689,8 @@
     "alt": "An ADSL filter between a telephone plug and a French wall jack",
     "caption": "An ADSL filter keeps the DSL signal out of a phone connected to the same line.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "DSL filter"
   },
   "optical-terminal": {
     "source": "https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_inside.jpeg",
@@ -637,7 +700,8 @@
     "alt": "The inside of an installed Tellabs optical network terminal",
     "caption": "An optical network terminal ends the provider's incoming fiber connection.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Optical network terminal"
   },
   "punch-block": {
     "source": "https://commons.wikimedia.org/wiki/File:110-punch-block-IDC-0a.jpg",
@@ -647,7 +711,8 @@
     "alt": "A 110 punch-down block with insulated wires terminated in rows",
     "caption": "A 110 punch-down block terminates individual twisted-pair wires.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "110 punchdown block"
   },
   "ethernet-nic": {
     "source": "https://commons.wikimedia.org/wiki/File:An_Intel_82574L_Gigabit_Ethernet_NIC%2C_PCI_Express_x1_card.jpg",
@@ -657,7 +722,8 @@
     "alt": "PCI Express x1 network adapter with an Ethernet jack on the bracket",
     "caption": "A wired Ethernet network card with a PCIe x1 edge connector.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Ethernet NIC"
   },
   "tone-probe": {
     "source": "https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG",
@@ -667,7 +733,8 @@
     "alt": "A Fluke IntelliTone network cable toner and handheld probe",
     "caption": "A toner sends a signal and the probe helps locate the matching cable.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Tone generator and probe"
   },
   "fiber-meter": {
     "source": "https://commons.wikimedia.org/wiki/File:Optical_power_meter.jpg",
@@ -677,7 +744,8 @@
     "alt": "A handheld optical power meter with a screen and covered port",
     "caption": "An optical power meter measures the light reaching the end of a fiber link.",
     "width": 389,
-    "height": 520
+    "height": 520,
+    "term": "Optical power meter"
   },
   "server-rack": {
     "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
@@ -687,7 +755,8 @@
     "alt": "Several servers mounted in a rack",
     "caption": "Rack-mounted servers can host network services and virtual machines.",
     "width": 346,
-    "height": 520
+    "height": 520,
+    "term": "Rack servers"
   },
   "single-board-computer": {
     "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg",
@@ -697,7 +766,8 @@
     "alt": "A Raspberry Pi 4 single-board computer viewed from above",
     "caption": "A Raspberry Pi is a compact computer that can run an embedded or IoT workload.",
     "width": 670,
-    "height": 447
+    "height": 447,
+    "term": "Single-board computer"
   },
   "sata-ssd-open": {
     "source": "https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_case_opened-40580.jpg",
@@ -707,7 +777,8 @@
     "alt": "An opened 2.5-inch SATA SSD with its circuit board exposed",
     "caption": "Inside a 2.5-inch SATA SSD. The circuit board carries flash memory and the controller.",
     "width": 670,
-    "height": 447
+    "height": 447,
+    "term": "SATA SSD"
   },
   "usb-flash-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:USB_flash_drive.jpg",
@@ -717,7 +788,8 @@
     "alt": "A USB flash drive with its protective cap removed",
     "caption": "A USB flash drive stores files in flash memory and connects through USB.",
     "width": 386,
-    "height": 520
+    "height": 520,
+    "term": "USB flash drive"
   },
   "memory-cards": {
     "source": "https://commons.wikimedia.org/wiki/File:Memory-card-comparison.jpg",
@@ -727,7 +799,8 @@
     "alt": "Different removable memory card formats arranged by size",
     "caption": "Memory cards use different shapes and sizes. The slot or adapter must match the card.",
     "width": 670,
-    "height": 298
+    "height": 298,
+    "term": "Memory card formats"
   },
   "optical-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:DVD_drive_operations.JPG",
@@ -737,7 +810,8 @@
     "alt": "An internal optical drive with the upper cover removed and a disc inside",
     "caption": "Inside an optical drive. The mechanism spins the disc while the laser reads it.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Optical drive"
   },
   "backup-tape": {
     "source": "https://commons.wikimedia.org/wiki/File:Magnetic-tape_data_storage.jpg",
@@ -747,7 +821,8 @@
     "alt": "Several magnetic tape formats including a blue LTO cartridge at top left",
     "caption": "An LTO Ultrium cartridge (top left) beside other magnetic tape formats. LTO is used for some backups and archives.",
     "width": 670,
-    "height": 512
+    "height": 512,
+    "term": "Backup tape"
   },
   "ram-notches": {
     "source": "https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg",
@@ -757,7 +832,8 @@
     "alt": "DDR and DDR2 memory modules aligned to show the offset between the notches",
     "caption": "DDR at the top and DDR2 below. The notch positions distinguish the two generations.",
     "width": 670,
-    "height": 318
+    "height": 318,
+    "term": "DDR key positions"
   },
   "dimm-slots": {
     "source": "https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg",
@@ -767,7 +843,8 @@
     "alt": "Four unoccupied DIMM slots with retaining latches on a motherboard",
     "caption": "DIMM slots hold memory modules. Follow the board manual when choosing a slot for each module.",
     "width": 670,
-    "height": 277
+    "height": 277,
+    "term": "DIMM slots"
   },
   "cmos-battery": {
     "source": "https://commons.wikimedia.org/wiki/File:CR2032_in_mainboard.jpg",
@@ -777,7 +854,8 @@
     "alt": "A CR2032 coin-cell battery installed in a motherboard holder",
     "caption": "The motherboard coin cell keeps the real-time clock powered when the system is off.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Clock battery"
   },
   "thermal-paste": {
     "source": "https://commons.wikimedia.org/wiki/File:Thermal_CompoundApplying.JPG",
@@ -787,7 +865,8 @@
     "alt": "Thermal compound applied to the top of a processor",
     "caption": "Thermal compound fills small gaps where the processor meets the heatsink.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Thermal paste"
   },
   "modular-psu": {
     "source": "https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg",
@@ -797,7 +876,8 @@
     "alt": "A modular ATX power supply with cables plugged into its socket panel",
     "caption": "A fully modular supply lets you attach the cable sets the system needs.",
     "width": 670,
-    "height": 479
+    "height": 479,
+    "term": "Modular PSU"
   },
   "failed-capacitors": {
     "source": "https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg",
@@ -807,7 +887,8 @@
     "alt": "Motherboard capacitors with bulging tops",
     "caption": "Bulging or leaking capacitors are a visible sign of motherboard damage.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Failed capacitors"
   },
   "cracked-phone": {
     "source": "https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg",
@@ -817,7 +898,8 @@
     "alt": "A smartphone with visibly cracked front glass",
     "caption": "A cracked smartphone screen is a physical hardware fault.",
     "width": 670,
-    "height": 447
+    "height": 447,
+    "term": "Cracked glass"
   },
   "toner-cartridge": {
     "source": "https://commons.wikimedia.org/wiki/File:Toner_Cartridge.jpg",
@@ -827,7 +909,8 @@
     "alt": "A laser printer toner cartridge outside the printer",
     "caption": "A laser printer toner cartridge holds powdered toner.",
     "width": 520,
-    "height": 520
+    "height": 520,
+    "term": "Toner cartridge"
   },
   "impact-ribbon": {
     "source": "https://commons.wikimedia.org/wiki/File:Farbband_ERC-38.JPG",
@@ -837,7 +920,8 @@
     "alt": "A close-up of ink ribbon inside an opened impact printer cartridge",
     "caption": "An impact printer’s pins press the inked ribbon against the paper.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Impact ribbon"
   },
   "lcd-layers": {
     "source": "https://commons.wikimedia.org/wiki/File:LCD_display.jpg",
@@ -847,7 +931,8 @@
     "alt": "A partially disassembled LCD display photographed through a microscope",
     "caption": "A close-up of a partially disassembled LCD panel.",
     "width": 670,
-    "height": 424
+    "height": 424,
+    "term": "LCD panel layers"
   },
   "oled-subpixels": {
     "source": "https://commons.wikimedia.org/wiki/File:OLED_SUBPIXELS.jpg",
@@ -857,7 +942,8 @@
     "alt": "A magnified subpixel pattern from an LG OLED panel",
     "caption": "OLED subpixels emit their own light. Their arrangement varies by panel.",
     "width": 520,
-    "height": 520
+    "height": 520,
+    "term": "OLED subpixels"
   },
   "projector-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:Optoma_HD65_-_Rear.jpg",
@@ -867,7 +953,8 @@
     "alt": "The rear of a projector with several video inputs",
     "caption": "An older projector with both analog and digital inputs. Match the cable to the selected input.",
     "width": 670,
-    "height": 447
+    "height": 447,
+    "term": "Projector inputs"
   },
   "fingerprint-reader": {
     "source": "https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg",
@@ -877,7 +964,8 @@
     "alt": "A fingerprint scanner integrated into a tablet PC",
     "caption": "An integrated fingerprint reader provides a biometric factor.",
     "width": 348,
-    "height": 520
+    "height": 520,
+    "term": "Fingerprint reader"
   },
   "tpm-module": {
     "source": "https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg",
@@ -887,7 +975,8 @@
     "alt": "A Trusted Platform Module attached to a motherboard",
     "caption": "A discrete TPM is a hardware component that protects cryptographic keys.",
     "width": 613,
-    "height": 520
+    "height": 520,
+    "term": "TPM module"
   },
   "damaged-platter": {
     "source": "https://commons.wikimedia.org/wiki/File:Shattered%21_-_Destroyed_HDD.jpg",
@@ -897,7 +986,8 @@
     "alt": "An opened hard drive with a shattered platter",
     "caption": "Fragments of a damaged hard-drive platter.",
     "width": 670,
-    "height": 444
+    "height": 444,
+    "term": "Damaged platter"
   },
   "barcode-scanner": {
     "source": "https://commons.wikimedia.org/wiki/File:Honeywell_4600g-8665.jpg",
@@ -907,7 +997,8 @@
     "alt": "A handheld Honeywell barcode scanner",
     "caption": "A barcode scanner reads asset tags so equipment can be matched to inventory records.",
     "width": 670,
-    "height": 501
+    "height": 501,
+    "term": "Barcode scanner"
   },
   "portable-backup-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg",
@@ -917,7 +1008,8 @@
     "alt": "A portable external hard drive with a USB connection",
     "caption": "A USB external drive can hold a local backup copy.",
     "width": 670,
-    "height": 377
+    "height": 377,
+    "term": "External backup drive"
   },
   "esd-bench": {
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_Maintenance_Work_Area.jpg",
@@ -927,7 +1019,8 @@
     "alt": "A laptop repair bench with an ESD mat, wrist strap, and screwdriver",
     "caption": "A repair station with a mat and wrist strap for electrostatic discharge control.",
     "width": 670,
-    "height": 376
+    "height": 376,
+    "term": "ESD workbench"
   },
   "surge-protector": {
     "source": "https://commons.wikimedia.org/wiki/File:Surge_pro.JPG",
@@ -937,7 +1030,8 @@
     "alt": "A surge-protected power strip with multiple outlets",
     "caption": "A surge protector limits brief voltage spikes. A UPS supplies battery power during an outage.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Surge protector"
   },
   "temp-humidity-meter": {
     "source": "https://commons.wikimedia.org/wiki/File:Hygro-termo-lufft_hg.jpg",
@@ -947,7 +1041,8 @@
     "alt": "A combined thermometer and hygrometer",
     "caption": "A thermometer-hygrometer measures temperature and humidity around equipment.",
     "width": 484,
-    "height": 520
+    "height": 520,
+    "term": "Temperature and humidity"
   },
   "ethernet-switch": {
     "source": "https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg",
@@ -957,7 +1052,8 @@
     "alt": "A compact Linksys Ethernet switch with front indicator lights",
     "caption": "The row of indicator lights shows the status of the switch ports.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "Ethernet switch"
   },
   "sim-sizes": {
     "source": "https://commons.wikimedia.org/wiki/File:Micro_SIM_and_Nano_SIM_card_and_trays.jpg",
@@ -967,7 +1063,8 @@
     "alt": "Micro and Nano SIM cards beside their phone trays",
     "caption": "A Micro SIM and a Nano SIM with their trays. The physical card size must match the slot.",
     "width": 520,
-    "height": 520
+    "height": 520,
+    "term": "SIM sizes"
   },
   "usb-dock": {
     "source": "https://commons.wikimedia.org/wiki/File:USB-C_dock_-_back.jpg",
@@ -977,7 +1074,8 @@
     "alt": "Rear panel of a USB-C dock showing several peripheral and display ports",
     "caption": "A USB-C dock gives a laptop more peripheral and display connections through one host cable.",
     "width": 670,
-    "height": 503
+    "height": 503,
+    "term": "USB-C dock"
   },
   "fuser-assembly": {
     "source": "https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_fuser_assembly-9003.jpg",
@@ -987,7 +1085,8 @@
     "alt": "A fuser assembly removed from a Xerox laser printer",
     "caption": "A laser printer fuser uses heat and pressure to bond toner to the page.",
     "width": 670,
-    "height": 389
+    "height": 389,
+    "term": "Fuser"
   },
   "zif-ribbon": {
     "source": "https://commons.wikimedia.org/wiki/File:ZIF_connector_and_FFC.jpg",
@@ -997,7 +1096,8 @@
     "alt": "Two ZIF connectors beside a flat flexible ribbon cable",
     "caption": "A zero-insertion-force connector uses a latch to retain the flat ribbon cable.",
     "width": 700,
-    "height": 462
+    "height": 462,
+    "term": "ZIF ribbon latch"
   },
   "faulty-display-connector": {
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_LCD_with_a_faulty_connector.jpg",
@@ -1007,7 +1107,8 @@
     "alt": "A laptop display showing visual artifacts from a faulty connector",
     "caption": "A bad display connection can distort the picture. A known-good external display helps isolate the internal panel and cable.",
     "width": 700,
-    "height": 446
+    "height": 446,
+    "term": "Faulty display connection"
   },
   "pga-processor": {
     "source": "https://commons.wikimedia.org/wiki/File:AMD_Phenom_X4_9750_%28Underside%29.JPG",
@@ -1017,7 +1118,8 @@
     "alt": "The underside of an AMD Phenom processor covered with pins",
     "caption": "On a PGA processor, the pins are on the processor package.",
     "width": 700,
-    "height": 394
+    "height": 394,
+    "term": "PGA pins"
   },
   "lga-processor": {
     "source": "https://commons.wikimedia.org/wiki/File:Intel_core_i7-975_bottom_R7309730_wp.jpg",
@@ -1027,7 +1129,8 @@
     "alt": "The underside of an Intel LGA processor with flat contact pads",
     "caption": "An LGA processor has flat contacts that mate with contacts in the socket.",
     "width": 512,
-    "height": 540
+    "height": 540,
+    "term": "LGA contacts"
   },
   "mini-itx-board": {
     "source": "https://commons.wikimedia.org/wiki/File:Mini-itx-motherboard.jpg",
@@ -1037,7 +1140,8 @@
     "alt": "A square Mini-ITX motherboard with its integrated ports and expansion slot",
     "caption": "A Mini-ITX motherboard designed for a compact build.",
     "width": 700,
-    "height": 300
+    "height": 300,
+    "term": "Mini-ITX"
   },
   "ddr5-dimm": {
     "source": "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_%28with_scale%29_IMGP6298_smial_wp.jpg",
@@ -1047,7 +1151,8 @@
     "alt": "A full-size DDR5 memory module photographed with a scale",
     "caption": "A DDR5 DIMM. Use the board specifications and the module's notch to check compatibility.",
     "width": 700,
-    "height": 348
+    "height": 348,
+    "term": "DDR5 DIMM"
   },
   "soldered-memory": {
     "source": "https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg",
@@ -1057,7 +1162,8 @@
     "alt": "A Samsung memory chip soldered to a Motorola Xoom circuit board",
     "caption": "This tablet's memory chip is soldered to the board without a removable memory slot.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Soldered memory"
   },
   "nvme-mounted": {
     "source": "https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg",
@@ -1067,7 +1173,8 @@
     "alt": "A Samsung NVMe SSD installed flat on a motherboard in an M.2 slot",
     "caption": "An M.2 SSD lies flat when seated and secured. Verify the slot's supported protocol and card length.",
     "width": 700,
-    "height": 394
+    "height": 394,
+    "term": "Installed M.2 SSD"
   },
   "post-display": {
     "source": "https://commons.wikimedia.org/wiki/File:POST_%28%22port_80%22%29_displays_on_a_computer_motherboard.jpg",
@@ -1077,7 +1184,8 @@
     "alt": "A motherboard with built-in seven-segment POST code displays",
     "caption": "A POST-code display reports the current startup stage or a diagnostic code. The board manual explains the codes.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "POST code display"
   },
   "serial-de9": {
     "source": "https://commons.wikimedia.org/wiki/File:Serial_interface_--_DE-9_plug.jpg",
@@ -1087,7 +1195,8 @@
     "alt": "A nine-pin DE-9 serial plug with two rows of pins",
     "caption": "A DE-9 connector is commonly used for older RS-232 serial connections.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "DE-9 serial port"
   },
   "mini-displayport": {
     "source": "https://commons.wikimedia.org/wiki/File:Mini_displayport.jpg",
@@ -1097,7 +1206,8 @@
     "alt": "An Apple Mini DisplayPort connector",
     "caption": "Mini DisplayPort is smaller than full-size DisplayPort. Thunderbolt 1 and 2 use this connector shape.",
     "width": 686,
-    "height": 540
+    "height": 540,
+    "term": "Mini DisplayPort"
   },
   "thunderbolt-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:Thunderbolt_3_interface_USB-C_ports.jpg",
@@ -1107,7 +1217,8 @@
     "alt": "USB-C ports marked for Thunderbolt 3",
     "caption": "Thunderbolt 3 uses the USB-C connector shape. Check the device specifications for supported features.",
     "width": 637,
-    "height": 540
+    "height": 540,
+    "term": "Thunderbolt 3"
   },
   "keystone-modules": {
     "source": "https://commons.wikimedia.org/wiki/File:Assortment_of_keystone_modules.jpg",
@@ -1117,7 +1228,8 @@
     "alt": "Different connector modules built to fit keystone faceplates",
     "caption": "Keystone describes the snap-in mounting format. Different modules can provide different connectors.",
     "width": 700,
-    "height": 330
+    "height": 330,
+    "term": "Keystone modules"
   },
   "dsl-modem-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:Adsl_connections.jpg",
@@ -1127,7 +1239,8 @@
     "alt": "ADSL modem-router ports including the DSL line jack and Ethernet ports",
     "caption": "The telephone line connects to DSL. Ethernet ports connect computers or other local equipment.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "DSL modem ports"
   },
   "flatbed-scanner": {
     "source": "https://commons.wikimedia.org/wiki/File:Scanner.view.750pix.jpg",
@@ -1137,7 +1250,8 @@
     "alt": "A flatbed scanner with its lid raised above the glass platen",
     "caption": "The glass platen supports individual pages, bound material, and fragile documents.",
     "width": 452,
-    "height": 540
+    "height": 540,
+    "term": "Flatbed scanner"
   },
   "document-feeder": {
     "source": "https://commons.wikimedia.org/wiki/File:Dokumentenscanner.jpg",
@@ -1147,7 +1261,8 @@
     "alt": "A Fujitsu sheet-fed document scanner",
     "caption": "A sheet-fed scanner pulls loose pages through its scanning mechanism.",
     "width": 453,
-    "height": 540
+    "height": 540,
+    "term": "Document feeder"
   },
   "paper-jam": {
     "source": "https://commons.wikimedia.org/wiki/File:Paper_Jam_paper.jpg",
@@ -1157,7 +1272,8 @@
     "alt": "A crumpled sheet of paper removed after a printer jam",
     "caption": "Paper removed after a jam. Repeated jams in the same spot can point to the tray, rollers, or paper path.",
     "width": 700,
-    "height": 526
+    "height": 526,
+    "term": "Paper jam"
   },
   "centrifugal-fan": {
     "source": "https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg",
@@ -1167,7 +1283,8 @@
     "alt": "A laptop cooling assembly with a centrifugal fan, heat pipes, and a fin stack",
     "caption": "A compact cooling fan pushes air through the fins while the heat pipes carry heat away from the chips.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Cooling fan"
   },
   "cracked-lcd": {
     "source": "https://commons.wikimedia.org/wiki/File:Cracked_Lcd_screen.jpg",
@@ -1177,7 +1294,8 @@
     "alt": "A small LCD module with a crack visible across part of the display",
     "caption": "An internal LCD crack can distort part of the picture.",
     "width": 700,
-    "height": 376
+    "height": 376,
+    "term": "Cracked LCD"
   },
   "psu-tester": {
     "source": "https://commons.wikimedia.org/wiki/File:Power_supply_tester_with_LCD_display_readout.jpg",
@@ -1187,7 +1305,8 @@
     "alt": "A digital ATX power-supply tester showing a voltage readout",
     "caption": "A power-supply tester shows basic readings such as rail voltages.",
     "width": 700,
-    "height": 413
+    "height": 413,
+    "term": "PSU tester"
   },
   "cloud-datacenter": {
     "source": "https://commons.wikimedia.org/wiki/File:Energy_Efficient_Processors.jpg",
@@ -1197,7 +1316,8 @@
     "alt": "Technicians at an equipment rack in a data center",
     "caption": "A data center houses the equipment that delivers cloud services.",
     "width": 700,
-    "height": 477
+    "height": 477,
+    "term": "Cloud data centre"
   },
   "destroyed-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:Hard_drive_destroyed_using_a_data_destroying_device.jpg",
@@ -1207,7 +1327,8 @@
     "alt": "A hard drive damaged by a data-destruction device",
     "caption": "An example of physical drive destruction. Organizations document and verify how retired drives are sanitized.",
     "width": 463,
-    "height": 540
+    "height": 540,
+    "term": "Destroyed drive"
   },
   "computer-recycling": {
     "source": "https://commons.wikimedia.org/wiki/File:Recycling_Computers.jpg",
@@ -1217,7 +1338,8 @@
     "alt": "Computer equipment collected for recycling",
     "caption": "Retired computer equipment can go through an electronics recycling program.",
     "width": 421,
-    "height": 540
+    "height": 540,
+    "term": "Electronics recycling"
   },
   "cable-trip-hazard": {
     "source": "https://commons.wikimedia.org/wiki/File:Cable_salad.jpg",
@@ -1227,7 +1349,8 @@
     "alt": "Loose and tangled cables on a floor",
     "caption": "Unsecured cables across a walking path can become a trip hazard.",
     "width": 700,
-    "height": 492
+    "height": 492,
+    "term": "Trip hazard"
   },
   "thin-client": {
     "source": "https://commons.wikimedia.org/wiki/File:Dell_Wyse_3040_front_view.jpg",
@@ -1237,7 +1360,8 @@
     "alt": "The front of a compact Dell Wyse thin client",
     "caption": "A thin client can provide access to a desktop session running on a remote server.",
     "width": 700,
-    "height": 526
+    "height": 526,
+    "term": "Thin client"
   },
   "swollen-battery": {
     "source": "https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg",
@@ -1247,7 +1371,8 @@
     "alt": "A swollen laptop battery with a deformed outer casing",
     "caption": "A swollen battery can push against the case or lift the trackpad.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Swollen battery"
   },
   "privacy-filter": {
     "source": "https://commons.wikimedia.org/wiki/File:3M_Black_Privacy_Filter_-_angle.jpg",
@@ -1257,7 +1382,8 @@
     "alt": "A display viewed from the side through a privacy filter",
     "caption": "A privacy filter limits what someone can see when viewing the screen from the side.",
     "width": 681,
-    "height": 540
+    "height": 540,
+    "term": "Privacy filter"
   },
   "sata-drive-dock": {
     "source": "https://commons.wikimedia.org/wiki/File:2008Computex_DnI_Award_SSI_SATA_HDD_Docking_Station_SI-series.jpg",
@@ -1267,7 +1393,8 @@
     "alt": "An external dock that accepts a bare SATA hard drive",
     "caption": "A SATA drive dock connects a compatible drive to a computer without installing the drive inside the case.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "SATA dock"
   },
   "repair-toolkit": {
     "source": "https://commons.wikimedia.org/wiki/File:Electronics_%EF%BC%83lab_tooling_%EF%BC%83kit_diy_%EF%BC%83man-purse_tote_%282013-01-06_by_j_bizzie%29.jpg",
@@ -1277,7 +1404,8 @@
     "alt": "An electronics toolkit containing a digital multimeter and test leads",
     "caption": "A digital multimeter is one of the tools used to check voltage and continuity.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Digital multimeter"
   },
   "partition-editor": {
     "source": "https://commons.wikimedia.org/wiki/File:GParted_1.0_screenshot.png",
@@ -1288,7 +1416,8 @@
     "caption": "GParted shows partition order and file-system types on a selected disk.",
     "width": 1280,
     "height": 539,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Partition editor"
   },
   "linux-permissions": {
     "source": "https://commons.wikimedia.org/wiki/File:Ls_--color%3Dauto_-ls_linux.png",
@@ -1299,7 +1428,8 @@
     "caption": "In a long directory listing, the mode field at the left describes the file type and permissions.",
     "width": 1120,
     "height": 920,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Linux permission bits"
   },
   "virtualbox-manager": {
     "source": "https://commons.wikimedia.org/wiki/File:VirtualBox_Manager_Home.PNG",
@@ -1310,7 +1440,8 @@
     "caption": "VirtualBox Manager 4.1. Its New button starts the process of creating a virtual machine.",
     "width": 786,
     "height": 588,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "VirtualBox Manager"
   },
   "packet-list": {
     "source": "https://commons.wikimedia.org/wiki/File:Wireshark_Network_Analyzer_Screen.png",
@@ -1321,7 +1452,8 @@
     "caption": "A packet analyzer lists each captured packet and its protocol. TCP and UDP are transport protocols visible in a capture.",
     "width": 1149,
     "height": 911,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Packet list"
   },
   "firefox-certificate": {
     "source": "https://commons.wikimedia.org/wiki/File:Page_Info_Security_window_on_Firefox_90_screenshot.png",
@@ -1332,7 +1464,8 @@
     "caption": "Example from Firefox 90. The security panel shows the website identity and certificate issuer.",
     "width": 834,
     "height": 589,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Site certificate"
   },
   "linux-file-manager": {
     "source": "https://commons.wikimedia.org/wiki/File:Nautilus_screenshot.png",
@@ -1343,7 +1476,8 @@
     "caption": "A graphical file manager lets you browse directories without using terminal commands.",
     "width": 762,
     "height": 583,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "File manager"
   },
   "remote-client": {
     "source": "https://commons.wikimedia.org/wiki/File:Remmina_setup.png",
@@ -1354,7 +1488,8 @@
     "caption": "A remote desktop client uses the selected protocol and host details to start a session.",
     "width": 614,
     "height": 703,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Remote desktop client"
   },
   "linux-terminal": {
     "source": "https://commons.wikimedia.org/wiki/File:Linux_command-line._Bash._GNOME_Terminal._screenshot.png",
@@ -1365,7 +1500,8 @@
     "caption": "A Bash session showing commands and their output. Shell scripts use the same command language to automate tasks.",
     "width": 1024,
     "height": 768,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Bash terminal"
   },
   "clonezilla-menu": {
     "source": "https://commons.wikimedia.org/wiki/File:Clonezilla_menu.png",
@@ -1376,7 +1512,8 @@
     "caption": "Clonezilla Live is an example of bootable recovery media for disk imaging.",
     "width": 640,
     "height": 480,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Clonezilla Live"
   },
   "android-permissions": {
     "source": "https://commons.wikimedia.org/wiki/File:Android_App_Permissions.png",
@@ -1387,7 +1524,8 @@
     "caption": "Example from Android 4.3. Review whether an app's requested permissions fit its purpose.",
     "width": 584,
     "height": 920,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Android app permissions"
   },
   "router-dashboard": {
     "source": "https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png",
@@ -1398,7 +1536,8 @@
     "caption": "OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.",
     "width": 1250,
     "height": 920,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Router dashboard"
   },
   "package-manager": {
     "source": "https://commons.wikimedia.org/wiki/File:Synaptic_screenshot.png",
@@ -1409,7 +1548,8 @@
     "caption": "Synaptic provides a graphical way to select packages from configured Linux repositories.",
     "width": 929,
     "height": 506,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Package manager"
   },
   "standalone-cable-tester": {
     "source": "https://commons.wikimedia.org/wiki/File:Network_Cable_Tester_%281%29.jpg",
@@ -1419,7 +1559,8 @@
     "alt": "A network cable tester and its detachable remote terminator",
     "caption": "A two-piece cable tester can check a run from both ends when the jacks are in different rooms.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Cable tester"
   },
   "lcd-image-retention": {
     "source": "https://commons.wikimedia.org/wiki/File:Image_persistance_GW2765HT.jpg",
@@ -1429,7 +1570,8 @@
     "alt": "A faint image from a previous screen still visible on an IPS display",
     "caption": "An example of image persistence on an IPS LCD. A residual image can fade after the display content changes.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "LCD image retention"
   },
   "pcie-slots": {
     "source": "https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg",
@@ -1439,7 +1581,8 @@
     "alt": "Short and long PCI Express slots and legacy PCI slots on a motherboard",
     "caption": "Compare the shorter PCIe slots with the long graphics-card slots and the legacy PCI slots.",
     "width": 700,
-    "height": 475
+    "height": 475,
+    "term": "PCIe slots"
   },
   "cpu-in-socket": {
     "source": "https://commons.wikimedia.org/wiki/File:Procesador_instalado_%28installed_in_socket%29.jpg",
@@ -1449,7 +1592,8 @@
     "alt": "A processor seated in a motherboard socket",
     "caption": "A processor seated in its socket before a cooler is fitted.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Installed processor"
   },
   "pcie-power-plug": {
     "source": "https://commons.wikimedia.org/wiki/File:PCIe_6%2B2_connector.jpg",
@@ -1459,7 +1603,8 @@
     "alt": "A PCIe power plug split into six-pin and two-pin pieces",
     "caption": "A 6+2-pin PCIe power lead can supply a graphics card with a six-pin or eight-pin socket.",
     "width": 700,
-    "height": 387
+    "height": 387,
+    "term": "PCIe 6+2 power"
   },
   "ddr4-module": {
     "source": "https://commons.wikimedia.org/wiki/File:RAM_Module_%28SDRAM-DDR4%29.jpg",
@@ -1469,7 +1614,8 @@
     "alt": "A DDR4 desktop memory module showing its edge contacts and notch",
     "caption": "A desktop DDR4 DIMM. The notch lines up with a key in the matching slot.",
     "width": 700,
-    "height": 268
+    "height": 268,
+    "term": "DDR4 DIMM"
   },
   "ddr5-laptop-module": {
     "source": "https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg",
@@ -1479,7 +1625,8 @@
     "alt": "A compact DDR5 laptop SO-DIMM viewed from the front",
     "caption": "A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "DDR5 SO-DIMM"
   },
   "emmc-chip": {
     "source": "https://commons.wikimedia.org/wiki/File:EMMC.jpg",
@@ -1489,7 +1636,8 @@
     "alt": "A Samsung eMMC storage chip",
     "caption": "eMMC combines flash storage and its controller in a chip that can be soldered to a device board.",
     "width": 700,
-    "height": 399
+    "height": 399,
+    "term": "Embedded storage (eMMC)"
   },
   "msata-card": {
     "source": "https://commons.wikimedia.org/wiki/File:MSATA_SSD.jpg",
@@ -1499,7 +1647,8 @@
     "alt": "A small mSATA solid-state drive card",
     "caption": "An mSATA SSD is an older compact SATA form factor.",
     "width": 262,
-    "height": 540
+    "height": 540,
+    "term": "mSATA SSD"
   },
   "powered-esata": {
     "source": "https://commons.wikimedia.org/wiki/File:Esatap_port.JPG",
@@ -1509,7 +1658,8 @@
     "alt": "A laptop port labeled eSATA with a USB combination opening",
     "caption": "An eSATAp combination port, an older connection for external SATA devices.",
     "width": 700,
-    "height": 368
+    "height": 368,
+    "term": "Powered eSATA"
   },
   "u2-ssd": {
     "source": "https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD%2C_U.2_%28SFF-8639%29_form-factor.jpg",
@@ -1519,7 +1669,8 @@
     "alt": "A U.2 enterprise NVMe drive with its connector visible",
     "caption": "An enterprise U.2 SSD. NVMe can be used with several physical form factors.",
     "width": 700,
-    "height": 401
+    "height": 401,
+    "term": "U.2 SSD"
   },
   "hdmi-size-comparison": {
     "source": "https://commons.wikimedia.org/wiki/File:HDMI_and_Mini_HDMI_connector_compared.jpg",
@@ -1529,7 +1680,8 @@
     "alt": "Standard HDMI and Mini HDMI plugs photographed together",
     "caption": "Standard HDMI Type A and smaller Mini HDMI Type C.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Standard and Mini HDMI"
   },
   "labeled-network-jack": {
     "source": "https://commons.wikimedia.org/wiki/File:Commercial_RJ45_wall_socket_internals.jpg",
@@ -1539,7 +1691,8 @@
     "alt": "An Ethernet wall jack with T568A and T568B wire-color labels",
     "caption": "The jack shows both T568A and T568B termination markings.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "T568A and T568B labels"
   },
   "fiber-distribution-panel": {
     "source": "https://commons.wikimedia.org/wiki/File:Optical_fibre_distribution_mess_in_France_patch_panel.jpg",
@@ -1549,7 +1702,8 @@
     "alt": "A fiber distribution panel containing many patch leads",
     "caption": "A fiber distribution panel brings optical connections together at a patching point.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "Fibre patch panel"
   },
   "coax-cutaway": {
     "source": "https://commons.wikimedia.org/wiki/File:RG-6_coaxial_cable.png",
@@ -1559,7 +1713,8 @@
     "alt": "The layers of stripped RG-6 coaxial cable",
     "caption": "RG-6 cutaway showing the center conductor, insulation, shield, and outer jacket.",
     "width": 700,
-    "height": 465
+    "height": 465,
+    "term": "Coaxial cable layers"
   },
   "sfp-network-card": {
     "source": "https://commons.wikimedia.org/wiki/File:Qle3442-cu_10gbe_nic.jpg",
@@ -1569,7 +1724,8 @@
     "alt": "A PCIe Ethernet adapter with two SFP+ ports",
     "caption": "An add-in network adapter with sockets for compatible SFP+ modules or direct-attach cables.",
     "width": 700,
-    "height": 418
+    "height": 418,
+    "term": "SFP network adapter"
   },
   "desktop-rear-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:Computer_ports.JPG",
@@ -1579,7 +1735,8 @@
     "alt": "Rear connections on a desktop computer",
     "caption": "The back panel groups common connections such as display, USB, Ethernet, and audio.",
     "width": 700,
-    "height": 203
+    "height": 203,
+    "term": "Rear I/O panel"
   },
   "ccfl-backlight-inverter": {
     "source": "https://commons.wikimedia.org/wiki/File:CCFL_Inverter.jpg",
@@ -1589,7 +1746,8 @@
     "alt": "A narrow circuit board used to drive a CCFL backlight",
     "caption": "An older CCFL inverter supplies the power needed by a fluorescent backlight.",
     "width": 700,
-    "height": 79
+    "height": 79,
+    "term": "CCFL inverter"
   },
   "open-printer": {
     "source": "https://commons.wikimedia.org/wiki/File:Brother_HL-1050_03.jpg",
@@ -1599,7 +1757,8 @@
     "alt": "A Brother laser printer with its paper input and output trays extended",
     "caption": "Paper enters through the input tray and exits into the output tray. These are starting points for locating a jam.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Printer paper path"
   },
   "switch-indicators": {
     "source": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
@@ -1609,7 +1768,8 @@
     "alt": "Lit port indicators on switches mounted in a network rack",
     "caption": "Switch port LEDs can show link or activity. The exact meaning depends on the model.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Switch port LEDs"
   },
   "multimeter-test": {
     "source": "https://commons.wikimedia.org/wiki/File:Hands_test_a_small_battery_with_multimeter_probes_at_a_workbench.jpg",
@@ -1619,7 +1779,8 @@
     "alt": "Hands using probes from a multimeter on a small battery",
     "caption": "A multimeter can measure the voltage across a low-voltage battery.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Voltage measurement"
   },
   "clogged-laptop-heatsink": {
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_overheating_due_to_dust-clogged_internal_heatsinks_in_2.5_year_old_laptop.jpg",
@@ -1629,7 +1790,8 @@
     "alt": "Dust and lint blocking a laptop heatsink",
     "caption": "Lint between the fan and heatsink can restrict airflow in a laptop.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Blocked heatsink"
   },
   "dead-lcd-pixel": {
     "source": "https://commons.wikimedia.org/wiki/File:Lcd_display_dead_pixel.jpg",
@@ -1639,7 +1801,8 @@
     "alt": "Magnified LCD subpixels with a dark spot near the center",
     "caption": "The dark spot near the center shows a display defect that stays in one position.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Dead pixel"
   },
   "equipment-asset-tag": {
     "source": "https://commons.wikimedia.org/wiki/File:Asset-label.jpg",
@@ -1649,7 +1812,8 @@
     "alt": "Numbered equipment inventory stickers on sheets",
     "caption": "Each numbered asset tag can link a physical device to its inventory record.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Asset tag"
   },
   "desktop-interior": {
     "source": "https://commons.wikimedia.org/wiki/File:Componentes_de_la_torre_de_un_ordenador.jpg",
@@ -1659,7 +1823,8 @@
     "alt": "A desktop computer with its side panel off and internal components visible",
     "caption": "An opened tower shows where the motherboard, cooling, drives, and power supply fit.",
     "width": 556,
-    "height": 540
+    "height": 540,
+    "term": "Desktop layout"
   },
   "fiber-bend-loss": {
     "source": "https://commons.wikimedia.org/wiki/File:Optical_fiber_with_bend_losses.jpg",
@@ -1669,7 +1834,8 @@
     "alt": "Light visible where an optical fiber is bent",
     "caption": "Tight bends can cause light to escape the fiber and weaken the received signal.",
     "width": 700,
-    "height": 228
+    "height": 228,
+    "term": "Fibre bend loss"
   },
   "ram-seated": {
     "source": "https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG",
@@ -1679,7 +1845,8 @@
     "alt": "Memory modules seated in motherboard sockets",
     "caption": "Installed DIMMs sit straight in their slots and are held by the slot latches.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Seated DIMMs"
   },
   "three-pin-fan": {
     "source": "https://commons.wikimedia.org/wiki/File:Three-pin_connector_on_a_computer_fan.jpg",
@@ -1689,7 +1856,8 @@
     "alt": "A three-pin computer fan plug at the end of its lead",
     "caption": "A three-pin fan plug carries power, ground, and a speed-sensing signal.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Three-pin fan plug"
   },
   "ethernet-wall-outlet": {
     "source": "https://commons.wikimedia.org/wiki/File:CAT-5E-Wall_Outlet.jpg",
@@ -1699,7 +1867,8 @@
     "alt": "An Ethernet wall outlet faceplate",
     "caption": "Devices connect to structured cabling through Ethernet wall outlets.",
     "width": 590,
-    "height": 540
+    "height": 540,
+    "term": "Ethernet wall jack"
   },
   "vesa-bracket": {
     "source": "https://commons.wikimedia.org/wiki/File:Samsung_monitor_with_VESA_mount.jpg",
@@ -1709,7 +1878,8 @@
     "alt": "The back of a monitor attached to a VESA mounting arm",
     "caption": "A VESA bracket attaches to a matching pattern of mounting points on the monitor.",
     "width": 360,
-    "height": 540
+    "height": 540,
+    "term": "VESA mount"
   },
   "usb-card-reader": {
     "source": "https://commons.wikimedia.org/wiki/File:Usbcardreader.png",
@@ -1719,7 +1889,8 @@
     "alt": "An external USB reader with multiple slots for different memory cards",
     "caption": "A multi-format card reader connects removable memory cards to a computer over USB.",
     "width": 590,
-    "height": 540
+    "height": 540,
+    "term": "Card reader"
   },
   "grub-boot-menu": {
     "source": "https://commons.wikimedia.org/wiki/File:GRUB_screenshot.png",
@@ -1730,7 +1901,8 @@
     "caption": "GRUB lets you choose an operating system or recovery entry at startup.",
     "width": 580,
     "height": 320,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "GRUB boot menu"
   },
   "drive-error-log": {
     "source": "https://commons.wikimedia.org/wiki/File:GSmartControl_error_log.png",
@@ -1741,7 +1913,8 @@
     "caption": "A S.M.A.R.T. tool can display recorded drive errors alongside health information.",
     "width": 1059,
     "height": 647,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "S.M.A.R.T. error log"
   },
   "certificate-warning": {
     "source": "https://commons.wikimedia.org/wiki/File:Self-signed_certificate_warning_on_Firefox_89_screenshot.png",
@@ -1752,7 +1925,8 @@
     "caption": "Example from Firefox 89. The browser could not establish trust in the certificate shown here.",
     "width": 948,
     "height": 638,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Certificate warning"
   },
   "system-monitor": {
     "source": "https://commons.wikimedia.org/wiki/File:GNOME_System_Monitor_3.32_screenshot.png",
@@ -1763,7 +1937,8 @@
     "caption": "GNOME System Monitor plots CPU load, memory use, and network activity.",
     "width": 1178,
     "height": 613,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "System Monitor"
   },
   "linux-disks": {
     "source": "https://commons.wikimedia.org/wiki/File:GNOME_Disks_3.32_screenshot.png",
@@ -1774,7 +1949,8 @@
     "caption": "GNOME Disks shows physical drives and their volumes in a graphical interface.",
     "width": 1280,
     "height": 587,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "GNOME Disks"
   },
   "antivirus-results": {
     "source": "https://commons.wikimedia.org/wiki/File:ClamTk_5.27.png",
@@ -1785,7 +1961,8 @@
     "caption": "An antivirus scan report lists each finding and shows which action, if any, was taken.",
     "width": 1189,
     "height": 657,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Antivirus scan results"
   },
   "memory-test-errors": {
     "source": "https://commons.wikimedia.org/wiki/File:Memtest86%2B_memory_errors.png",
@@ -1796,7 +1973,8 @@
     "caption": "Reported memory errors give the technician evidence to investigate RAM, memory settings, and motherboard slots.",
     "width": 1024,
     "height": 572,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Memory test errors"
   },
   "magsafe-connector": {
     "source": "https://commons.wikimedia.org/wiki/File:Apple_MagSafe_2_Connector.jpg",
@@ -1806,7 +1984,8 @@
     "alt": "An Apple MagSafe 2 magnetic power plug showing its contacts",
     "caption": "MagSafe 2 is a magnetic laptop charging connector.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "MagSafe 2"
   },
   "dvi-plug-types": {
     "source": "https://commons.wikimedia.org/wiki/File:DVI_plug_types_HS1.jpg",
@@ -1816,7 +1995,8 @@
     "alt": "Several DVI plugs lined up to compare their pins",
     "caption": "The pins around the flat blade help identify DVI varieties that carry analog video.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "DVI pin layouts"
   },
   "mesh-wifi": {
     "source": "https://commons.wikimedia.org/wiki/File:Mesh_wifi_jun_2023.jpg",
@@ -1826,7 +2006,8 @@
     "alt": "One black mesh Wi-Fi node on a tabletop",
     "caption": "A mesh Wi-Fi node can work with other nodes to extend wireless coverage.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Mesh Wi-Fi node"
   },
   "graphics-thermal-pads": {
     "source": "https://commons.wikimedia.org/wiki/File:GPU_and_VRAM_Cooler.jpg",
@@ -1836,7 +2017,8 @@
     "alt": "A removed graphics cooler showing thermal contact areas",
     "caption": "Thermal pads bridge gaps between a heatsink and components such as graphics memory.",
     "width": 359,
-    "height": 540
+    "height": 540,
+    "term": "Thermal pads"
   },
   "inkjet-printhead": {
     "source": "https://commons.wikimedia.org/wiki/File:Druckkopf.jpg",
@@ -1846,7 +2028,8 @@
     "alt": "Inkjet cartridges and printhead components shown side by side",
     "caption": "The printhead deposits ink through tiny nozzles. Clogged nozzles can leave gaps in a print.",
     "width": 661,
-    "height": 540
+    "height": 540,
+    "term": "Inkjet printhead"
   },
   "sas-drive-interface": {
     "source": "https://commons.wikimedia.org/wiki/File:SFF-8482.jpg",
@@ -1856,7 +2039,8 @@
     "alt": "A close-up of an SFF-8482 SAS drive connector",
     "caption": "SFF-8482 is a combined connector used on SAS drives.",
     "width": 700,
-    "height": 394
+    "height": 394,
+    "term": "SAS interface"
   },
   "raid-controller": {
     "source": "https://commons.wikimedia.org/wiki/File:Adaptec_3152-8i.jpg",
@@ -1866,7 +2050,8 @@
     "alt": "An Adaptec PCIe RAID controller card",
     "caption": "A hardware RAID controller connects drives and manages the array.",
     "width": 700,
-    "height": 492
+    "height": 492,
+    "term": "RAID controller"
   },
   "laptop-ac-adapter": {
     "source": "https://commons.wikimedia.org/wiki/File:93laptopACadapter.jpg",
@@ -1876,7 +2061,8 @@
     "alt": "A laptop AC power adapter with input and output leads",
     "caption": "An external laptop adapter converts mains AC to the DC power required by the laptop.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Laptop power adapter"
   },
   "oled-burn-in": {
     "source": "https://commons.wikimedia.org/wiki/File:Screen_burn_in_in_Amoled.png",
@@ -1886,7 +2072,8 @@
     "alt": "An AMOLED display with yellow discoloration along its lower edge",
     "caption": "This AMOLED display shows visible damage along the bottom edge.",
     "width": 428,
-    "height": 540
+    "height": 540,
+    "term": "OLED burn-in"
   },
   "phone-sim-ejector": {
     "source": "https://commons.wikimedia.org/wiki/File:iPhone_sim_slot.jpg",
@@ -1896,7 +2083,8 @@
     "alt": "An iPhone SIM tray partly ejected next to its eject tool",
     "caption": "A removable SIM tray holds the SIM card in the phone.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "SIM tray"
   },
   "vm-storage-wizard": {
     "source": "https://commons.wikimedia.org/wiki/File:Virt-manager_3.2.0_create_new_VM_screenshot.png",
@@ -1907,7 +2095,8 @@
     "caption": "Virt-manager guides you through setting up a VM before installing the guest operating system.",
     "width": 504,
     "height": 529,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "VM storage setup"
   },
   "windows-crash-screen": {
     "source": "https://commons.wikimedia.org/wiki/File:Blue_screen_of_death_windows.jpg",
@@ -1917,7 +2106,8 @@
     "alt": "A photographed Windows blue stop screen with diagnostic text",
     "caption": "A Windows stop screen can show a stop code and diagnostic details.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Windows stop code"
   },
   "usb-ethernet-adapter": {
     "source": "https://commons.wikimedia.org/wiki/File:TP-Link_UE300_ethernet_USB_adapter_HS1.jpg",
@@ -1927,7 +2117,8 @@
     "alt": "A USB-A Ethernet adapter with an RJ45 socket",
     "caption": "A USB Ethernet adapter adds a wired network connection to a computer.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "USB Ethernet adapter"
   },
   "sata-data-lead": {
     "source": "https://commons.wikimedia.org/wiki/File:Sata_cable.JPG",
@@ -1937,7 +2128,8 @@
     "alt": "A red SATA data cable with keyed ends",
     "caption": "The narrow, keyed SATA data cable connects a drive to the motherboard.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "SATA data cable"
   },
   "laptop-battery-cells": {
     "source": "https://commons.wikimedia.org/wiki/File:Lithiumion-laptop-battery-internals.jpg",
@@ -1947,7 +2139,8 @@
     "alt": "A laptop battery pack opened to show cells and control electronics",
     "caption": "A laptop battery pack contains cells and protection electronics inside its housing.",
     "width": 700,
-    "height": 215
+    "height": 215,
+    "term": "Battery cells"
   },
   "mechanical-dock": {
     "source": "https://commons.wikimedia.org/wiki/File:ThinkPad_Ultra_docking_station.JPG",
@@ -1957,7 +2150,8 @@
     "alt": "A ThinkPad docking station with a mechanical laptop connector",
     "caption": "This dock connects to a matching laptop docking port.",
     "width": 700,
-    "height": 353
+    "height": 353,
+    "term": "Mechanical dock"
   },
   "projector-lamp-module": {
     "source": "https://commons.wikimedia.org/wiki/File:Sony_VPL-HS1_-_projector_lamp-92409.jpg",
@@ -1967,7 +2161,8 @@
     "alt": "A removed Sony projector lamp module",
     "caption": "Some projectors use a replaceable lamp module. Its shape and connector depend on the projector model.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Projector lamp"
   },
   "printer-pressure-roller": {
     "source": "https://commons.wikimedia.org/wiki/File:Pressure_Roller_fitted_%28CBM501L_Strip_Printer%29.jpg",
@@ -1977,7 +2172,8 @@
     "alt": "A pressure roller fitted inside a strip printer",
     "caption": "A pressure roller holds the paper against the printing mechanism as it moves through the printer.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Pressure roller"
   },
   "fiber-splicer": {
     "source": "https://commons.wikimedia.org/wiki/File:INNOSPLICER.jpg",
@@ -1987,7 +2183,8 @@
     "alt": "A fiber-optic fusion splicer",
     "caption": "A fusion splicer aligns fiber ends and joins them to form a permanent link.",
     "width": 500,
-    "height": 540
+    "height": 540,
+    "term": "Fibre fusion splicer"
   },
   "optical-drive-mechanism": {
     "source": "https://commons.wikimedia.org/wiki/File:Sony_CRX310S-Internal-PC-DVD-Drive-Opened.jpg",
@@ -1997,7 +2194,8 @@
     "alt": "A Sony internal optical drive with its disc tray extended",
     "caption": "The extended tray provides access for loading a disc into the drive.",
     "width": 700,
-    "height": 481
+    "height": 481,
+    "term": "Optical tray"
   },
   "green-sc-apc": {
     "source": "https://commons.wikimedia.org/wiki/File:SC-APC_fiber_optic_cable.jpg",
@@ -2007,7 +2205,8 @@
     "alt": "A green SC-APC fiber connector on an optical cable",
     "caption": "The green housing commonly identifies an APC connector with an angled end face.",
     "width": 698,
-    "height": 540
+    "height": 540,
+    "term": "SC/APC"
   },
   "crimped-ethernet-macro": {
     "source": "https://commons.wikimedia.org/wiki/File:Cat_5e_RJ45.jpg",
@@ -2017,7 +2216,8 @@
     "alt": "A magnified view of an Ethernet plug with its contacts and wires visible",
     "caption": "The contacts in a crimped plug pierce the wire insulation to make electrical contact.",
     "width": 700,
-    "height": 467
+    "height": 467,
+    "term": "Crimped contacts"
   },
   "toner-bottle": {
     "source": "https://commons.wikimedia.org/wiki/File:Toner.jpg",
@@ -2027,7 +2227,8 @@
     "alt": "A bottle of colored toner powder",
     "caption": "Toner is a powder used by a laser print engine.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Toner powder"
   },
   "bluetooth-keyboard": {
     "source": "https://commons.wikimedia.org/wiki/File:Dell_wireless_Bluetooth_Keyboard_-_XTBT01_20070817.jpg",
@@ -2037,7 +2238,8 @@
     "alt": "A Dell wireless Bluetooth keyboard",
     "caption": "A Bluetooth keyboard pairs with a compatible host without a wired connection.",
     "width": 700,
-    "height": 463
+    "height": 463,
+    "term": "Bluetooth keyboard"
   },
   "usb-serial-adapter": {
     "source": "https://commons.wikimedia.org/wiki/File:RS-232_to_USB_Serial_Adapter.jpg",
@@ -2047,7 +2249,8 @@
     "alt": "A USB to RS-232 adapter with a nine-pin serial connection",
     "caption": "A USB-to-serial adapter lets a USB-equipped computer communicate with a compatible RS-232 device.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "USB serial adapter"
   },
   "uefi-boot-entries": {
     "source": "https://commons.wikimedia.org/wiki/File:Arch_Linux_UEFI_loader_screenshot.png",
@@ -2058,7 +2261,8 @@
     "caption": "A boot manager lists boot entries that can be selected when the computer starts.",
     "width": 648,
     "height": 423,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "UEFI boot entries"
   },
   "liquid-cpu-cooler": {
     "source": "https://commons.wikimedia.org/wiki/File:H115i_liquid_cooler.jpg",
@@ -2068,7 +2272,8 @@
     "alt": "A closed-loop CPU liquid cooler with tubes and radiator",
     "caption": "A closed-loop cooler moves heat from the CPU to a radiator where fans move air across the fins.",
     "width": 700,
-    "height": 444
+    "height": 444,
+    "term": "Liquid cooler"
   },
   "active-stylus": {
     "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Pen_1776.jpg",
@@ -2078,7 +2283,8 @@
     "alt": "A Microsoft Surface Pen with its tip and buttons visible",
     "caption": "A compatible active stylus can support pressure-sensitive input on a digitizer.",
     "width": 700,
-    "height": 432
+    "height": 432,
+    "term": "Active stylus"
   },
   "atx-main-connector": {
     "source": "https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg",
@@ -2088,7 +2294,8 @@
     "alt": "A 24-pin ATX motherboard power plug",
     "caption": "The 24-pin ATX plug provides main power to the motherboard.",
     "width": 700,
-    "height": 519
+    "height": 519,
+    "term": "24-pin ATX"
   },
   "ethernet-plug-before-crimp": {
     "source": "https://commons.wikimedia.org/wiki/File:Uncrimped_rj-45_connector_close-up.jpg",
@@ -2098,7 +2305,8 @@
     "alt": "A clear Ethernet plug before it is crimped to a cable",
     "caption": "Before crimping, the metal contacts of the modular plug are raised and the wire channels are visible.",
     "width": 700,
-    "height": 524
+    "height": 524,
+    "term": "Before crimping"
   },
   "android-power-saving": {
     "source": "https://commons.wikimedia.org/wiki/File:Android_Screenshot_Menu_Power_saving_mode_enabled.png",
@@ -2109,7 +2317,8 @@
     "caption": "Power saving mode can limit background activity. A notification or battery settings screen can show when it is active.",
     "width": 517,
     "height": 920,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Power saving mode"
   },
   "android-enhanced-open": {
     "source": "https://commons.wikimedia.org/wiki/File:Android-WiFi-Security-Enhanced-Open.jpg",
@@ -2120,7 +2329,8 @@
     "caption": "Enhanced Open encrypts a compatible Wi-Fi link without requiring a shared passphrase.",
     "width": 1024,
     "height": 290,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Enhanced Open Wi-Fi"
   },
   "workstation-firewall": {
     "source": "https://commons.wikimedia.org/wiki/File:Gufw-005.png",
@@ -2131,7 +2341,8 @@
     "caption": "A host firewall can apply rules to traffic on an individual workstation.",
     "width": 533,
     "height": 524,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Host firewall"
   },
   "flatpak-install": {
     "source": "https://commons.wikimedia.org/wiki/File:Flatpak_install_screenshot.png",
@@ -2142,7 +2353,8 @@
     "caption": "Flatpak is one way to install an application and its runtime on a Linux system.",
     "width": 961,
     "height": 466,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Flatpak installer"
   },
   "ventoy-boot-menu": {
     "source": "https://commons.wikimedia.org/wiki/File:Ventoy-1.0.png",
@@ -2153,7 +2365,8 @@
     "caption": "Ventoy can present several bootable installer or recovery images from a single USB drive.",
     "width": 1024,
     "height": 768,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Multiboot USB"
   },
   "grsync-backup": {
     "source": "https://commons.wikimedia.org/wiki/File:Grsync_captura_de_pantalla.png",
@@ -2164,7 +2377,8 @@
     "caption": "Grsync gives rsync a graphical interface for choosing what to copy and where it should go.",
     "width": 462,
     "height": 563,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Grsync"
   },
   "glpi-helpdesk": {
     "source": "https://commons.wikimedia.org/wiki/File:Glpi_screenshot.png",
@@ -2175,7 +2389,8 @@
     "caption": "GLPI is an example of a service desk system for support requests and equipment records.",
     "width": 1136,
     "height": 769,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Support ticket system"
   },
   "password-vault-settings": {
     "source": "https://commons.wikimedia.org/wiki/File:KeePassXC_2.7.10_database_encryption_advanced_settings_screenshot.webp",
@@ -2186,7 +2401,8 @@
     "caption": "KeePassXC stores credentials in a vault protected by the database encryption settings.",
     "width": 798,
     "height": 547,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Password vault"
   },
   "infrared-thermometer": {
     "source": "https://commons.wikimedia.org/wiki/File:IR_Thermometer.jpg",
@@ -2196,7 +2412,8 @@
     "alt": "A handheld infrared thermometer",
     "caption": "An infrared thermometer reads surface temperature from a distance.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "Infrared thermometer"
   },
   "laptop-cooling-modules": {
     "source": "https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_CPU_cooling_assemblies_%28FRU_04W0435%29_with_Toshiba_and_Delta_fans.jpg",
@@ -2206,7 +2423,8 @@
     "alt": "Two laptop cooling modules with centrifugal fans and copper heat pipes",
     "caption": "A compact laptop cooling assembly uses a heat pipe, a fin stack, and a fan.",
     "width": 418,
-    "height": 540
+    "height": 540,
+    "term": "Laptop cooling assembly"
   },
   "gpu-output-bracket": {
     "source": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg",
@@ -2216,7 +2434,8 @@
     "alt": "A graphics card bracket with DisplayPort, HDMI, and DVI output sockets",
     "caption": "One graphics card bracket can offer multiple display connector types.",
     "width": 700,
-    "height": 272
+    "height": 272,
+    "term": "GPU outputs"
   },
   "external-ide-enclosure": {
     "source": "https://commons.wikimedia.org/wiki/File:Usb_firewire_hard_disk_enclosure.jpg",
@@ -2226,7 +2445,8 @@
     "alt": "An open external drive enclosure showing an older IDE hard drive and its bridge board",
     "caption": "This older external enclosure bridges an internal IDE drive to external USB or FireWire connections.",
     "width": 700,
-    "height": 529
+    "height": 529,
+    "term": "Legacy IDE enclosure"
   },
   "micro-sd-adapter-open": {
     "source": "https://commons.wikimedia.org/wiki/File:Micro_sd_adapter_opened.jpg",
@@ -2236,7 +2456,8 @@
     "alt": "An opened microSD-to-SD adapter and its contacts",
     "caption": "A microSD adapter routes the small card's contacts to the full-size SD contact pattern.",
     "width": 700,
-    "height": 528
+    "height": 528,
+    "term": "microSD adapter"
   },
   "sas-sata-side-by-side": {
     "source": "https://commons.wikimedia.org/wiki/File:SASvsSATA_Connector.JPG",
@@ -2246,7 +2467,8 @@
     "alt": "SAS and SATA drive connectors photographed for comparison",
     "caption": "The SAS and SATA connector profiles differ at the join between the data and power areas.",
     "width": 700,
-    "height": 163
+    "height": 163,
+    "term": "SAS and SATA"
   },
   "blu-ray-drive-front": {
     "source": "https://commons.wikimedia.org/wiki/File:Blu-ray_Disc_logo_on_LG_WH14NS40.jpg",
@@ -2256,7 +2478,8 @@
     "alt": "The faceplate of an internal optical drive with a Blu-ray Disc logo",
     "caption": "The front label can help identify a Blu-ray optical drive.",
     "width": 700,
-    "height": 285
+    "height": 285,
+    "term": "Blu-ray drive"
   },
   "cleaning-pc-vents": {
     "source": "https://commons.wikimedia.org/wiki/File:Gas_Duster_blowing_in_PC.jpg",
@@ -2266,7 +2489,8 @@
     "alt": "A gas duster aimed into an open computer case",
     "caption": "An example of clearing dust from a computer case with a gas duster.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "Vent cleaning"
   },
   "bent-usb-flash-drive": {
     "source": "https://commons.wikimedia.org/wiki/File:Bent_USB_stick.jpg",
@@ -2276,7 +2500,8 @@
     "alt": "A USB flash drive bent at the plug while inserted into a laptop",
     "caption": "A protruding USB device can put stress on its plug when it is bumped.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Damaged USB plug"
   },
   "tower-case-fans": {
     "source": "https://commons.wikimedia.org/wiki/File:Fans_from_computer_case_-_front_and_back_-_2018-05-22.jpg",
@@ -2286,7 +2511,8 @@
     "alt": "Front and rear views of case fans for a desktop computer",
     "caption": "Case fans move air through the chassis. Front and rear views show how the frame supports the motor.",
     "width": 360,
-    "height": 540
+    "height": 540,
+    "term": "Case airflow"
   },
   "laser-transfer-belt": {
     "source": "https://commons.wikimedia.org/wiki/File:Hp2600n_-_003_%282550811826%29.jpg",
@@ -2296,7 +2522,8 @@
     "alt": "An opened color laser printer with toner cartridges and a transfer belt visible",
     "caption": "The transfer belt is exposed when this laser printer's front door is open.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Transfer belt"
   },
   "laptop-display-cabling": {
     "source": "https://commons.wikimedia.org/wiki/File:LX20_laptop.jpg",
@@ -2306,7 +2533,8 @@
     "alt": "An open laptop undergoing reassembly with its cables alongside the screen",
     "caption": "An internal display cable links the screen assembly to the main board.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Display cable"
   },
   "wifi-antenna-leads": {
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg",
@@ -2316,7 +2544,8 @@
     "alt": "An exposed laptop Wi-Fi module with antenna leads clipped to it",
     "caption": "The thin coaxial leads connect the laptop's Wi-Fi card to its antennas.",
     "width": 700,
-    "height": 394
+    "height": 394,
+    "term": "Antenna leads"
   },
   "usb-three-type-b": {
     "source": "https://commons.wikimedia.org/wiki/File:USB_3.0-Stecker_Typ_B.jpg",
@@ -2326,7 +2555,8 @@
     "alt": "A USB 3 Standard-B cable plug showing its stacked connector shape",
     "caption": "USB 3 Standard-B adds a second section above the original Type-B shape.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "USB 3 Type B"
   },
   "audio-jacks": {
     "source": "https://commons.wikimedia.org/wiki/File:Computer_mike%2C_audio_out%2C_and_audio_in_jacks.jpg",
@@ -2336,7 +2566,8 @@
     "alt": "Pink, green, and blue audio jacks on a PC rear panel",
     "caption": "On many PCs, pink marks microphone input, green marks audio output, and blue marks line input.",
     "width": 700,
-    "height": 311
+    "height": 311,
+    "term": "Audio jacks"
   },
   "hot-swap-drive-bay": {
     "source": "https://commons.wikimedia.org/wiki/File:FSC_Primergy_TX200_S2_0012.JPG",
@@ -2346,7 +2577,8 @@
     "alt": "A hot-swap drive bay from a rack server",
     "caption": "Server hot-swap bays accept compatible drives or carriers from the front.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Hot-swap bay"
   },
   "lto-library": {
     "source": "https://commons.wikimedia.org/wiki/File:Spectra_T950_library_-_inside.jpg",
@@ -2356,7 +2588,8 @@
     "alt": "LTO tape cartridges arranged inside a tape library",
     "caption": "A tape library stores many cartridges and can load them into tape drives automatically.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Tape library"
   },
   "gpu-power-16-pin": {
     "source": "https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter%2C_output_side.jpg",
@@ -2366,7 +2599,8 @@
     "alt": "The 16-pin output of an Nvidia 12VHPWR graphics power adapter",
     "caption": "A 12VHPWR connector combines twelve power and ground pins with four smaller signal pins.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "16-pin GPU power"
   },
   "punchdown-bits": {
     "source": "https://commons.wikimedia.org/wiki/File:110%2666Bits.JPG",
@@ -2376,7 +2610,8 @@
     "alt": "Close-ups of punch-down tool bits for 110 and 66 blocks",
     "caption": "A punch-down tool uses a bit matched to the termination block.",
     "width": 536,
-    "height": 540
+    "height": 540,
+    "term": "Punchdown bits"
   },
   "m2-heatsink-board": {
     "source": "https://commons.wikimedia.org/wiki/File:Astaroth-_Build_in_Progress.jpg",
@@ -2386,7 +2621,8 @@
     "alt": "A motherboard build with its M.2 slot covered by a heatsink",
     "caption": "Some motherboards place a removable heatsink over an installed M.2 drive.",
     "width": 360,
-    "height": 540
+    "height": 540,
+    "term": "M.2 heatsink"
   },
   "ups-battery-bank": {
     "source": "https://commons.wikimedia.org/wiki/File:Ups_batteries.jpg",
@@ -2396,7 +2632,8 @@
     "alt": "Multiple batteries in a data center UPS installation",
     "caption": "A large UPS can draw on a bank of batteries during a power interruption.",
     "width": 357,
-    "height": 540
+    "height": 540,
+    "term": "UPS batteries"
   },
   "windows-event-viewer": {
     "source": "https://commons.wikimedia.org/wiki/File:Event_Viewer.png",
@@ -2407,7 +2644,8 @@
     "caption": "In Event Viewer, the list shows each event’s level, timestamp, source and ID. The lower pane explains the selected TPM error.",
     "width": 1244,
     "height": 745,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Event Viewer"
   },
   "powershell-core": {
     "source": "https://commons.wikimedia.org/wiki/File:PowerShell_7.4.0_Core_on_Windows_11%2C_23H2.png",
@@ -2418,7 +2656,8 @@
     "caption": "PowerShell is the shell that interprets commands and .ps1 scripts. This example runs inside Windows Terminal.",
     "width": 1115,
     "height": 628,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "PowerShell"
   },
   "vnc-desktop-session": {
     "source": "https://commons.wikimedia.org/wiki/File:VNC_in_KDE.png",
@@ -2429,7 +2668,8 @@
     "caption": "In this older KDE example, the VNC window shows the remote desktop while the surrounding panels belong to the local desktop.",
     "width": 1024,
     "height": 768,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "VNC session"
   },
   "freeotp-codes": {
     "source": "https://commons.wikimedia.org/wiki/File:FreeOTP_Android_screenshot.png",
@@ -2440,7 +2680,8 @@
     "caption": "An authenticator app can supply short-lived codes for a sign-in. The codes in this historical screenshot have expired.",
     "width": 507,
     "height": 900,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "One-time codes"
   },
   "android-recovery-menu": {
     "source": "https://commons.wikimedia.org/wiki/File:Android_System_Recovery.jpg",
@@ -2451,7 +2692,8 @@
     "caption": "Android recovery can offer reboot and factory reset in the same menu. The exact options vary by device.",
     "width": 1280,
     "height": 715,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Android recovery"
   },
   "android-lock-screen": {
     "source": "https://commons.wikimedia.org/wiki/File:Android_11_Lock_Screen.png",
@@ -2462,7 +2704,8 @@
     "caption": "The lock screen is the point where a device can require a PIN, password or biometric check before granting access.",
     "width": 425,
     "height": 920,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Android lock screen"
   },
   "windows-recovery-menu": {
     "source": "https://commons.wikimedia.org/wiki/File:Boot_options_main_screen_in_Windows_8.1.jpg",
@@ -2473,7 +2716,8 @@
     "caption": "In this Windows 8.1 example, Troubleshoot opens recovery tools. Menu options vary across Windows versions.",
     "width": 1115,
     "height": 714,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Windows recovery"
   },
   "fido2-usb-key": {
     "source": "https://commons.wikimedia.org/wiki/File:FIDO2_USB_token.png",
@@ -2483,7 +2727,8 @@
     "alt": "Small YubiKey 5 NFC hardware security key with a USB plug",
     "caption": "A FIDO2 security key is something you have. This example supports USB and NFC.",
     "width": 700,
-    "height": 389
+    "height": 389,
+    "term": "FIDO2 key"
   },
   "secured-server-racks": {
     "source": "https://commons.wikimedia.org/wiki/File:HP_server_racks_behind_glass_-_IMG_3670.jpg",
@@ -2493,7 +2738,8 @@
     "alt": "Rows of server racks viewed through a glass server-room door",
     "caption": "A locked room and locked equipment racks provide two layers of physical access control.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Secured server racks"
   },
   "security-entry-portal": {
     "source": "https://commons.wikimedia.org/wiki/File:Security_Mantrap_Portal.jpg",
@@ -2503,7 +2749,8 @@
     "alt": "A glass access-control portal at a building entrance",
     "caption": "An access-control vestibule manages entry by controlling when its doors unlock, helping prevent tailgating.",
     "width": 606,
-    "height": 540
+    "height": 540,
+    "term": "Access control vestibule"
   },
   "paper-shredder-blades": {
     "source": "https://commons.wikimedia.org/wiki/File:Cutting_head_of_a_paper_shredder.jpg",
@@ -2513,7 +2760,8 @@
     "alt": "Interlocking metal blades inside a cross-cut paper shredder",
     "caption": "A cross-cut shredder cuts paper in two directions. Follow the organization’s retention and disposal procedures for sensitive printouts.",
     "width": 700,
-    "height": 446
+    "height": 446,
+    "term": "Cross-cut shredder"
   },
   "rugged-portable-ssd": {
     "source": "https://commons.wikimedia.org/wiki/File:SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg",
@@ -2523,7 +2771,8 @@
     "alt": "Portable SanDisk SSD beside a short detachable cable",
     "caption": "A portable SSD can hold local backups. An offline copy stays disconnected between backup sessions.",
     "width": 540,
-    "height": 540
+    "height": 540,
+    "term": "Portable SSD"
   },
   "usb-pd-power-meter": {
     "source": "https://commons.wikimedia.org/wiki/File:ACadapterJUP44100j5createPDCharger20210905TestPD.jpg",
@@ -2533,7 +2782,8 @@
     "alt": "Inline USB power meter attached to a USB-C charger and cable",
     "caption": "An inline USB meter can help check which charging protocols an adapter supports. Charging speed also depends on the cable and device.",
     "width": 700,
-    "height": 394
+    "height": 394,
+    "term": "USB power meter"
   },
   "write-protected-usb": {
     "source": "https://commons.wikimedia.org/wiki/File:USB_stick_with_write_protection_IMGP7832_wp.jpg",
@@ -2543,7 +2793,8 @@
     "alt": "USB flash drive with a physical write-protection slider",
     "caption": "The physical write-protect switch is an extra safeguard when carrying files on a compatible flash drive.",
     "width": 700,
-    "height": 465
+    "height": 465,
+    "term": "Write protection"
   },
   "lto-drive-mechanism": {
     "source": "https://commons.wikimedia.org/wiki/File:Inside_a_LTO_tape_drive.jpg",
@@ -2553,7 +2804,8 @@
     "alt": "Internal mechanism of an opened LTO-2 tape drive",
     "caption": "An LTO tape drive contains the mechanism that reads and writes a cartridge. A tape library adds automated cartridge handling.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "LTO tape drive"
   },
   "outdoor-access-point": {
     "source": "https://commons.wikimedia.org/wiki/File:Outdoors_Wireless_Access_Point.jpg",
@@ -2563,7 +2815,8 @@
     "alt": "Wireless access point installed on an exterior wall",
     "caption": "An outdoor access point is built for exposed mounting locations. The installation still needs suitable cabling and weather protection.",
     "width": 405,
-    "height": 540
+    "height": 540,
+    "term": "Outdoor access point"
   },
   "fiber-sfp-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:SFP-front-RX-TX.jpg",
@@ -2573,7 +2826,8 @@
     "alt": "Front of an optical SFP transceiver with separate RX and TX ports",
     "caption": "The paired optical ports carry receive and transmit signals. Check the TX and RX markings when tracing a fibre connection.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "SFP transmit and receive"
   },
   "serial-console-cable": {
     "source": "https://commons.wikimedia.org/wiki/File:CiscoConsoleCable.jpg",
@@ -2583,7 +2837,8 @@
     "alt": "Light blue Cisco console cable with modular and DE-9 serial connectors",
     "caption": "This older console cable connects a computer’s serial port to a network device’s console port for local management.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "Serial console cable"
   },
   "modern-motherboard-ports": {
     "source": "https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg",
@@ -2593,7 +2848,8 @@
     "alt": "Close-up of a PC motherboard’s rear input and output ports",
     "caption": "The rear I/O panel groups peripheral, display, network and audio connections. The exact mix depends on the motherboard.",
     "width": 700,
-    "height": 292
+    "height": 292,
+    "term": "Motherboard ports"
   },
   "linux-htop": {
     "source": "https://commons.wikimedia.org/wiki/File:Htop_3.0.1_screenshot.png",
@@ -2604,7 +2860,8 @@
     "caption": "The htop process list shows per-process CPU and memory use alongside system totals.",
     "width": 960,
     "height": 438,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "htop"
   },
   "nextcloud-files": {
     "source": "https://commons.wikimedia.org/wiki/File:Nextcloud_30.0.13_-_Files_-_Wikimedia_CH.png",
@@ -2615,7 +2872,8 @@
     "caption": "A cloud file workspace lets users browse shared folders and files in a browser.",
     "width": 1280,
     "height": 720,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Nextcloud Files"
   },
   "gnome-boxes": {
     "source": "https://commons.wikimedia.org/wiki/File:GNOME_Boxes_3.32_screenshot.png",
@@ -2626,7 +2884,8 @@
     "caption": "This GNOME Boxes setup screen shows operating systems you can install as a virtual machine’s guest OS.",
     "width": 1280,
     "height": 703,
-    "kind": "screenshot"
+    "kind": "screenshot",
+    "term": "Guest OS selection"
   },
   "usb-cellular-modems": {
     "source": "https://commons.wikimedia.org/wiki/File:Lte-usb-sticks-de.jpg",
@@ -2636,7 +2895,8 @@
     "alt": "Four USB LTE cellular modem sticks laid out side by side",
     "caption": "These LTE adapters give a computer a mobile broadband connection through USB.",
     "width": 700,
-    "height": 525
+    "height": 525,
+    "term": "LTE modems"
   },
   "helpdesk-phone": {
     "source": "https://commons.wikimedia.org/wiki/File:Aspect_Tel-set_telephone_call_centre.jpg",
@@ -2646,6 +2906,7 @@
     "alt": "Call-centre desk phone with dedicated call controls and a wired pointing device beside it",
     "caption": "A support phone with physical controls for hold, transfer and mute. Explain a hold or transfer to the caller before using it.",
     "width": 700,
-    "height": 507
+    "height": 507,
+    "term": "Support desk phone"
   }
 }

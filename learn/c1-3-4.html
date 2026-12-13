@@ -117,23 +117,16 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.4</li></ol></nav><section class="obj" id="c1-3-4">
 <h1><span class="n">3.4</span> Storage devices and RAID</h1>
-
-<p class="goal">Official wording: compare and contrast storage devices.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Separate the drive’s shape from its interface and protocol. When drives form an array, work out how much space holds copies or parity before counting usable capacity.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Hard disk drives (HDD)</a><a href="#part-2">Solid-state drives (SSD)</a><a href="#part-3">SSD form factors</a><a href="#part-4">RAID</a><a href="#part-5">Removable and optical storage</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Striping, mirroring and parity</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:42.8571%"></span><span class="study-node-text"><b>RAID 0</b><span>Striped data, no redundancy</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:14.2857%"></span><span class="study-node-text"><b>RAID 1</b><span>Mirrored copies</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:14.2857%"></span><span class="study-node-text"><b>RAID 5</b><span>Striping with single distributed parity</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>RAID 10</b><span>Striping across mirrored pairs</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="508" loading="lazy" decoding="async" alt="An opened hard drive exposing the circular platter and actuator arm" src="../assets/visuals/hard-drive.webp"><figcaption>The platter and actuator arm inside a mechanical hard drive.<small><a href="https://commons.wikimedia.org/wiki/File:Harddisk_opened.png">Erwan velu</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="516" height="650" loading="lazy" decoding="async" alt="M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches" src="../assets/visuals/m2.webp"><figcaption>M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.<small><a href="https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png">ガラパリ</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 
-<h2>Hard disk drives (HDD)</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="680" height="454" loading="lazy" decoding="async" alt="A drive with narrow SATA data and wide SATA power connectors" src="../assets/visuals/sata-connectors.webp"><figcaption>SATA uses separate connectors for data and power. The power connector is wider.<small><a href="https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg">Bubba73</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A red SATA data cable with keyed ends" src="../assets/visuals/sata-data-lead.webp"><figcaption>The narrow, keyed SATA data cable connects a drive to the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:Sata_cable.JPG">greekwikipedian</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="An external dock that accepts a bare SATA hard drive" src="../assets/visuals/sata-drive-dock.webp"><figcaption>A SATA drive dock connects a compatible drive to a computer without installing the drive inside the case.<small><a href="https://commons.wikimedia.org/wiki/File:2008Computex_DnI_Award_SSI_SATA_HDD_Docking_Station_SI-series.jpg">Rico Shen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="529" loading="lazy" decoding="async" alt="An open external drive enclosure showing an older IDE hard drive and its bridge board" src="../assets/visuals/external-ide-enclosure.webp"><figcaption>This older external enclosure bridges an internal IDE drive to external USB or FireWire connections.<small><a href="https://commons.wikimedia.org/wiki/File:Usb_firewire_hard_disk_enclosure.jpg">boffy_b</a> · Copyrighted free use</small></figcaption></figure>
-</div>
+<h2 id="part-1">Hard disk drives (HDD)</h2>
+
 <p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hard-drive.webp" aria-label="Enlarge Hard disk drive" title="Open full size"><img width="780" height="508" loading="lazy" decoding="async" alt="An opened hard drive exposing the circular platter and actuator arm" src="../assets/visuals/hard-drive.webp"></a><figcaption><strong>Hard disk drive</strong>The platter and actuator arm inside a mechanical hard drive.<small><a href="https://commons.wikimedia.org/wiki/File:Harddisk_opened.png">Erwan velu</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
 <tbody>
@@ -142,43 +135,104 @@
 <tr><td>10,000 and 15,000 RPM</td><td>Servers (SAS). Faster access, louder, hotter, smaller capacities. Largely replaced by SSDs.</td></tr>
 </tbody></table></div>
 <p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
-
-<h2>Solid-state drives (SSD)</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="670" height="447" loading="lazy" decoding="async" alt="An opened 2.5-inch SATA SSD with its circuit board exposed" src="../assets/visuals/sata-ssd-open.webp"><figcaption>Inside a 2.5-inch SATA SSD. The circuit board carries flash memory and the controller.<small><a href="https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_case_opened-40580.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="394" loading="lazy" decoding="async" alt="A close-up of an SFF-8482 SAS drive connector" src="../assets/visuals/sas-drive-interface.webp"><figcaption>SFF-8482 is a combined connector used on SAS drives.<small><a href="https://commons.wikimedia.org/wiki/File:SFF-8482.jpg">Nosachevd</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="163" loading="lazy" decoding="async" alt="SAS and SATA drive connectors photographed for comparison" src="../assets/visuals/sas-sata-side-by-side.webp"><figcaption>The SAS and SATA connector profiles differ at the join between the data and power areas.<small><a href="https://commons.wikimedia.org/wiki/File:SASvsSATA_Connector.JPG">Gmelander</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sata-drive-dock.webp" aria-label="Enlarge SATA dock" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="An external dock that accepts a bare SATA hard drive" src="../assets/visuals/sata-drive-dock.webp"></a><figcaption><strong>SATA dock</strong>A SATA drive dock connects a compatible drive to a computer without installing the drive inside the case.<small><a href="https://commons.wikimedia.org/wiki/File:2008Computex_DnI_Award_SSI_SATA_HDD_Docking_Station_SI-series.jpg">Rico Shen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/external-ide-enclosure.webp" aria-label="Enlarge Legacy IDE enclosure" title="Open full size"><img width="700" height="529" loading="lazy" decoding="async" alt="An open external drive enclosure showing an older IDE hard drive and its bridge board" src="../assets/visuals/external-ide-enclosure.webp"></a><figcaption><strong>Legacy IDE enclosure</strong>This older external enclosure bridges an internal IDE drive to external USB or FireWire connections.<small><a href="https://commons.wikimedia.org/wiki/File:Usb_firewire_hard_disk_enclosure.jpg">boffy_b</a> · Copyrighted free use</small></figcaption></figure>
 </div>
+
+<h2 id="part-2">Solid-state drives (SSD)</h2>
+
 <p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
-<tbody>
-<tr><td data-l="Interface">SATA</td><td data-l="Speed">Up to about 550 MB/s (6 Gbps link)</td><td data-l="Know">Same interface as HDDs. 2.5-inch or M.2 SATA form. The bottleneck is the SATA link, not the flash.</td></tr>
-<tr><td data-l="Interface">PCIe</td><td data-l="Speed">Depends on generation and lanes</td><td data-l="Know">The high-speed expansion bus. NVMe drives run over PCIe lanes, typically four (x4).</td></tr>
-<tr><td data-l="Interface">NVMe (Non-Volatile Memory Express)</td><td data-l="Speed">About 3,500 MB/s (PCIe 3.0 x4), 7,000 MB/s (4.0), 12,000+ MB/s (5.0)</td><td data-l="Know">The protocol designed for flash over PCIe, with far deeper command queues than SATA's AHCI. Usually in M.2 form; also U.2 and add-in cards.</td></tr>
-<tr><td data-l="Interface">SAS (Serial Attached SCSI)</td><td data-l="Speed">12 or 24 Gbps link</td><td data-l="Know">Enterprise/server interface for HDDs and SSDs. Dual-ported for redundancy. SAS controllers can also run SATA drives, but not the other way round.</td></tr>
-</tbody></table></div>
-
-<h2>SSD form factors</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="680" height="493" loading="lazy" decoding="async" alt="An M.2 SATA SSD installed in a board next to a 2.5-inch enclosure" src="../assets/visuals/ssd-enclosure.webp"><figcaption>An adapter lets this M.2 SATA SSD fit a 2.5-inch drive bay.<small><a href="https://commons.wikimedia.org/wiki/File:Dual_SSD_SATA_adapter_with_Samsung_860_EVO_SSD_and_2.5-inch_enclosure.jpg">Siarhei Besarab</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="394" loading="lazy" decoding="async" alt="A Samsung NVMe SSD installed flat on a motherboard in an M.2 slot" src="../assets/visuals/nvme-mounted.webp"><figcaption>An M.2 SSD lies flat when seated and secured. Verify the slot&#x27;s supported protocol and card length.<small><a href="https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg">Ilya Plekhanov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="262" height="540" loading="lazy" decoding="async" alt="A small mSATA solid-state drive card" src="../assets/visuals/msata-card.webp"><figcaption>An mSATA SSD is an older compact SATA form factor.<small><a href="https://commons.wikimedia.org/wiki/File:MSATA_SSD.jpg">Useranonymoususer</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="401" loading="lazy" decoding="async" alt="A U.2 enterprise NVMe drive with its connector visible" src="../assets/visuals/u2-ssd.webp"><figcaption>An enterprise U.2 SSD. NVMe can be used with several physical form factors.<small><a href="https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD%2C_U.2_%28SFF-8639%29_form-factor.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sata-ssd-open.webp" aria-label="Enlarge SATA SSD" title="Open full size"><img width="670" height="447" loading="lazy" decoding="async" alt="An opened 2.5-inch SATA SSD with its circuit board exposed" src="../assets/visuals/sata-ssd-open.webp"></a><figcaption><strong>SATA SSD</strong>Inside a 2.5-inch SATA SSD. The circuit board carries flash memory and the controller.<small><a href="https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_case_opened-40580.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
-<p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>SATA</h3>
+<b class="prompt">Speed (approx.)</b>
+<p>Up to about 550 MB/s (6 Gbps link)</p>
+<b class="prompt">What to know</b>
+<p>Same interface as HDDs. 2.5-inch or M.2 SATA form. The bottleneck is the SATA link, not the flash.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sata-connectors.webp" aria-label="Enlarge SATA data and power" title="Open full size"><img width="680" height="454" loading="lazy" decoding="async" alt="A drive with narrow SATA data and wide SATA power connectors" src="../assets/visuals/sata-connectors.webp"></a><figcaption><strong>SATA data and power</strong>SATA uses separate connectors for data and power. The power connector is wider.<small><a href="https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg">Bubba73</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sata-data-lead.webp" aria-label="Enlarge SATA data cable" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A red SATA data cable with keyed ends" src="../assets/visuals/sata-data-lead.webp"></a><figcaption><strong>SATA data cable</strong>The narrow, keyed SATA data cable connects a drive to the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:Sata_cable.JPG">greekwikipedian</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>PCIe</h3>
+<b class="prompt">Speed (approx.)</b>
+<p>Depends on generation and lanes</p>
+<b class="prompt">What to know</b>
+<p>The high-speed expansion bus. NVMe drives run over PCIe lanes, typically four (x4).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/u2-ssd.webp" aria-label="Enlarge U.2 SSD" title="Open full size"><img width="700" height="401" loading="lazy" decoding="async" alt="A U.2 enterprise NVMe drive with its connector visible" src="../assets/visuals/u2-ssd.webp"></a><figcaption><strong>U.2 SSD</strong>An enterprise U.2 SSD. NVMe can be used with several physical form factors.<small><a href="https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD%2C_U.2_%28SFF-8639%29_form-factor.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>NVMe (Non-Volatile Memory Express)</h3>
+<b class="prompt">Speed (approx.)</b>
+<p>About 3,500 MB/s (PCIe 3.0 x4), 7,000 MB/s (4.0), 12,000+ MB/s (5.0)</p>
+<b class="prompt">What to know</b>
+<p>The protocol designed for flash over PCIe, with far deeper command queues than SATA's AHCI. Usually in M.2 form; also U.2 and add-in cards.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/nvme-mounted.webp" aria-label="Enlarge Installed M.2 SSD" title="Open full size"><img width="700" height="394" loading="lazy" decoding="async" alt="A Samsung NVMe SSD installed flat on a motherboard in an M.2 slot" src="../assets/visuals/nvme-mounted.webp"></a><figcaption><strong>Installed M.2 SSD</strong>An M.2 SSD lies flat when seated and secured. Verify the slot&#x27;s supported protocol and card length.<small><a href="https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg">Ilya Plekhanov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SAS (Serial Attached SCSI)</h3>
+<b class="prompt">Speed (approx.)</b>
+<p>12 or 24 Gbps link</p>
+<b class="prompt">What to know</b>
+<p>Enterprise/server interface for HDDs and SSDs. Dual-ported for redundancy. SAS controllers can also run SATA drives, but not the other way round.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sas-drive-interface.webp" aria-label="Enlarge SAS interface" title="Open full size"><img width="700" height="394" loading="lazy" decoding="async" alt="A close-up of an SFF-8482 SAS drive connector" src="../assets/visuals/sas-drive-interface.webp"></a><figcaption><strong>SAS interface</strong>SFF-8482 is a combined connector used on SAS drives.<small><a href="https://commons.wikimedia.org/wiki/File:SFF-8482.jpg">Nosachevd</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sas-sata-side-by-side.webp" aria-label="Enlarge SAS and SATA" title="Open full size"><img width="700" height="163" loading="lazy" decoding="async" alt="SAS and SATA drive connectors photographed for comparison" src="../assets/visuals/sas-sata-side-by-side.webp"></a><figcaption><strong>SAS and SATA</strong>The SAS and SATA connector profiles differ at the join between the data and power areas.<small><a href="https://commons.wikimedia.org/wiki/File:SASvsSATA_Connector.JPG">Gmelander</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<h2 id="part-3">SSD form factors</h2>
+
+<div class="concept">
+<div class="explanation"><h3>M.2 size and fit</h3>
+<p>Read 2280 as 22 mm wide and 80 mm long. Other sizes include 2230, 2242 and 22110. Check the mounting point and the key before buying a drive.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/m2.webp" aria-label="Enlarge M.2 SATA and NVMe" title="Open full size"><img width="516" height="650" loading="lazy" decoding="async" alt="M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches" src="../assets/visuals/m2.webp"></a><figcaption><strong>M.2 SATA and NVMe</strong>M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.<small><a href="https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png">ガラパリ</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>M.2 interface</h3>
+<p>Keying tells you which cards can fit. An M key can support PCIe x4, a B key up to x2. A B+M card can fit either socket. Check the manual for SATA or NVMe support and shared SATA ports. Match an external enclosure to the same protocol.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ssd-enclosure.webp" aria-label="Enlarge SSD adapter" title="Open full size"><img width="680" height="493" loading="lazy" decoding="async" alt="An M.2 SATA SSD installed in a board next to a 2.5-inch enclosure" src="../assets/visuals/ssd-enclosure.webp"></a><figcaption><strong>SSD adapter</strong>An adapter lets this M.2 SATA SSD fit a 2.5-inch drive bay.<small><a href="https://commons.wikimedia.org/wiki/File:Dual_SSD_SATA_adapter_with_Samsung_860_EVO_SSD_and_2.5-inch_enclosure.jpg">Siarhei Besarab</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>M.2 cooling</h3>
+<p>Some boards cover the SSD with a heatsink. Check the clearance and the location of the retaining screw before installation.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/m2-heatsink-board.webp" aria-label="Enlarge M.2 heatsink" title="Open full size"><img width="360" height="540" loading="lazy" decoding="async" alt="A motherboard build with its M.2 slot covered by a heatsink" src="../assets/visuals/m2-heatsink-board.webp"></a><figcaption><strong>M.2 heatsink</strong>Some motherboards place a removable heatsink over an installed M.2 drive.<small><a href="https://commons.wikimedia.org/wiki/File:Astaroth-_Build_in_Progress.jpg">bwDraco</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+</div>
+</div>
 <p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
-<div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
-
 <div class="study-photos">
-<figure class="study-photo"><img width="360" height="540" loading="lazy" decoding="async" alt="A motherboard build with its M.2 slot covered by a heatsink" src="../assets/visuals/m2-heatsink-board.webp"><figcaption>Some motherboards place a removable heatsink over an installed M.2 drive.<small><a href="https://commons.wikimedia.org/wiki/File:Astaroth-_Build_in_Progress.jpg">bwDraco</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/msata-card.webp" aria-label="Enlarge mSATA SSD" title="Open full size"><img width="262" height="540" loading="lazy" decoding="async" alt="A small mSATA solid-state drive card" src="../assets/visuals/msata-card.webp"></a><figcaption><strong>mSATA SSD</strong>An mSATA SSD is an older compact SATA form factor.<small><a href="https://commons.wikimedia.org/wiki/File:MSATA_SSD.jpg">Useranonymoususer</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
 </div>
+<div class="trap"><b>Common mistake.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
 
-<h2>RAID</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="492" loading="lazy" decoding="async" alt="An Adaptec PCIe RAID controller card" src="../assets/visuals/raid-controller.webp"><figcaption>A hardware RAID controller connects drives and manages the array.<small><a href="https://commons.wikimedia.org/wiki/File:Adaptec_3152-8i.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-4">RAID</h2>
+
 <p>RAID combines several disks into one logical volume to get speed, redundancy, or both. Redundancy protects against a drive failing; it is <b>not a backup</b>, because deleting a file, ransomware or corruption is copied to every disk instantly.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/raid-controller.webp" aria-label="Enlarge RAID controller" title="Open full size"><img width="700" height="492" loading="lazy" decoding="async" alt="An Adaptec PCIe RAID controller card" src="../assets/visuals/raid-controller.webp"></a><figcaption><strong>RAID controller</strong>A hardware RAID controller connects drives and manages the array.<small><a href="https://commons.wikimedia.org/wiki/File:Adaptec_3152-8i.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Level</th><th>How it works</th><th>Min drives</th><th>Survives</th><th>Usable space</th></tr></thead>
 <tbody>
@@ -202,27 +256,61 @@
 <p class="note">"p" marks parity blocks. In RAID 5 parity rotates across the disks so no single disk becomes a bottleneck.</p>
 <div class="tip"><b>Picking a level.</b> Fastest with no protection: 0. Simplest protection with two disks: 1. Most usable space with single-disk protection: 5. Survive two failures: 6. Best performance and protection, budget allows half the space: 10.</div>
 
-<h2>Removable and optical storage</h2>
+<h2 id="part-5">Removable and optical storage</h2>
+
+<div class="concept">
+<div class="explanation"><h3>USB flash drives</h3>
+<p>A flash drive combines storage and a USB connector. If you can read files but cannot save changes, check for a physical write-protect switch.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="386" height="520" loading="lazy" decoding="async" alt="A USB flash drive with its protective cap removed" src="../assets/visuals/usb-flash-drive.webp"><figcaption>A USB flash drive stores files in flash memory and connects through USB.<small><a href="https://commons.wikimedia.org/wiki/File:USB_flash_drive.jpg">Dori</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="298" loading="lazy" decoding="async" alt="Different removable memory card formats arranged by size" src="../assets/visuals/memory-cards.webp"><figcaption>Memory cards use different shapes and sizes. The slot or adapter must match the card.<small><a href="https://commons.wikimedia.org/wiki/File:Memory-card-comparison.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="590" height="540" loading="lazy" decoding="async" alt="An external USB reader with multiple slots for different memory cards" src="../assets/visuals/usb-card-reader.webp"><figcaption>A multi-format card reader connects removable memory cards to a computer over USB.<small><a href="https://commons.wikimedia.org/wiki/File:Usbcardreader.png">Alexander Jones</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="An internal optical drive with the upper cover removed and a disc inside" src="../assets/visuals/optical-drive.webp"><figcaption>Inside an optical drive. The mechanism spins the disc while the laser reads it.<small><a href="https://commons.wikimedia.org/wiki/File:DVD_drive_operations.JPG">WDKeeper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-flash-drive.webp" aria-label="Enlarge USB flash drive" title="Open full size"><img width="386" height="520" loading="lazy" decoding="async" alt="A USB flash drive with its protective cap removed" src="../assets/visuals/usb-flash-drive.webp"></a><figcaption><strong>USB flash drive</strong>A USB flash drive stores files in flash memory and connects through USB.<small><a href="https://commons.wikimedia.org/wiki/File:USB_flash_drive.jpg">Dori</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/write-protected-usb.webp" aria-label="Enlarge Write protection" title="Open full size"><img width="700" height="465" loading="lazy" decoding="async" alt="USB flash drive with a physical write-protection slider" src="../assets/visuals/write-protected-usb.webp"></a><figcaption><strong>Write protection</strong>The physical write-protect switch is an extra safeguard when carrying files on a compatible flash drive.<small><a href="https://commons.wikimedia.org/wiki/File:USB_stick_with_write_protection_IMGP7832_wp.jpg">Rainer Knäpper (smial)</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
 </div>
-<p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Memory cards</h3>
+<p>First match the physical format, such as SD, microSD, CompactFlash or CFexpress. Then check the reader’s capacity and speed support. A microSD adapter changes the fit.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="481" loading="lazy" decoding="async" alt="A Sony internal optical drive with its disc tray extended" src="../assets/visuals/optical-drive-mechanism.webp"><figcaption>The extended tray provides access for loading a disc into the drive.<small><a href="https://commons.wikimedia.org/wiki/File:Sony_CRX310S-Internal-PC-DVD-Drive-Opened.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="285" loading="lazy" decoding="async" alt="The faceplate of an internal optical drive with a Blu-ray Disc logo" src="../assets/visuals/blu-ray-drive-front.webp"><figcaption>The front label can help identify a Blu-ray optical drive.<small><a href="https://commons.wikimedia.org/wiki/File:Blu-ray_Disc_logo_on_LG_WH14NS40.jpg">Hobart</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="528" loading="lazy" decoding="async" alt="An opened microSD-to-SD adapter and its contacts" src="../assets/visuals/micro-sd-adapter-open.webp"><figcaption>A microSD adapter routes the small card&#x27;s contacts to the full-size SD contact pattern.<small><a href="https://commons.wikimedia.org/wiki/File:Micro_sd_adapter_opened.jpg">Laserlicht</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="465" loading="lazy" decoding="async" alt="USB flash drive with a physical write-protection slider" src="../assets/visuals/write-protected-usb.webp"><figcaption>The physical write-protect switch is an extra safeguard when carrying files on a compatible flash drive.<small><a href="https://commons.wikimedia.org/wiki/File:USB_stick_with_write_protection_IMGP7832_wp.jpg">Rainer Knäpper (smial)</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/memory-cards.webp" aria-label="Enlarge Memory card formats" title="Open full size"><img width="670" height="298" loading="lazy" decoding="async" alt="Different removable memory card formats arranged by size" src="../assets/visuals/memory-cards.webp"></a><figcaption><strong>Memory card formats</strong>Memory cards use different shapes and sizes. The slot or adapter must match the card.<small><a href="https://commons.wikimedia.org/wiki/File:Memory-card-comparison.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/micro-sd-adapter-open.webp" aria-label="Enlarge microSD adapter" title="Open full size"><img width="700" height="528" loading="lazy" decoding="async" alt="An opened microSD-to-SD adapter and its contacts" src="../assets/visuals/micro-sd-adapter-open.webp"></a><figcaption><strong>microSD adapter</strong>A microSD adapter routes the small card&#x27;s contacts to the full-size SD contact pattern.<small><a href="https://commons.wikimedia.org/wiki/File:Micro_sd_adapter_opened.jpg">Laserlicht</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-4"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3>Card readers and capacity</h3>
+<p>SD reaches 2 GB, SDHC 32 GB, SDXC 2 TB and SDUC 128 TB. SDHC normally uses FAT32 and SDXC uses exFAT. Speed classes such as U1, U3 and V30 describe sustained writing performance.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-card-reader.webp" aria-label="Enlarge Card reader" title="Open full size"><img width="590" height="540" loading="lazy" decoding="async" alt="An external USB reader with multiple slots for different memory cards" src="../assets/visuals/usb-card-reader.webp"></a><figcaption><strong>Card reader</strong>A multi-format card reader connects removable memory cards to a computer over USB.<small><a href="https://commons.wikimedia.org/wiki/File:Usbcardreader.png">Alexander Jones</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Optical drives</h3>
+<p>A motor spins the disc and a laser reads it. A CD holds about 700 MB. A single-layer DVD holds 4.7 GB and a dual-layer DVD holds 8.5 GB.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/optical-drive.webp" aria-label="Enlarge Optical drive" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="An internal optical drive with the upper cover removed and a disc inside" src="../assets/visuals/optical-drive.webp"></a><figcaption><strong>Optical drive</strong>Inside an optical drive. The mechanism spins the disc while the laser reads it.<small><a href="https://commons.wikimedia.org/wiki/File:DVD_drive_operations.JPG">WDKeeper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/optical-drive-mechanism.webp" aria-label="Enlarge Optical tray" title="Open full size"><img width="700" height="481" loading="lazy" decoding="async" alt="A Sony internal optical drive with its disc tray extended" src="../assets/visuals/optical-drive-mechanism.webp"></a><figcaption><strong>Optical tray</strong>The extended tray provides access for loading a disc into the drive.<small><a href="https://commons.wikimedia.org/wiki/File:Sony_CRX310S-Internal-PC-DVD-Drive-Opened.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Blu-ray</h3>
+<p>A standard Blu-ray layer holds 25 GB. Check the drive label for supported formats before using an archive or legacy installer.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/blu-ray-drive-front.webp" aria-label="Enlarge Blu-ray drive" title="Open full size"><img width="700" height="285" loading="lazy" decoding="async" alt="The faceplate of an internal optical drive with a Blu-ray Disc logo" src="../assets/visuals/blu-ray-drive-front.webp"></a><figcaption><strong>Blu-ray drive</strong>The front label can help identify a Blu-ray optical drive.<small><a href="https://commons.wikimedia.org/wiki/File:Blu-ray_Disc_logo_on_LG_WH14NS40.jpg">Hobart</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Four 2 TB drives use RAID 5. How much space can hold data?</summary>
+<p>One drive’s worth of capacity goes to distributed parity. Three drives’ worth remains, so the array provides about 6 TB before formatting.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.4</summary><p class="goal">Official wording: compare and contrast storage devices.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-3.html">← 3.3 RAM</a><a rel="next" href="../learn/c1-3-5.html">3.5 Motherboards, CPUs, firmware and expansion cards →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-3.html">← 3.3 RAM</a><a rel="next" href="../learn/c1-3-5.html">3.5 Motherboards, CPUs, firmware and expansion cards →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which RAID level needs at least three drives and survives one drive failure using parity?","o":["RAID 5","RAID 0","RAID 1","RAID 10"],"a":0,"e":"RAID 5 stripes data with parity across 3+ drives and tolerates one failure. RAID 6 needs 4+ and tolerates two.","topic":"c1-3-4"},{"q":"Four 2 TB drives are configured as RAID 10. How much usable space is there?","o":["4 TB","2 TB","6 TB","8 TB"],"a":0,"e":"RAID 10 mirrors pairs then stripes them, so usable space is half the total: 8 TB ÷ 2 = 4 TB.","topic":"c1-3-4"},{"q":"A new M.2 SATA SSD fits the slot but isn't detected. What is the most likely reason?","o":["The M.2 slot supports NVMe only","The drive needs a SATA power cable","The drive must be formatted FAT32 first","M.2 drives require RAID mode"],"a":0,"e":"M.2 slots may support SATA, NVMe or both. A SATA M.2 drive in an NVMe-only slot can fit physically but won't be detected.","topic":"c1-3-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which RAID level needs at least three drives and survives one drive failure using parity?","o":["RAID 5","RAID 0","RAID 1","RAID 10"],"a":0,"e":"RAID 5 stripes data with parity across 3+ drives and tolerates one failure. RAID 6 needs 4+ and tolerates two.","topic":"c1-3-4"},{"q":"Four 2 TB drives are configured as RAID 10. How much usable space is there?","o":["4 TB","2 TB","6 TB","8 TB"],"a":0,"e":"RAID 10 mirrors pairs then stripes them, so usable space is half the total: 8 TB ÷ 2 = 4 TB.","topic":"c1-3-4"},{"q":"A new M.2 SATA SSD fits the slot but isn't detected. What is the most likely reason?","o":["The M.2 slot supports NVMe only","The drive needs a SATA power cable","The drive must be formatted FAT32 first","M.2 drives require RAID mode"],"a":0,"e":"M.2 slots may support SATA, NVMe or both. A SATA M.2 drive in an NVMe-only slot can fit physically but won't be detected.","topic":"c1-3-4"},{"q":"Two scratch disks need maximum combined capacity and speed. Their data is temporary and either disk failing can destroy the volume. Which level fits?","o":["RAID 0","RAID 1","RAID 6","RAID 5"],"a":0,"e":"Striping spreads blocks across drives without allocating space to mirrors or parity.","topic":"c1-3-4"},{"q":"Two drives must hold identical copies so the system can continue after either one fails. Which level fits?","o":["RAID 0","RAID 1","RAID 6","RAID 5"],"a":1,"e":"A two-drive mirror maintains a complete copy on each member.","topic":"c1-3-4"},{"q":"A six-disk array must survive any two simultaneous disk failures using distributed parity. Which level provides this?","o":["RAID 0","RAID 1","RAID 6","RAID 5"],"a":2,"e":"RAID 6 reserves two drives’ worth of capacity for dual parity.","topic":"c1-3-4"}]}</script>
 </body>
 </html>

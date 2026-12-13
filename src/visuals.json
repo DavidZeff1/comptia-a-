@@ -5,8 +5,7 @@
     "items": [
       ["laptop", "Core 1 · 220-1201", "Devices, networking, hardware and cloud"],
       ["settings", "Core 2 · 220-1202", "Operating systems, security and IT support"]
-    ],
-    "photos": ["laptop", "network-tools"]
+    ]
   },
   "home-method": {
     "title": "The six-step troubleshooting method",
@@ -55,8 +54,7 @@
       ["memory-stick", "SO-DIMM", "Short, replaceable memory module"],
       ["hard-drive", "M.2 SSD", "Small board secured at one end"],
       ["wifi", "Wi-Fi card", "Tiny antenna leads run into the lid"]
-    ],
-    "photos": ["laptop", "fingerprint-reader"]
+    ]
   },
   "c1-1-2": {
     "title": "Match the connection to the accessory",
@@ -66,8 +64,7 @@
       ["headphones", "Bluetooth", "Short-range links such as headsets"],
       ["smartphone", "NFC", "Tap-range badges and payments"],
       ["monitor", "Dock", "One connection for several peripherals"]
-    ],
-    "photos": ["usb-c"]
+    ]
   },
   "c1-1-3": {
     "title": "Pair a Bluetooth accessory",
@@ -104,8 +101,7 @@
       ["server", "DHCP", "Leases an address and settings"],
       ["globe", "DNS", "Resolves names"],
       ["folder", "File server", "Provides shared storage"]
-    ],
-    "photos": ["server-rack"]
+    ]
   },
   "c1-2-4": {
     "title": "How a client requests a DHCP lease",
@@ -125,8 +121,7 @@
       ["router", "Router", "Moves traffic between networks"],
       ["network", "Switch", "Forwards frames on the LAN"],
       ["wifi", "Access point", "Bridges Wi-Fi devices onto the LAN"]
-    ],
-    "photos": ["ethernet-switch", "router", "rack-patch", "sfp"]
+    ]
   },
   "c1-2-6": {
     "title": "Where each network setting comes in",
@@ -136,8 +131,7 @@
       ["network", "Subnet mask", "Determines what is local"],
       ["router", "Default gateway", "Forwards off-subnet traffic"],
       ["globe", "DNS server", "Resolves hostnames"]
-    ],
-    "photos": ["router"]
+    ]
   },
   "c1-2-7": {
     "title": "Four ways the internet reaches a building",
@@ -157,8 +151,7 @@
       ["wrench", "Crimper", "Attaches a modular plug"],
       ["radio", "Tone and probe", "Traces a cable run"],
       ["activity", "Wi-Fi analyzer", "Shows signal and channel overlap"]
-    ],
-    "photos": ["network-tools", "standalone-cable-tester", "tone-probe", "fiber-meter"]
+    ]
   },
   "c1-3-1": {
     "title": "How two common displays create an image",
@@ -166,8 +159,7 @@
     "items": [
       ["monitor", "LCD", "Liquid crystals filter a backlight"],
       ["sun", "OLED", "Each pixel emits its own light"]
-    ],
-    "photos": ["subpixels", "oled-subpixels"]
+    ]
   },
   "c1-3-2": {
     "title": "Recognize connectors by shape",
@@ -177,8 +169,7 @@
       ["monitor", "HDMI", "Broad, tapered video plug"],
       ["plug", "USB-C", "Small, reversible oval"],
       ["scan-line", "LC fiber", "Small fiber plug with a latch"]
-    ],
-    "photos": ["rj45", "hdmi-plug", "usb-c", "lc-sc"]
+    ]
   },
   "c1-3-3": {
     "title": "Desktop versus laptop memory",
@@ -186,8 +177,7 @@
     "items": [
       ["memory-stick", "DIMM", "Long module common in desktops"],
       ["laptop", "SO-DIMM", "Shorter module common in laptops"]
-    ],
-    "photos": ["ram"]
+    ]
   },
   "c1-3-4": {
     "title": "Striping, mirroring and parity",
@@ -197,8 +187,7 @@
       ["copy", "RAID 1", "Mirrored copies"],
       ["database", "RAID 5", "Striping with single distributed parity"],
       ["hard-drive", "RAID 10", "Striping across mirrored pairs"]
-    ],
-    "photos": ["hard-drive", "m2"]
+    ]
   },
   "c1-3-5": {
     "title": "Locate the major motherboard connections",
@@ -208,8 +197,7 @@
       ["cpu", "CPU socket", "Accepts a compatible processor"],
       ["memory-stick", "DIMM slots", "Connect system memory"],
       ["plug", "PCIe slots", "Connect expansion cards"]
-    ],
-    "photos": ["motherboard"]
+    ]
   },
   "c1-3-6": {
     "title": "A desktop power supply feeds separate components",
@@ -219,8 +207,7 @@
       ["circuit-board", "24-pin ATX", "Main motherboard power"],
       ["cpu", "4+4-pin EPS", "CPU power"],
       ["monitor", "PCIe power", "Graphics card power"]
-    ],
-    "photos": ["power-supply", "modular-psu", "atx-board-power", "pcie-power-plug"]
+    ]
   },
   "c1-3-7": {
     "title": "Put a shared printer into service",
@@ -230,8 +217,7 @@
       ["network", "Connect", "Join the intended network"],
       ["settings", "Configure", "Install the driver and set permissions"],
       ["circle-check", "Verify", "Print and scan a test page"]
-    ],
-    "photos": ["multifunction"]
+    ]
   },
   "c1-3-8": {
     "title": "The seven stages of laser printing",
@@ -272,8 +258,7 @@
       ["zap", "No power", "Check outlet, cable and PSU"],
       ["memory-stick", "No POST", "Check diagnostic codes and RAM seating"],
       ["hard-drive", "POST passes", "Check boot device and boot order"]
-    ],
-    "photos": ["power-supply", "failed-capacitors", "post-display", "psu-tester", "repair-toolkit"]
+    ]
   },
   "c1-5-2": {
     "title": "Protect the data when a drive starts failing",
@@ -283,8 +268,7 @@
       ["hard-drive", "Protect the data", "Back up readable data if safe"],
       ["wrench", "Replace the drive", "Follow the array or system procedure"],
       ["circle-check", "Verify", "Check the rebuild or restore"]
-    ],
-    "photos": ["hard-drive", "nas-bays"]
+    ]
   },
   "c1-5-3": {
     "title": "Trace a blank screen from display to source",
@@ -294,8 +278,7 @@
       ["monitor", "Input setting", "Select the right source"],
       ["cable", "Cable and port", "Try known-good parts"],
       ["laptop", "Video output", "Check the computer or GPU"]
-    ],
-    "photos": ["hdmi", "projector-ports", "faulty-display-connector", "cracked-lcd", "lcd-image-retention"]
+    ]
   },
   "c1-5-4": {
     "title": "Separate typical mobile hardware symptoms",
@@ -304,8 +287,7 @@
       ["battery-charging", "Rapid drain", "Check battery health and usage"],
       ["smartphone", "No touch response", "Check screen condition and digitizer"],
       ["flame", "Overheating", "Inspect cooling, workload and charging"]
-    ],
-    "photos": ["phone-internals", "cracked-phone", "swollen-battery", "centrifugal-fan"]
+    ]
   },
   "c1-5-5": {
     "title": "Test a network from nearest to farthest",
@@ -315,8 +297,7 @@
       ["settings", "IP settings", "Check address, mask and gateway"],
       ["router", "Gateway", "Test local network reachability"],
       ["globe", "DNS and internet", "Compare name lookups and IP reachability"]
-    ],
-    "photos": ["rj45", "ethernet-switch", "tone-probe"]
+    ]
   },
   "c1-5-6": {
     "title": "Use a test page to narrow down a printer fault",
@@ -325,8 +306,7 @@
       ["printer", "Print the internal test page", "Generate it on the printer"],
       ["file-text", "Looks correct", "Check the client queue, driver or network"],
       ["wrench", "Shows the fault", "Check supplies, paper path or print engine"]
-    ],
-    "photos": ["multifunction", "paper-jam", "open-printer"]
+    ]
   },
   "c2-1-1": {
     "title": "Choose a file system for the intended device",
@@ -529,8 +509,7 @@
       ["router", "Router admin", "Change default credentials and update firmware"],
       ["wifi", "Wireless access", "Use strong encryption and a strong passphrase"],
       ["network", "Network separation", "Keep guest or IoT devices separate"]
-    ],
-    "photos": ["router"]
+    ]
   },
   "c2-2-11": {
     "title": "Three browser protections",

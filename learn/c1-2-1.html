@@ -117,17 +117,17 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.1</li></ol></nav><section class="obj" id="c1-2-1">
 <h1><span class="n">2.1</span> TCP and UDP ports and protocols</h1>
-
-<p class="goal">Official wording: compare and contrast TCP and UDP ports, protocols, and their purposes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">An IP address gets traffic to a host. The destination port identifies the service. The transport protocol determines how data travels.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">TCP vs UDP</a><a href="#part-2">Match each service to its port</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>TCP and UDP move data differently</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>TCP</b><span>Acknowledgements, ordering and retransmission</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:71.4286%"></span><span class="study-node-text"><b>UDP</b><span>Datagrams without a delivery guarantee</span></span></li></ul></figure>
 <div class="lesson-content">
 <p>An IP address gets data to the right computer. A port number gets it to the right program on that computer. A web server listens on port 443, so when your browser connects to port 443 on that address, the operating system hands the traffic to the web server and not to the mail server running on the same machine. Ports are numbered 0–65535; the "well-known" ports below 1024 are reserved for standard services, which is why they are fixed enough to memorise.</p>
 
-<h2>TCP vs UDP</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/packet-list.webp" aria-label="Open full-size screenshot. Wireshark screenshot with a packet list and protocol details" title="Open full-size screenshot"><img width="1149" height="911" loading="lazy" decoding="async" alt="Wireshark screenshot with a packet list and protocol details" src="../assets/visuals/packet-list.webp"></a><figcaption>A packet analyzer lists each captured packet and its protocol. TCP and UDP are transport protocols visible in a capture.<small><a href="https://commons.wikimedia.org/wiki/File:Wireshark_Network_Analyzer_Screen.png">Laurachappell</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-1">TCP vs UDP</h2>
+
 <p>Both carry data between ports. They differ in whether they guarantee delivery.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/packet-list.webp" aria-label="Enlarge Packet list" title="Open full size"><img width="1149" height="911" loading="lazy" decoding="async" alt="Wireshark screenshot with a packet list and protocol details" src="../assets/visuals/packet-list.webp"></a><figcaption><strong>Packet list</strong>A packet analyzer lists each captured packet and its protocol. TCP and UDP are transport protocols visible in a capture.<small><a href="https://commons.wikimedia.org/wiki/File:Wireshark_Network_Analyzer_Screen.png">Laurachappell</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th></th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
 <tbody>
@@ -138,7 +138,7 @@
 </tbody></table></div>
 <div class="why"><b>Why VoIP uses UDP.</b> A lost packet in a phone call is a tiny glitch. If TCP paused the call to resend it, the delay would be worse than the glitch, because the resent audio would arrive too late to be useful.</div>
 
-<h2>The ports on the official list</h2>
+<h2 id="part-2">Match each service to its port</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Port</th><th>Protocol</th><th>Transport</th><th>What it does</th><th>Secure?</th></tr></thead>
 <tbody>
@@ -159,13 +159,15 @@
 </tbody></table></div>
 <div class="tip"><b>POP3 vs IMAP.</b> Someone who reads email on a phone and a laptop and complains that messages "disappear" from one device after being read on the other is using POP3. Switch the account to IMAP (or Exchange) so mail stays on the server.</div>
 <p>The <a href="../ports.html">ports drill</a> covers these plus the extra ports (SNMP 161/162, NTP 123, Kerberos 88, RADIUS 1812/1813, LDAPS 636, IMAPS 993, POP3S 995, syslog 514, TFTP 69) that appear in other objectives.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A voice call drops a fraction of a second of audio. Why might the app move on immediately?</summary>
+<p>A late syllable interrupts the next one. UDP lets the application favour timely playback while TCP would wait for missing data to be delivered in order.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-1"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.1</summary><p class="goal">Official wording: compare and contrast TCP and UDP ports, protocols, and their purposes.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-1-3.html">← 1.3 Mobile network connectivity and app support</a><a rel="next" href="../learn/c1-2-2.html">2.2 Wireless networking technologies →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-1-3.html">← 1.3 Mobile network connectivity and app support</a><a rel="next" href="../learn/c1-2-2.html">2.2 Wireless networking technologies →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which port does LDAP use by default?","o":["389","143","445","3389"],"a":0,"e":"LDAP uses 389. LDAPS (LDAP over TLS) uses 636. 143 is IMAP, 445 is SMB, 3389 is RDP.","topic":"c1-2-1"},{"q":"A user reads email on a laptop and a phone. Messages read on the laptop no longer appear on the phone. Which protocol should the account use instead?","o":["IMAP","POP3","SMTP","SNMP"],"a":0,"e":"POP3 downloads mail and typically deletes it from the server. IMAP keeps mail on the server and syncs folders across devices.","topic":"c1-2-1"},{"q":"Which statement about UDP is correct?","o":["It is connectionless and does not resend lost data","It uses a three-way handshake","It guarantees data arrives in order","It is used for web pages and file transfers"],"a":0,"e":"UDP just sends datagrams with no handshake, acknowledgements or resending. That's why it's used for DNS lookups, DHCP, VoIP and streaming.","topic":"c1-2-1"},{"q":"Which port does RDP use?","o":["3389","22","23","443"],"a":0,"e":"Remote Desktop Protocol uses TCP (and UDP) 3389. 22 is SSH, 23 Telnet, 443 HTTPS.","topic":"c1-2-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which port does LDAP use by default?","o":["389","143","445","3389"],"a":0,"e":"LDAP uses 389. LDAPS (LDAP over TLS) uses 636. 143 is IMAP, 445 is SMB, 3389 is RDP.","topic":"c1-2-1"},{"q":"A user reads email on a laptop and a phone. Messages read on the laptop no longer appear on the phone. Which protocol should the account use instead?","o":["IMAP","POP3","SMTP","SNMP"],"a":0,"e":"POP3 downloads mail and typically deletes it from the server. IMAP keeps mail on the server and syncs folders across devices.","topic":"c1-2-1"},{"q":"Which statement about UDP is correct?","o":["It is connectionless and does not resend lost data","It uses a three-way handshake","It guarantees data arrives in order","It is used for web pages and file transfers"],"a":0,"e":"UDP just sends datagrams with no handshake, acknowledgements or resending. That's why it's used for DNS lookups, DHCP, VoIP and streaming.","topic":"c1-2-1"},{"q":"Which port does RDP use?","o":["3389","22","23","443"],"a":0,"e":"Remote Desktop Protocol uses TCP (and UDP) 3389. 22 is SSH, 23 Telnet, 443 HTTPS.","topic":"c1-2-1"},{"q":"Which port normally carries modern Windows file sharing using SMB directly over TCP?","o":["TCP 445","TCP 22","UDP 53","TCP 443"],"a":0,"e":"Direct SMB uses TCP 445 for file and printer sharing.","topic":"c1-2-1"},{"q":"Which default port carries SFTP over an SSH connection?","o":["TCP 445","TCP 22","UDP 53","TCP 443"],"a":1,"e":"SFTP uses the SSH transport and its usual TCP port 22.","topic":"c1-2-1"},{"q":"Which transport and port commonly carry a small initial DNS query to a traditional resolver?","o":["TCP 445","TCP 22","UDP 53","TCP 443"],"a":2,"e":"Traditional DNS commonly starts on UDP 53 and can also use TCP 53 when needed.","topic":"c1-2-1"}]}</script>
 </body>
 </html>

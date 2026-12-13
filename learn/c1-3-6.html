@@ -117,41 +117,80 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.6</li></ol></nav><section class="obj" id="c1-3-6">
 <h1><span class="n">3.6</span> Power supplies</h1>
-
-<p class="goal">Official wording: given a scenario, install the appropriate power supply.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Follow power from the wall to each component. Check total output, connector types and the capacity needed during peak loads.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Input: 110–120 V AC vs 220–240 V AC</a><a href="#part-2">Output: 3.3 V, 5 V, 12 V</a><a href="#part-3">20+4 pin motherboard connector</a><a href="#part-4">Graphics card power</a><a href="#part-5">Redundant power supply</a><a href="#part-6">Modular power supply</a><a href="#part-7">Wattage rating</a><a href="#part-8">Energy efficiency</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>A desktop power supply feeds separate components</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Power supply</b><span>Converts AC input to DC outputs</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:0.0000%"></span><span class="study-node-text"><b>24-pin ATX</b><span>Main motherboard power</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:14.2857%"></span><span class="study-node-text"><b>4+4-pin EPS</b><span>CPU power</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>PCIe power</b><span>Graphics card power</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="554" loading="lazy" decoding="async" alt="An ATX power supply with cooling fan and output cables" src="../assets/visuals/power-supply.webp"><figcaption>An ATX power supply with attached cables.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg">Dmitry Makeev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="479" loading="lazy" decoding="async" alt="A modular ATX power supply with cables plugged into its socket panel" src="../assets/visuals/modular-psu.webp"><figcaption>A fully modular supply lets you attach the cable sets the system needs.<small><a href="https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg">Project Kei</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="505" loading="lazy" decoding="async" alt="Motherboard sockets for 24-pin main power and 8-pin and 4-pin CPU power" src="../assets/visuals/atx-board-power.webp"><figcaption>Motherboard power sockets. The long 24-pin socket serves the board and the smaller sockets serve the CPU.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg">Tobias Maier</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="387" loading="lazy" decoding="async" alt="A PCIe power plug split into six-pin and two-pin pieces" src="../assets/visuals/pcie-power-plug.webp"><figcaption>A 6+2-pin PCIe power lead can supply a graphics card with a six-pin or eight-pin socket.<small><a href="https://commons.wikimedia.org/wiki/File:PCIe_6%2B2_connector.jpg">Cybercobra</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
+<h2>Power, connectors and capacity</h2>
 <p>The power supply unit (PSU) converts alternating current (AC) from the wall into the low-voltage direct current (DC) that components use.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Item</th><th>What to know</th></tr></thead>
-<tbody>
-<tr><td data-l="Item">Input: 110–120 V AC vs 220–240 V AC</td><td data-l="Know">North America uses 110–120 V at 60 Hz; Europe, Israel and most of the world use 220–240 V at 50 Hz. Most modern PSUs and laptop adapters are auto-switching (they accept 100–240 V). Older PSUs have a red voltage switch on the back: setting it to 115 V and plugging into 230 V destroys the PSU.</td></tr>
-<tr><td data-l="Item">Output: 3.3 V, 5 V, 12 V</td><td data-l="Know">12 V powers the hungry parts: CPU, GPU, fans, drive motors. 5 V powers USB ports and some drive electronics. 3.3 V powers some chipset, memory and M.2 circuitry. A multimeter on a Molex connector should show 12 V on the yellow wire and 5 V on the red wire, both against black (ground). Orange is 3.3 V.</td></tr>
-<tr><td data-l="Item">20+4 pin motherboard connector</td><td data-l="Know">The 24-pin main ATX connector, split so the 4-pin part can be detached for older 20-pin boards.</td></tr>
-<tr><td data-l="Item">Redundant power supply</td><td data-l="Know">Servers have two (or more) hot-swappable PSUs, each able to run the server alone. Connect each to a different circuit or UPS, so one failing PSU or circuit doesn't stop the server.</td></tr>
-<tr><td data-l="Item">Modular power supply</td><td data-l="Know">Cables detach from the PSU, so you attach only the ones you need. Better airflow, tidier build. Semi-modular units have the 24-pin and CPU cables fixed. Never mix modular cables between PSU brands or models; pinouts differ and can destroy drives.</td></tr>
-<tr><td data-l="Item">Wattage rating</td><td data-l="Know">The maximum continuous power the PSU can deliver. Add up the components (the GPU and CPU dominate) and leave headroom of about 20–30%, because PSUs run most efficiently around half load and components spike above their rated power.</td></tr>
-<tr><td data-l="Item">Energy efficiency</td><td data-l="Know">The share of wall power that becomes useful DC power; the rest becomes heat. Rated by 80 PLUS certification: White (80%), Bronze (82–85%), Silver, Gold (87–90%), Platinum, Titanium (up to about 94%).</td></tr>
-</tbody></table></div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/power-supply.webp" aria-label="Enlarge ATX power supply" title="Open full size"><img width="780" height="554" loading="lazy" decoding="async" alt="An ATX power supply with cooling fan and output cables" src="../assets/visuals/power-supply.webp"></a><figcaption><strong>ATX power supply</strong>An ATX power supply with attached cables.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg">Dmitry Makeev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Input: 110–120 V AC vs 220–240 V AC</h3>
+<p>North America uses 110–120 V at 60 Hz; Europe, Israel and most of the world use 220–240 V at 50 Hz. Most modern PSUs and laptop adapters are auto-switching (they accept 100–240 V). Older PSUs have a red voltage switch on the back: setting it to 115 V and plugging into 230 V destroys the PSU.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Output: 3.3 V, 5 V, 12 V</h3>
+<p>12 V powers the hungry parts: CPU, GPU, fans, drive motors. 5 V powers USB ports and some drive electronics. 3.3 V powers some chipset, memory and M.2 circuitry. A multimeter on a Molex connector should show 12 V on the yellow wire and 5 V on the red wire, both against black (ground). Orange is 3.3 V.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">20+4 pin motherboard connector</h3>
+<p>The 24-pin main ATX connector, split so the 4-pin part can be detached for older 20-pin boards.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/atx-board-power.webp" aria-label="Enlarge ATX power sockets" title="Open full size"><img width="680" height="505" loading="lazy" decoding="async" alt="Motherboard sockets for 24-pin main power and 8-pin and 4-pin CPU power" src="../assets/visuals/atx-board-power.webp"></a><figcaption><strong>ATX power sockets</strong>Motherboard power sockets. The long 24-pin socket serves the board and the smaller sockets serve the CPU.<small><a href="https://commons.wikimedia.org/wiki/File:ATX_Power_connectors_24pin_8pin_4pin_Motherboard.jpg">Tobias Maier</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/atx-main-connector.webp" aria-label="Enlarge 24-pin ATX" title="Open full size"><img width="700" height="519" loading="lazy" decoding="async" alt="A 24-pin ATX motherboard power plug" src="../assets/visuals/atx-main-connector.webp"></a><figcaption><strong>24-pin ATX</strong>The 24-pin ATX plug provides main power to the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Graphics card power</h3>
+<p>Check the GPU specification for 6-pin, 8-pin or 16-pin power. A 6+2 PCIe plug serves six or eight pins. The CPU’s 4+4 EPS connector has a different pinout.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/pcie-power-plug.webp" aria-label="Enlarge PCIe 6+2 power" title="Open full size"><img width="700" height="387" loading="lazy" decoding="async" alt="A PCIe power plug split into six-pin and two-pin pieces" src="../assets/visuals/pcie-power-plug.webp"></a><figcaption><strong>PCIe 6+2 power</strong>A 6+2-pin PCIe power lead can supply a graphics card with a six-pin or eight-pin socket.<small><a href="https://commons.wikimedia.org/wiki/File:PCIe_6%2B2_connector.jpg">Cybercobra</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/gpu-power-16-pin.webp" aria-label="Enlarge 16-pin GPU power" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="The 16-pin output of an Nvidia 12VHPWR graphics power adapter" src="../assets/visuals/gpu-power-16-pin.webp"></a><figcaption><strong>16-pin GPU power</strong>A 12VHPWR connector combines twelve power and ground pins with four smaller signal pins.<small><a href="https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter%2C_output_side.jpg">Benlisquare</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Redundant power supply</h3>
+<p>Servers have two (or more) hot-swappable PSUs, each able to run the server alone. Connect each to a different circuit or UPS, so one failing PSU or circuit doesn't stop the server.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Modular power supply</h3>
+<p>Cables detach from the PSU, so you attach only the ones you need. Better airflow, tidier build. Semi-modular units have the 24-pin and CPU cables fixed. Never mix modular cables between PSU brands or models; pinouts differ and can destroy drives.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/modular-psu.webp" aria-label="Enlarge Modular PSU" title="Open full size"><img width="670" height="479" loading="lazy" decoding="async" alt="A modular ATX power supply with cables plugged into its socket panel" src="../assets/visuals/modular-psu.webp"></a><figcaption><strong>Modular PSU</strong>A fully modular supply lets you attach the cable sets the system needs.<small><a href="https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg">Project Kei</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Wattage rating</h3>
+<p>The maximum continuous power the PSU can deliver. Add up the components (the GPU and CPU dominate) and leave headroom of about 20–30%, because PSUs run most efficiently around half load and components spike above their rated power.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Energy efficiency</h3>
+<p>The share of wall power that becomes useful DC power; the rest becomes heat. Rated by 80 PLUS certification: White (80%), Bronze (82–85%), Silver, Gold (87–90%), Platinum, Titanium (up to about 94%).</p>
+</div>
+</div>
+</div>
+
 <div class="tip"><b>Worked example.</b> A PC with a 125 W CPU, a 285 W graphics card and about 75 W for everything else draws roughly 485 W. Add 25% headroom and the right answer is a PSU of about 600–650 W, not 500 W.</div>
 <div class="trap"><b>Safety.</b> Never open a PSU. Its capacitors hold a dangerous charge even when unplugged. A faulty PSU is replaced, not repaired.</div>
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="519" loading="lazy" decoding="async" alt="A 24-pin ATX motherboard power plug" src="../assets/visuals/atx-main-connector.webp"><figcaption>The 24-pin ATX plug provides main power to the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="The 16-pin output of an Nvidia 12VHPWR graphics power adapter" src="../assets/visuals/gpu-power-16-pin.webp"><figcaption>A 12VHPWR connector combines twelve power and ground pins with four smaller signal pins.<small><a href="https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter%2C_output_side.jpg">Benlisquare</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A builder selects a 750 W PSU for a PC drawing 400 W. Will the PC constantly consume 750 W?</summary>
+<p>The rating describes maximum rated output. The PC draws what its components need, and the supply draws a little more from the wall because conversion loses energy as heat.</p></details>
 </div>
-</div>
-<label class="done"><input type="checkbox" data-learn="c1-3-6"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 3.6</summary><p class="goal">Official wording: given a scenario, install the appropriate power supply.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-6"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-5.html">← 3.5 Motherboards, CPUs, firmware and expansion cards</a><a rel="next" href="../learn/c1-3-7.html">3.7 Deploying multifunction devices and printers →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-5.html">← 3.5 Motherboards, CPUs, firmware and expansion cards</a><a rel="next" href="../learn/c1-3-7.html">3.7 Deploying multifunction devices and printers →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which voltage on a PSU powers the CPU, GPU and drive motors?","o":["12 V","3.3 V","5 V","-12 V"],"a":0,"e":"The 12 V rail supplies the high-power components. 5 V feeds USB and some electronics; 3.3 V feeds some chipset and memory circuitry.","topic":"c1-3-6"},{"q":"A PC's components draw about 480 W. Which PSU is the best choice?","o":["650 W, 80 PLUS Gold","500 W, 80 PLUS White","450 W, 80 PLUS Platinum","1600 W, no certification"],"a":0,"e":"Leave roughly 20–30% headroom above the load, and prefer an efficiency certification. 500 W is too tight; 1600 W is wasteful.","topic":"c1-3-6"},{"q":"Which connector supplies main motherboard power on a standard modern ATX desktop?","o":["24-pin ATX connector","15-pin SATA power connector","6+2-pin PCIe power connector","4-pin peripheral power connector"],"a":0,"e":"The 24-pin ATX connector feeds the motherboard. CPU power typically comes through a separate EPS connector.","topic":"c1-3-6"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which voltage on a PSU powers the CPU, GPU and drive motors?","o":["12 V","3.3 V","5 V","-12 V"],"a":0,"e":"The 12 V rail supplies the high-power components. 5 V feeds USB and some electronics; 3.3 V feeds some chipset and memory circuitry.","topic":"c1-3-6"},{"q":"A PC's components draw about 480 W. Which PSU is the best choice?","o":["650 W, 80 PLUS Gold","500 W, 80 PLUS White","450 W, 80 PLUS Platinum","1600 W, no certification"],"a":0,"e":"Leave roughly 20–30% headroom above the load, and prefer an efficiency certification. 500 W is too tight; 1600 W is wasteful.","topic":"c1-3-6"},{"q":"Which connector supplies main motherboard power on a standard modern ATX desktop?","o":["24-pin ATX connector","15-pin SATA power connector","6+2-pin PCIe power connector","4-pin peripheral power connector"],"a":0,"e":"The 24-pin ATX connector feeds the motherboard. CPU power typically comes through a separate EPS connector.","topic":"c1-3-6"},{"q":"Which design lets a builder leave unused power leads out of the case?","o":["Modular PSU","Redundant power supplies","4+4-pin EPS","6+2-pin PCIe"],"a":0,"e":"Removable leads let the builder attach only the required cables for that exact PSU.","topic":"c1-3-6"},{"q":"A server must stay on if one complete power supply fails. Which design meets that goal?","o":["Modular PSU","Redundant power supplies","4+4-pin EPS","6+2-pin PCIe"],"a":1,"e":"With sufficient redundant capacity, another supply can keep running the system.","topic":"c1-3-6"},{"q":"Which split connector commonly supplies the CPU power socket near the processor?","o":["Modular PSU","Redundant power supplies","4+4-pin EPS","6+2-pin PCIe"],"a":2,"e":"The EPS connector splits into two four-pin sections for supported CPU power sockets.","topic":"c1-3-6"}]}</script>
 </body>
 </html>

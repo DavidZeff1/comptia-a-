@@ -117,29 +117,53 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d1.html">1.0 Mobile devices</a></li><li aria-current="page">1.3</li></ol></nav><section class="obj" id="c1-1-3">
 <h1><span class="n">1.3</span> Mobile network connectivity and app support</h1>
-
-<p class="goal">Official wording: given a scenario, configure basic mobile device network connectivity and provide application support.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Follow the data from the phone to the network, then to the app. Cellular service, accessory pairing and account sync each have their own settings.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Cellular data</a><a href="#part-2">Bluetooth pairing, in order</a><a href="#part-3">Location services</a><a href="#part-4">Mobile device management (MDM)</a><a href="#part-5">Synchronisation</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 9 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Pair a Bluetooth accessory</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Enable Bluetooth</b><span>Turn it on at the host</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Pairing mode</b><span>Make the accessory discoverable</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Select the device</b><span>Confirm the code if asked</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Verify</b><span>Test the accessory in its app</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>Cellular data</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="520" height="520" loading="lazy" decoding="async" alt="Micro and Nano SIM cards beside their phone trays" src="../assets/visuals/sim-sizes.webp"><figcaption>A Micro SIM and a Nano SIM with their trays. The physical card size must match the slot.<small><a href="https://commons.wikimedia.org/wiki/File:Micro_SIM_and_Nano_SIM_card_and_trays.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="An iPhone SIM tray partly ejected next to its eject tool" src="../assets/visuals/phone-sim-ejector.webp"><figcaption>A removable SIM tray holds the SIM card in the phone.<small><a href="https://commons.wikimedia.org/wiki/File:iPhone_sim_slot.jpg">Calerusnak</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="390" height="520" loading="lazy" decoding="async" alt="A cellular site with antenna panels mounted on a tower" src="../assets/visuals/cell-site.webp"><figcaption>A cellular site uses panel antennas to reach devices in its coverage area.<small><a href="https://commons.wikimedia.org/wiki/File:Cellsite.jpg">Kguirnela</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Four USB LTE cellular modem sticks laid out side by side" src="../assets/visuals/usb-cellular-modems.webp"><figcaption>These LTE adapters give a computer a mobile broadband connection through USB.<small><a href="https://commons.wikimedia.org/wiki/File:Lte-usb-sticks-de.jpg">Tschäfer</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+<h2 id="part-1">Cellular data</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>3G</h3>
+<b class="prompt">Typical real-world speed</b>
+<p>A few Mbps</p>
+<b class="prompt">Notes</b>
+<p>Mostly switched off by carriers. A phone that only supports 3G may not work at all now.</p>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Generation</th><th>Typical real-world speed</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td data-l="Generation">3G</td><td data-l="Speed">A few Mbps</td><td data-l="Notes">Mostly switched off by carriers. A phone that only supports 3G may not work at all now.</td></tr>
-<tr><td data-l="Generation">4G / LTE</td><td data-l="Speed">Tens of Mbps, up to a few hundred</td><td data-l="Notes">LTE (Long-Term Evolution) is the standard 4G technology.</td></tr>
-<tr><td data-l="Generation">5G</td><td data-l="Speed">Hundreds of Mbps to over 1 Gbps</td><td data-l="Notes">Low-band and mid-band (sub-6 GHz) travel far and through walls. High-band millimetre wave (mmWave) is very fast but has short range and is blocked by walls, trees, even hands.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>4G / LTE</h3>
+<b class="prompt">Typical real-world speed</b>
+<p>Tens of Mbps, up to a few hundred</p>
+<b class="prompt">Notes</b>
+<p>LTE (Long-Term Evolution) is the standard 4G technology.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-cellular-modems.webp" aria-label="Enlarge LTE modems" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="Four USB LTE cellular modem sticks laid out side by side" src="../assets/visuals/usb-cellular-modems.webp"></a><figcaption><strong>LTE modems</strong>These LTE adapters give a computer a mobile broadband connection through USB.<small><a href="https://commons.wikimedia.org/wiki/File:Lte-usb-sticks-de.jpg">Tschäfer</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>5G</h3>
+<b class="prompt">Typical real-world speed</b>
+<p>Hundreds of Mbps to over 1 Gbps</p>
+<b class="prompt">Notes</b>
+<p>Low-band and mid-band (sub-6 GHz) travel far and through walls. High-band millimetre wave (mmWave) is very fast but has short range and is blocked by walls, trees, even hands.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cell-site.webp" aria-label="Enlarge Cellular antennas" title="Open full size"><img width="390" height="520" loading="lazy" decoding="async" alt="A cellular site with antenna panels mounted on a tower" src="../assets/visuals/cell-site.webp"></a><figcaption><strong>Cellular antennas</strong>A cellular site uses panel antennas to reach devices in its coverage area.<small><a href="https://commons.wikimedia.org/wiki/File:Cellsite.jpg">Kguirnela</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
 <p>Each radio can be switched on and off individually: cellular data, Wi-Fi, Bluetooth, hotspot. <b>Airplane mode</b> switches all radios off at once; Wi-Fi and Bluetooth can then be turned back on individually. When a phone "has no internet," check airplane mode and the cellular data switch before anything else.</p>
 <p><b>SIM</b> (Subscriber Identity Module) is the small card that identifies the subscriber to the carrier (it holds the IMSI number). Swapping a SIM moves the phone number to another phone. <b>eSIM</b> is the same thing built into the phone as a chip and provisioned by downloading a profile, usually by scanning a carrier QR code. eSIM lets one phone hold several profiles (for example a work line and a personal line, or a travel plan).</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sim-sizes.webp" aria-label="Enlarge SIM sizes" title="Open full size"><img width="520" height="520" loading="lazy" decoding="async" alt="Micro and Nano SIM cards beside their phone trays" src="../assets/visuals/sim-sizes.webp"></a><figcaption><strong>SIM sizes</strong>A Micro SIM and a Nano SIM with their trays. The physical card size must match the slot.<small><a href="https://commons.wikimedia.org/wiki/File:Micro_SIM_and_Nano_SIM_card_and_trays.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/phone-sim-ejector.webp" aria-label="Enlarge SIM tray" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="An iPhone SIM tray partly ejected next to its eject tool" src="../assets/visuals/phone-sim-ejector.webp"></a><figcaption><strong>SIM tray</strong>A removable SIM tray holds the SIM card in the phone.<small><a href="https://commons.wikimedia.org/wiki/File:iPhone_sim_slot.jpg">Calerusnak</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
 
-<h2>Bluetooth pairing, in order</h2>
+<h2 id="part-2">Bluetooth pairing, in order</h2>
 <ol class="steps">
 <li>Enable Bluetooth on the phone or laptop.</li>
 <li>Enable pairing (discoverable mode) on the accessory, usually by holding its button.</li>
@@ -148,10 +172,10 @@
 <li>Test connectivity: play audio, type, move the mouse.</li>
 </ol>
 
-<h2>Location services</h2>
+<h2 id="part-3">Location services</h2>
 <p><b>GPS</b> receives signals from satellites and calculates position to within a few metres. It needs a clear view of the sky and does not work well indoors. <b>Cellular location</b> estimates position from which towers can hear the phone and how strongly (triangulation). It is less accurate but works indoors. Phones combine both with nearby Wi-Fi networks for a fast, accurate fix. Location permission is granted per app, and turning it off saves battery and protects privacy.</p>
 
-<h2>Mobile device management (MDM)</h2>
+<h2 id="part-4">Mobile device management (MDM)</h2>
 <p>MDM is software (Microsoft Intune, Jamf, Workspace ONE and similar) that lets IT configure and control phones and tablets centrally. A device is enrolled once, then IT can push settings, apps and policies without touching it.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>MDM area</th><th>What it means</th></tr></thead>
@@ -162,17 +186,19 @@
 <tr><td data-l="Area">Corporate applications</td><td data-l="Means">IT pushes and updates work apps (email, Teams, VPN client) and can remove them when the employee leaves.</td></tr>
 </tbody></table></div>
 
-<h2>Synchronisation</h2>
+<h2 id="part-5">Synchronisation</h2>
 <p>Sync keeps the same data on the phone, the laptop and the cloud. Calendar, contacts and mail usually sync through the account they belong to: Microsoft 365/Exchange (using Exchange ActiveSync), Google, or iCloud. Business apps and cloud storage (OneDrive, Google Drive, Dropbox, iCloud Drive) sync files.</p>
 <p><b>Recognising data caps</b> is on the objective because sync and backups can quietly use a lot of mobile data. Photos and large files syncing over cellular can exhaust a plan. The fix is to set sync to Wi-Fi only, or to mark the connection as metered.</p>
-<div class="trap"><b>Trap.</b> "Contacts are on the phone but not on the new phone" is a sync account question: check that the contacts were saved to the Google, iCloud or Exchange account and not to local phone storage or the SIM.</div>
+<div class="trap"><b>Common mistake.</b> "Contacts are on the phone but not on the new phone" is a sync account question: check that the contacts were saved to the Google, iCloud or Exchange account and not to local phone storage or the SIM.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Email updates on Wi-Fi but photos upload only at home. Which setting might explain the difference?</summary>
+<p>Look for a Wi-Fi-only upload rule in the photos app. Apps can use different sync policies on the same connection.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-1-3"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.3</summary><p class="goal">Official wording: given a scenario, configure basic mobile device network connectivity and provide application support.</p></details><label class="done"><input type="checkbox" data-learn="c1-1-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-1-2.html">← 1.2 Mobile accessories and connection methods</a><a rel="next" href="../learn/c1-2-1.html">2.1 TCP and UDP ports and protocols →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">9 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-1-2.html">← 1.2 Mobile accessories and connection methods</a><a rel="next" href="../learn/c1-2-1.html">2.1 TCP and UDP ports and protocols →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user wants several devices to share their phone's cellular data at the same time over Wi-Fi. Which feature should they enable?","o":["Mobile hotspot","USB tethering","Airplane mode","Bluetooth pairing"],"a":0,"e":"A mobile hotspot turns the phone into a Wi-Fi access point for several devices. Tethering traditionally shares the connection with one device, usually by cable.","topic":"c1-1-3"},{"q":"What is the correct order for pairing a Bluetooth headset?","o":["Enable Bluetooth, put the headset in pairing mode, select it on the phone, enter or confirm the PIN, test","Select the headset on the phone, enable Bluetooth, test, enter the PIN","Enter the PIN, enable Bluetooth, put the headset in pairing mode, test","Test connectivity, enable pairing, enable Bluetooth, select the device"],"a":0,"e":"Enable Bluetooth, make the accessory discoverable, find and select it, enter/confirm the PIN, then test. This sequence is listed directly in objective 1.3.","topic":"c1-1-3"},{"q":"An employee uses their personal phone for work email. The company wants to be able to remove corporate data without affecting personal photos. What should be used?","o":["MDM with a separate work profile or container and selective wipe","A full factory reset policy","Disabling the phone's camera through MDM","Requiring the user to use a SIM card from the company"],"a":0,"e":"For BYOD, MDM manages a separate work container/profile so IT can selectively wipe company data while leaving personal data alone.","topic":"c1-1-3"},{"q":"What is an eSIM?","o":["A SIM built into the phone that is provisioned by downloading a carrier profile","A removable SIM card for 5G only","An encrypted backup of the SIM's contacts","A SIM that works only on Wi-Fi calling"],"a":0,"e":"An eSIM is an embedded chip. The carrier profile is downloaded, usually by scanning a QR code, and one phone can hold several profiles.","topic":"c1-1-3"},{"q":"Which location method works best indoors where there's no view of the sky?","o":["Cellular location services (tower triangulation)","GPS","Satellite-only positioning","NFC"],"a":0,"e":"GPS needs a view of the sky. Cellular location estimates position from nearby towers and works indoors, though less precisely.","topic":"c1-1-3"},{"q":"A user complains their mobile data allowance runs out every month since they started using cloud photo backup. What is the best fix?","o":["Set photo sync to use Wi-Fi only","Disable location services","Replace the SIM card","Turn off Bluetooth"],"a":0,"e":"Cloud sync over cellular can consume a data cap. Configure sync to Wi-Fi only, or mark the connection as metered.","topic":"c1-1-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user wants several devices to share their phone's cellular data at the same time over Wi-Fi. Which feature should they enable?","o":["Mobile hotspot","USB tethering","Airplane mode","Bluetooth pairing"],"a":0,"e":"A mobile hotspot turns the phone into a Wi-Fi access point for several devices. Tethering traditionally shares the connection with one device, usually by cable.","topic":"c1-1-3"},{"q":"What is the correct order for pairing a Bluetooth headset?","o":["Enable Bluetooth, put the headset in pairing mode, select it on the phone, enter or confirm the PIN, test","Select the headset on the phone, enable Bluetooth, test, enter the PIN","Enter the PIN, enable Bluetooth, put the headset in pairing mode, test","Test connectivity, enable pairing, enable Bluetooth, select the device"],"a":0,"e":"Enable Bluetooth, make the accessory discoverable, find and select it, enter/confirm the PIN, then test. This sequence is listed directly in objective 1.3.","topic":"c1-1-3"},{"q":"An employee uses their personal phone for work email. The company wants to be able to remove corporate data without affecting personal photos. What should be used?","o":["MDM with a separate work profile or container and selective wipe","A full factory reset policy","Disabling the phone's camera through MDM","Requiring the user to use a SIM card from the company"],"a":0,"e":"For BYOD, MDM manages a separate work container/profile so IT can selectively wipe company data while leaving personal data alone.","topic":"c1-1-3"},{"q":"What is an eSIM?","o":["A SIM built into the phone that is provisioned by downloading a carrier profile","A removable SIM card for 5G only","An encrypted backup of the SIM's contacts","A SIM that works only on Wi-Fi calling"],"a":0,"e":"An eSIM is an embedded chip. The carrier profile is downloaded, usually by scanning a QR code, and one phone can hold several profiles.","topic":"c1-1-3"},{"q":"Which location method works best indoors where there's no view of the sky?","o":["Cellular location services (tower triangulation)","GPS","Satellite-only positioning","NFC"],"a":0,"e":"GPS needs a view of the sky. Cellular location estimates position from nearby towers and works indoors, though less precisely.","topic":"c1-1-3"},{"q":"A user complains their mobile data allowance runs out every month since they started using cloud photo backup. What is the best fix?","o":["Set photo sync to use Wi-Fi only","Disable location services","Replace the SIM card","Turn off Bluetooth"],"a":0,"e":"Cloud sync over cellular can consume a data cap. Configure sync to Wi-Fi only, or mark the connection as metered.","topic":"c1-1-3"},{"q":"A laptop needs mobile internet through a cable connected to a phone. What should the user enable?","o":["USB tethering","Location permission","A work profile","A Bluetooth pairing record"],"a":0,"e":"USB tethering shares the phone’s cellular connection directly over a USB cable.","topic":"c1-1-3"},{"q":"Maps finds the phone outdoors, but a weather app cannot determine the current city. Which app setting should you inspect?","o":["USB tethering","Location permission","A work profile","A Bluetooth pairing record"],"a":1,"e":"The GPS works for Maps. The operating system can restrict location access separately for each app.","topic":"c1-1-3"},{"q":"An employee sees a second set of apps marked with a briefcase on a personal Android device. What explains this?","o":["USB tethering","Location permission","A work profile","A Bluetooth pairing record"],"a":2,"e":"A managed work profile separates company apps and their data from personal apps.","topic":"c1-1-3"}]}</script>
 </body>
 </html>

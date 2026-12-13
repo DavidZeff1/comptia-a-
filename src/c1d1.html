@@ -3,7 +3,10 @@
 <section class="obj" id="c1-1-1">
 <h2><span class="n">1.1</span>Laptop hardware and replacement</h2>
 <p class="goal">Official wording: given a scenario, monitor mobile device hardware and use appropriate replacement techniques.</p>
-<p>Laptops pack desktop parts into a case a few centimetres thick, so most parts are smaller versions of desktop parts, many are soldered down, and every repair starts with the manufacturer's service manual. The exam wants you to know which parts are normally replaceable, what form they take in a laptop, and how to replace them without causing a second fault.</p>
+<p class="overview">Start with how each part connects. A socket lets you swap a module, a latch holds a ribbon cable, and solder fixes a chip to the board.</p>
+<h3>Find your way around a laptop</h3>
+<p>Start with the service manual for the exact model. Locate the battery, removable modules and thin cables before lifting any part. The cooling assembly often spans several components.</p>
+<!--PHOTOS:laptop,laptop-cooling-modules-->
 
 <h3>Safe replacement routine</h3>
 <ol class="steps">
@@ -15,85 +18,293 @@
 <li>Reassemble, then test every function before returning it.</li>
 </ol>
 
-<h3>The parts on the objective</h3>
-<!--PHOTOS:laptop-battery,wifi-module,zif-ribbon,emmc-chip-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Part</th><th>What it looks like in a laptop</th><th>What to watch for</th></tr></thead>
-<tbody>
-<tr><td data-l="Part">Battery</td><td data-l="Looks like">Lithium-ion or lithium-polymer pack. Older laptops have an external release latch; most current ones have an internal pack screwed or glued in.</td><td data-l="Watch">Batteries wear out in charge cycles (typically 300–1,000 cycles to about 80% capacity). A swollen battery that lifts the trackpad or bends the case is a fire risk: power off, do not puncture it, replace it, and recycle it as hazardous waste. Use only the manufacturer's part number.</td></tr>
-<tr><td data-l="Part">Keyboard / keys</td><td data-l="Looks like">Connected by a flat ribbon cable to a ZIF (zero insertion force) connector on the motherboard. Some lift out from the top; many are riveted to the palm-rest and come as one assembly.</td><td data-l="Watch">Single dead keys: try reseating the keycap or cleaning under it. Many keys dead or wrong characters: check the ribbon cable, then replace the keyboard. Wrong characters can also be a Num Lock or keyboard-layout setting, so rule out software first.</td></tr>
-<tr><td data-l="Part">RAM</td><td data-l="Looks like">SODIMM (small outline DIMM) modules in slots under a panel, or LPDDR chips soldered to the board.</td><td data-l="Watch">Soldered RAM cannot be upgraded. Check the manual for maximum supported memory and the correct DDR generation.</td></tr>
-<tr><td data-l="Part">HDD / SSD</td><td data-l="Looks like">2.5-inch SATA drive in a caddy, or an M.2 card in a slot. Very old or small models may use mSATA.</td><td data-l="Watch">M.2 slots are keyed (B, M or B+M) and may support SATA, NVMe or both. A 2.5-inch drive is usually 7 mm thick in laptops; 9.5 mm drives may not fit.</td></tr>
-<tr><td data-l="Part">Wireless card</td><td data-l="Looks like">Small M.2 card (older: Mini PCIe) with two or three tiny antenna leads clipped onto it.</td><td data-l="Watch">Reconnect the antenna leads to the right terminals (labelled main/aux). A loose lead gives weak Wi-Fi. Some manufacturers lock the BIOS to approved cards (a whitelist).</td></tr>
-<tr><td data-l="Part">Biometrics</td><td data-l="Looks like">Fingerprint reader in the power button or palm-rest; infrared face-recognition camera beside the webcam (Windows Hello).</td><td data-l="Watch">After replacing the reader or the board, users must re-enrol their fingerprint or face. Biometric data is stored on the device, often in the TPM.</td></tr>
-<tr><td data-l="Part">Near-field scanner</td><td data-l="Looks like">NFC or smart-card reader in the palm-rest, used to tap an ID badge or phone to log in.</td><td data-l="Watch">Works only within a few centimetres. Needs drivers and the matching sign-in configuration.</td></tr>
-<tr><td data-l="Part">Wi-Fi antenna</td><td data-l="Looks like">Thin wires that run from the wireless card up through the hinge into the display bezel, usually along the top edge of the screen.</td><td data-l="Watch">Antennas sit in the lid because it is the highest point and is not blocked by the metal of the base. Display or hinge repairs can pinch or disconnect them, and the symptom is weak Wi-Fi after the repair.</td></tr>
-<tr><td data-l="Part">Camera / webcam</td><td data-l="Looks like">Small module at the top of the bezel, cabled through the hinge with the display and antenna cables.</td><td data-l="Watch">Privacy: physical shutters, hardware kill switches or function keys can disable it. "Camera not working" is often a privacy setting, a shutter, or a disabled device in Device Manager before it is a hardware fault.</td></tr>
-<tr><td data-l="Part">Microphone</td><td data-l="Looks like">Usually one or two pinhole microphones in the bezel next to the webcam.</td><td data-l="Watch">Check OS privacy permissions, mute keys and the default recording device before replacing anything.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> If a scenario says the Wi-Fi became weak <i>right after the screen was replaced</i>, the answer is the antenna connection, not the wireless card or the router.</div>
-<!--PHOTOS:laptop-battery-cells,laptop-cooling-modules,laptop-display-cabling,wifi-antenna-leads-->
+<h3>Recognise the parts and their connections</h3>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Battery</h4>
+<b class="prompt">How to recognise it</b>
+<p>Lithium-ion or lithium-polymer pack. Older laptops have an external release latch; most current ones have an internal pack screwed or glued in.</p>
+<b class="prompt">What to check</b>
+<p>Batteries wear out in charge cycles (typically 300–1,000 cycles to about 80% capacity). A swollen battery that lifts the trackpad or bends the case is a fire risk: power off, do not puncture it, replace it, and recycle it as hazardous waste. Use only the manufacturer's part number.</p>
+</div>
+<!--PHOTOS:laptop-battery,laptop-battery-cells-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Keyboard / keys</h4>
+<b class="prompt">How to recognise it</b>
+<p>Connected by a flat ribbon cable to a ZIF (zero insertion force) connector on the motherboard. Some lift out from the top; many are riveted to the palm-rest and come as one assembly.</p>
+<b class="prompt">What to check</b>
+<p>For one dead key, check for debris. For wrong characters, check Num Lock and the keyboard layout. If several keys stop responding after a repair, check the ribbon cable and latch.</p>
+</div>
+<!--PHOTOS:zif-ribbon-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>RAM</h4>
+<b class="prompt">How to recognise it</b>
+<p>SODIMM (small outline DIMM) modules in slots under a panel, or LPDDR chips soldered to the board.</p>
+<b class="prompt">What to check</b>
+<p>Check the maximum supported capacity and DDR generation. A soldered chip requires board-level work. A removable module can be exchanged in its slot.</p>
+</div>
+<!--PHOTOS:ddr5-laptop-module,soldered-memory-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>HDD / SSD</h4>
+<b class="prompt">How to recognise it</b>
+<p>2.5-inch SATA drive in a caddy, or an M.2 card in a slot. Very old or small models may use mSATA.</p>
+<b class="prompt">What to check</b>
+<p>M.2 slots are keyed (B, M or B+M) and may support SATA, NVMe or both. A 2.5-inch drive is usually 7 mm thick in laptops; 9.5 mm drives may not fit.</p>
+</div>
+<!--PHOTOS:m2-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Embedded storage (eMMC)</h4>
+<p>Some compact laptops store files on flash memory soldered to the board. Check the service manual for additional slots before planning an upgrade.</p>
+</div>
+<!--PHOTOS:emmc-chip-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Wireless card</h4>
+<b class="prompt">How to recognise it</b>
+<p>Small M.2 card (older: Mini PCIe) with two or three tiny antenna leads clipped onto it.</p>
+<b class="prompt">What to check</b>
+<p>Reconnect the antenna leads to the right terminals (labelled main/aux). A loose lead gives weak Wi-Fi. Some manufacturers lock the BIOS to approved cards (a whitelist).</p>
+</div>
+<!--PHOTOS:wifi-module-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Biometrics</h4>
+<b class="prompt">How to recognise it</b>
+<p>Fingerprint reader in the power button or palm-rest; infrared face-recognition camera beside the webcam (Windows Hello).</p>
+<b class="prompt">What to check</b>
+<p>After replacing the reader or the board, users must re-enrol their fingerprint or face. Biometric data is stored on the device, often in the TPM.</p>
+</div>
+<!--PHOTOS:fingerprint-reader-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Near-field scanner</h4>
+<b class="prompt">How to recognise it</b>
+<p>NFC or smart-card reader in the palm-rest, used to tap an ID badge or phone to log in.</p>
+<b class="prompt">What to check</b>
+<p>Works only within a few centimetres. Needs drivers and the matching sign-in configuration.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Wi-Fi antenna</h4>
+<b class="prompt">How to recognise it</b>
+<p>Thin wires that run from the wireless card up through the hinge into the display bezel, usually along the top edge of the screen.</p>
+<b class="prompt">What to check</b>
+<p>Antennas sit in the lid because it is the highest point and is not blocked by the metal of the base. Display or hinge repairs can pinch or disconnect them, and the symptom is weak Wi-Fi after the repair.</p>
+</div>
+<!--PHOTOS:wifi-antenna-leads-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Camera / webcam</h4>
+<b class="prompt">How to recognise it</b>
+<p>Small module at the top of the bezel, cabled through the hinge with the display and antenna cables.</p>
+<b class="prompt">What to check</b>
+<p>Privacy: physical shutters, hardware kill switches or function keys can disable it. "Camera not working" is often a privacy setting, a shutter, or a disabled device in Device Manager before it is a hardware fault.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Display cable</h4>
+<p>This cable passes through the hinge and carries the picture to the screen. If the display cuts out as the lid moves, inspect the cable path for damage.</p>
+</div>
+<!--PHOTOS:laptop-display-cabling-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Microphone</h4>
+<b class="prompt">How to recognise it</b>
+<p>Usually one or two pinhole microphones in the bezel next to the webcam.</p>
+<b class="prompt">What to check</b>
+<p>Check OS privacy permissions, mute keys and the default recording device before replacing anything.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> If a scenario says the Wi-Fi became weak <i>right after the screen was replaced</i>, the answer is the antenna connection, not the wireless card or the router.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A keyboard stops responding after a repair. A USB keyboard works. Where would you look first?</summary>
+<p>Check the internal keyboard ribbon and its latch. The USB keyboard uses a different connection, so it can work even if the ribbon is loose.</p></details>
 </section>
 
 <section class="obj" id="c1-1-2">
 <h2><span class="n">1.2</span>Mobile accessories and connection methods</h2>
 <p class="goal">Official wording: compare and contrast accessories and connectivity options for mobile devices.</p>
+<p class="overview">Match the task to the connection. Check the plug shape, then the signals and power that both ends support.</p>
 
 <h3>Wired connections</h3>
-<!--PHOTOS:lightning-plug,lightning,thunderbolt-ports,magsafe-connector-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Connector</th><th>Where you find it</th><th>Key facts</th></tr></thead>
-<tbody>
-<tr><td data-l="Connector">USB-C</td><td data-l="Where">Almost every new laptop, Android phone, iPad, and iPhone 15 onwards.</td><td data-l="Facts">24-pin, reversible. It is only a connector shape: the cable can carry USB 2.0, USB 3.x, USB4, Thunderbolt 3/4, DisplayPort video and USB Power Delivery (up to 240 W). Two identical-looking USB-C cables can have very different capabilities.</td></tr>
-<tr><td data-l="Connector">Micro-USB</td><td data-l="Where">Older Android phones, cheap accessories.</td><td data-l="Facts">Small, flat, not reversible. Usually USB 2.0.</td></tr>
-<tr><td data-l="Connector">Mini-USB</td><td data-l="Where">Older cameras, GPS units, some controllers.</td><td data-l="Facts">Larger and thicker than micro-USB, trapezoid shape. Legacy.</td></tr>
-<tr><td data-l="Connector">Lightning</td><td data-l="Where">Apple iPhones from the iPhone 5 to the iPhone 14, older iPads and AirPods.</td><td data-l="Facts">8-pin, reversible, Apple proprietary. Apple moved to USB-C in 2023 because of EU common-charger rules.</td></tr>
-</tbody></table></div>
 
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>USB-C</h4>
+<b class="prompt">Where you find it</b>
+<p>Almost every new laptop, Android phone, iPad, and iPhone 15 onwards.</p>
+<b class="prompt">Key facts</b>
+<p>24-pin, reversible. It is only a connector shape: the cable can carry USB 2.0, USB 3.x, USB4, Thunderbolt 3/4, DisplayPort video and USB Power Delivery (up to 240 W). Two identical-looking USB-C cables can have very different capabilities.</p>
+</div>
+<!--PHOTOS:usb-c,thunderbolt-ports-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Micro-USB</h4>
+<b class="prompt">Where you find it</b>
+<p>Older Android phones, cheap accessories.</p>
+<b class="prompt">Key facts</b>
+<p>Small, flat, not reversible. Usually USB 2.0.</p>
+</div>
 <!--PHOTOS:usb-family-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Mini-USB</h4>
+<b class="prompt">Where you find it</b>
+<p>Older cameras, GPS units, some controllers.</p>
+<b class="prompt">Key facts</b>
+<p>Larger and thicker than micro-USB, trapezoid shape. Legacy.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Lightning</h4>
+<b class="prompt">Where you find it</b>
+<p>Apple iPhones from the iPhone 5 to the iPhone 14, older iPads and AirPods.</p>
+<b class="prompt">Key facts</b>
+<p>8-pin, reversible, Apple proprietary. Apple moved to USB-C in 2023 because of EU common-charger rules.</p>
+</div>
+<!--PHOTOS:lightning-plug,lightning-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>MagSafe charging</h4>
+<p>A magnetic plug releases under tension. Check which generation the laptop accepts before ordering a replacement.</p>
+</div>
+<!--PHOTOS:magsafe-connector-->
+</div>
+</div>
 
 <h3>Wireless connections</h3>
-<!--PHOTOS:bluetooth-adapter,bluetooth-keyboard,contactless-terminal-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>Range</th><th>Used for</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">NFC</td><td data-l="Range">About 4 cm (a few centimetres)</td><td data-l="Used for">Tap-to-pay (Apple Pay, Google Wallet), badge access, quick pairing of headphones by tapping. The short range is a security feature: an attacker must be physically very close.</td></tr>
-<tr><td data-l="Method">Bluetooth</td><td data-l="Range">About 10 m for typical Class 2 devices; up to 100 m for Class 1</td><td data-l="Used for">Headsets, keyboards, mice, speakers, smartwatches, car kits. Creates a PAN (personal area network). Runs at 2.4 GHz.</td></tr>
-<tr><td data-l="Method">Tethering</td><td data-l="Range">Cable or Bluetooth (short), or Wi-Fi</td><td data-l="Used for">Sharing the phone's cellular data with one other device, traditionally by USB cable.</td></tr>
-<tr><td data-l="Method">Mobile hotspot</td><td data-l="Range">Wi-Fi range, about 10–30 m</td><td data-l="Used for">The phone acts as a Wi-Fi access point so several devices can share its cellular data. Uses battery quickly and counts against the data plan; some carriers charge extra for it.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>NFC</h4>
+<b class="prompt">Range</b>
+<p>About 4 cm (a few centimetres)</p>
+<b class="prompt">Used for</b>
+<p>Tap-to-pay (Apple Pay, Google Wallet), badge access, quick pairing of headphones by tapping. The short range is a security feature: an attacker must be physically very close.</p>
+</div>
+<!--PHOTOS:contactless-terminal-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Bluetooth</h4>
+<b class="prompt">Range</b>
+<p>About 10 m for typical Class 2 devices; up to 100 m for Class 1</p>
+<b class="prompt">Used for</b>
+<p>Headsets, keyboards, mice, speakers, smartwatches, car kits. Creates a PAN (personal area network). Runs at 2.4 GHz.</p>
+</div>
+<!--PHOTOS:bluetooth-adapter,bluetooth-keyboard-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Tethering</h4>
+<b class="prompt">Range</b>
+<p>Cable or Bluetooth (short), or Wi-Fi</p>
+<b class="prompt">Used for</b>
+<p>Sharing the phone's cellular data with one other device, traditionally by USB cable.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Mobile hotspot</h4>
+<b class="prompt">Range</b>
+<p>Wi-Fi range, about 10–30 m</p>
+<b class="prompt">Used for</b>
+<p>The phone acts as a Wi-Fi access point so several devices can share its cellular data. Uses battery quickly and counts against the data plan; some carriers charge extra for it.</p>
+</div>
+</div>
+</div>
 
 <h3>Accessories</h3>
-<!--PHOTOS:usb-dock,mechanical-dock,active-stylus,bluetooth-headset-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Accessory</th><th>What to know</th></tr></thead>
-<tbody>
-<tr><td data-l="Accessory">Stylus</td><td data-l="Know">Passive (capacitive) styluses behave like a fingertip and work on any touchscreen. Active styluses (Apple Pencil, Surface Pen) contain electronics, need power or charging, pair with the device, and provide pressure sensitivity and palm rejection.</td></tr>
-<tr><td data-l="Accessory">Headsets</td><td data-l="Know">Wired (3.5 mm, USB, USB-C) or Bluetooth. Many phones have dropped the 3.5 mm jack, so wired headsets need a USB-C adapter.</td></tr>
-<tr><td data-l="Accessory">Speakers</td><td data-l="Know">Usually Bluetooth. Pair once, then they reconnect automatically.</td></tr>
-<tr><td data-l="Accessory">Webcam</td><td data-l="Know">External USB webcams for better quality or positioning. Plug-and-play with built-in drivers.</td></tr>
-<tr><td data-l="Accessory">Docking station</td><td data-l="Know">Turns a laptop into a desktop with one connection. Adds ports (monitors, Ethernet, USB, audio) and charges the laptop. Older docks were proprietary slots under the laptop; modern ones use USB-C or Thunderbolt. Some include expansion slots or drive bays.</td></tr>
-<tr><td data-l="Accessory">Port replicator</td><td data-l="Know">A simpler, cheaper device that only copies (replicates) the laptop's existing ports so you can leave cables plugged in. It adds no new capability.</td></tr>
-<tr><td data-l="Accessory">Trackpad / drawing pad / track point</td><td data-l="Know">Trackpad (touchpad): the built-in pointing surface; can be disabled by a function key, which is a common "my mouse stopped working" cause. Drawing pad (graphics tablet): pressure-sensitive surface for artists. Track point (pointing stick): the small rubber nub in the middle of some keyboards, best known on Lenovo ThinkPads.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Stylus</h4>
+<p>Passive (capacitive) styluses behave like a fingertip and work on any touchscreen. Active styluses (Apple Pencil, Surface Pen) contain electronics, need power or charging, pair with the device, and provide pressure sensitivity and palm rejection.</p>
+</div>
+<!--PHOTOS:active-stylus-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Headsets</h4>
+<p>Wired (3.5 mm, USB, USB-C) or Bluetooth. Many phones have dropped the 3.5 mm jack, so wired headsets need a USB-C adapter.</p>
+</div>
+<!--PHOTOS:bluetooth-headset-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Speakers</h4>
+<p>Usually Bluetooth. Pair once, then they reconnect automatically.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Webcam</h4>
+<p>External USB webcams for better quality or positioning. Plug-and-play with built-in drivers.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Docking station</h4>
+<p>Turns a laptop into a desktop with one connection. Adds ports (monitors, Ethernet, USB, audio) and charges the laptop. Older docks were proprietary slots under the laptop; modern ones use USB-C or Thunderbolt. Some include expansion slots or drive bays.</p>
+</div>
+<!--PHOTOS:usb-dock,mechanical-dock-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Port replicator</h4>
+<p>A simpler, cheaper device that only copies (replicates) the laptop's existing ports so you can leave cables plugged in. It adds no new capability.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Trackpad / drawing pad / track point</h4>
+<p>Trackpad (touchpad): the built-in pointing surface; can be disabled by a function key, which is a common "my mouse stopped working" cause. Drawing pad (graphics tablet): pressure-sensitive surface for artists. Track point (pointing stick): the small rubber nub in the middle of some keyboards, best known on Lenovo ThinkPads.</p>
+</div>
+</div>
+</div>
+
 <div class="tip"><b>Docking station vs port replicator.</b> If the scenario needs something the laptop doesn't have (an extra video output, a drive bay, charging through the same cable), the answer is a docking station. If it just wants fewer cables to unplug each day, either works, and the port replicator is the cheaper answer.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A USB-C dock charges a laptop but its screen stays blank. How can the same cable do one job and fail at the other?</summary>
+<p>Charging and video use different capabilities. For a dock that relies on DisplayPort Alt Mode, check the laptop port and the cable for video support.</p></details>
 </section>
 
 <section class="obj" id="c1-1-3">
 <h2><span class="n">1.3</span>Mobile network connectivity and app support</h2>
 <p class="goal">Official wording: given a scenario, configure basic mobile device network connectivity and provide application support.</p>
+<p class="overview">Follow the data from the phone to the network, then to the app. Cellular service, accessory pairing and account sync each have their own settings.</p>
 
 <h3>Cellular data</h3>
-<!--PHOTOS:sim-sizes,phone-sim-ejector,cell-site,usb-cellular-modems-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Generation</th><th>Typical real-world speed</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td data-l="Generation">3G</td><td data-l="Speed">A few Mbps</td><td data-l="Notes">Mostly switched off by carriers. A phone that only supports 3G may not work at all now.</td></tr>
-<tr><td data-l="Generation">4G / LTE</td><td data-l="Speed">Tens of Mbps, up to a few hundred</td><td data-l="Notes">LTE (Long-Term Evolution) is the standard 4G technology.</td></tr>
-<tr><td data-l="Generation">5G</td><td data-l="Speed">Hundreds of Mbps to over 1 Gbps</td><td data-l="Notes">Low-band and mid-band (sub-6 GHz) travel far and through walls. High-band millimetre wave (mmWave) is very fast but has short range and is blocked by walls, trees, even hands.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>3G</h4>
+<b class="prompt">Typical real-world speed</b>
+<p>A few Mbps</p>
+<b class="prompt">Notes</b>
+<p>Mostly switched off by carriers. A phone that only supports 3G may not work at all now.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>4G / LTE</h4>
+<b class="prompt">Typical real-world speed</b>
+<p>Tens of Mbps, up to a few hundred</p>
+<b class="prompt">Notes</b>
+<p>LTE (Long-Term Evolution) is the standard 4G technology.</p>
+</div>
+<!--PHOTOS:usb-cellular-modems-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>5G</h4>
+<b class="prompt">Typical real-world speed</b>
+<p>Hundreds of Mbps to over 1 Gbps</p>
+<b class="prompt">Notes</b>
+<p>Low-band and mid-band (sub-6 GHz) travel far and through walls. High-band millimetre wave (mmWave) is very fast but has short range and is blocked by walls, trees, even hands.</p>
+</div>
+<!--PHOTOS:cell-site-->
+</div>
+</div>
+
 <p>Each radio can be switched on and off individually: cellular data, Wi-Fi, Bluetooth, hotspot. <b>Airplane mode</b> switches all radios off at once; Wi-Fi and Bluetooth can then be turned back on individually. When a phone "has no internet," check airplane mode and the cellular data switch before anything else.</p>
 <p><b>SIM</b> (Subscriber Identity Module) is the small card that identifies the subscriber to the carrier (it holds the IMSI number). Swapping a SIM moves the phone number to another phone. <b>eSIM</b> is the same thing built into the phone as a chip and provisioned by downloading a profile, usually by scanning a carrier QR code. eSIM lets one phone hold several profiles (for example a work line and a personal line, or a travel plan).</p>
+<!--PHOTOS:sim-sizes,phone-sim-ejector-->
 
 <h3>Bluetooth pairing, in order</h3>
 <ol class="steps">
@@ -121,7 +332,9 @@
 <h3>Synchronisation</h3>
 <p>Sync keeps the same data on the phone, the laptop and the cloud. Calendar, contacts and mail usually sync through the account they belong to: Microsoft 365/Exchange (using Exchange ActiveSync), Google, or iCloud. Business apps and cloud storage (OneDrive, Google Drive, Dropbox, iCloud Drive) sync files.</p>
 <p><b>Recognising data caps</b> is on the objective because sync and backups can quietly use a lot of mobile data. Photos and large files syncing over cellular can exhaust a plan. The fix is to set sync to Wi-Fi only, or to mark the connection as metered.</p>
-<div class="trap"><b>Trap.</b> "Contacts are on the phone but not on the new phone" is a sync account question: check that the contacts were saved to the Google, iCloud or Exchange account and not to local phone storage or the SIM.</div>
+<div class="trap"><b>Common mistake.</b> "Contacts are on the phone but not on the new phone" is a sync account question: check that the contacts were saved to the Google, iCloud or Exchange account and not to local phone storage or the SIM.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Email updates on Wi-Fi but photos upload only at home. Which setting might explain the difference?</summary>
+<p>Look for a Wi-Fi-only upload rule in the photos app. Apps can use different sync policies on the same connection.</p></details>
 </section>
 
 </article>

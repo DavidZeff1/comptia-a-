@@ -117,39 +117,108 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.8</li></ol></nav><section class="obj" id="c1-2-8">
 <h1><span class="n">2.8</span> Networking tools</h1>
-
-<p class="goal">Official wording: explain networking tools and their purposes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Choose a tool by the evidence you need. Tracing finds an endpoint, testing checks connections, and certification measures performance against a standard.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Cable stripper</a><a href="#part-2">Crimper</a><a href="#part-3">Punchdown tool</a><a href="#part-4">Cable tester</a><a href="#part-5">Optical power meter</a><a href="#part-6">Toner probe (tone generator and probe)</a><a href="#part-7">Loopback plug</a><a href="#part-8">Wi-Fi analyzer</a><a href="#part-9">Network tap</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Use the tool that matches the job</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Cable tester</b><span>Checks wiring continuity and pairs</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Crimper</b><span>Attaches a modular plug</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Tone and probe</b><span>Traces a cable run</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Wi-Fi analyzer</b><span>Shows signal and channel overlap</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="A cable stripper, cable tester, punch-down tool and crimper arranged together" src="../assets/visuals/network-tools.webp"><figcaption>Cable stripper, cable tester, punch-down tool and crimper.<small><a href="https://commons.wikimedia.org/wiki/File:Cable_stripper%2C_cable_tester_%28RJ45%2C_RJ11%29%2C_LSA-Tool_and_crimping_tool.jpg">www.heimnetzwerke.net</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A network cable tester and its detachable remote terminator" src="../assets/visuals/standalone-cable-tester.webp"><figcaption>A two-piece cable tester can check a run from both ends when the jacks are in different rooms.<small><a href="https://commons.wikimedia.org/wiki/File:Network_Cable_Tester_%281%29.jpg">Reise Reise</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A Fluke IntelliTone network cable toner and handheld probe" src="../assets/visuals/tone-probe.webp"><figcaption>A toner sends a signal and the probe helps locate the matching cable.<small><a href="https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG">Dmitry G</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="389" height="520" loading="lazy" decoding="async" alt="A handheld optical power meter with a screen and covered port" src="../assets/visuals/fiber-meter.webp"><figcaption>An optical power meter measures the light reaching the end of a fiber link.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_power_meter.jpg">Shyamal</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<div class="scroll"><table class="stack">
-<thead><tr><th>Tool</th><th>What it does</th><th>When you reach for it</th></tr></thead>
-<tbody>
-<tr><td data-l="Tool">Cable stripper</td><td data-l="Does">Removes the outer jacket of a cable without nicking the wires inside.</td><td data-l="When">First step of making a patch cable or terminating a run.</td></tr>
-<tr><td data-l="Tool">Crimper</td><td data-l="Does">Presses an RJ45 (or RJ11) connector onto the end of a cable, pushing the pins into the wires. Usually includes a cutter and stripper.</td><td data-l="When">Making a custom-length patch cable.</td></tr>
-<tr><td data-l="Tool">Punchdown tool</td><td data-l="Does">Pushes individual wires into the slots of a patch panel, keystone wall jack or 66/110 punchdown block, and trims the excess.</td><td data-l="When">Terminating permanent cable runs in the wall or network cabinet.</td></tr>
-<tr><td data-l="Tool">Cable tester</td><td data-l="Does">Checks each wire pair for continuity, opens, shorts and miswiring (crossed or split pairs). Better models measure length and certify speed.</td><td data-l="When">After making a cable, or when a link is down or slow.</td></tr>
-<tr><td data-l="Tool">Toner probe (tone generator and probe)</td><td data-l="Does">The generator puts a tone on a cable; the probe beeps when held near the right cable at the other end.</td><td data-l="When">Finding which of 48 unlabelled cables in the patch panel goes to office 214.</td></tr>
-<tr><td data-l="Tool">Loopback plug</td><td data-l="Does">Plugs into a port and sends its output straight back into its input.</td><td data-l="When">Testing whether a NIC or switch port itself works, with no other device involved.</td></tr>
-<tr><td data-l="Tool">Wi-Fi analyzer</td><td data-l="Does">Software or a device that shows nearby networks, their channels and signal strengths.</td><td data-l="When">Choosing the least crowded channel, finding dead spots, spotting interference or rogue access points.</td></tr>
-<tr><td data-l="Tool">Network tap</td><td data-l="Does">A hardware device placed inline on a cable that copies all traffic to a monitoring port.</td><td data-l="When">Feeding traffic to a packet analyser such as Wireshark or an intrusion detection system. (A switch's port mirroring does the same job in software.)</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> "Identify which cable in the wiring closet goes to a wall jack" is the toner probe, not the cable tester. "Verify the cable you just made is wired correctly" is the cable tester.</div>
+<h2>Making and testing connections</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Cable stripper</h3>
+<b class="prompt">What it does</b>
+<p>Removes the outer jacket of a cable without nicking the wires inside.</p>
+<b class="prompt">When you reach for it</b>
+<p>First step of making a patch cable or terminating a run.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Crimper</h3>
+<b class="prompt">What it does</b>
+<p>Presses an RJ45 (or RJ11) connector onto the end of a cable, pushing the pins into the wires. Usually includes a cutter and stripper.</p>
+<b class="prompt">When you reach for it</b>
+<p>Making a custom-length patch cable.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="536" height="540" loading="lazy" decoding="async" alt="Close-ups of punch-down tool bits for 110 and 66 blocks" src="../assets/visuals/punchdown-bits.webp"><figcaption>A punch-down tool uses a bit matched to the termination block.<small><a href="https://commons.wikimedia.org/wiki/File:110%2666Bits.JPG">Gmelander</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/network-tools.webp" aria-label="Enlarge Copper cabling tools" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="A cable stripper, cable tester, punch-down tool and crimper arranged together" src="../assets/visuals/network-tools.webp"></a><figcaption><strong>Copper cabling tools</strong>Cable stripper, cable tester, punch-down tool and crimper.<small><a href="https://commons.wikimedia.org/wiki/File:Cable_stripper%2C_cable_tester_%28RJ45%2C_RJ11%29%2C_LSA-Tool_and_crimping_tool.jpg">www.heimnetzwerke.net</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-8"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Punchdown tool</h3>
+<b class="prompt">What it does</b>
+<p>Pushes individual wires into the slots of a patch panel, keystone wall jack or 66/110 punchdown block, and trims the excess.</p>
+<b class="prompt">When you reach for it</b>
+<p>Terminating permanent cable runs in the wall or network cabinet.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/punchdown-bits.webp" aria-label="Enlarge Punchdown bits" title="Open full size"><img width="536" height="540" loading="lazy" decoding="async" alt="Close-ups of punch-down tool bits for 110 and 66 blocks" src="../assets/visuals/punchdown-bits.webp"></a><figcaption><strong>Punchdown bits</strong>A punch-down tool uses a bit matched to the termination block.<small><a href="https://commons.wikimedia.org/wiki/File:110%2666Bits.JPG">Gmelander</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Cable tester</h3>
+<b class="prompt">What it does</b>
+<p>Checks each wire pair for continuity, opens, shorts and miswiring (crossed or split pairs). Better models measure length and certify speed.</p>
+<b class="prompt">When you reach for it</b>
+<p>After making a cable, or when a link is down or slow.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/standalone-cable-tester.webp" aria-label="Enlarge Cable tester" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A network cable tester and its detachable remote terminator" src="../assets/visuals/standalone-cable-tester.webp"></a><figcaption><strong>Cable tester</strong>A two-piece cable tester can check a run from both ends when the jacks are in different rooms.<small><a href="https://commons.wikimedia.org/wiki/File:Network_Cable_Tester_%281%29.jpg">Reise Reise</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Optical power meter</h3>
+<p>Use this meter to check how much light reaches the end of a fibre link. Compare the reading with the expected range for the optical equipment.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fiber-meter.webp" aria-label="Enlarge Optical power meter" title="Open full size"><img width="389" height="520" loading="lazy" decoding="async" alt="A handheld optical power meter with a screen and covered port" src="../assets/visuals/fiber-meter.webp"></a><figcaption><strong>Optical power meter</strong>An optical power meter measures the light reaching the end of a fiber link.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_power_meter.jpg">Shyamal</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Toner probe (tone generator and probe)</h3>
+<b class="prompt">What it does</b>
+<p>The generator puts a tone on a cable; the probe beeps when held near the right cable at the other end.</p>
+<b class="prompt">When you reach for it</b>
+<p>Finding which of 48 unlabelled cables in the patch panel goes to office 214.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/tone-probe.webp" aria-label="Enlarge Tone generator and probe" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A Fluke IntelliTone network cable toner and handheld probe" src="../assets/visuals/tone-probe.webp"></a><figcaption><strong>Tone generator and probe</strong>A toner sends a signal and the probe helps locate the matching cable.<small><a href="https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG">Dmitry G</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Loopback plug</h3>
+<b class="prompt">What it does</b>
+<p>Plugs into a port and sends its output straight back into its input.</p>
+<b class="prompt">When you reach for it</b>
+<p>Testing whether a NIC or switch port itself works, with no other device involved.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Wi-Fi analyzer</h3>
+<b class="prompt">What it does</b>
+<p>Software or a device that shows nearby networks, their channels and signal strengths.</p>
+<b class="prompt">When you reach for it</b>
+<p>Choosing the least crowded channel, finding dead spots, spotting interference or rogue access points.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Network tap</h3>
+<b class="prompt">What it does</b>
+<p>A hardware device placed inline on a cable that copies all traffic to a monitoring port.</p>
+<b class="prompt">When you reach for it</b>
+<p>Feeding traffic to a packet analyser such as Wireshark or an intrusion detection system. (A switch's port mirroring does the same job in software.)</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> "Identify which cable in the wiring closet goes to a wall jack" is the toner probe, not the cable tester. "Verify the cable you just made is wired correctly" is the cable tester.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A wiremap passes on a new run. Does that prove it meets Cat 6 performance requirements?</summary>
+<p>The wiremap checks conductor paths. A certifier also measures signal performance, including interference between pairs.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.8</summary><p class="goal">Official wording: explain networking tools and their purposes.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-8"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-7.html">← 2.7 Internet connection types and network types</a><a rel="next" href="../learn/c1-3-1.html">3.1 Display types and attributes →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-7.html">← 2.7 Internet connection types and network types</a><a rel="next" href="../learn/c1-3-1.html">3.1 Display types and attributes →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A technician needs to find which cable in an unlabelled patch panel goes to a specific office wall jack. Which tool should be used?","o":["Toner probe","Cable tester","Loopback plug","Crimper"],"a":0,"e":"A tone generator on the wall jack and the probe at the patch panel identify the right cable. A cable tester verifies wiring of a known cable.","topic":"c1-2-8"},{"q":"A technician has just crimped both ends of an Ethernet cable. Which tool can check whether the individual conductors are correctly connected end to end?","o":["Cable tester","Tone generator alone","Wi-Fi analyzer","Optical power meter"],"a":0,"e":"A cable tester can report wiring faults such as opens or crossed conductors. A toner and probe are used to trace a cable run.","topic":"c1-2-8"},{"q":"Two access points in adjacent offices are interfering with each other. What should a technician use to observe which channels nearby Wi-Fi networks are using?","o":["Wi-Fi analyzer","Loopback plug","Crimper","Cable stripper"],"a":0,"e":"A Wi-Fi analyzer can show nearby networks and channel overlap, helping a technician choose a less congested channel.","topic":"c1-2-8"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A technician needs to find which cable in an unlabelled patch panel goes to a specific office wall jack. Which tool should be used?","o":["Toner probe","Cable tester","Loopback plug","Crimper"],"a":0,"e":"A tone generator on the wall jack and the probe at the patch panel identify the right cable. A cable tester verifies wiring of a known cable.","topic":"c1-2-8"},{"q":"A technician has just crimped both ends of an Ethernet cable. Which tool can check whether the individual conductors are correctly connected end to end?","o":["Cable tester","Tone generator alone","Wi-Fi analyzer","Optical power meter"],"a":0,"e":"A cable tester can report wiring faults such as opens or crossed conductors. A toner and probe are used to trace a cable run.","topic":"c1-2-8"},{"q":"Two access points in adjacent offices are interfering with each other. What should a technician use to observe which channels nearby Wi-Fi networks are using?","o":["Wi-Fi analyzer","Loopback plug","Crimper","Cable stripper"],"a":0,"e":"A Wi-Fi analyzer can show nearby networks and channel overlap, helping a technician choose a less congested channel.","topic":"c1-2-8"},{"q":"What seats individual wires into the terminals on a 110-style jack?","o":["Punchdown tool","Crimper","Optical power meter","Cable stripper"],"a":0,"e":"A punchdown blade pushes the wire into the insulation-displacement contact.","topic":"c1-2-8"},{"q":"An installer has aligned the conductors inside a modular Ethernet plug. Which tool presses its contacts into place?","o":["Punchdown tool","Crimper","Optical power meter","Cable stripper"],"a":1,"e":"A crimper compresses the plug contacts onto the individual conductors.","topic":"c1-2-8"},{"q":"Which tool measures the light level arriving at the far end of a fibre link?","o":["Punchdown tool","Crimper","Optical power meter","Cable stripper"],"a":2,"e":"An optical power meter measures received optical power, useful when checking a fibre path for loss.","topic":"c1-2-8"}]}</script>
 </body>
 </html>

@@ -117,17 +117,16 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.3</li></ol></nav><section class="obj" id="c2-4-3">
 <h1><span class="n">4.3</span> Backup and recovery</h1>
-
-<p class="goal">Official wording: given a scenario, implement workstation backup and recovery methods.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Think backwards from the restore. An incremental backup depends on earlier backups in the chain. A differential collects changes since the full backup.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Backup types</a><a href="#part-2">Recovery</a><a href="#part-3">Backup testing</a><a href="#part-4">Rotation schemes</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>What to restore after a Thursday failure</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Full</b><span>Restore the latest full backup alone</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Incremental</b><span>Sunday full + Monday + Tuesday + Wednesday</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Differential</b><span>Sunday full + Wednesday differential</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Backup types</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/grsync-backup.webp" aria-label="Open full-size screenshot. Grsync showing source and destination fields for a file copy" title="Open full-size screenshot"><img width="462" height="563" loading="lazy" decoding="async" alt="Grsync showing source and destination fields for a file copy" src="../assets/visuals/grsync-backup.webp"></a><figcaption>Grsync gives rsync a graphical interface for choosing what to copy and where it should go.<small><a href="https://commons.wikimedia.org/wiki/File:Grsync_captura_de_pantalla.png">Grsync contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="Portable SanDisk SSD beside a short detachable cable" src="../assets/visuals/rugged-portable-ssd.webp"><figcaption>A portable SSD can hold local backups. An offline copy stays disconnected between backup sessions.<small><a href="https://commons.wikimedia.org/wiki/File:SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-1">Backup types</h2>
+
 <p>The types differ in what each backup copies, which changes how long the backup takes and how many pieces you need to restore. Files carry an <b>archive bit</b> that is set when they change; full and incremental backups clear it, differential backups don't.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/grsync-backup.webp" aria-label="Enlarge Grsync" title="Open full size"><img width="462" height="563" loading="lazy" decoding="async" alt="Grsync showing source and destination fields for a file copy" src="../assets/visuals/grsync-backup.webp"></a><figcaption><strong>Grsync</strong>Grsync gives rsync a graphical interface for choosing what to copy and where it should go.<small><a href="https://commons.wikimedia.org/wiki/File:Grsync_captura_de_pantalla.png">Grsync contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Copies</th><th>Backup speed and size</th><th>To restore you need</th></tr></thead>
 <tbody>
@@ -138,40 +137,66 @@
 </tbody></table></div>
 <div class="tip"><b>Worked example.</b> Full backup Sunday, failure Thursday morning. With incrementals you restore Sunday + Mon + Tue + Wed (four sets). With differentials you restore Sunday + Wednesday (two sets).</div>
 
-<h2>Recovery</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/clonezilla-menu.webp" aria-label="Open full-size screenshot. Clonezilla boot menu with live startup options" title="Open full-size screenshot"><img width="640" height="480" loading="lazy" decoding="async" alt="Clonezilla boot menu with live startup options" src="../assets/visuals/clonezilla-menu.webp"></a><figcaption>Clonezilla Live is an example of bootable recovery media for disk imaging.<small><a href="https://commons.wikimedia.org/wiki/File:Clonezilla_menu.png">Steven Shiau</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-</div>
-<p><b>In-place / overwrite</b> restores files to their original location, replacing the current versions; quick, but whatever is there now is lost. <b>Alternative location</b> restores to a different folder or machine so you can compare versions or recover selected files without overwriting anything; safer when unsure.</p>
+<h2 id="part-2">Recovery</h2>
 
-<h2>Backup testing</h2>
+<p><b>In-place / overwrite</b> restores files to their original location, replacing the current versions; quick, but whatever is there now is lost. <b>Alternative location</b> restores to a different folder or machine so you can compare versions or recover selected files without overwriting anything; safer when unsure.</p>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/clonezilla-menu.webp" aria-label="Enlarge Clonezilla Live" title="Open full size"><img width="640" height="480" loading="lazy" decoding="async" alt="Clonezilla boot menu with live startup options" src="../assets/visuals/clonezilla-menu.webp"></a><figcaption><strong>Clonezilla Live</strong>Clonezilla Live is an example of bootable recovery media for disk imaging.<small><a href="https://commons.wikimedia.org/wiki/File:Clonezilla_menu.png">Steven Shiau</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+
+<h2 id="part-3">Backup testing</h2>
 <p>A backup that has never been restored is an assumption, not a backup. Test restores regularly (the <b>frequency</b> depends on how critical the data is: monthly or quarterly is common) and after any change to the backup system, and verify the restored files open correctly.</p>
 
-<h2>Rotation schemes</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="680" height="510" loading="lazy" decoding="async" alt="A Synology NAS enclosure beside a removable drive tray" src="../assets/visuals/nas-bays.webp"><figcaption>A network-attached storage enclosure with a removable drive tray.<small><a href="https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="377" loading="lazy" decoding="async" alt="A portable external hard drive with a USB connection" src="../assets/visuals/portable-backup-drive.webp"><figcaption>A USB external drive can hold a local backup copy.<small><a href="https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg">Sam Frazier</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="512" loading="lazy" decoding="async" alt="Several magnetic tape formats including a blue LTO cartridge at top left" src="../assets/visuals/backup-tape.webp"><figcaption>An LTO Ultrium cartridge (top left) beside other magnetic tape formats. LTO is used for some backups and archives.<small><a href="https://commons.wikimedia.org/wiki/File:Magnetic-tape_data_storage.jpg">Mister rf</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="LTO tape cartridges arranged inside a tape library" src="../assets/visuals/lto-library.webp"><figcaption>A tape library stores many cartridges and can load them into tape drives automatically.<small><a href="https://commons.wikimedia.org/wiki/File:Spectra_T950_library_-_inside.jpg">ChrisDag</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+<h2 id="part-4">Rotation schemes</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Onsite vs offsite</h3>
+<p>Onsite copies restore quickly. Offsite copies (another building, a vault, the cloud) survive fire, flood and theft at the main site. You need both.</p>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Scheme</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td data-l="Scheme">Onsite vs offsite</td><td data-l="Meaning">Onsite copies restore quickly. Offsite copies (another building, a vault, the cloud) survive fire, flood and theft at the main site. You need both.</td></tr>
-<tr><td data-l="Scheme">Grandfather-father-son (GFS)</td><td data-l="Meaning">Daily backups (son) kept for a week, weekly backups (father) kept for a month, monthly backups (grandfather) kept for a year or more. Gives many restore points without keeping every daily backup forever.</td></tr>
-<tr><td data-l="Scheme">3-2-1 backup rule</td><td data-l="Meaning"><b>3</b> copies of the data (the original plus two backups), on <b>2</b> different types of media, with <b>1</b> copy offsite. Many now add "1 offline or immutable copy" to resist ransomware, which encrypts any backup it can reach.</td></tr>
-</tbody></table></div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/rugged-portable-ssd.webp" aria-label="Enlarge Portable SSD" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="Portable SanDisk SSD beside a short detachable cable" src="../assets/visuals/rugged-portable-ssd.webp"></a><figcaption><strong>Portable SSD</strong>A portable SSD can hold local backups. An offline copy stays disconnected between backup sessions.<small><a href="https://commons.wikimedia.org/wiki/File:SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/nas-bays.webp" aria-label="Enlarge NAS drive bays" title="Open full size"><img width="680" height="510" loading="lazy" decoding="async" alt="A Synology NAS enclosure beside a removable drive tray" src="../assets/visuals/nas-bays.webp"></a><figcaption><strong>NAS drive bays</strong>A network-attached storage enclosure with a removable drive tray.<small><a href="https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Grandfather-father-son (GFS)</h3>
+<p>Daily backups (son) kept for a week, weekly backups (father) kept for a month, monthly backups (grandfather) kept for a year or more. Gives many restore points without keeping every daily backup forever.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/backup-tape.webp" aria-label="Enlarge Backup tape" title="Open full size"><img width="670" height="512" loading="lazy" decoding="async" alt="Several magnetic tape formats including a blue LTO cartridge at top left" src="../assets/visuals/backup-tape.webp"></a><figcaption><strong>Backup tape</strong>An LTO Ultrium cartridge (top left) beside other magnetic tape formats. LTO is used for some backups and archives.<small><a href="https://commons.wikimedia.org/wiki/File:Magnetic-tape_data_storage.jpg">Mister rf</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Tape drive and tape library</h3>
+<p>The drive reads and writes one cartridge. The library stores cartridges and loads the selected one into a drive. That makes it practical to rotate many backup sets.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lto-drive-mechanism.webp" aria-label="Enlarge LTO tape drive" title="Open full size"><img width="405" height="540" loading="lazy" decoding="async" alt="Internal mechanism of an opened LTO-2 tape drive" src="../assets/visuals/lto-drive-mechanism.webp"></a><figcaption><strong>LTO tape drive</strong>An LTO tape drive contains the mechanism that reads and writes a cartridge. A tape library adds automated cartridge handling.<small><a href="https://commons.wikimedia.org/wiki/File:Inside_a_LTO_tape_drive.jpg">Perceval Hyrule</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lto-library.webp" aria-label="Enlarge Tape library" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="LTO tape cartridges arranged inside a tape library" src="../assets/visuals/lto-library.webp"></a><figcaption><strong>Tape library</strong>A tape library stores many cartridges and can load them into tape drives automatically.<small><a href="https://commons.wikimedia.org/wiki/File:Spectra_T950_library_-_inside.jpg">ChrisDag</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>3-2-1 backup rule</h3>
+<p><b>3</b> copies of the data (the original plus two backups), on <b>2</b> different types of media, with <b>1</b> copy offsite. Many now add "1 offline or immutable copy" to resist ransomware, which encrypts any backup it can reach.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/portable-backup-drive.webp" aria-label="Enlarge External backup drive" title="Open full size"><img width="670" height="377" loading="lazy" decoding="async" alt="A portable external hard drive with a USB connection" src="../assets/visuals/portable-backup-drive.webp"></a><figcaption><strong>External backup drive</strong>A USB external drive can hold a local backup copy.<small><a href="https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg">Sam Frazier</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
 <p class="note">Built-in tools: Windows File History (personal files), Windows Backup (to OneDrive), System Image Backup (legacy), and macOS Time Machine.</p>
-<div class="study-photos">
-<figure class="study-photo"><img width="405" height="540" loading="lazy" decoding="async" alt="Internal mechanism of an opened LTO-2 tape drive" src="../assets/visuals/lto-drive-mechanism.webp"><figcaption>An LTO tape drive contains the mechanism that reads and writes a cartridge. A tape library adds automated cartridge handling.<small><a href="https://commons.wikimedia.org/wiki/File:Inside_a_LTO_tape_drive.jpg">Perceval Hyrule</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A full backup ran Sunday and incrementals ran Monday through Wednesday. Which copies recover Wednesday night’s data?</summary>
+<p>Restore Sunday, Monday, Tuesday and Wednesday in order. Each incremental contains only changes since the preceding backup.</p></details>
 </div>
-</div>
-<label class="done"><input type="checkbox" data-learn="c2-4-3"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 4.3</summary><p class="goal">Official wording: given a scenario, implement workstation backup and recovery methods.</p></details><label class="done"><input type="checkbox" data-learn="c2-4-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-2.html">← 4.2 Change management</a><a rel="next" href="../learn/c2-4-4.html">4.4 Safety procedures →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-2.html">← 4.2 Change management</a><a rel="next" href="../learn/c2-4-4.html">4.4 Safety procedures →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A full backup runs Sunday and differential backups run Monday to Friday. The system fails Thursday night. Which backups are needed to restore?","o":["Sunday's full and Thursday's differential","Sunday's full and every differential from Monday to Thursday","Only Thursday's differential","Monday's and Thursday's differentials"],"a":0,"e":"Each differential contains all changes since the last full, so you need the full plus the latest differential.","topic":"c2-4-3"},{"q":"Which backup type is created by the backup server combining an earlier full backup with later incrementals, without reading the source system?","o":["Synthetic full","Differential","Incremental","Mirror"],"a":0,"e":"A synthetic full is assembled from existing backups, reducing load on the production system.","topic":"c2-4-3"},{"q":"What does the 3-2-1 backup rule require?","o":["3 copies of data, on 2 media types, with 1 copy offsite","3 backups a day, 2 weekly, 1 monthly","3 servers, 2 sites, 1 cloud provider","3 full backups, 2 incrementals, 1 differential"],"a":0,"e":"Three copies (original plus two backups), on two different media, one offsite.","topic":"c2-4-3"},{"q":"What is the main reason to regularly test restoring from backups?","o":["A backup is only useful if it can actually be restored","It speeds up future backups","It clears the archive bit","It is required by the 3-2-1 rule"],"a":0,"e":"Untested backups can be incomplete or corrupt; you find out only when restoring.","topic":"c2-4-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A full backup runs Sunday and differential backups run Monday to Friday. The system fails Thursday night. Which backups are needed to restore?","o":["Sunday's full and Thursday's differential","Sunday's full and every differential from Monday to Thursday","Only Thursday's differential","Monday's and Thursday's differentials"],"a":0,"e":"Each differential contains all changes since the last full, so you need the full plus the latest differential.","topic":"c2-4-3"},{"q":"Which backup type is created by the backup server combining an earlier full backup with later incrementals, without reading the source system?","o":["Synthetic full","Differential","Incremental","Mirror"],"a":0,"e":"A synthetic full is assembled from existing backups, reducing load on the production system.","topic":"c2-4-3"},{"q":"What does the 3-2-1 backup rule require?","o":["3 copies of data, on 2 media types, with 1 copy offsite","3 backups a day, 2 weekly, 1 monthly","3 servers, 2 sites, 1 cloud provider","3 full backups, 2 incrementals, 1 differential"],"a":0,"e":"Three copies (original plus two backups), on two different media, one offsite.","topic":"c2-4-3"},{"q":"What is the main reason to regularly test restoring from backups?","o":["A backup is only useful if it can actually be restored","It speeds up future backups","It clears the archive bit","It is required by the 3-2-1 rule"],"a":0,"e":"Untested backups can be incomplete or corrupt; you find out only when restoring.","topic":"c2-4-3"},{"q":"Which backup records changes since the most recent backup in a standard full-plus-incremental chain?","o":["Incremental backup","Differential backup","Offsite copy","Full backup"],"a":0,"e":"Each incremental stores the changes since the previous backup, so restoring requires the chain.","topic":"c2-4-3"},{"q":"Which backup of changes typically grows throughout a week because it keeps using Sunday’s full backup as its baseline?","o":["Incremental backup","Differential backup","Offsite copy","Full backup"],"a":1,"e":"Each differential includes all changes since the full backup, even those already present in an earlier differential.","topic":"c2-4-3"},{"q":"Which copy is specifically positioned to survive loss of the entire primary building?","o":["Incremental backup","Differential backup","Offsite copy","Full backup"],"a":2,"e":"An offsite copy remains available when a single incident affects the whole local site.","topic":"c2-4-3"}]}</script>
 </body>
 </html>

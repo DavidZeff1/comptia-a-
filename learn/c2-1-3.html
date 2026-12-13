@@ -117,10 +117,10 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.3</li></ol></nav><section class="obj" id="c2-1-3">
 <h1><span class="n">1.3</span> Windows editions</h1>
-
-<p class="goal">Official wording: compare and contrast basic features of Microsoft Windows editions.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Choose a Windows edition by required features. Check hardware compatibility separately. A faster processor cannot add an edition-specific management feature.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Compare edition features</a><a href="#part-2">Domain vs workgroup</a><a href="#part-3">Desktop styles and user interface</a><a href="#part-4">Upgrade paths</a><a href="#part-5">Windows 11 hardware requirements</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Where Windows editions differ</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Home</b><span>Personal-use baseline</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Pro</b><span>Adds domain join and Group Policy support</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Enterprise</b><span>Adds enterprise deployment and controls</span></span></li></ul></figure>
 <div class="lesson-content">
+<h2 id="part-1">Compare edition features</h2>
 <p>The editions share the same core; the differences are which business and management features are switched on. Home lacks almost all of them, and that is where most questions land.</p>
 <div class="scroll"><table>
 <thead><tr><th>Feature</th><th>Home</th><th>Pro</th><th>Pro for Workstations (Win 10)</th><th>Enterprise</th></tr></thead>
@@ -137,16 +137,16 @@
 <p class="note">Windows 11 editions on the objective are Home, Pro and Enterprise. Windows 11 also has a Pro for Workstations edition with the same extras as the Windows 10 one. 32-bit Windows 10 is limited to 4 GB of RAM; Windows 11 is 64-bit only.</p>
 <p><b>N versions</b> (Windows 11 Home N, Pro N) are sold in Europe and lack built-in media software (Windows Media Player, some codecs, video and music apps) because of an EU competition ruling. Users install the free Media Feature Pack if needed. <b>KN</b> versions are the Korean equivalent.</p>
 
-<h2>Domain vs workgroup</h2>
+<h2 id="part-2">Domain vs workgroup</h2>
 <p>In a <b>workgroup</b>, every PC keeps its own user accounts. It suits up to about 10–20 computers; beyond that, keeping accounts in sync on every PC becomes unworkable. In a <b>domain</b>, accounts, passwords and policies live on central servers called domain controllers (Active Directory). A user can log in to any domain computer with one account, and IT applies settings with Group Policy. Joining a domain requires Pro, Enterprise or Education.</p>
 
-<h2>Desktop styles and user interface</h2>
+<h2 id="part-3">Desktop styles and user interface</h2>
 <p>Windows 11 centres the taskbar and Start menu by default (it can be moved left), removes Live Tiles, and adds Snap Layouts and widgets. Windows 10's Start menu is left-aligned with Live Tiles. Enterprise IT can lock down the Start layout and taskbar with Group Policy.</p>
 
-<h2>Upgrade paths</h2>
+<h2 id="part-4">Upgrade paths</h2>
 <p>An <b>in-place upgrade</b> keeps files, settings and apps, and works between supported versions and editions (Windows 10 Home to Windows 11 Home, or Home to Pro by entering a Pro product key). Moving to a <b>lower</b> edition (Pro to Home) or from a 32-bit to a 64-bit OS requires a <b>clean install</b>.</p>
 
-<h2>Windows 11 hardware requirements</h2>
+<h2 id="part-5">Windows 11 hardware requirements</h2>
 <div class="scroll"><table class="plain"><tbody>
 <tr><td><b>CPU</b></td><td>1 GHz or faster, 2+ cores, 64-bit, on Microsoft's supported list (roughly Intel 8th gen and AMD Ryzen 2000 and newer)</td></tr>
 <tr><td><b>RAM</b></td><td>4 GB</td></tr>
@@ -157,13 +157,15 @@
 <tr><td><b>Display</b></td><td>720p, larger than 9 inches</td></tr>
 <tr><td><b>Account</b></td><td>Home edition requires a Microsoft account and internet during setup</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A home PC can connect to a remote desktop at work. Does that mean it can also host incoming Microsoft Remote Desktop sessions?</summary>
+<p>The client and host have different requirements. Home can use the client. Hosting needs an edition with host support, such as Pro.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-3"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.3</summary><p class="goal">Official wording: compare and contrast basic features of Microsoft Windows editions.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-2.html">← 1.2 OS installations and upgrades</a><a rel="next" href="../learn/c2-1-4.html">1.4 Windows tools and MMC snap-ins →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-2.html">← 1.2 OS installations and upgrades</a><a rel="next" href="../learn/c2-1-4.html">1.4 Windows tools and MMC snap-ins →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A small business needs to join its computers to an Active Directory domain. Which Windows edition cannot do this?","o":["Home","Pro","Enterprise","Pro for Workstations"],"a":0,"e":"Home editions can only join workgroups. Domain join requires Pro, Enterprise, Education or Pro for Workstations.","topic":"c2-1-3"},{"q":"Which Windows 11 requirement most often blocks upgrades on older PCs that otherwise have enough RAM and storage?","o":["TPM 2.0 and a supported CPU","4 GB of RAM","64 GB of storage","A 720p display"],"a":0,"e":"Older machines usually fail on TPM 2.0, Secure Boot/UEFI or the supported CPU list rather than on RAM or storage.","topic":"c2-1-3"},{"q":"A company needs Windows domain join and Group Policy, without Enterprise-only features. Which of these editions is an appropriate choice?","o":["Windows Pro","Windows Home","Windows in S mode with only Home features","Neither Windows Pro nor Home"],"a":0,"e":"Windows Pro supports joining an Active Directory domain and Group Policy. Windows Home does not provide domain join.","topic":"c2-1-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A small business needs to join its computers to an Active Directory domain. Which Windows edition cannot do this?","o":["Home","Pro","Enterprise","Pro for Workstations"],"a":0,"e":"Home editions can only join workgroups. Domain join requires Pro, Enterprise, Education or Pro for Workstations.","topic":"c2-1-3"},{"q":"Which Windows 11 requirement most often blocks upgrades on older PCs that otherwise have enough RAM and storage?","o":["TPM 2.0 and a supported CPU","4 GB of RAM","64 GB of storage","A 720p display"],"a":0,"e":"Older machines usually fail on TPM 2.0, Secure Boot/UEFI or the supported CPU list rather than on RAM or storage.","topic":"c2-1-3"},{"q":"A company needs Windows domain join and Group Policy, without Enterprise-only features. Which of these editions is an appropriate choice?","o":["Windows Pro","Windows Home","Windows in S mode with only Home features","Neither Windows Pro nor Home"],"a":0,"e":"Windows Pro supports joining an Active Directory domain and Group Policy. Windows Home does not provide domain join.","topic":"c2-1-3"},{"q":"Which feature lets a supported Windows PC accept an incoming Microsoft Remote Desktop session?","o":["Remote Desktop hosting","Windows Home","Windows Pro for Workstations","Windows Enterprise"],"a":0,"e":"Hosting provides the remote session. The client is the software used to connect to that host.","topic":"c2-1-3"},{"q":"A user only needs a basic personal Windows edition and has no requirement for managed domain features. Which edition is the entry-level fit?","o":["Remote Desktop hosting","Windows Home","Windows Pro for Workstations","Windows Enterprise"],"a":1,"e":"Home supplies the standard personal desktop features and can run everyday applications.","topic":"c2-1-3"},{"q":"Which edition is specifically aimed at demanding high-performance workstation hardware and specialised storage workloads?","o":["Remote Desktop hosting","Windows Home","Windows Pro for Workstations","Windows Enterprise"],"a":2,"e":"Pro for Workstations is designed for high-end systems with advanced hardware and storage requirements.","topic":"c2-1-3"}]}</script>
 </body>
 </html>

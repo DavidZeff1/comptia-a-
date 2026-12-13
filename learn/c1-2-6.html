@@ -117,15 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.6</li></ol></nav><section class="obj" id="c1-2-6">
 <h1><span class="n">2.6</span> Configuring SOHO networks and IP addressing</h1>
-
-<p class="goal">Official wording: given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A host uses its subnet mask to decide whether to send directly to a neighbour or forward traffic to the gateway. DNS supplies addresses for names.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">IPv4 in one screen</a><a href="#part-2">Private, public, APIPA and other special addresses</a><a href="#part-3">Old address classes</a><a href="#part-4">IPv6</a><a href="#part-5">Static vs dynamic</a><a href="#part-6">Setting up a SOHO router</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Where each network setting comes in</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Host address</b><span>Identifies the device</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Subnet mask</b><span>Determines what is local</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Default gateway</b><span>Forwards off-subnet traffic</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>DNS server</b><span>Resolves hostnames</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"><figcaption>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 
-<h2>IPv4 in one screen</h2>
+<h2 id="part-1">IPv4 in one screen</h2>
 <p>An IPv4 address is 32 bits written as four decimal numbers from 0 to 255 (for example 192.168.1.25). The <b>subnet mask</b> says which part of the address identifies the network and which part identifies the host. With mask 255.255.255.0 (written /24 in CIDR, meaning the first 24 bits are network), 192.168.1.25 is host 25 on network 192.168.1.0. Two devices can talk directly only if they are on the same network; otherwise traffic goes to the <b>default gateway</b>, which is the router's address on the local network.</p>
 <div class="fig"><svg viewBox="0 0 640 120" role="img" aria-label="192.168.1.25 with mask 255.255.255.0: first three octets are the network, last octet is the host">
 <rect x="10" y="20" width="450" height="44" rx="6" fill="var(--acc2)"/><rect x="465" y="20" width="160" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/>
@@ -133,7 +129,7 @@
 <text x="235" y="88">Network portion (mask 255.255.255)</text><text x="465" y="88">Host portion (mask .0)</text>
 <text x="235" y="110" text-anchor="middle" style="fill:var(--muted)">/24 = 24 network bits</text></svg></div>
 
-<h2>Private, public, APIPA and other special addresses</h2>
+<h2 id="part-2">Private, public, APIPA and other special addresses</h2>
 <div class="scroll"><table>
 <thead><tr><th>Range</th><th>Type</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -147,7 +143,7 @@
 <p>Private addresses are not routed on the internet. The SOHO router uses <b>NAT</b> (network address translation) to swap every private address for its one public address on the way out, and back again on the way in. That is why a whole household shares one public IP.</p>
 <div class="tip"><b>The most tested fact here.</b> A 169.254.x.x address means the DHCP server could not be reached. Check the cable or Wi-Fi connection, the DHCP server, and then run <code>ipconfig /release</code> and <code>ipconfig /renew</code>.</div>
 
-<h2>Old address classes</h2>
+<h2 id="part-3">Old address classes</h2>
 <p>Classful addressing is obsolete but still explains default masks.</p>
 <div class="scroll"><table>
 <thead><tr><th>Class</th><th>First octet</th><th>Default mask</th></tr></thead>
@@ -159,32 +155,42 @@
 <tr><td>E</td><td>240–255</td><td>Experimental</td></tr>
 </tbody></table></div>
 
-<h2>IPv6</h2>
-<p>IPv6 addresses are 128 bits, written as eight groups of four hexadecimal digits separated by colons: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Two shortening rules: drop leading zeros in any group (<code>0db8</code> → <code>db8</code>), and replace one run of all-zero groups with <code>::</code>, once only. So the address becomes <code>2001:db8::ff00:42:8329</code>. Addresses starting <code>fe80::</code> are link-local (the IPv6 equivalent of APIPA, but always present). <code>::1</code> is loopback. IPv6 has no broadcast, no need for NAT, and can configure itself with SLAAC (stateless address autoconfiguration) as well as DHCPv6.</p>
+<h2 id="part-4">IPv6</h2>
+<p>An <b>IPv6</b> address has 128 bits. The full form has eight groups of four hexadecimal digits. You can shorten it in two steps.</p>
+<ol class="steps">
+<li>Start with <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Drop leading zeros in each group to get <code>2001:db8:0:0:0:ff00:42:8329</code>.</li>
+<li>Replace one continuous run of zero groups with <code>::</code>. The result is <code>2001:db8::ff00:42:8329</code>. Use this shortcut only once so the reader knows where to restore the missing groups.</li>
+</ol>
+<p><b>Recognise two special cases.</b> The loopback address is <code>::1</code>. Link-local addresses use <code>fe80::/10</code> and stay on the local link.</p>
+<p>IPv6 uses multicast in place of broadcast. Hosts can configure addresses using stateless address autoconfiguration (SLAAC) or DHCPv6. IPv6 networks can use globally routable addresses without address translation.</p>
 
-<h2>Static vs dynamic</h2>
+<h2 id="part-5">Static vs dynamic</h2>
 <p><b>Dynamic</b> addressing (DHCP) suits laptops and phones that move around and anything where manual work doesn't scale. <b>Static</b> addressing, typed in by hand, suits devices whose address must never change: routers, servers, printers, network storage. A static device needs four values entered correctly: IP address, subnet mask, default gateway, DNS server. One wrong value gives a specific symptom: wrong gateway means local works but internet fails; wrong DNS means IP addresses work but names don't.</p>
 
-<h2>Setting up a SOHO router</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/router-dashboard.webp" aria-label="Open full-size screenshot. OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" title="Open full-size screenshot"><img width="1250" height="920" loading="lazy" decoding="async" alt="OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" src="../assets/visuals/router-dashboard.webp"></a><figcaption>OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.<small><a href="https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png">OpenWrt LuCI contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
-</div>
+<h2 id="part-6">Setting up a SOHO router</h2>
+
 <ol class="steps">
-<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.</li>
-<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.</li>
+<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/router.webp" aria-label="Enlarge Router ports" title="Open full size"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"></a><figcaption><strong>Router ports</strong>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div></li>
+<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/router-dashboard.webp" aria-label="Enlarge Router dashboard" title="Open full size"><img width="1250" height="920" loading="lazy" decoding="async" alt="OpenWrt LuCI interface showing the Dynamic DNS view and router navigation" src="../assets/visuals/router-dashboard.webp"></a><figcaption><strong>Router dashboard</strong>OpenWrt LuCI groups network, wireless, and firewall settings under router administration. Dynamic DNS is shown here.<small><a href="https://commons.wikimedia.org/wiki/File:LuCI_Interface%2C_OpenWRT_25.12.2.png">OpenWrt LuCI contributors</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></small></figcaption></figure>
+</div></li>
 <li>Update the firmware.</li>
 <li>Set the SSID and WPA3 (or WPA2-AES) with a strong passphrase. Set up a separate guest network.</li>
 <li>Check the DHCP scope, add reservations for printers, and use static IPs outside the scope where needed.</li>
 <li>Disable WPS and UPnP unless needed; configure port forwarding only for services that must be reachable from outside.</li>
 </ol>
 <p>The security side of these settings is covered in Core 2 objective <a href="../learn/c2-2-10.html">2.10</a>.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Can 192.168.4.8/24 send directly to 192.168.5.8/24 on an ordinary LAN?</summary>
+<p>The first 24 bits are the network part. The third octet differs, so the destination is on another subnet and traffic goes through a router.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-6"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.6</summary><p class="goal">Official wording: given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-6"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-5.html">← 2.5 Networking hardware</a><a rel="next" href="../learn/c1-2-7.html">2.7 Internet connection types and network types →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-5.html">← 2.5 Networking hardware</a><a rel="next" href="../learn/c1-2-7.html">2.7 Internet connection types and network types →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A workstation shows the IP address 169.254.12.7. What does this indicate?","o":["The computer could not reach a DHCP server","The computer has a valid private address from the router","DNS is misconfigured","The computer is using IPv6"],"a":0,"e":"169.254.x.x is APIPA: Windows assigns itself one when DHCP gets no answer. It has no internet access.","topic":"c1-2-6"},{"q":"What is the shortened form of 2001:0db8:0000:0000:0000:0000:1428:57ab?","o":["2001:db8::1428:57ab","2001:db8:0:1428:57ab","2001::db8::1428:57ab","2001:0db8::0:1428:57ab:0"],"a":0,"e":"Drop leading zeros in each group (0db8 → db8) and replace one run of all-zero groups with ::. The :: may appear only once.","topic":"c1-2-6"},{"q":"A PC can reach devices on its own subnet but cannot reach other networks. Its address and subnet mask are correct. Which setting should you verify first?","o":["Default gateway","MAC address","DNS suffix","DHCP lease length"],"a":0,"e":"The default gateway forwards packets destined for other networks. Local-subnet traffic can work without a gateway.","topic":"c1-2-6"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A workstation shows the IP address 169.254.12.7. What does this indicate?","o":["The computer could not reach a DHCP server","The computer has a valid private address from the router","DNS is misconfigured","The computer is using IPv6"],"a":0,"e":"169.254.x.x is APIPA: Windows assigns itself one when DHCP gets no answer. It has no internet access.","topic":"c1-2-6"},{"q":"What is the shortened form of 2001:0db8:0000:0000:0000:0000:1428:57ab?","o":["2001:db8::1428:57ab","2001:db8:0:1428:57ab","2001::db8::1428:57ab","2001:0db8::0:1428:57ab:0"],"a":0,"e":"Drop leading zeros in each group (0db8 → db8) and replace one run of all-zero groups with ::. The :: may appear only once.","topic":"c1-2-6"},{"q":"A PC can reach devices on its own subnet but cannot reach other networks. Its address and subnet mask are correct. Which setting should you verify first?","o":["Default gateway","MAC address","DNS suffix","DHCP lease length"],"a":0,"e":"The default gateway forwards packets destined for other networks. Local-subnet traffic can work without a gateway.","topic":"c1-2-6"},{"q":"Which is a usable address on the same /24 subnet as 192.168.20.1?","o":["192.168.20.8","192.168.20.255","172.24.1.10","172.40.1.10"],"a":0,"e":"The first three octets match and the host portion is neither the network nor broadcast value.","topic":"c1-2-6"},{"q":"Which address sends to the entire 192.168.20.0/24 broadcast domain?","o":["192.168.20.8","192.168.20.255","172.24.1.10","172.40.1.10"],"a":1,"e":"Setting every host bit to one gives the broadcast address ending in .255 for this /24.","topic":"c1-2-6"},{"q":"Which address falls within the private 172.16.0.0/12 range?","o":["192.168.20.8","192.168.20.255","172.24.1.10","172.40.1.10"],"a":2,"e":"The second octet can range from 16 through 31, so 24 qualifies and 40 falls outside.","topic":"c1-2-6"}]}</script>
 </body>
 </html>

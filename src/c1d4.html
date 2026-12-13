@@ -3,10 +3,12 @@
 <section class="obj" id="c1-4-1">
 <h2><span class="n">4.1</span>Virtualization</h2>
 <p class="goal">Official wording: explain virtualization concepts.</p>
+<p class="overview">The host supplies hardware, the hypervisor allocates it and each virtual machine runs a guest OS. A container shares a kernel with its host.</p>
 <p>Virtualization runs several complete computers, called virtual machines (VMs), on one physical computer, the host. A layer of software called the hypervisor gives each VM its own slice of CPU, RAM, storage and network, and each VM believes it is a real machine with its own operating system (the guest OS). The payoff is that one powerful server does the work of ten mostly idle ones, and a VM can be copied, snapshotted, moved or deleted like a file.</p>
+<!--PHOTOS:virtualbox-manager-->
 
 <h3>Hypervisors</h3>
-<!--PHOTOS:server-rack-->
+
 <div class="fig"><svg viewBox="0 0 640 230" role="img" aria-label="Type 1 hypervisor runs directly on hardware with VMs on top; Type 2 runs on a host OS">
 <text x="10" y="18" style="font-weight:600">Type 1 (bare metal)</text><text x="335" y="18" style="font-weight:600">Type 2 (hosted)</text>
 <g stroke="var(--line)"><rect x="10" y="30" width="95" height="50" rx="6" fill="var(--acc2)"/><rect x="113" y="30" width="95" height="50" rx="6" fill="var(--acc2)"/><rect x="216" y="30" width="95" height="50" rx="6" fill="var(--acc2)"/>
@@ -15,50 +17,103 @@
 <rect x="335" y="88" width="298" height="50" rx="6" fill="var(--acc3)"/><rect x="335" y="146" width="298" height="40" rx="6" fill="var(--c2s)"/><rect x="335" y="190" width="298" height="34" rx="6" fill="var(--soft)"/></g>
 <g text-anchor="middle"><text x="57" y="60">VM</text><text x="160" y="60">VM</text><text x="263" y="60">VM</text><text x="160" y="118" style="font-weight:600">Hypervisor</text><text x="160" y="176">Hardware</text>
 <text x="407" y="60">VM</text><text x="560" y="60">VM</text><text x="484" y="118" style="font-weight:600">Hypervisor app</text><text x="484" y="171">Host OS (Windows, macOS, Linux)</text><text x="484" y="212">Hardware</text></g></svg></div>
-<div class="scroll"><table>
-<thead><tr><th></th><th>Type 1 (bare metal)</th><th>Type 2 (hosted)</th></tr></thead>
-<tbody>
-<tr><td>Runs on</td><td>Directly on the hardware; it is the operating system</td><td>As an application inside a normal OS</td></tr>
-<tr><td>Performance</td><td>Better: no host OS in the way</td><td>Lower: every VM request passes through the host OS</td></tr>
-<tr><td>Used for</td><td>Data centres and servers</td><td>Desktops and laptops: testing, labs, running another OS</td></tr>
-<tr><td>Examples</td><td>VMware ESXi, Microsoft Hyper-V (server), Proxmox, Citrix XenServer, KVM</td><td>Oracle VirtualBox, VMware Workstation, VMware Fusion, Parallels Desktop</td></tr>
-</tbody></table></div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Runs on</h4>
+<b class="prompt">Type 1 (bare metal)</b>
+<p>Directly on the hardware; it is the operating system</p>
+<b class="prompt">Type 2 (hosted)</b>
+<p>As an application inside a normal OS</p>
+</div>
+<!--PHOTOS:server-rack-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Performance</h4>
+<b class="prompt">Type 1 (bare metal)</b>
+<p>Better: no host OS in the way</p>
+<b class="prompt">Type 2 (hosted)</b>
+<p>Lower: every VM request passes through the host OS</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Used for</h4>
+<b class="prompt">Type 1 (bare metal)</b>
+<p>Data centres and servers</p>
+<b class="prompt">Type 2 (hosted)</b>
+<p>Desktops and laptops: testing, labs, running another OS</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Examples</h4>
+<b class="prompt">Type 1 (bare metal)</b>
+<p>VMware ESXi, Microsoft Hyper-V (server), Proxmox, Citrix XenServer, KVM</p>
+<b class="prompt">Type 2 (hosted)</b>
+<p>Oracle VirtualBox, VMware Workstation, VMware Fusion, Parallels Desktop</p>
+</div>
+</div>
+</div>
+
 <p class="note">Hyper-V on Windows 10/11 Pro is technically Type 1 even though you enable it inside Windows: once switched on, it slides underneath Windows, which then runs as a privileged VM.</p>
 
 <h3>Why use VMs</h3>
-<!--PHOTOS:virtualbox-manager,vm-storage-wizard,gnome-boxes-->
-<div class="scroll"><table class="stack">
-<thead><tr><th>Purpose</th><th>Explanation</th></tr></thead>
-<tbody>
-<tr><td data-l="Purpose">Sandbox</td><td data-l="Explanation">An isolated environment to open suspicious files or test risky changes. If it gets infected or broken, delete it or roll back to a snapshot. Windows Sandbox is a built-in throwaway VM.</td></tr>
-<tr><td data-l="Purpose">Test development</td><td data-l="Explanation">Developers and IT staff test software, patches and updates on many OS versions without dedicated hardware for each, and roll back with snapshots.</td></tr>
-<tr><td data-l="Purpose">Legacy software / OS</td><td data-l="Explanation">Run an old application that only works on Windows XP or 7 inside a VM, isolated from the network, instead of keeping an old physical PC alive.</td></tr>
-<tr><td data-l="Purpose">Cross-platform virtualization</td><td data-l="Explanation">Run Windows on a Mac, or Linux on Windows, to use software made for another OS.</td></tr>
-<tr><td data-l="Purpose">Application virtualization</td><td data-l="Explanation">Instead of a whole VM, only one application is streamed or packaged to run isolated from the OS (Microsoft App-V, Citrix Virtual Apps). The user sees a normal app window.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h4>Sandbox</h4>
+<p>An isolated environment to open suspicious files or test risky changes. If it gets infected or broken, delete it or roll back to a snapshot. Windows Sandbox is a built-in throwaway VM.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Test development</h4>
+<p>Developers and IT staff test software, patches and updates on many OS versions without dedicated hardware for each, and roll back with snapshots.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Legacy software / OS</h4>
+<p>Run an old application that only works on Windows XP or 7 inside a VM, isolated from the network, instead of keeping an old physical PC alive.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h4>Cross-platform virtualization</h4>
+<p>Run Windows on a Mac, or Linux on Windows, to use software made for another OS.</p>
+</div>
+<!--PHOTOS:gnome-boxes-->
+</div>
+<div class="concept">
+<div class="explanation"><h4>Application virtualization</h4>
+<p>Instead of a whole VM, only one application is streamed or packaged to run isolated from the OS (Microsoft App-V, Citrix Virtual Apps). The user sees a normal app window.</p>
+</div>
+</div>
+</div>
 
 <h3>Requirements</h3>
 <p><b>Hardware:</b> a CPU with virtualization extensions (Intel VT-x or AMD-V) switched on in UEFI; enough RAM for the host plus every running VM (RAM is usually the first limit); enough storage for each virtual disk (a VHD/VHDX or VMDK file) and its snapshots.</p>
 <p><b>Security:</b> each VM needs its own patching, antivirus and firewall, exactly like a physical PC. Risks include VM sprawl (forgotten, unpatched VMs) and VM escape, where malware breaks out of a guest into the hypervisor or other guests. Keep the hypervisor patched.</p>
 <p><b>Network:</b> the hypervisor provides virtual switches. Modes: <b>bridged</b> (the VM appears on the real network with its own address), <b>NAT</b> (VMs share the host's address), <b>internal/host-only</b> (VMs talk only to each other and the host, which is ideal for malware analysis), and <b>none</b>.</p>
 <p><b>Storage:</b> virtual disks can be fixed-size (all space allocated upfront, slightly faster) or dynamically expanding/thin-provisioned (grows as used). Snapshots save state so you can roll back, but they grow over time and are not backups.</p>
+<!--PHOTOS:vm-storage-wizard-->
 
 <h3>Desktop virtualization (VDI)</h3>
-<!--PHOTOS:thin-client-->
+
 <p>Virtual Desktop Infrastructure runs users' desktops as VMs in the data centre or cloud. Users connect from a thin client, an old PC, a tablet or a browser. Data never leaves the data centre, desktops are managed centrally, and a lost laptop exposes nothing. The trade-off is total dependence on the network and the servers. Azure Virtual Desktop, Windows 365, Citrix and VMware Horizon are examples.</p>
+<!--PHOTOS:thin-client-->
 
 <h3>Containers</h3>
 <p>A container packages one application with its libraries and settings, but shares the host's OS kernel instead of running its own OS. That makes containers far smaller (megabytes instead of gigabytes) and able to start in seconds. Docker builds and runs containers; Kubernetes runs large fleets of them. The catch: a Linux container needs a Linux kernel, and isolation is weaker than with a full VM because every container trusts the same kernel.</p>
 <div class="tip"><b>VM vs container.</b> Need to run a different operating system, or need strong isolation: VM. Need to ship and scale one application consistently across many machines: container.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A laptop has 16 GB of RAM. Two VMs each need 8 GB at the same time. Why might the system slow down?</summary>
+<p>The guests alone need 16 GB. The host and hypervisor still need memory, so the system may start paging or fail to allocate enough RAM.</p></details>
 </section>
 
 <section class="obj" id="c1-4-2">
 <h2><span class="n">4.2</span>Cloud computing</h2>
 <p class="goal">Official wording: summarize cloud computing concepts.</p>
+<p class="overview">For service models, ask who manages each software layer. For deployment models, ask who uses the infrastructure and how environments connect.</p>
 <p>Cloud computing means renting computing resources from a provider over a network, paying for what you use, instead of buying and running your own servers. The two questions are <i>who uses the infrastructure</i> (deployment model) and <i>how much of the stack the provider runs for you</i> (service model).</p>
+<!--PHOTOS:cloud-datacenter-->
 
 <h3>Deployment models</h3>
-<!--PHOTOS:cloud-datacenter-->
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Model</th><th>Who uses it</th><th>Example</th></tr></thead>
 <tbody>
@@ -100,6 +155,8 @@
 <tr><td data-l="Term">Multitenancy</td><td data-l="Meaning">Many customers (tenants) share the same physical infrastructure and software instance, kept logically separate. This is what makes the public cloud cheap; it is also why isolation between tenants matters for security.</td></tr>
 </tbody></table></div>
 <div class="trap"><b>Elasticity vs scalability.</b> Scalability is the ability to grow. Elasticity is growing <i>and shrinking</i> automatically with demand. A shop that needs ten times the servers for one week a year wants elasticity.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A team uploads its own app and the provider patches the runtime and OS. Who fixes a bug in the app?</summary>
+<p>The team owns its application code. This is a PaaS arrangement because the provider manages the platform underneath it.</p></details>
 </section>
 
 </article>

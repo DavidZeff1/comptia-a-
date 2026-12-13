@@ -117,10 +117,10 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d3.html">3.0 Software troubleshooting</a></li><li aria-current="page">3.4</li></ol></nav><section class="obj" id="c2-3-4">
 <h1><span class="n">3.4</span> PC security problems</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot common personal computer (PC) security issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Work out whether a warning comes from a web page, the browser or the operating system. Verify it through a trusted control before acting.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">System-wide warning signs</a><a href="#part-2">Browser-related symptoms</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>Separate browser symptoms from device-wide signs</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Unexpected behavior</b><span>Check where the symptom occurs</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Browser only</b><span>Review settings and extensions</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Across the PC</b><span>Escalate and check endpoint security</span></span></li></ul></figure>
 <div class="lesson-content">
+<h2 id="part-1">System-wide warning signs</h2>
 <p>When several of these symptoms appear together, treat the PC as infected and follow the malware removal steps in objective <a href="../learn/c2-2-6.html">2.6</a>.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Symptom</th><th>What it usually means</th></tr></thead>
@@ -134,22 +134,40 @@
 <tr><td data-l="Symptom">OS update failures</td><td data-l="Means">Malware commonly disables Windows Update and security services to keep its foothold. Also check genuine causes: disk space, corrupt update components.</td></tr>
 </tbody></table></div>
 
-<h2>Browser-related symptoms</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Random / frequent pop-ups</td><td data-l="Fix">Adware or malicious extensions. Remove unknown extensions, reset browser settings, check installed programs for PUPs, run anti-malware, make sure the pop-up blocker is on.</td></tr>
-<tr><td data-l="Symptom">Certificate warnings</td><td data-l="Fix">On many sites at once: a wrong system clock, or an on-path attack/malicious proxy intercepting HTTPS (check proxy settings and installed root certificates in certmgr.msc). On one site: that site's certificate is expired, mismatched or self-signed.</td></tr>
-<tr><td data-l="Symptom">Redirection</td><td data-l="Fix">Typing one address lands on another site, or searches go to an unfamiliar search engine. Causes: browser hijacker extension, changed search engine or home page, modified hosts file, malicious DNS settings on the PC or router. Check the hosts file, DNS settings, extensions and browser settings.</td></tr>
-<tr><td data-l="Symptom">Degraded browser performance</td><td data-l="Fix">Too many or malicious extensions, cryptomining scripts, large cache. Disable extensions, clear cache, reset the browser, scan for malware.</td></tr>
-</tbody></table></div>
+<h2 id="part-2">Browser-related symptoms</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Random / frequent pop-ups</h3>
+<p>Adware or malicious extensions. Remove unknown extensions, reset browser settings, check installed programs for PUPs, run anti-malware, make sure the pop-up blocker is on.</p>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-3-4"> I know this objective</label>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Certificate warnings</h3>
+<p>On many sites at once: a wrong system clock, or an on-path attack/malicious proxy intercepting HTTPS (check proxy settings and installed root certificates in certmgr.msc). On one site: that site's certificate is expired, mismatched or self-signed.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Redirection</h3>
+<p>Typing one address lands on another site, or searches go to an unfamiliar search engine. Causes: browser hijacker extension, changed search engine or home page, modified hosts file, malicious DNS settings on the PC or router. Check the hosts file, DNS settings, extensions and browser settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Degraded browser performance</h3>
+<p>Too many or malicious extensions, cryptomining scripts, large cache. Disable extensions, clear cache, reset the browser, scan for malware.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A browser tab says a PC is infected and displays a phone number. How can you check the claim safely?</summary>
+<p>Close the tab and open the installed security software directly. A page can display a convincing message without knowing the device’s security status.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.4</summary><p class="goal">Official wording: given a scenario, troubleshoot common personal computer (PC) security issues.</p></details><label class="done"><input type="checkbox" data-learn="c2-3-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-3.html">← 3.3 Mobile OS and application security problems</a><a rel="next" href="../learn/c2-4-1.html">4.1 Documentation and support systems →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-3.html">← 3.3 Mobile OS and application security problems</a><a rel="next" href="../learn/c2-4-1.html">4.1 Documentation and support systems →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user sees a pop-up claiming their PC has 247 viruses and must buy 'PC Shield Pro' now. What is this?","o":["Rogue antivirus (scareware)","A legitimate Windows Defender alert","A browser update","A certificate warning"],"a":0,"e":"False antivirus alerts that demand payment are scareware. Don't click; close via Task Manager and remove with legitimate tools.","topic":"c2-3-4"},{"q":"A user's files all have a new .locked extension and there's a text file demanding payment. What should the technician do first?","o":["Disconnect the PC from the network","Pay the ransom","Run Disk Cleanup","Restart the PC repeatedly"],"a":0,"e":"Ransomware can encrypt network shares too. Isolating the PC limits the damage; then follow incident response and restore from backup.","topic":"c2-3-4"},{"q":"Typing a bank's address takes the user to a different-looking site. Other PCs on the network work fine. What should be checked?","o":["The hosts file, DNS settings and browser extensions on that PC","The router's firmware","The ISP's DNS servers","The printer's IP address"],"a":0,"e":"Redirection on one PC suggests local tampering: hosts file entries, changed DNS/proxy settings or a hijacker extension.","topic":"c2-3-4"},{"q":"A PC's Windows Update and Defender services keep turning off by themselves. What is the most likely explanation?","o":["Malware is disabling security services","The page file is too small","Fast startup is enabled","The display driver is outdated"],"a":0,"e":"Malware often disables updates and security tools to keep its foothold. Treat the PC as infected.","topic":"c2-3-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user sees a pop-up claiming their PC has 247 viruses and must buy 'PC Shield Pro' now. What is this?","o":["Rogue antivirus (scareware)","A legitimate Windows Defender alert","A browser update","A certificate warning"],"a":0,"e":"False antivirus alerts that demand payment are scareware. Don't click; close via Task Manager and remove with legitimate tools.","topic":"c2-3-4"},{"q":"A user's files all have a new .locked extension and there's a text file demanding payment. What should the technician do first?","o":["Disconnect the PC from the network","Pay the ransom","Run Disk Cleanup","Restart the PC repeatedly"],"a":0,"e":"Ransomware can encrypt network shares too. Isolating the PC limits the damage; then follow incident response and restore from backup.","topic":"c2-3-4"},{"q":"Typing a bank's address takes the user to a different-looking site. Other PCs on the network work fine. What should be checked?","o":["The hosts file, DNS settings and browser extensions on that PC","The router's firmware","The ISP's DNS servers","The printer's IP address"],"a":0,"e":"Redirection on one PC suggests local tampering: hosts file entries, changed DNS/proxy settings or a hijacker extension.","topic":"c2-3-4"},{"q":"A PC's Windows Update and Defender services keep turning off by themselves. What is the most likely explanation?","o":["Malware is disabling security services","The page file is too small","Fast startup is enabled","The display driver is outdated"],"a":0,"e":"Malware often disables updates and security tools to keep its foothold. Treat the PC as infected.","topic":"c2-3-4"},{"q":"Unwanted search changes affect only one browser and began after installing a toolbar. Where should investigation start?","o":["Review browser extensions","Check notification permissions","Escalate for endpoint investigation","Replace the graphics adapter"],"a":0,"e":"Extensions can change search and navigation settings within one browser profile.","topic":"c2-3-4"},{"q":"A browser displays recurring alerts labelled with the same website name even when that tab is closed. What setting should be checked?","o":["Review browser extensions","Check notification permissions","Escalate for endpoint investigation","Replace the graphics adapter"],"a":1,"e":"A site with notification permission may continue sending messages without an open tab.","topic":"c2-3-4"},{"q":"A managed PC has unexplained new accounts and security tools report tampering. Which response fits the scope of the symptoms?","o":["Review browser extensions","Check notification permissions","Escalate for endpoint investigation","Replace the graphics adapter"],"a":2,"e":"Multiple system-level changes warrant the organisation’s incident response process and endpoint assessment.","topic":"c2-3-4"}]}</script>
 </body>
 </html>

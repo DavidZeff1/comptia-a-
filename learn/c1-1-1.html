@@ -117,17 +117,17 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d1.html">1.0 Mobile devices</a></li><li aria-current="page">1.1</li></ol></nav><section class="obj" id="c1-1-1">
 <h1><span class="n">1.1</span> Laptop hardware and replacement</h1>
-
-<p class="goal">Official wording: given a scenario, monitor mobile device hardware and use appropriate replacement techniques.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Start with how each part connects. A socket lets you swap a module, a latch holds a ribbon cable, and solder fixes a chip to the board.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Find your way around a laptop</a><a href="#part-2">Safe replacement routine</a><a href="#part-3">Recognise the parts and their connections</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Find the parts inside a laptop</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Battery</b><span>Flat pack under the palm rest</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:42.8571%"></span><span class="study-node-text"><b>SO-DIMM</b><span>Short, replaceable memory module</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>M.2 SSD</b><span>Small board secured at one end</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Wi-Fi card</b><span>Tiny antenna leads run into the lid</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="487" height="650" loading="lazy" decoding="async" alt="An opened laptop with internal components and casing visible" src="../assets/visuals/laptop.webp"><figcaption>An example laptop with the case open.<small><a href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg">Tulumnes</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="348" height="520" loading="lazy" decoding="async" alt="A fingerprint scanner integrated into a tablet PC" src="../assets/visuals/fingerprint-reader.webp"><figcaption>An integrated fingerprint reader provides a biometric factor.<small><a href="https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg">thomy_pc</a> · Copyrighted free use</small></figcaption></figure>
-</div>
 <div class="lesson-content">
-<p>Laptops pack desktop parts into a case a few centimetres thick, so most parts are smaller versions of desktop parts, many are soldered down, and every repair starts with the manufacturer's service manual. The exam wants you to know which parts are normally replaceable, what form they take in a laptop, and how to replace them without causing a second fault.</p>
+<h2 id="part-1">Find your way around a laptop</h2>
+<p>Start with the service manual for the exact model. Locate the battery, removable modules and thin cables before lifting any part. The cooling assembly often spans several components.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop.webp" aria-label="Enlarge Inside a laptop" title="Open full size"><img width="487" height="650" loading="lazy" decoding="async" alt="An opened laptop with internal components and casing visible" src="../assets/visuals/laptop.webp"></a><figcaption><strong>Inside a laptop</strong>An example laptop with the case open.<small><a href="https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg">Tulumnes</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-cooling-modules.webp" aria-label="Enlarge Laptop cooling assembly" title="Open full size"><img width="418" height="540" loading="lazy" decoding="async" alt="Two laptop cooling modules with centrifugal fans and copper heat pipes" src="../assets/visuals/laptop-cooling-modules.webp"></a><figcaption><strong>Laptop cooling assembly</strong>A compact laptop cooling assembly uses a heat pipe, a fin stack, and a fan.<small><a href="https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_CPU_cooling_assemblies_%28FRU_04W0435%29_with_Toshiba_and_Delta_fans.jpg">Siarhei V</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 
-<h2>Safe replacement routine</h2>
+<h2 id="part-2">Safe replacement routine</h2>
 <ol class="steps">
 <li>Back up data if the repair touches storage. Power off and unplug the AC adapter.</li>
 <li>Disconnect or remove the battery first. A laptop with the lid shut still has live power on the board while the battery is connected.</li>
@@ -137,41 +137,141 @@
 <li>Reassemble, then test every function before returning it.</li>
 </ol>
 
-<h2>The parts on the objective</h2>
+<h2 id="part-3">Recognise the parts and their connections</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Battery</h3>
+<b class="prompt">How to recognise it</b>
+<p>Lithium-ion or lithium-polymer pack. Older laptops have an external release latch; most current ones have an internal pack screwed or glued in.</p>
+<b class="prompt">What to check</b>
+<p>Batteries wear out in charge cycles (typically 300–1,000 cycles to about 80% capacity). A swollen battery that lifts the trackpad or bends the case is a fire risk: power off, do not puncture it, replace it, and recycle it as hazardous waste. Use only the manufacturer's part number.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="780" height="420" loading="lazy" decoding="async" alt="A removable IBM laptop lithium-ion battery pack" src="../assets/visuals/laptop-battery.webp"><figcaption>Example of a removable laptop battery pack.<small><a href="https://commons.wikimedia.org/wiki/File:Lithium-ion_battery_IBM_b.jpg">Marus</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="594" height="530" loading="lazy" decoding="async" alt="Intel M.2 Wi-Fi card at lower right next to two adapter boards" src="../assets/visuals/wifi-module.webp"><figcaption>M.2 Wi-Fi card at lower right. The small round terminals connect antenna leads.<small><a href="https://commons.wikimedia.org/wiki/File:Intel_Wi-Fi_6_AX200NGW_card_with_Mini_PCIe_to_M.2_adapters.jpg">Siarhei Besarab</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="462" loading="lazy" decoding="async" alt="Two ZIF connectors beside a flat flexible ribbon cable" src="../assets/visuals/zif-ribbon.webp"><figcaption>A zero-insertion-force connector uses a latch to retain the flat ribbon cable.<small><a href="https://commons.wikimedia.org/wiki/File:ZIF_connector_and_FFC.jpg">Zeroping</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="399" loading="lazy" decoding="async" alt="A Samsung eMMC storage chip" src="../assets/visuals/emmc-chip.webp"><figcaption>eMMC combines flash storage and its controller in a chip that can be soldered to a device board.<small><a href="https://commons.wikimedia.org/wiki/File:EMMC.jpg">Toniperis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-battery.webp" aria-label="Enlarge Removable battery" title="Open full size"><img width="780" height="420" loading="lazy" decoding="async" alt="A removable IBM laptop lithium-ion battery pack" src="../assets/visuals/laptop-battery.webp"></a><figcaption><strong>Removable battery</strong>Example of a removable laptop battery pack.<small><a href="https://commons.wikimedia.org/wiki/File:Lithium-ion_battery_IBM_b.jpg">Marus</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-battery-cells.webp" aria-label="Enlarge Battery cells" title="Open full size"><img width="700" height="215" loading="lazy" decoding="async" alt="A laptop battery pack opened to show cells and control electronics" src="../assets/visuals/laptop-battery-cells.webp"></a><figcaption><strong>Battery cells</strong>A laptop battery pack contains cells and protection electronics inside its housing.<small><a href="https://commons.wikimedia.org/wiki/File:Lithiumion-laptop-battery-internals.jpg">Lead holder</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Part</th><th>What it looks like in a laptop</th><th>What to watch for</th></tr></thead>
-<tbody>
-<tr><td data-l="Part">Battery</td><td data-l="Looks like">Lithium-ion or lithium-polymer pack. Older laptops have an external release latch; most current ones have an internal pack screwed or glued in.</td><td data-l="Watch">Batteries wear out in charge cycles (typically 300–1,000 cycles to about 80% capacity). A swollen battery that lifts the trackpad or bends the case is a fire risk: power off, do not puncture it, replace it, and recycle it as hazardous waste. Use only the manufacturer's part number.</td></tr>
-<tr><td data-l="Part">Keyboard / keys</td><td data-l="Looks like">Connected by a flat ribbon cable to a ZIF (zero insertion force) connector on the motherboard. Some lift out from the top; many are riveted to the palm-rest and come as one assembly.</td><td data-l="Watch">Single dead keys: try reseating the keycap or cleaning under it. Many keys dead or wrong characters: check the ribbon cable, then replace the keyboard. Wrong characters can also be a Num Lock or keyboard-layout setting, so rule out software first.</td></tr>
-<tr><td data-l="Part">RAM</td><td data-l="Looks like">SODIMM (small outline DIMM) modules in slots under a panel, or LPDDR chips soldered to the board.</td><td data-l="Watch">Soldered RAM cannot be upgraded. Check the manual for maximum supported memory and the correct DDR generation.</td></tr>
-<tr><td data-l="Part">HDD / SSD</td><td data-l="Looks like">2.5-inch SATA drive in a caddy, or an M.2 card in a slot. Very old or small models may use mSATA.</td><td data-l="Watch">M.2 slots are keyed (B, M or B+M) and may support SATA, NVMe or both. A 2.5-inch drive is usually 7 mm thick in laptops; 9.5 mm drives may not fit.</td></tr>
-<tr><td data-l="Part">Wireless card</td><td data-l="Looks like">Small M.2 card (older: Mini PCIe) with two or three tiny antenna leads clipped onto it.</td><td data-l="Watch">Reconnect the antenna leads to the right terminals (labelled main/aux). A loose lead gives weak Wi-Fi. Some manufacturers lock the BIOS to approved cards (a whitelist).</td></tr>
-<tr><td data-l="Part">Biometrics</td><td data-l="Looks like">Fingerprint reader in the power button or palm-rest; infrared face-recognition camera beside the webcam (Windows Hello).</td><td data-l="Watch">After replacing the reader or the board, users must re-enrol their fingerprint or face. Biometric data is stored on the device, often in the TPM.</td></tr>
-<tr><td data-l="Part">Near-field scanner</td><td data-l="Looks like">NFC or smart-card reader in the palm-rest, used to tap an ID badge or phone to log in.</td><td data-l="Watch">Works only within a few centimetres. Needs drivers and the matching sign-in configuration.</td></tr>
-<tr><td data-l="Part">Wi-Fi antenna</td><td data-l="Looks like">Thin wires that run from the wireless card up through the hinge into the display bezel, usually along the top edge of the screen.</td><td data-l="Watch">Antennas sit in the lid because it is the highest point and is not blocked by the metal of the base. Display or hinge repairs can pinch or disconnect them, and the symptom is weak Wi-Fi after the repair.</td></tr>
-<tr><td data-l="Part">Camera / webcam</td><td data-l="Looks like">Small module at the top of the bezel, cabled through the hinge with the display and antenna cables.</td><td data-l="Watch">Privacy: physical shutters, hardware kill switches or function keys can disable it. "Camera not working" is often a privacy setting, a shutter, or a disabled device in Device Manager before it is a hardware fault.</td></tr>
-<tr><td data-l="Part">Microphone</td><td data-l="Looks like">Usually one or two pinhole microphones in the bezel next to the webcam.</td><td data-l="Watch">Check OS privacy permissions, mute keys and the default recording device before replacing anything.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> If a scenario says the Wi-Fi became weak <i>right after the screen was replaced</i>, the answer is the antenna connection, not the wireless card or the router.</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Keyboard / keys</h3>
+<b class="prompt">How to recognise it</b>
+<p>Connected by a flat ribbon cable to a ZIF (zero insertion force) connector on the motherboard. Some lift out from the top; many are riveted to the palm-rest and come as one assembly.</p>
+<b class="prompt">What to check</b>
+<p>For one dead key, check for debris. For wrong characters, check Num Lock and the keyboard layout. If several keys stop responding after a repair, check the ribbon cable and latch.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="215" loading="lazy" decoding="async" alt="A laptop battery pack opened to show cells and control electronics" src="../assets/visuals/laptop-battery-cells.webp"><figcaption>A laptop battery pack contains cells and protection electronics inside its housing.<small><a href="https://commons.wikimedia.org/wiki/File:Lithiumion-laptop-battery-internals.jpg">Lead holder</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="418" height="540" loading="lazy" decoding="async" alt="Two laptop cooling modules with centrifugal fans and copper heat pipes" src="../assets/visuals/laptop-cooling-modules.webp"><figcaption>A compact laptop cooling assembly uses a heat pipe, a fin stack, and a fan.<small><a href="https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_CPU_cooling_assemblies_%28FRU_04W0435%29_with_Toshiba_and_Delta_fans.jpg">Siarhei V</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="An open laptop undergoing reassembly with its cables alongside the screen" src="../assets/visuals/laptop-display-cabling.webp"><figcaption>An internal display cable links the screen assembly to the main board.<small><a href="https://commons.wikimedia.org/wiki/File:LX20_laptop.jpg">tony_duell</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="394" loading="lazy" decoding="async" alt="An exposed laptop Wi-Fi module with antenna leads clipped to it" src="../assets/visuals/wifi-antenna-leads.webp"><figcaption>The thin coaxial leads connect the laptop&#x27;s Wi-Fi card to its antennas.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg">Daniel Aleksandersen</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/zif-ribbon.webp" aria-label="Enlarge ZIF ribbon latch" title="Open full size"><img width="700" height="462" loading="lazy" decoding="async" alt="Two ZIF connectors beside a flat flexible ribbon cable" src="../assets/visuals/zif-ribbon.webp"></a><figcaption><strong>ZIF ribbon latch</strong>A zero-insertion-force connector uses a latch to retain the flat ribbon cable.<small><a href="https://commons.wikimedia.org/wiki/File:ZIF_connector_and_FFC.jpg">Zeroping</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-1-1"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3>RAM</h3>
+<b class="prompt">How to recognise it</b>
+<p>SODIMM (small outline DIMM) modules in slots under a panel, or LPDDR chips soldered to the board.</p>
+<b class="prompt">What to check</b>
+<p>Check the maximum supported capacity and DDR generation. A soldered chip requires board-level work. A removable module can be exchanged in its slot.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ddr5-laptop-module.webp" aria-label="Enlarge DDR5 SO-DIMM" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A compact DDR5 laptop SO-DIMM viewed from the front" src="../assets/visuals/ddr5-laptop-module.webp"></a><figcaption><strong>DDR5 SO-DIMM</strong>A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.<small><a href="https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/soldered-memory.webp" aria-label="Enlarge Soldered memory" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A Samsung memory chip soldered to a Motorola Xoom circuit board" src="../assets/visuals/soldered-memory.webp"></a><figcaption><strong>Soldered memory</strong>This tablet&#x27;s memory chip is soldered to the board without a removable memory slot.<small><a href="https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>HDD / SSD</h3>
+<b class="prompt">How to recognise it</b>
+<p>2.5-inch SATA drive in a caddy, or an M.2 card in a slot. Very old or small models may use mSATA.</p>
+<b class="prompt">What to check</b>
+<p>M.2 slots are keyed (B, M or B+M) and may support SATA, NVMe or both. A 2.5-inch drive is usually 7 mm thick in laptops; 9.5 mm drives may not fit.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/m2.webp" aria-label="Enlarge M.2 SATA and NVMe" title="Open full size"><img width="516" height="650" loading="lazy" decoding="async" alt="M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches" src="../assets/visuals/m2.webp"></a><figcaption><strong>M.2 SATA and NVMe</strong>M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.<small><a href="https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png">ガラパリ</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Embedded storage (eMMC)</h3>
+<p>Some compact laptops store files on flash memory soldered to the board. Check the service manual for additional slots before planning an upgrade.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/emmc-chip.webp" aria-label="Enlarge Embedded storage (eMMC)" title="Open full size"><img width="700" height="399" loading="lazy" decoding="async" alt="A Samsung eMMC storage chip" src="../assets/visuals/emmc-chip.webp"></a><figcaption><strong>Embedded storage (eMMC)</strong>eMMC combines flash storage and its controller in a chip that can be soldered to a device board.<small><a href="https://commons.wikimedia.org/wiki/File:EMMC.jpg">Toniperis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Wireless card</h3>
+<b class="prompt">How to recognise it</b>
+<p>Small M.2 card (older: Mini PCIe) with two or three tiny antenna leads clipped onto it.</p>
+<b class="prompt">What to check</b>
+<p>Reconnect the antenna leads to the right terminals (labelled main/aux). A loose lead gives weak Wi-Fi. Some manufacturers lock the BIOS to approved cards (a whitelist).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/wifi-module.webp" aria-label="Enlarge Wi-Fi module" title="Open full size"><img width="594" height="530" loading="lazy" decoding="async" alt="Intel M.2 Wi-Fi card at lower right next to two adapter boards" src="../assets/visuals/wifi-module.webp"></a><figcaption><strong>Wi-Fi module</strong>M.2 Wi-Fi card at lower right. The small round terminals connect antenna leads.<small><a href="https://commons.wikimedia.org/wiki/File:Intel_Wi-Fi_6_AX200NGW_card_with_Mini_PCIe_to_M.2_adapters.jpg">Siarhei Besarab</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Biometrics</h3>
+<b class="prompt">How to recognise it</b>
+<p>Fingerprint reader in the power button or palm-rest; infrared face-recognition camera beside the webcam (Windows Hello).</p>
+<b class="prompt">What to check</b>
+<p>After replacing the reader or the board, users must re-enrol their fingerprint or face. Biometric data is stored on the device, often in the TPM.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fingerprint-reader.webp" aria-label="Enlarge Fingerprint reader" title="Open full size"><img width="348" height="520" loading="lazy" decoding="async" alt="A fingerprint scanner integrated into a tablet PC" src="../assets/visuals/fingerprint-reader.webp"></a><figcaption><strong>Fingerprint reader</strong>An integrated fingerprint reader provides a biometric factor.<small><a href="https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg">thomy_pc</a> · Copyrighted free use</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Near-field scanner</h3>
+<b class="prompt">How to recognise it</b>
+<p>NFC or smart-card reader in the palm-rest, used to tap an ID badge or phone to log in.</p>
+<b class="prompt">What to check</b>
+<p>Works only within a few centimetres. Needs drivers and the matching sign-in configuration.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Wi-Fi antenna</h3>
+<b class="prompt">How to recognise it</b>
+<p>Thin wires that run from the wireless card up through the hinge into the display bezel, usually along the top edge of the screen.</p>
+<b class="prompt">What to check</b>
+<p>Antennas sit in the lid because it is the highest point and is not blocked by the metal of the base. Display or hinge repairs can pinch or disconnect them, and the symptom is weak Wi-Fi after the repair.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/wifi-antenna-leads.webp" aria-label="Enlarge Antenna leads" title="Open full size"><img width="700" height="394" loading="lazy" decoding="async" alt="An exposed laptop Wi-Fi module with antenna leads clipped to it" src="../assets/visuals/wifi-antenna-leads.webp"></a><figcaption><strong>Antenna leads</strong>The thin coaxial leads connect the laptop&#x27;s Wi-Fi card to its antennas.<small><a href="https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg">Daniel Aleksandersen</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Camera / webcam</h3>
+<b class="prompt">How to recognise it</b>
+<p>Small module at the top of the bezel, cabled through the hinge with the display and antenna cables.</p>
+<b class="prompt">What to check</b>
+<p>Privacy: physical shutters, hardware kill switches or function keys can disable it. "Camera not working" is often a privacy setting, a shutter, or a disabled device in Device Manager before it is a hardware fault.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Display cable</h3>
+<p>This cable passes through the hinge and carries the picture to the screen. If the display cuts out as the lid moves, inspect the cable path for damage.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/laptop-display-cabling.webp" aria-label="Enlarge Display cable" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="An open laptop undergoing reassembly with its cables alongside the screen" src="../assets/visuals/laptop-display-cabling.webp"></a><figcaption><strong>Display cable</strong>An internal display cable links the screen assembly to the main board.<small><a href="https://commons.wikimedia.org/wiki/File:LX20_laptop.jpg">tony_duell</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Microphone</h3>
+<b class="prompt">How to recognise it</b>
+<p>Usually one or two pinhole microphones in the bezel next to the webcam.</p>
+<b class="prompt">What to check</b>
+<p>Check OS privacy permissions, mute keys and the default recording device before replacing anything.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> If a scenario says the Wi-Fi became weak <i>right after the screen was replaced</i>, the answer is the antenna connection, not the wireless card or the router.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A keyboard stops responding after a repair. A USB keyboard works. Where would you look first?</summary>
+<p>Check the internal keyboard ribbon and its latch. The USB keyboard uses a different connection, so it can work even if the ribbon is loose.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 1.1</summary><p class="goal">Official wording: given a scenario, monitor mobile device hardware and use appropriate replacement techniques.</p></details><label class="done"><input type="checkbox" data-learn="c1-1-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="next" href="../learn/c1-1-2.html">1.2 Mobile accessories and connection methods →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="next" href="../learn/c1-1-2.html">1.2 Mobile accessories and connection methods →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user's laptop Wi-Fi signal became very weak immediately after a technician replaced the screen. What is the most likely cause?","o":["The Wi-Fi antenna leads were disconnected or pinched during the screen replacement","The wireless card driver was corrupted","The router's channel was changed","The new screen is causing radio interference"],"a":0,"e":"Laptop Wi-Fi antennas run through the hinge into the display bezel. A screen replacement can disconnect or pinch them, so weak signal right after that repair points to the antenna connection.","topic":"c1-1-1"},{"q":"A laptop's trackpad has lifted and the case is bulging slightly near the palm rest. What should the technician do first?","o":["Power off the laptop, stop charging it and arrange battery replacement","Update the trackpad driver","Recalibrate the trackpad","Run the manufacturer's hardware diagnostics while charging"],"a":0,"e":"A bulging case and lifting trackpad are classic signs of a swollen lithium battery, which is a fire risk. Stop using and charging it, don't puncture it, replace it and recycle it as hazardous waste.","topic":"c1-1-1"},{"q":"Which memory form factor is used in most laptops that have upgradeable RAM?","o":["SODIMM","DIMM","M.2","mSATA"],"a":0,"e":"SODIMM (small outline DIMM) modules are about half the length of desktop DIMMs and fit laptop slots. M.2 and mSATA are storage/expansion card formats.","topic":"c1-1-1"},{"q":"Where are Wi-Fi antennas usually located in a laptop, and why?","o":["In the display bezel, because the lid is the highest point and isn't blocked by the metal base","Under the keyboard, to stay close to the wireless card","In the battery compartment, for shielding","Next to the CPU, for power"],"a":0,"e":"Antennas run up through the hinge into the top of the display so they're high and clear of the base's metal and components.","topic":"c1-1-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user's laptop Wi-Fi signal became very weak immediately after a technician replaced the screen. What is the most likely cause?","o":["The Wi-Fi antenna leads were disconnected or pinched during the screen replacement","The wireless card driver was corrupted","The router's channel was changed","The new screen is causing radio interference"],"a":0,"e":"Laptop Wi-Fi antennas run through the hinge into the display bezel. A screen replacement can disconnect or pinch them, so weak signal right after that repair points to the antenna connection.","topic":"c1-1-1"},{"q":"A laptop's trackpad has lifted and the case is bulging slightly near the palm rest. What should the technician do first?","o":["Power off the laptop, stop charging it and arrange battery replacement","Update the trackpad driver","Recalibrate the trackpad","Run the manufacturer's hardware diagnostics while charging"],"a":0,"e":"A bulging case and lifting trackpad are classic signs of a swollen lithium battery, which is a fire risk. Stop using and charging it, don't puncture it, replace it and recycle it as hazardous waste.","topic":"c1-1-1"},{"q":"Which memory form factor is used in most laptops that have upgradeable RAM?","o":["SODIMM","DIMM","M.2","mSATA"],"a":0,"e":"SODIMM (small outline DIMM) modules are about half the length of desktop DIMMs and fit laptop slots. M.2 and mSATA are storage/expansion card formats.","topic":"c1-1-1"},{"q":"Where are Wi-Fi antennas usually located in a laptop, and why?","o":["In the display bezel, because the lid is the highest point and isn't blocked by the metal base","Under the keyboard, to stay close to the wireless card","In the battery compartment, for shielding","Next to the CPU, for power"],"a":0,"e":"Antennas run up through the hinge into the top of the display so they're high and clear of the base's metal and components.","topic":"c1-1-1"},{"q":"Which part holds a flat keyboard ribbon in place without requiring force on the cable?","o":["ZIF latch","eMMC","Webcam shutter","Cooling fan"],"a":0,"e":"The small latch clamps the ribbon contacts against the connector when closed.","topic":"c1-1-1"},{"q":"A compact laptop has flash storage soldered to the board with its own controller in the same package. What is it?","o":["ZIF latch","eMMC","Webcam shutter","Cooling fan"],"a":1,"e":"Embedded MultiMediaCard storage combines flash and a controller in a board-mounted package.","topic":"c1-1-1"},{"q":"A camera app recognises the device and the activity light comes on, but the picture stays completely black. What physical control should you check?","o":["ZIF latch","eMMC","Webcam shutter","Cooling fan"],"a":2,"e":"A closed privacy shutter blocks the lens while the operating system still sees a working camera.","topic":"c1-1-1"}]}</script>
 </body>
 </html>

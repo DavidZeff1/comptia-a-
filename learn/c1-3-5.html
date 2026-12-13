@@ -117,78 +117,165 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.5</li></ol></nav><section class="obj" id="c1-3-5">
 <h1><span class="n">3.5</span> Motherboards, CPUs, firmware and expansion cards</h1>
-
-<p class="goal">Official wording: given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">A working build needs three kinds of compatibility. The part must fit, the board must support it and the firmware must recognise it.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Motherboard form factors</a><a href="#part-2">Motherboard connectors</a><a href="#part-3">CPU compatibility</a><a href="#part-4">CPU architecture</a><a href="#part-5">BIOS/UEFI settings</a><a href="#part-6">Encryption hardware</a><a href="#part-7">Expansion cards</a><a href="#part-8">Cooling</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-branch"><figcaption>Locate the major motherboard connections</figcaption><ul class="study-origin" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Motherboard</b><span>Connects the system components</span></span></li></ul><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:14.2857%"></span><span class="study-node-text"><b>CPU socket</b><span>Accepts a compatible processor</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:42.8571%"></span><span class="study-node-text"><b>DIMM slots</b><span>Connect system memory</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:57.1429%"></span><span class="study-node-text"><b>PCIe slots</b><span>Connect expansion cards</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="An ATX motherboard with CPU fan, memory connectors and expansion slots" src="../assets/visuals/motherboard.webp"><figcaption>An ATX motherboard with CPU cooling and expansion slots.<small><a href="https://commons.wikimedia.org/wiki/File:Atx_computer_motherboard_with_cpu_and_fan.jpg">Leon Brooks</a> · Public domain</small></figcaption></figure>
-</div>
 <div class="lesson-content">
 
-<h2>Motherboard form factors</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="300" loading="lazy" decoding="async" alt="A square Mini-ITX motherboard with its integrated ports and expansion slot" src="../assets/visuals/mini-itx-board.webp"><figcaption>A Mini-ITX motherboard designed for a compact build.<small><a href="https://commons.wikimedia.org/wiki/File:Mini-itx-motherboard.jpg">A Meaden</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="556" height="540" loading="lazy" decoding="async" alt="A desktop computer with its side panel off and internal components visible" src="../assets/visuals/desktop-interior.webp"><figcaption>An opened tower shows where the motherboard, cooling, drives, and power supply fit.<small><a href="https://commons.wikimedia.org/wiki/File:Componentes_de_la_torre_de_un_ordenador.jpg">Lucia 265878</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-1">Motherboard form factors</h2>
+
 <p>The form factor fixes the board's size, mounting-hole positions and rear I/O cut-out, so it decides which case and power supply fit.</p>
-<div class="scroll"><table>
-<thead><tr><th>Form factor</th><th>Size</th><th>Expansion slots</th><th>Use</th></tr></thead>
-<tbody>
-<tr><td>ATX</td><td>305 × 244 mm</td><td>Up to 7</td><td>Full-size desktops, gaming, workstations</td></tr>
-<tr><td>microATX (mATX)</td><td>244 × 244 mm</td><td>Up to 4</td><td>Smaller office PCs. Fits in most ATX cases too.</td></tr>
-<tr><td>ITX (Mini-ITX)</td><td>170 × 170 mm</td><td>1</td><td>Small form factor PCs, home theatre PCs, compact builds</td></tr>
-</tbody></table></div>
-
-<h2>Motherboard connectors</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="475" loading="lazy" decoding="async" alt="Short and long PCI Express slots and legacy PCI slots on a motherboard" src="../assets/visuals/pcie-slots.webp"><figcaption>Compare the shorter PCIe slots with the long graphics-card slots and the legacy PCI slots.<small><a href="https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg">snickerdo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="203" loading="lazy" decoding="async" alt="Rear connections on a desktop computer" src="../assets/visuals/desktop-rear-ports.webp"><figcaption>The back panel groups common connections such as display, USB, Ethernet, and audio.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_ports.JPG">The High Fin Sperm Whale</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="292" loading="lazy" decoding="async" alt="Close-up of a PC motherboard’s rear input and output ports" src="../assets/visuals/modern-motherboard-ports.webp"><figcaption>The rear I/O panel groups peripheral, display, network and audio connections. The exact mix depends on the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg">Jacek Halicki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/motherboard.webp" aria-label="Enlarge ATX motherboard" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="An ATX motherboard with CPU fan, memory connectors and expansion slots" src="../assets/visuals/motherboard.webp"></a><figcaption><strong>ATX motherboard</strong>An ATX motherboard with CPU cooling and expansion slots.<small><a href="https://commons.wikimedia.org/wiki/File:Atx_computer_motherboard_with_cpu_and_fan.jpg">Leon Brooks</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/desktop-interior.webp" aria-label="Enlarge Desktop layout" title="Open full size"><img width="556" height="540" loading="lazy" decoding="async" alt="A desktop computer with its side panel off and internal components visible" src="../assets/visuals/desktop-interior.webp"></a><figcaption><strong>Desktop layout</strong>An opened tower shows where the motherboard, cooling, drives, and power supply fit.<small><a href="https://commons.wikimedia.org/wiki/File:Componentes_de_la_torre_de_un_ordenador.jpg">Lucia 265878</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Connector</th><th>What it is for</th></tr></thead>
-<tbody>
-<tr><td data-l="Connector">PCI</td><td data-l="For">Legacy parallel expansion slot (32-bit, 133 MB/s). Rare on new boards.</td></tr>
-<tr><td data-l="Connector">PCIe</td><td data-l="For">The current expansion bus. Slots come in x1, x4, x8 and x16 lane widths; more lanes means more bandwidth. A smaller card works in a larger slot. Each generation doubles the speed per lane: PCIe 3.0 ≈ 1 GB/s per lane, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s. Graphics cards use the x16 slot nearest the CPU.</td></tr>
-<tr><td data-l="Connector">Power connectors</td><td data-l="For">24-pin ATX main power; 4- or 8-pin (sometimes 2 × 8) CPU power (EPS12V) near the socket.</td></tr>
-<tr><td data-l="Connector">SATA</td><td data-l="For">Internal drive data ports.</td></tr>
-<tr><td data-l="Connector">eSATA</td><td data-l="For">External SATA port on the rear panel (older boards).</td></tr>
-<tr><td data-l="Connector">M.2</td><td data-l="For">Slots for SSDs (M key) and Wi-Fi cards (E key).</td></tr>
-<tr><td data-l="Connector">Headers</td><td data-l="For">Pin connectors for case cables and add-ons: front-panel power and reset switches and LEDs, front USB 2.0/3.x/USB-C, front audio (HD Audio), fan headers (3-pin voltage control or 4-pin PWM), RGB lighting, TPM module, serial/COM.</td></tr>
-</tbody></table></div>
-
-<h2>CPU compatibility</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>ATX</h3>
+<b class="prompt">Size</b>
+<p>305 × 244 mm</p>
+<b class="prompt">Expansion slots</b>
+<p>Up to 7</p>
+<b class="prompt">Use</b>
+<p>Full-size desktops, gaming, workstations</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>microATX (mATX)</h3>
+<b class="prompt">Size</b>
+<p>244 × 244 mm</p>
+<b class="prompt">Expansion slots</b>
+<p>Up to 4</p>
+<b class="prompt">Use</b>
+<p>Smaller office PCs. Fits in most ATX cases too.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>ITX (Mini-ITX)</h3>
+<b class="prompt">Size</b>
+<p>170 × 170 mm</p>
+<b class="prompt">Expansion slots</b>
+<p>1</p>
+<b class="prompt">Use</b>
+<p>Small form factor PCs, home theatre PCs, compact builds</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="530" height="530" loading="lazy" decoding="async" alt="A close-up of a CPU socket with its retention mechanism" src="../assets/visuals/cpu-socket.webp"><figcaption>An LGA CPU socket. The contacts are in the socket.<small><a href="https://commons.wikimedia.org/wiki/File:CPU_Socket_%2849232191223%29.jpg">Daniel Garcia</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="394" loading="lazy" decoding="async" alt="The underside of an AMD Phenom processor covered with pins" src="../assets/visuals/pga-processor.webp"><figcaption>On a PGA processor, the pins are on the processor package.<small><a href="https://commons.wikimedia.org/wiki/File:AMD_Phenom_X4_9750_%28Underside%29.JPG">Liam McSherry</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="512" height="540" loading="lazy" decoding="async" alt="The underside of an Intel LGA processor with flat contact pads" src="../assets/visuals/lga-processor.webp"><figcaption>An LGA processor has flat contacts that mate with contacts in the socket.<small><a href="https://commons.wikimedia.org/wiki/File:Intel_core_i7-975_bottom_R7309730_wp.jpg">Rainer Knäpper</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A processor seated in a motherboard socket" src="../assets/visuals/cpu-in-socket.webp"><figcaption>A processor seated in its socket before a cooler is fitted.<small><a href="https://commons.wikimedia.org/wiki/File:Procesador_instalado_%28installed_in_socket%29.jpg">sargue</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/mini-itx-board.webp" aria-label="Enlarge Mini-ITX" title="Open full size"><img width="700" height="300" loading="lazy" decoding="async" alt="A square Mini-ITX motherboard with its integrated ports and expansion slot" src="../assets/visuals/mini-itx-board.webp"></a><figcaption><strong>Mini-ITX</strong>A Mini-ITX motherboard designed for a compact build.<small><a href="https://commons.wikimedia.org/wiki/File:Mini-itx-motherboard.jpg">A Meaden</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
 </div>
+</div>
+</div>
+
+<h2 id="part-2">Motherboard connectors</h2>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/desktop-rear-ports.webp" aria-label="Enlarge Rear I/O panel" title="Open full size"><img width="700" height="203" loading="lazy" decoding="async" alt="Rear connections on a desktop computer" src="../assets/visuals/desktop-rear-ports.webp"></a><figcaption><strong>Rear I/O panel</strong>The back panel groups common connections such as display, USB, Ethernet, and audio.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_ports.JPG">The High Fin Sperm Whale</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/modern-motherboard-ports.webp" aria-label="Enlarge Motherboard ports" title="Open full size"><img width="700" height="292" loading="lazy" decoding="async" alt="Close-up of a PC motherboard’s rear input and output ports" src="../assets/visuals/modern-motherboard-ports.webp"></a><figcaption><strong>Motherboard ports</strong>The rear I/O panel groups peripheral, display, network and audio connections. The exact mix depends on the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cza_wej%C5%9Bcia-wyj%C5%9Bcia_p%C5%82yty_g%C5%82%C3%B3wnej_PC.jpg">Jacek Halicki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>PCI</h3>
+<p>Legacy parallel expansion slot (32-bit, 133 MB/s). Rare on new boards.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>PCIe</h3>
+<p>The current expansion bus. Slots come in x1, x4, x8 and x16 lane widths; more lanes means more bandwidth. A smaller card works in a larger slot. Each generation doubles the speed per lane: PCIe 3.0 ≈ 1 GB/s per lane, 4.0 ≈ 2 GB/s, 5.0 ≈ 4 GB/s. Graphics cards use the x16 slot nearest the CPU.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/pcie-slots.webp" aria-label="Enlarge PCIe slots" title="Open full size"><img width="700" height="475" loading="lazy" decoding="async" alt="Short and long PCI Express slots and legacy PCI slots on a motherboard" src="../assets/visuals/pcie-slots.webp"></a><figcaption><strong>PCIe slots</strong>Compare the shorter PCIe slots with the long graphics-card slots and the legacy PCI slots.<small><a href="https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg">snickerdo</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Power connectors</h3>
+<p>24-pin ATX main power; 4- or 8-pin (sometimes 2 × 8) CPU power (EPS12V) near the socket.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SATA</h3>
+<p>Internal drive data ports.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>eSATA</h3>
+<p>External SATA port on the rear panel (older boards).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>M.2</h3>
+<p>Slots for SSDs (M key) and Wi-Fi cards (E key).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Headers</h3>
+<p>Pin connectors for case cables and add-ons: front-panel power and reset switches and LEDs, front USB 2.0/3.x/USB-C, front audio (HD Audio), fan headers (3-pin voltage control or 4-pin PWM), RGB lighting, TPM module, serial/COM.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-3">CPU compatibility</h2>
+
 <p>A CPU fits only a motherboard with the matching socket <i>and</i> a chipset/BIOS that supports it. AMD and Intel sockets are never interchangeable.</p>
-<div class="scroll"><table>
-<thead><tr><th>Vendor</th><th>Socket style</th><th>Recent desktop sockets</th></tr></thead>
-<tbody>
-<tr><td>Intel</td><td>LGA (land grid array): the pins are in the socket on the motherboard; the CPU has flat pads</td><td>LGA 1700 (12th–14th gen Core), LGA 1851 (Core Ultra 200S)</td></tr>
-<tr><td>AMD</td><td>PGA (pins on the CPU) for AM4; LGA for AM5</td><td>AM4 (Ryzen 1000–5000, DDR4), AM5 (Ryzen 7000 onward, DDR5)</td></tr>
-</tbody></table></div>
-<p><b>Multisocket</b> motherboards hold two or more CPUs that share memory and work together. They are found in servers and high-end workstations and need CPUs that support multiprocessor operation (for example Intel Xeon, AMD EPYC).</p>
-<div class="trap"><b>Trap.</b> A new CPU that fits the socket but the PC won't POST: the BIOS may need an update to recognise the newer CPU. Many boards offer "BIOS Flashback" to update without a CPU installed.</div>
-
-<h2>CPU architecture</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Architecture</th><th>What it means</th></tr></thead>
-<tbody>
-<tr><td data-l="Arch">x86</td><td data-l="Means">Intel/AMD 32-bit instruction set. A 32-bit OS addresses about 4 GB of RAM.</td></tr>
-<tr><td data-l="Arch">x64 (x86-64, AMD64)</td><td data-l="Means">64-bit extension of x86. Runs 64-bit and 32-bit software; addresses far more RAM. Standard on desktops and laptops. Windows 11 is 64-bit only.</td></tr>
-<tr><td data-l="Arch">ARM</td><td data-l="Means">RISC (reduced instruction set) design: simpler instructions, much lower power and heat. Used in phones, tablets, Apple silicon Macs (M-series), Snapdragon Windows laptops and Chromebooks. Software must be compiled for ARM or run through an emulator/translator (Apple Rosetta 2, Windows Prism), and drivers must be ARM-native.</td></tr>
-<tr><td data-l="Arch">Core configurations</td><td data-l="Means">Single-core, multicore (dual, quad, 8, 16+). Hyper-threading / SMT lets one core run two threads. Modern Intel and ARM chips mix performance cores (P-cores) and efficiency cores (E-cores).</td></tr>
-</tbody></table></div>
-
-<h2>BIOS/UEFI settings</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A CR2032 coin-cell battery installed in a motherboard holder" src="../assets/visuals/cmos-battery.webp"><figcaption>The motherboard coin cell keeps the real-time clock powered when the system is off.<small><a href="https://commons.wikimedia.org/wiki/File:CR2032_in_mainboard.jpg">Lukas A, CZE</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cpu-socket.webp" aria-label="Enlarge LGA socket" title="Open full size"><img width="530" height="530" loading="lazy" decoding="async" alt="A close-up of a CPU socket with its retention mechanism" src="../assets/visuals/cpu-socket.webp"></a><figcaption><strong>LGA socket</strong>An LGA CPU socket. The contacts are in the socket.<small><a href="https://commons.wikimedia.org/wiki/File:CPU_Socket_%2849232191223%29.jpg">Daniel Garcia</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cpu-in-socket.webp" aria-label="Enlarge Installed processor" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A processor seated in a motherboard socket" src="../assets/visuals/cpu-in-socket.webp"></a><figcaption><strong>Installed processor</strong>A processor seated in its socket before a cooler is fitted.<small><a href="https://commons.wikimedia.org/wiki/File:Procesador_instalado_%28installed_in_socket%29.jpg">sargue</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption></figure>
 </div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Intel</h3>
+<b class="prompt">Socket style</b>
+<p>LGA (land grid array): the pins are in the socket on the motherboard; the CPU has flat pads</p>
+<b class="prompt">Recent desktop sockets</b>
+<p>LGA 1700 (12th–14th gen Core), LGA 1851 (Core Ultra 200S)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lga-processor.webp" aria-label="Enlarge LGA contacts" title="Open full size"><img width="512" height="540" loading="lazy" decoding="async" alt="The underside of an Intel LGA processor with flat contact pads" src="../assets/visuals/lga-processor.webp"></a><figcaption><strong>LGA contacts</strong>An LGA processor has flat contacts that mate with contacts in the socket.<small><a href="https://commons.wikimedia.org/wiki/File:Intel_core_i7-975_bottom_R7309730_wp.jpg">Rainer Knäpper</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>AMD</h3>
+<b class="prompt">Socket style</b>
+<p>PGA (pins on the CPU) for AM4; LGA for AM5</p>
+<b class="prompt">Recent desktop sockets</b>
+<p>AM4 (Ryzen 1000–5000, DDR4), AM5 (Ryzen 7000 onward, DDR5)</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/pga-processor.webp" aria-label="Enlarge PGA pins" title="Open full size"><img width="700" height="394" loading="lazy" decoding="async" alt="The underside of an AMD Phenom processor covered with pins" src="../assets/visuals/pga-processor.webp"></a><figcaption><strong>PGA pins</strong>On a PGA processor, the pins are on the processor package.<small><a href="https://commons.wikimedia.org/wiki/File:AMD_Phenom_X4_9750_%28Underside%29.JPG">Liam McSherry</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<p><b>Multisocket</b> motherboards hold two or more CPUs that share memory and work together. They are found in servers and high-end workstations and need CPUs that support multiprocessor operation (for example Intel Xeon, AMD EPYC).</p>
+<div class="trap"><b>Common mistake.</b> A new CPU that fits the socket but the PC won't POST: the BIOS may need an update to recognise the newer CPU. Many boards offer "BIOS Flashback" to update without a CPU installed.</div>
+
+<h2 id="part-4">CPU architecture</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>x86</h3>
+<p>Intel/AMD 32-bit instruction set. A 32-bit OS addresses about 4 GB of RAM.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>x64 (x86-64, AMD64)</h3>
+<p>64-bit extension of x86. Runs 64-bit and 32-bit software; addresses far more RAM. Standard on desktops and laptops. Windows 11 is 64-bit only.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>ARM</h3>
+<p>RISC (reduced instruction set) design: simpler instructions, much lower power and heat. Used in phones, tablets, Apple silicon Macs (M-series), Snapdragon Windows laptops and Chromebooks. Software must be compiled for ARM or run through an emulator/translator (Apple Rosetta 2, Windows Prism), and drivers must be ARM-native.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Core configurations</h3>
+<p>Single-core, multicore (dual, quad, 8, 16+). Hyper-threading / SMT lets one core run two threads. Modern Intel and ARM chips mix performance cores (P-cores) and efficiency cores (E-cores).</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-5">BIOS/UEFI settings</h2>
+
 <p>Firmware is the code stored on a chip on the motherboard that runs before the operating system. It tests hardware (POST), then finds and starts a bootloader. <b>UEFI</b> replaced the old BIOS: it supports drives over 2 TB (GPT), a graphical mouse-driven interface, faster boot, networking, and Secure Boot. Settings are stored in non-volatile memory; on older boards a CMOS battery (CR2032 coin cell) keeps settings and the clock alive.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cmos-battery.webp" aria-label="Enlarge Clock battery" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A CR2032 coin-cell battery installed in a motherboard holder" src="../assets/visuals/cmos-battery.webp"></a><figcaption><strong>Clock battery</strong>The motherboard coin cell keeps the real-time clock powered when the system is off.<small><a href="https://commons.wikimedia.org/wiki/File:CR2032_in_mainboard.jpg">Lukas A, CZE</a> · Public domain</small></figcaption></figure>
+</div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
@@ -203,48 +290,93 @@
 <tr><td data-l="Setting">Virtualization support</td><td data-l="Does">Intel VT-x / AMD-V (AMD SVM). Must be enabled to run hypervisors such as Hyper-V, VirtualBox and VMware, and for WSL2 and Windows Sandbox.</td></tr>
 </tbody></table></div>
 
-<h2>Encryption hardware</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="613" height="520" loading="lazy" decoding="async" alt="A Trusted Platform Module attached to a motherboard" src="../assets/visuals/tpm-module.webp"><figcaption>A discrete TPM is a hardware component that protects cryptographic keys.<small><a href="https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg">FxJ</a> · Public domain</small></figcaption></figure>
-</div>
+<h2 id="part-6">Encryption hardware</h2>
+
 <p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/tpm-module.webp" aria-label="Enlarge TPM module" title="Open full size"><img width="613" height="520" loading="lazy" decoding="async" alt="A Trusted Platform Module attached to a motherboard" src="../assets/visuals/tpm-module.webp"></a><figcaption><strong>TPM module</strong>A discrete TPM is a hardware component that protects cryptographic keys.<small><a href="https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg">FxJ</a> · Public domain</small></figcaption></figure>
+</div>
 
-<h2>Expansion cards</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="650" height="530" loading="lazy" decoding="async" alt="A graphics card with a finned heatsink, output bracket, and gold PCIe edge contacts" src="../assets/visuals/graphics-card.webp"><figcaption>A PCIe graphics card. The gold edge plugs into the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-7750.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="272" loading="lazy" decoding="async" alt="A graphics card bracket with DisplayPort, HDMI, and DVI output sockets" src="../assets/visuals/gpu-output-bracket.webp"><figcaption>One graphics card bracket can offer multiple display connector types.<small><a href="https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg">Nick Stathas</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="PCI Express x1 network adapter with an Ethernet jack on the bracket" src="../assets/visuals/ethernet-nic.webp"><figcaption>A wired Ethernet network card with a PCIe x1 edge connector.<small><a href="https://commons.wikimedia.org/wiki/File:An_Intel_82574L_Gigabit_Ethernet_NIC%2C_PCI_Express_x1_card.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="418" loading="lazy" decoding="async" alt="A PCIe Ethernet adapter with two SFP+ ports" src="../assets/visuals/sfp-network-card.webp"><figcaption>An add-in network adapter with sockets for compatible SFP+ modules or direct-attach cables.<small><a href="https://commons.wikimedia.org/wiki/File:Qle3442-cu_10gbe_nic.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
-<p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
+<h2 id="part-7">Expansion cards</h2>
 
-<h2>Cooling</h2>
+<p>A <b>sound card</b> adds audio channels or inputs. A <b>capture card</b> records an external video source, such as a camera or game console.</p>
+<div class="concept">
+<div class="explanation"><h3>Graphics card (GPU)</h3>
+<p>A GPU renders graphics for games, design work and extra displays. Check the PCIe slot, case clearance, available outputs and power requirements.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="680" height="528" loading="lazy" decoding="async" alt="A CPU fan mounted on top of a finned heatsink" src="../assets/visuals/cpu-cooler.webp"><figcaption>The heatsink conducts heat away from the CPU. The fan moves air across the fins.<small><a href="https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg">ZeroOne</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="Thermal compound applied to the top of a processor" src="../assets/visuals/thermal-paste.webp"><figcaption>Thermal compound fills small gaps where the processor meets the heatsink.<small><a href="https://commons.wikimedia.org/wiki/File:Thermal_CompoundApplying.JPG">Jyothis</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="397" height="530" loading="lazy" decoding="async" alt="Dust buildup in a computer cooling fan" src="../assets/visuals/dusty-fan.webp"><figcaption>Dust buildup can restrict cooling airflow.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_fan_aka_CPU_fan_with_dust_in_it.jpg">B722N</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A three-pin computer fan plug at the end of its lead" src="../assets/visuals/three-pin-fan.webp"><figcaption>A three-pin fan plug carries power, ground, and a speed-sensing signal.<small><a href="https://commons.wikimedia.org/wiki/File:Three-pin_connector_on_a_computer_fan.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/graphics-card.webp" aria-label="Enlarge Graphics card" title="Open full size"><img width="650" height="530" loading="lazy" decoding="async" alt="A graphics card with a finned heatsink, output bracket, and gold PCIe edge contacts" src="../assets/visuals/graphics-card.webp"></a><figcaption><strong>Graphics card</strong>A PCIe graphics card. The gold edge plugs into the motherboard.<small><a href="https://commons.wikimedia.org/wiki/File:Sapphire-Radeon-HD-7750.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/gpu-output-bracket.webp" aria-label="Enlarge GPU outputs" title="Open full size"><img width="700" height="272" loading="lazy" decoding="async" alt="A graphics card bracket with DisplayPort, HDMI, and DVI output sockets" src="../assets/visuals/gpu-output-bracket.webp"></a><figcaption><strong>GPU outputs</strong>One graphics card bracket can offer multiple display connector types.<small><a href="https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg">Nick Stathas</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Part</th><th>What to know</th></tr></thead>
-<tbody>
-<tr><td data-l="Part">Heat sink</td><td data-l="Know">Metal fins (aluminium or copper) that draw heat away from the CPU or GPU and spread it into the air. Passive by itself.</td></tr>
-<tr><td data-l="Part">Fans</td><td data-l="Know">Move air across the heat sink and through the case. Typical case airflow: intake at the front and bottom, exhaust at the rear and top, because hot air rises.</td></tr>
-<tr><td data-l="Part">Thermal paste / pads</td><td data-l="Know">Fill the microscopic air gaps between the CPU and heat sink, because air conducts heat badly. Apply a pea-sized amount; replace it whenever the cooler is removed. Pads are used on memory chips and VRMs.</td></tr>
-<tr><td data-l="Part">Liquid cooling</td><td data-l="Know">A pump moves coolant from a block on the CPU to a radiator with fans. All-in-one (AIO) sealed units are common. Moves heat more effectively and quietly for high-power CPUs, but adds the risk of leaks and pump failure.</td></tr>
-</tbody></table></div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Network interface card (NIC)</h3>
+<p>An adapter can add Ethernet, Wi-Fi, fibre or another network port. Match the port and transceiver to the network medium and speed.</p>
+</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="359" height="540" loading="lazy" decoding="async" alt="A removed graphics cooler showing thermal contact areas" src="../assets/visuals/graphics-thermal-pads.webp"><figcaption>Thermal pads bridge gaps between a heatsink and components such as graphics memory.<small><a href="https://commons.wikimedia.org/wiki/File:GPU_and_VRAM_Cooler.jpg">Nick Stathas</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="444" loading="lazy" decoding="async" alt="A closed-loop CPU liquid cooler with tubes and radiator" src="../assets/visuals/liquid-cpu-cooler.webp"><figcaption>A closed-loop cooler moves heat from the CPU to a radiator where fans move air across the fins.<small><a href="https://commons.wikimedia.org/wiki/File:H115i_liquid_cooler.jpg">BrandonXLF</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="360" height="540" loading="lazy" decoding="async" alt="Front and rear views of case fans for a desktop computer" src="../assets/visuals/tower-case-fans.webp"><figcaption>Case fans move air through the chassis. Front and rear views show how the frame supports the motor.<small><a href="https://commons.wikimedia.org/wiki/File:Fans_from_computer_case_-_front_and_back_-_2018-05-22.jpg">Bretwa</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-nic.webp" aria-label="Enlarge Ethernet NIC" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="PCI Express x1 network adapter with an Ethernet jack on the bracket" src="../assets/visuals/ethernet-nic.webp"></a><figcaption><strong>Ethernet NIC</strong>A wired Ethernet network card with a PCIe x1 edge connector.<small><a href="https://commons.wikimedia.org/wiki/File:An_Intel_82574L_Gigabit_Ethernet_NIC%2C_PCI_Express_x1_card.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/sfp-network-card.webp" aria-label="Enlarge SFP network adapter" title="Open full size"><img width="700" height="418" loading="lazy" decoding="async" alt="A PCIe Ethernet adapter with two SFP+ ports" src="../assets/visuals/sfp-network-card.webp"></a><figcaption><strong>SFP network adapter</strong>An add-in network adapter with sockets for compatible SFP+ modules or direct-attach cables.<small><a href="https://commons.wikimedia.org/wiki/File:Qle3442-cu_10gbe_nic.jpg">Dmitry Nosachev</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-5"> I know this objective</label>
+<p>For an internal card, power down, disconnect power and use ESD protection. Seat the card, secure the bracket and connect any required power leads. Install the driver and test the new function.</p>
+
+<h2 id="part-8">Cooling</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Heat sink</h3>
+<p>Metal fins (aluminium or copper) that draw heat away from the CPU or GPU and spread it into the air. Passive by itself.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/cpu-cooler.webp" aria-label="Enlarge CPU heatsink and fan" title="Open full size"><img width="680" height="528" loading="lazy" decoding="async" alt="A CPU fan mounted on top of a finned heatsink" src="../assets/visuals/cpu-cooler.webp"></a><figcaption><strong>CPU heatsink and fan</strong>The heatsink conducts heat away from the CPU. The fan moves air across the fins.<small><a href="https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg">ZeroOne</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Fans</h3>
+<p>Move air across the heat sink and through the case. Typical case airflow: intake at the front and bottom, exhaust at the rear and top, because hot air rises.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/three-pin-fan.webp" aria-label="Enlarge Three-pin fan plug" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A three-pin computer fan plug at the end of its lead" src="../assets/visuals/three-pin-fan.webp"></a><figcaption><strong>Three-pin fan plug</strong>A three-pin fan plug carries power, ground, and a speed-sensing signal.<small><a href="https://commons.wikimedia.org/wiki/File:Three-pin_connector_on_a_computer_fan.jpg">Dsimic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/tower-case-fans.webp" aria-label="Enlarge Case airflow" title="Open full size"><img width="360" height="540" loading="lazy" decoding="async" alt="Front and rear views of case fans for a desktop computer" src="../assets/visuals/tower-case-fans.webp"></a><figcaption><strong>Case airflow</strong>Case fans move air through the chassis. Front and rear views show how the frame supports the motor.<small><a href="https://commons.wikimedia.org/wiki/File:Fans_from_computer_case_-_front_and_back_-_2018-05-22.jpg">Bretwa</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Restricted airflow</h3>
+<p>Dust blocks the path between the fan and the heatsink. A spinning fan can still leave the processor too hot.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dusty-fan.webp" aria-label="Enlarge Dust buildup" title="Open full size"><img width="397" height="530" loading="lazy" decoding="async" alt="Dust buildup in a computer cooling fan" src="../assets/visuals/dusty-fan.webp"></a><figcaption><strong>Dust buildup</strong>Dust buildup can restrict cooling airflow.<small><a href="https://commons.wikimedia.org/wiki/File:Computer_fan_aka_CPU_fan_with_dust_in_it.jpg">B722N</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Thermal paste / pads</h3>
+<p>Fill the microscopic air gaps between the CPU and heat sink, because air conducts heat badly. Apply a pea-sized amount; replace it whenever the cooler is removed. Pads are used on memory chips and VRMs.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/thermal-paste.webp" aria-label="Enlarge Thermal paste" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="Thermal compound applied to the top of a processor" src="../assets/visuals/thermal-paste.webp"></a><figcaption><strong>Thermal paste</strong>Thermal compound fills small gaps where the processor meets the heatsink.<small><a href="https://commons.wikimedia.org/wiki/File:Thermal_CompoundApplying.JPG">Jyothis</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/graphics-thermal-pads.webp" aria-label="Enlarge Thermal pads" title="Open full size"><img width="359" height="540" loading="lazy" decoding="async" alt="A removed graphics cooler showing thermal contact areas" src="../assets/visuals/graphics-thermal-pads.webp"></a><figcaption><strong>Thermal pads</strong>Thermal pads bridge gaps between a heatsink and components such as graphics memory.<small><a href="https://commons.wikimedia.org/wiki/File:GPU_and_VRAM_Cooler.jpg">Nick Stathas</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Liquid cooling</h3>
+<p>A pump moves coolant from a block on the CPU to a radiator with fans. All-in-one (AIO) sealed units are common. Moves heat more effectively and quietly for high-power CPUs, but adds the risk of leaks and pump failure.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/liquid-cpu-cooler.webp" aria-label="Enlarge Liquid cooler" title="Open full size"><img width="700" height="444" loading="lazy" decoding="async" alt="A closed-loop CPU liquid cooler with tubes and radiator" src="../assets/visuals/liquid-cpu-cooler.webp"></a><figcaption><strong>Liquid cooler</strong>A closed-loop cooler moves heat from the CPU to a radiator where fans move air across the fins.<small><a href="https://commons.wikimedia.org/wiki/File:H115i_liquid_cooler.jpg">BrandonXLF</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A board and processor share a socket, yet the system fails its startup test. What detail can the CPU support list reveal?</summary>
+<p>The list may specify a minimum firmware version for that processor. A matching socket establishes physical fit, while firmware support depends on the exact board revision.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.5</summary><p class="goal">Official wording: given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-5"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-4.html">← 3.4 Storage devices and RAID</a><a rel="next" href="../learn/c1-3-6.html">3.6 Power supplies →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-4.html">← 3.4 Storage devices and RAID</a><a rel="next" href="../learn/c1-3-6.html">3.6 Power supplies →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which firmware setting must be enabled to run Hyper-V or VirtualBox VMs?","o":["Intel VT-x or AMD-V virtualization support","Secure Boot","Fast boot","USB legacy support"],"a":0,"e":"Hypervisors need the CPU's hardware virtualization extensions, which are switched on in UEFI.","topic":"c1-3-5"},{"q":"Which firmware feature allows only signed bootloaders to run, blocking bootkits?","o":["Secure Boot","TPM","Boot password","CSM"],"a":0,"e":"Secure Boot checks that the bootloader is signed with a trusted key before running it. It requires UEFI mode.","topic":"c1-3-5"},{"q":"A new CPU fits the motherboard socket, but the PC won't POST. What should be checked first?","o":["Whether the motherboard BIOS needs updating to support the newer CPU","Whether the RAM is ECC","Whether the PSU is modular","Whether the CMOS battery is new"],"a":0,"e":"Boards often need a firmware update to recognise newer CPUs on the same socket. Many offer BIOS Flashback to update without a working CPU.","topic":"c1-3-5"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which firmware setting must be enabled to run Hyper-V or VirtualBox VMs?","o":["Intel VT-x or AMD-V virtualization support","Secure Boot","Fast boot","USB legacy support"],"a":0,"e":"Hypervisors need the CPU's hardware virtualization extensions, which are switched on in UEFI.","topic":"c1-3-5"},{"q":"Which firmware feature allows only signed bootloaders to run, blocking bootkits?","o":["Secure Boot","TPM","Boot password","CSM"],"a":0,"e":"Secure Boot checks that the bootloader is signed with a trusted key before running it. It requires UEFI mode.","topic":"c1-3-5"},{"q":"A new CPU fits the motherboard socket, but the PC won't POST. What should be checked first?","o":["Whether the motherboard BIOS needs updating to support the newer CPU","Whether the RAM is ECC","Whether the PSU is modular","Whether the CMOS battery is new"],"a":0,"e":"Boards often need a firmware update to recognise newer CPUs on the same socket. Many offer BIOS Flashback to update without a working CPU.","topic":"c1-3-5"},{"q":"Which common square desktop board format measures about 170 mm on each side?","o":["Mini-ITX","PCIe x16","TPM","SATA"],"a":0,"e":"Mini-ITX fits compact cases and usually provides one expansion slot.","topic":"c1-3-5"},{"q":"Which motherboard slot commonly accepts a full-size desktop graphics card?","o":["Mini-ITX","PCIe x16","TPM","SATA"],"a":1,"e":"A typical discrete GPU uses the long PCI Express x16 slot.","topic":"c1-3-5"},{"q":"Which component can protect encryption keys and record boot measurements?","o":["Mini-ITX","PCIe x16","TPM","SATA"],"a":2,"e":"A Trusted Platform Module supports hardware-backed key protection and measured boot.","topic":"c1-3-5"}]}</script>
 </body>
 </html>

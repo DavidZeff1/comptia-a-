@@ -117,41 +117,117 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d5.html">5.0 Hardware and network troubleshooting</a></li><li aria-current="page">5.5</li></ol></nav><section class="obj" id="c1-5-5">
 <h1><span class="n">5.5</span> Network issues</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot network issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Test nearby connections first. A working link, a valid IP address, a reachable gateway and a successful name lookup each rule out different faults.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Intermittent wireless connectivity</a><a href="#part-2">Slow network speeds</a><a href="#part-3">Limited connectivity</a><a href="#part-4">Jitter</a><a href="#part-5">Poor VoIP quality</a><a href="#part-6">Port flapping</a><a href="#part-7">High latency</a><a href="#part-8">External interference</a><a href="#part-9">Authentication failures</a><a href="#part-10">Intermittent internet connectivity</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Test a network from nearest to farthest</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Link</b><span>Check cable or Wi-Fi association</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>IP settings</b><span>Check address, mask and gateway</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Gateway</b><span>Test local network reachability</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>DNS and internet</b><span>Compare name lookups and IP reachability</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="A clear RJ45 plug showing its eight contacts and locking clip" src="../assets/visuals/rj45.webp"><figcaption>RJ45 plug with contacts and locking clip.<small><a href="https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg">Hatschepsut</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A compact Linksys Ethernet switch with front indicator lights" src="../assets/visuals/ethernet-switch.webp"><figcaption>The row of indicator lights shows the status of the switch ports.<small><a href="https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg">CCDBarcodeScanner</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A Fluke IntelliTone network cable toner and handheld probe" src="../assets/visuals/tone-probe.webp"><figcaption>A toner sends a signal and the probe helps locate the matching cable.<small><a href="https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG">Dmitry G</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
+<h2>Network symptoms</h2>
 <p>Work from the bottom up: is there a physical link (cable, Wi-Fi signal, link lights)? Is there a valid IP address? Can the gateway be reached? Does DNS resolve? The commands for each step are in Core 2 objective <a href="../learn/c2-1-5.html">1.5</a>.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Intermittent wireless connectivity</td><td data-l="Cause">Weak signal (too far, walls, metal), interference, overlapping channels with neighbours, roaming between access points, power-saving on the adapter.</td><td data-l="Do">Use a Wi-Fi analyzer, move closer or add an AP, change channel, use 5 GHz, update the adapter driver, turn off adapter power saving.</td></tr>
-<tr><td data-l="Symptom">Slow network speeds</td><td data-l="Cause">Bandwidth saturation (backups, streaming, updates), duplex mismatch, bad or low-category cable, link negotiated at 100 Mbps instead of 1 Gbps, too many Wi-Fi clients, malware.</td><td data-l="Do">Check link speed, test the cable, check for heavy users, apply QoS, upgrade the equipment.</td></tr>
-<tr><td data-l="Symptom">Limited connectivity</td><td data-l="Cause">Connected to the local network but no internet. Often an APIPA 169.254.x.x address (no DHCP), or a wrong gateway.</td><td data-l="Do"><code>ipconfig</code>: check address, mask and gateway; <code>ipconfig /release</code> and <code>/renew</code>; check the DHCP server and router.</td></tr>
-<tr><td data-l="Symptom">Jitter</td><td data-l="Cause">Variation in packet delay: packets arrive unevenly. Caused by congestion and Wi-Fi interference.</td><td data-l="Do">Use wired connections, apply QoS to prioritise voice and video, reduce congestion.</td></tr>
-<tr><td data-l="Symptom">Poor VoIP quality</td><td data-l="Cause">Jitter, latency and packet loss: choppy, robotic or delayed audio, dropped calls.</td><td data-l="Do">QoS prioritising voice traffic, a separate voice VLAN, more bandwidth, wired phones.</td></tr>
-<tr><td data-l="Symptom">Port flapping</td><td data-l="Cause">A switch port repeatedly goes up and down. Bad cable or connector, failing NIC, speed/duplex negotiation problems, or a loop.</td><td data-l="Do">Replace the cable, test the NIC, set speed and duplex manually, check switch logs.</td></tr>
-<tr><td data-l="Symptom">High latency</td><td data-l="Cause">Long delay before data arrives: satellite links, congestion, long routes, overloaded devices.</td><td data-l="Do"><code>ping</code> to measure, <code>tracert</code>/<code>pathping</code> to find which hop adds delay, change connection type.</td></tr>
-<tr><td data-l="Symptom">External interference</td><td data-l="Cause">Microwaves, cordless phones, baby monitors, Bluetooth (all 2.4 GHz); neighbouring networks; electrical noise near cables (motors, fluorescent lights).</td><td data-l="Do">Switch to 5 or 6 GHz, change channel, move the AP, use shielded cable near noise sources.</td></tr>
-<tr><td data-l="Symptom">Authentication failures</td><td data-l="Cause">Wrong Wi-Fi password, mismatched security type (WPA3 on the AP with a WPA2-only client), expired certificate or account in 802.1X/RADIUS, clock out of sync.</td><td data-l="Do">Re-enter the passphrase, forget and rejoin, check the security mode and the RADIUS server and account.</td></tr>
-<tr><td data-l="Symptom">Intermittent internet connectivity</td><td data-l="Cause">ISP outage, failing modem or router, overheating router, DHCP lease problems, IP address conflict.</td><td data-l="Do">Check whether all devices are affected, power-cycle modem then router, check the ISP status, update router firmware.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>Trap.</b> "Can ping 8.8.8.8 but can't open websites" is DNS, not the gateway, cable or DHCP.</div>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="Lit port indicators on switches mounted in a network rack" src="../assets/visuals/switch-indicators.webp"><figcaption>Switch port LEDs can show link or activity. The exact meaning depends on the model.<small><a href="https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/tone-probe.webp" aria-label="Enlarge Tone generator and probe" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A Fluke IntelliTone network cable toner and handheld probe" src="../assets/visuals/tone-probe.webp"></a><figcaption><strong>Tone generator and probe</strong>A toner sends a signal and the probe helps locate the matching cable.<small><a href="https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG">Dmitry G</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Intermittent wireless connectivity</h3>
+<b class="prompt">Likely cause</b>
+<p>Weak signal (too far, walls, metal), interference, overlapping channels with neighbours, roaming between access points, power-saving on the adapter.</p>
+<b class="prompt">First checks</b>
+<p>Use a Wi-Fi analyzer, move closer or add an AP, change channel, use 5 GHz, update the adapter driver, turn off adapter power saving.</p>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-5-5"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Slow network speeds</h3>
+<b class="prompt">Likely cause</b>
+<p>Bandwidth saturation (backups, streaming, updates), duplex mismatch, bad or low-category cable, link negotiated at 100 Mbps instead of 1 Gbps, too many Wi-Fi clients, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check link speed, test the cable, check for heavy users, apply QoS, upgrade the equipment.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-switch.webp" aria-label="Enlarge Ethernet switch" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A compact Linksys Ethernet switch with front indicator lights" src="../assets/visuals/ethernet-switch.webp"></a><figcaption><strong>Ethernet switch</strong>The row of indicator lights shows the status of the switch ports.<small><a href="https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg">CCDBarcodeScanner</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Limited connectivity</h3>
+<b class="prompt">Likely cause</b>
+<p>Connected to the local network but no internet. Often an APIPA 169.254.x.x address (no DHCP), or a wrong gateway.</p>
+<b class="prompt">First checks</b>
+<p><code>ipconfig</code>: check address, mask and gateway; <code>ipconfig /release</code> and <code>/renew</code>; check the DHCP server and router.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/switch-indicators.webp" aria-label="Enlarge Switch port LEDs" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="Lit port indicators on switches mounted in a network rack" src="../assets/visuals/switch-indicators.webp"></a><figcaption><strong>Switch port LEDs</strong>Switch port LEDs can show link or activity. The exact meaning depends on the model.<small><a href="https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Jitter</h3>
+<b class="prompt">Likely cause</b>
+<p>Variation in packet delay: packets arrive unevenly. Caused by congestion and Wi-Fi interference.</p>
+<b class="prompt">First checks</b>
+<p>Use wired connections, apply QoS to prioritise voice and video, reduce congestion.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Poor VoIP quality</h3>
+<b class="prompt">Likely cause</b>
+<p>Jitter, latency and packet loss: choppy, robotic or delayed audio, dropped calls.</p>
+<b class="prompt">First checks</b>
+<p>QoS prioritising voice traffic, a separate voice VLAN, more bandwidth, wired phones.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">Port flapping</h3>
+<b class="prompt">Likely cause</b>
+<p>A switch port repeatedly goes up and down. Bad cable or connector, failing NIC, speed/duplex negotiation problems, or a loop.</p>
+<b class="prompt">First checks</b>
+<p>Replace the cable, test the NIC, set speed and duplex manually, check switch logs.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/rj45.webp" aria-label="Enlarge RJ45 plug" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="A clear RJ45 plug showing its eight contacts and locking clip" src="../assets/visuals/rj45.webp"></a><figcaption><strong>RJ45 plug</strong>RJ45 plug with contacts and locking clip.<small><a href="https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg">Hatschepsut</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">High latency</h3>
+<b class="prompt">Likely cause</b>
+<p>Long delay before data arrives: satellite links, congestion, long routes, overloaded devices.</p>
+<b class="prompt">First checks</b>
+<p><code>ping</code> to measure, <code>tracert</code>/<code>pathping</code> to find which hop adds delay, change connection type.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">External interference</h3>
+<b class="prompt">Likely cause</b>
+<p>Microwaves, cordless phones, baby monitors, Bluetooth (all 2.4 GHz); neighbouring networks; electrical noise near cables (motors, fluorescent lights).</p>
+<b class="prompt">First checks</b>
+<p>Switch to 5 or 6 GHz, change channel, move the AP, use shielded cable near noise sources.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Authentication failures</h3>
+<b class="prompt">Likely cause</b>
+<p>Wrong Wi-Fi password, mismatched security type (WPA3 on the AP with a WPA2-only client), expired certificate or account in 802.1X/RADIUS, clock out of sync.</p>
+<b class="prompt">First checks</b>
+<p>Re-enter the passphrase, forget and rejoin, check the security mode and the RADIUS server and account.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Intermittent internet connectivity</h3>
+<b class="prompt">Likely cause</b>
+<p>ISP outage, failing modem or router, overheating router, DHCP lease problems, IP address conflict.</p>
+<b class="prompt">First checks</b>
+<p>Check whether all devices are affected, power-cycle modem then router, check the ISP status, update router firmware.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>Common mistake.</b> "Can ping 8.8.8.8 but can't open websites" is DNS, not the gateway, cable or DHCP.</div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Calls sound uneven even though average latency is low. What else should you measure?</summary>
+<p>Check jitter, the variation in packet arrival time. Averages can hide bursts of late audio that disrupt playback.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 5.5</summary><p class="goal">Official wording: given a scenario, troubleshoot network issues.</p></details><label class="done"><input type="checkbox" data-learn="c1-5-5"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-4.html">← 5.4 Mobile device hardware issues</a><a rel="next" href="../learn/c1-5-6.html">5.6 Printer issues →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-4.html">← 5.4 Mobile device hardware issues</a><a rel="next" href="../learn/c1-5-6.html">5.6 Printer issues →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user's VoIP calls sound choppy, while web browsing is fine. Which measure helps most?","o":["Configure QoS to prioritise voice traffic","Change the DNS server","Increase the DHCP lease time","Disable IPv6"],"a":0,"e":"Choppy VoIP comes from jitter, latency and packet loss. QoS gives voice traffic priority over bulk data.","topic":"c1-5-5"},{"q":"A user can ping 8.8.8.8 but can't open any websites by name. What is the problem?","o":["DNS resolution","Default gateway","DHCP","Physical cabling"],"a":0,"e":"Reaching an internet IP proves the cable, address and gateway work. Failing names means DNS.","topic":"c1-5-5"},{"q":"A switch log shows one port repeatedly going up and down. What is this called, and what is a likely cause?","o":["Port flapping, often from a bad cable or NIC","Jitter, from DNS failures","Latency, from a long route","Interference, from 5 GHz Wi-Fi"],"a":0,"e":"Port flapping is a link repeatedly going up and down; replace the cable and test the NIC, and check speed/duplex settings.","topic":"c1-5-5"},{"q":"Users on 2.4 GHz Wi-Fi lose connection whenever the break room microwave runs. What is the best fix?","o":["Move clients to 5 GHz or change channels","Increase the DHCP scope","Change the SSID","Enable WPA3"],"a":0,"e":"Microwave ovens interfere at 2.4 GHz. Moving to 5 GHz (or a different channel) avoids it.","topic":"c1-5-5"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user's VoIP calls sound choppy, while web browsing is fine. Which measure helps most?","o":["Configure QoS to prioritise voice traffic","Change the DNS server","Increase the DHCP lease time","Disable IPv6"],"a":0,"e":"Choppy VoIP comes from jitter, latency and packet loss. QoS gives voice traffic priority over bulk data.","topic":"c1-5-5"},{"q":"A user can ping 8.8.8.8 but can't open any websites by name. What is the problem?","o":["DNS resolution","Default gateway","DHCP","Physical cabling"],"a":0,"e":"Reaching an internet IP proves the cable, address and gateway work. Failing names means DNS.","topic":"c1-5-5"},{"q":"A switch log shows one port repeatedly going up and down. What is this called, and what is a likely cause?","o":["Port flapping, often from a bad cable or NIC","Jitter, from DNS failures","Latency, from a long route","Interference, from 5 GHz Wi-Fi"],"a":0,"e":"Port flapping is a link repeatedly going up and down; replace the cable and test the NIC, and check speed/duplex settings.","topic":"c1-5-5"},{"q":"Users on 2.4 GHz Wi-Fi lose connection whenever the break room microwave runs. What is the best fix?","o":["Move clients to 5 GHz or change channels","Increase the DHCP scope","Change the SSID","Enable WPA3"],"a":0,"e":"Microwave ovens interfere at 2.4 GHz. Moving to 5 GHz (or a different channel) avoids it.","topic":"c1-5-5"},{"q":"Every reply takes about 450 ms but the timing varies very little. What best describes the delay?","o":["High latency","Packet loss","A duplicate IP address","Low signal strength"],"a":0,"e":"Latency measures delay. Consistently slow replies can have very little jitter.","topic":"c1-5-5"},{"q":"A controlled link test transmits 100 packets and only 92 arrive. Which measurement is 8%?","o":["High latency","Packet loss","A duplicate IP address","Low signal strength"],"a":1,"e":"Eight of 100 packets were lost, giving an 8% loss rate.","topic":"c1-5-5"},{"q":"Two manually configured workstations lose connectivity when both are on. Their IPv4 settings show the same host address. What is wrong?","o":["High latency","Packet loss","A duplicate IP address","Low signal strength"],"a":2,"e":"Each device on the subnet needs its own address so traffic can reach the correct host.","topic":"c1-5-5"}]}</script>
 </body>
 </html>

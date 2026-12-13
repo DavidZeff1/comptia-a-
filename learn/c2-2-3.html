@@ -117,43 +117,100 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d2.html">2.0 Security</a></li><li aria-current="page">2.3</li></ol></nav><section class="obj" id="c2-2-3">
 <h1><span class="n">2.3</span> Wireless security protocols and authentication</h1>
-
-<p class="goal">Official wording: compare and contrast wireless security protocols and authentication methods.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Wi-Fi security answers two questions. How is traffic protected over the air? How does the network decide who can join?</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Protocols and encryption</a><a href="#part-2">Authentication methods</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Two ways to authenticate to Wi-Fi</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Personal</b><span>Shared passphrase for the Wi-Fi network</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Enterprise</b><span>802.1X and an authentication server</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Protocols and encryption</h2>
+<h2 id="part-1">Protocols and encryption</h2>
+<p><b>Enhanced Open</b> uses Opportunistic Wireless Encryption (OWE) to encrypt a compatible public Wi-Fi connection without a shared passphrase. The network’s identity still needs separate verification.</p>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-enhanced-open.webp" aria-label="Open full-size screenshot. Android Wi-Fi connection details showing Enhanced Open under Security" title="Open full-size screenshot"><img width="1024" height="290" loading="lazy" decoding="async" alt="Android Wi-Fi connection details showing Enhanced Open under Security" src="../assets/visuals/android-enhanced-open.webp"></a><figcaption>Enhanced Open encrypts a compatible Wi-Fi link without requiring a shared passphrase.<small><a href="https://commons.wikimedia.org/wiki/File:Android-WiFi-Security-Enhanced-Open.jpg">BlauerBaum</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-enhanced-open.webp" aria-label="Enlarge Enhanced Open Wi-Fi" title="Open full size"><img width="1024" height="290" loading="lazy" decoding="async" alt="Android Wi-Fi connection details showing Enhanced Open under Security" src="../assets/visuals/android-enhanced-open.webp"></a><figcaption><strong>Enhanced Open Wi-Fi</strong>Enhanced Open encrypts a compatible Wi-Fi link without requiring a shared passphrase.<small><a href="https://commons.wikimedia.org/wiki/File:Android-WiFi-Security-Enhanced-Open.jpg">BlauerBaum</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Protocol</th><th>Encryption</th><th>Status</th></tr></thead>
-<tbody>
-<tr><td data-l="Protocol">WEP</td><td data-l="Encryption">RC4 with a short static key</td><td data-l="Status">Broken; crackable in minutes. Never use.</td></tr>
-<tr><td data-l="Protocol">WPA</td><td data-l="Encryption">TKIP (Temporal Key Integrity Protocol): a stop-gap that changed keys per packet to patch WEP on old hardware</td><td data-l="Status">Deprecated; TKIP is now considered insecure.</td></tr>
-<tr><td data-l="Protocol">WPA2</td><td data-l="Encryption">AES (Advanced Encryption Standard) via CCMP</td><td data-l="Status">Still widely used and acceptable with a long passphrase. WPA2-Personal (pre-shared key) is vulnerable to offline dictionary attacks on captured handshakes, so weak passphrases can be cracked.</td></tr>
-<tr><td data-l="Protocol">WPA3</td><td data-l="Encryption">AES (GCMP-256 in Enterprise 192-bit mode)</td><td data-l="Status">Current best. WPA3-Personal replaces the PSK handshake with SAE (Simultaneous Authentication of Equals), which resists offline password guessing and gives forward secrecy. Protected management frames are mandatory. Required for Wi-Fi 6E/6 GHz.</td></tr>
-</tbody></table></div>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>WEP</h3>
+<b class="prompt">Encryption</b>
+<p>RC4 with a short static key</p>
+<b class="prompt">Status</b>
+<p>Broken; crackable in minutes. Never use.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>WPA</h3>
+<b class="prompt">Encryption</b>
+<p>TKIP (Temporal Key Integrity Protocol): a stop-gap that changed keys per packet to patch WEP on old hardware</p>
+<b class="prompt">Status</b>
+<p>Deprecated; TKIP is now considered insecure.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>WPA2</h3>
+<b class="prompt">Encryption</b>
+<p>AES (Advanced Encryption Standard) via CCMP</p>
+<b class="prompt">Status</b>
+<p>Still widely used and acceptable with a long passphrase. WPA2-Personal (pre-shared key) is vulnerable to offline dictionary attacks on captured handshakes, so weak passphrases can be cracked.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>WPA3</h3>
+<b class="prompt">Encryption</b>
+<p>AES (GCMP-256 in Enterprise 192-bit mode)</p>
+<b class="prompt">Status</b>
+<p>Current best. WPA3-Personal replaces the PSK handshake with SAE (Simultaneous Authentication of Equals), which resists offline password guessing and gives forward secrecy. Protected management frames are mandatory. Required for Wi-Fi 6E/6 GHz.</p>
+</div>
+</div>
+</div>
+
 <p><b>Personal vs Enterprise.</b> Personal mode (PSK/SAE) uses one shared passphrase for everyone, suitable for homes and small offices. Enterprise mode (802.1X) gives each user their own credentials, checked by a RADIUS server, so one person leaving doesn't mean changing the password for everyone.</p>
 <div class="tip"><b>Exam tip.</b> The best answer for a SOHO network is WPA3-Personal, or WPA2 with AES if older devices can't do WPA3. Any answer involving TKIP or WEP is wrong.</div>
 
-<h2>Authentication methods</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Method</th><th>What it is</th><th>Typical use</th></tr></thead>
-<tbody>
-<tr><td data-l="Method">RADIUS</td><td data-l="Is">Remote Authentication Dial-In User Service. An open standard AAA protocol (UDP 1812/1813). Encrypts only the password in its packets. Combines authentication and authorization.</td><td data-l="Use">Enterprise Wi-Fi (WPA2/WPA3-Enterprise), VPN logins, 802.1X wired port authentication.</td></tr>
-<tr><td data-l="Method">TACACS+</td><td data-l="Is">Terminal Access Controller Access-Control System Plus. Cisco-developed AAA protocol (TCP 49). Encrypts the entire packet and separates authentication, authorization and accounting so each command can be authorised individually.</td><td data-l="Use">Administrators logging in to routers, switches and firewalls.</td></tr>
-<tr><td data-l="Method">Kerberos</td><td data-l="Is">Ticket-based authentication (port 88). A user authenticates once to the Key Distribution Center on the domain controller and receives a ticket-granting ticket, then requests service tickets for each resource without sending the password again. Requires clocks within 5 minutes of each other.</td><td data-l="Use">Active Directory domain logins and access to domain resources; it is what makes domain SSO work.</td></tr>
-<tr><td data-l="Method">Multifactor</td><td data-l="Is">Combining factor types (see 2.1).</td><td data-l="Use">VPN, cloud apps, admin access, Wi-Fi with certificates plus credentials.</td></tr>
-</tbody></table></div>
-<div class="trap"><b>RADIUS vs TACACS+.</b> Network users connecting to Wi-Fi or VPN: RADIUS. Administrators managing network devices, with per-command authorization and full encryption: TACACS+.</div>
+<h2 id="part-2">Authentication methods</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>RADIUS</h3>
+<b class="prompt">What it is</b>
+<p>Remote Authentication Dial-In User Service. An open standard AAA protocol (UDP 1812/1813). Encrypts only the password in its packets. Combines authentication and authorization.</p>
+<b class="prompt">Typical use</b>
+<p>Enterprise Wi-Fi (WPA2/WPA3-Enterprise), VPN logins, 802.1X wired port authentication.</p>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-2-3"> I know this objective</label>
+</div>
+<div class="concept">
+<div class="explanation"><h3>TACACS+</h3>
+<b class="prompt">What it is</b>
+<p>Terminal Access Controller Access-Control System Plus. Cisco-developed AAA protocol (TCP 49). Encrypts the entire packet and separates authentication, authorization and accounting so each command can be authorised individually.</p>
+<b class="prompt">Typical use</b>
+<p>Administrators logging in to routers, switches and firewalls.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Kerberos</h3>
+<b class="prompt">What it is</b>
+<p>Ticket-based authentication (port 88). A user authenticates once to the Key Distribution Center on the domain controller and receives a ticket-granting ticket, then requests service tickets for each resource without sending the password again. Requires clocks within 5 minutes of each other.</p>
+<b class="prompt">Typical use</b>
+<p>Active Directory domain logins and access to domain resources; it is what makes domain SSO work.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Multifactor</h3>
+<b class="prompt">What it is</b>
+<p>Combining factor types (see 2.1).</p>
+<b class="prompt">Typical use</b>
+<p>VPN, cloud apps, admin access, Wi-Fi with certificates plus credentials.</p>
+</div>
+</div>
+</div>
+
+<div class="trap"><b>RADIUS vs TACACS+.</b> Network users connecting to Wi-Fi or VPN: RADIUS. Administrators managing network devices, with per-command authorization and full encryption: TACACS+.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>An employee leaves. IT wants to revoke only that person’s Wi-Fi access. Which design makes that easier?</summary>
+<p>Enterprise authentication can use a separate identity for each employee. IT can revoke that identity while other employees keep their own credentials.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 2.3</summary><p class="goal">Official wording: compare and contrast wireless security protocols and authentication methods.</p></details><label class="done"><input type="checkbox" data-learn="c2-2-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-2.html">← 2.2 Windows OS security settings</a><a rel="next" href="../learn/c2-2-4.html">2.4 Malware and how to fight it →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-2-2.html">← 2.2 Windows OS security settings</a><a rel="next" href="../learn/c2-2-4.html">2.4 Malware and how to fight it →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which wireless security option is the best choice for a new home router?","o":["WPA3-Personal","WPA2 with TKIP","WEP","WPA with TKIP"],"a":0,"e":"WPA3 uses SAE, which resists offline password guessing. TKIP and WEP are insecure.","topic":"c2-2-3"},{"q":"Which protocol is used to authenticate network administrators to switches and routers, encrypting the entire packet and authorising individual commands?","o":["TACACS+","RADIUS","Kerberos","LDAP"],"a":0,"e":"TACACS+ encrypts the full packet and separates AAA functions, which suits device administration. RADIUS is typical for Wi-Fi and VPN users.","topic":"c2-2-3"},{"q":"Domain users suddenly can't log in from one PC whose clock is 10 minutes wrong. Which authentication protocol is affected?","o":["Kerberos","RADIUS","TACACS+","WPA2"],"a":0,"e":"Kerberos requires clocks within 5 minutes of the domain controller.","topic":"c2-2-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which wireless security option is the best choice for a new home router?","o":["WPA3-Personal","WPA2 with TKIP","WEP","WPA with TKIP"],"a":0,"e":"WPA3 uses SAE, which resists offline password guessing. TKIP and WEP are insecure.","topic":"c2-2-3"},{"q":"Which protocol is used to authenticate network administrators to switches and routers, encrypting the entire packet and authorising individual commands?","o":["TACACS+","RADIUS","Kerberos","LDAP"],"a":0,"e":"TACACS+ encrypts the full packet and separates AAA functions, which suits device administration. RADIUS is typical for Wi-Fi and VPN users.","topic":"c2-2-3"},{"q":"Domain users suddenly can't log in from one PC whose clock is 10 minutes wrong. Which authentication protocol is affected?","o":["Kerberos","RADIUS","TACACS+","WPA2"],"a":0,"e":"Kerberos requires clocks within 5 minutes of the domain controller.","topic":"c2-2-3"},{"q":"Which backend service commonly processes user authentication for an enterprise 802.1X wireless network?","o":["RADIUS","WPA2-Personal","Enhanced Open","WEP"],"a":0,"e":"The access point can forward authentication requests to a central RADIUS server.","topic":"c2-2-3"},{"q":"A legacy Wi-Fi device supports WPA2 with AES but lacks WPA3 and enterprise authentication. Which compatible shared-passphrase mode fits?","o":["RADIUS","WPA2-Personal","Enhanced Open","WEP"],"a":1,"e":"WPA2-Personal uses a shared key and can use AES-based CCMP.","topic":"c2-2-3"},{"q":"A public hotspot advertises OWE and encrypts individual wireless connections without asking for a shared password. Which feature is this?","o":["RADIUS","WPA2-Personal","Enhanced Open","WEP"],"a":2,"e":"Enhanced Open uses Opportunistic Wireless Encryption to protect the radio link. Users still need to verify the network’s identity.","topic":"c2-2-3"}]}</script>
 </body>
 </html>

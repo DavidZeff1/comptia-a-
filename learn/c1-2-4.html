@@ -117,12 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.4</li></ol></nav><section class="obj" id="c1-2-4">
 <h1><span class="n">2.4</span> Network configuration concepts</h1>
-
-<p class="goal">Official wording: explain common network configuration concepts.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">DHCP gives a device its network settings. DNS translates names. VLANs divide a switched network, and VPNs carry traffic through a tunnel.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">DNS records</a><a href="#part-2">Spam management: SPF, DKIM and DMARC</a><a href="#part-3">DHCP</a><a href="#part-4">VLAN</a><a href="#part-5">VPN</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>How a client requests a DHCP lease</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Discover</b><span>Client looks for DHCP servers</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Offer</b><span>Server proposes a lease</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Request</b><span>Client asks for the chosen offer</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Acknowledge</b><span>Server confirms the lease</span></span></li></ol></figure>
 <div class="lesson-content">
 
-<h2>DNS records</h2>
+<h2 id="part-1">DNS records</h2>
 <p>DNS is a distributed database. Each domain's zone holds records of different types, and each type answers a different question.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Record</th><th>Answers</th><th>Example</th></tr></thead>
@@ -134,7 +133,7 @@
 <tr><td data-l="Record">TXT</td><td data-l="Answers">Free text. Used to prove domain ownership and for the email anti-spam records below.</td><td data-l="Example">"v=spf1 include:_spf.google.com -all"</td></tr>
 </tbody></table></div>
 
-<h2>Spam management: SPF, DKIM and DMARC</h2>
+<h2 id="part-2">Spam management: SPF, DKIM and DMARC</h2>
 <p>Email was designed with no way to prove who sent it, so anyone can forge a From address. These three TXT records let receiving servers check that a message claiming to be from your domain really is.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Record</th><th>How it checks</th></tr></thead>
@@ -145,7 +144,7 @@
 </tbody></table></div>
 <div class="tip"><b>Memory hook.</b> SPF checks <i>where</i> the mail came from, DKIM checks <i>that it wasn't changed</i>, DMARC says <i>what to do</i> when either fails.</div>
 
-<h2>DHCP</h2>
+<h2 id="part-3">DHCP</h2>
 <p>A client with no address broadcasts a request, and the DHCP server answers. The exchange is four messages, remembered as <b>DORA</b>: Discover, Offer, Request, Acknowledge.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
@@ -157,18 +156,20 @@
 </tbody></table></div>
 <div class="trap"><b>Reservation vs exclusion.</b> A reservation means "give this address only to this MAC." An exclusion means "give this address to nobody."</div>
 
-<h2>VLAN</h2>
+<h2 id="part-4">VLAN</h2>
 <p>A VLAN (virtual LAN) splits one physical switch into several separate logical networks. Ports in VLAN 10 cannot talk to ports in VLAN 20 without going through a router or firewall, even though they are on the same switch. Uses: separate voice phones from computers, guests from staff, IoT devices from everything else. This improves security and cuts down broadcast traffic. VLANs need a managed switch.</p>
 
-<h2>VPN</h2>
+<h2 id="part-5">VPN</h2>
 <p>A VPN (virtual private network) creates an encrypted tunnel across an untrusted network such as the internet. A <b>remote-access</b> (client-to-site) VPN lets one laptop join the office network from home or a café. A <b>site-to-site</b> VPN permanently links two office networks through their routers or firewalls. Common protocols: IPsec, SSL/TLS VPNs, WireGuard. A <b>split tunnel</b> sends only office traffic through the VPN; a <b>full tunnel</b> sends everything through it.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A printer needs a predictable address while still using DHCP. How can you get both?</summary>
+<p>Reserve an address for the printer on the DHCP server. Each time it asks for a lease, the server recognises it and offers the reserved address.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-2-4"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 2.4</summary><p class="goal">Official wording: explain common network configuration concepts.</p></details><label class="done"><input type="checkbox" data-learn="c1-2-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-3.html">← 2.3 Services provided by networked hosts</a><a rel="next" href="../learn/c1-2-5.html">2.5 Networking hardware →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-3.html">← 2.3 Services provided by networked hosts</a><a rel="next" href="../learn/c1-2-5.html">2.5 Networking hardware →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which DNS record identifies the mail server for a domain?","o":["MX","CNAME","AAAA","PTR"],"a":0,"e":"MX (mail exchanger) records point to the servers that receive email for the domain, with priority numbers.","topic":"c1-2-4"},{"q":"Which email authentication record tells receiving servers what to do with messages that fail SPF or DKIM checks?","o":["DMARC","SPF","DKIM","CNAME"],"a":0,"e":"SPF lists permitted senders and DKIM signs messages. DMARC sets the policy (none, quarantine, reject) for failures and requests reports.","topic":"c1-2-4"},{"q":"A network printer must always receive the same IP address from DHCP. What should be configured?","o":["A DHCP reservation for the printer's MAC address","A DHCP exclusion for that address","A shorter lease time","A new DHCP scope"],"a":0,"e":"A reservation ties one IP to one MAC address. An exclusion means the address is never handed out to anyone.","topic":"c1-2-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which DNS record identifies the mail server for a domain?","o":["MX","CNAME","AAAA","PTR"],"a":0,"e":"MX (mail exchanger) records point to the servers that receive email for the domain, with priority numbers.","topic":"c1-2-4"},{"q":"Which email authentication record tells receiving servers what to do with messages that fail SPF or DKIM checks?","o":["DMARC","SPF","DKIM","CNAME"],"a":0,"e":"SPF lists permitted senders and DKIM signs messages. DMARC sets the policy (none, quarantine, reject) for failures and requests reports.","topic":"c1-2-4"},{"q":"A network printer must always receive the same IP address from DHCP. What should be configured?","o":["A DHCP reservation for the printer's MAC address","A DHCP exclusion for that address","A shorter lease time","A new DHCP scope"],"a":0,"e":"A reservation ties one IP to one MAC address. An exclusion means the address is never handed out to anyone.","topic":"c1-2-4"},{"q":"Which DNS record directly maps a hostname to an IPv6 address?","o":["AAAA record","CNAME record","VLAN","PTR record"],"a":0,"e":"An AAAA record stores a 128-bit IPv6 address. An A record stores IPv4.","topic":"c1-2-4"},{"q":"Which record makes docs.example.test an alias for portal.example.test?","o":["AAAA record","CNAME record","VLAN","PTR record"],"a":1,"e":"A CNAME points one name to another so the target can maintain the address records.","topic":"c1-2-4"},{"q":"Two departments share a managed switch but require different broadcast domains. What should IT configure?","o":["AAAA record","CNAME record","VLAN","PTR record"],"a":2,"e":"A VLAN creates a separate logical Layer 2 network on the switch.","topic":"c1-2-4"}]}</script>
 </body>
 </html>

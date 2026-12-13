@@ -117,13 +117,12 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.4</li></ol></nav><section class="obj" id="c2-1-4">
 <h1><span class="n">1.4</span> Windows tools and MMC snap-ins</h1>
-
-<p class="goal">Official wording: given a scenario, use Microsoft Windows operating system features and tools.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Match the tool to the evidence. Task Manager shows current activity, Event Viewer records past events and Device Manager reports hardware and driver status.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Task Manager (Ctrl+Shift+Esc)</a><a href="#part-2">MMC snap-ins</a><a href="#part-3">Additional tools</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Pick the Windows tool by symptom</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Task Manager</b><span>Processes and resource use</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Event Viewer</b><span>Errors and event history</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Disk Management</b><span>Partitions and volumes</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Device Manager</b><span>Hardware and drivers</span></span></li></ul></figure>
 <div class="lesson-content">
 <p>Know the tool, what you would use it for, and its run command (type it in the Run box, Win+R). Questions describe a task and ask which tool does it.</p>
 
-<h2>Task Manager (Ctrl+Shift+Esc)</h2>
+<h2 id="part-1">Task Manager (Ctrl+Shift+Esc)</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Tab</th><th>Use it to</th></tr></thead>
 <tbody>
@@ -134,25 +133,80 @@
 <tr><td data-l="Tab">Services</td><td data-l="Use">Start, stop and restart services; link to the full Services console (services.msc).</td></tr>
 </tbody></table></div>
 
-<h2>MMC snap-ins</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/windows-event-viewer.webp" aria-label="Open full-size screenshot. Windows Event Viewer with a list of recorded events and an event details pane" title="Open full-size screenshot"><img width="1244" height="745" loading="lazy" decoding="async" alt="Windows Event Viewer with a list of recorded events and an event details pane" src="../assets/visuals/windows-event-viewer.webp"></a><figcaption>In Event Viewer, the list shows each event’s level, timestamp, source and ID. The lower pane explains the selected TPM error.<small><a href="https://commons.wikimedia.org/wiki/File:Event_Viewer.png">בר (screenshot)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
-<p>The Microsoft Management Console (mmc.exe) is a container for administrative tools called snap-ins. You can build a custom console with the snap-ins you use most.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Snap-in</th><th>Command</th><th>Use it to</th></tr></thead>
-<tbody>
-<tr><td data-l="Snap-in">Event Viewer</td><td data-l="Command"><code>eventvwr.msc</code></td><td data-l="Use">Read logs. System log: drivers, services, hardware, shutdowns. Application log: program errors. Security log: logons, audited access. Levels: Information, Warning, Error, Critical. The first stop after a crash or failure.</td></tr>
-<tr><td data-l="Snap-in">Disk Management</td><td data-l="Command"><code>diskmgmt.msc</code></td><td data-l="Use">Initialise new disks (MBR or GPT), create, delete, format, extend and shrink volumes, assign drive letters, create mirrors and spanned volumes.</td></tr>
-<tr><td data-l="Snap-in">Task Scheduler</td><td data-l="Command"><code>taskschd.msc</code></td><td data-l="Use">Run a program or script automatically on a schedule or event: at logon, at startup, nightly backups. Malware also hides here, so check it during removal.</td></tr>
-<tr><td data-l="Snap-in">Device Manager</td><td data-l="Command"><code>devmgmt.msc</code></td><td data-l="Use">See all hardware; update, roll back, disable or uninstall drivers. Yellow triangle with "!" = problem (often driver). Down arrow = disabled. "Unknown device" = no driver.</td></tr>
-<tr><td data-l="Snap-in">Certificate Manager</td><td data-l="Command"><code>certmgr.msc</code></td><td data-l="Use">View, import, export and delete the current user's digital certificates (used for websites, email signing, Wi-Fi/VPN authentication). <code>certlm.msc</code> manages the computer's certificates.</td></tr>
-<tr><td data-l="Snap-in">Local Users and Groups</td><td data-l="Command"><code>lusrmgr.msc</code></td><td data-l="Use">Create and manage local accounts and groups, reset local passwords, add users to Administrators. Not in Home editions.</td></tr>
-<tr><td data-l="Snap-in">Performance Monitor</td><td data-l="Command"><code>perfmon.msc</code></td><td data-l="Use">Detailed counters (hundreds of metrics) logged over time with data collector sets, for baselines and diagnosing intermittent performance problems.</td></tr>
-<tr><td data-l="Snap-in">Group Policy Editor</td><td data-l="Command"><code>gpedit.msc</code></td><td data-l="Use">Set local policies: password rules, restricting Control Panel, USB storage, Windows Update behaviour. Not in Home editions. Domain policies are managed on the server with the Group Policy Management Console.</td></tr>
-</tbody></table></div>
+<h2 id="part-2">MMC snap-ins</h2>
 
-<h2>Additional tools</h2>
+<p>The Microsoft Management Console (mmc.exe) is a container for administrative tools called snap-ins. You can build a custom console with the snap-ins you use most.</p>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Event Viewer</h3>
+<b class="prompt">Command</b>
+<p><code>eventvwr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Read logs. System log: drivers, services, hardware, shutdowns. Application log: program errors. Security log: logons, audited access. Levels: Information, Warning, Error, Critical. The first stop after a crash or failure.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/windows-event-viewer.webp" aria-label="Enlarge Event Viewer" title="Open full size"><img width="1244" height="745" loading="lazy" decoding="async" alt="Windows Event Viewer with a list of recorded events and an event details pane" src="../assets/visuals/windows-event-viewer.webp"></a><figcaption><strong>Event Viewer</strong>In Event Viewer, the list shows each event’s level, timestamp, source and ID. The lower pane explains the selected TPM error.<small><a href="https://commons.wikimedia.org/wiki/File:Event_Viewer.png">בר (screenshot)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Disk Management</h3>
+<b class="prompt">Command</b>
+<p><code>diskmgmt.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Initialise new disks (MBR or GPT), create, delete, format, extend and shrink volumes, assign drive letters, create mirrors and spanned volumes.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Task Scheduler</h3>
+<b class="prompt">Command</b>
+<p><code>taskschd.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Run a program or script automatically on a schedule or event: at logon, at startup, nightly backups. Malware also hides here, so check it during removal.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Device Manager</h3>
+<b class="prompt">Command</b>
+<p><code>devmgmt.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>See all hardware; update, roll back, disable or uninstall drivers. Yellow triangle with "!" = problem (often driver). Down arrow = disabled. "Unknown device" = no driver.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Certificate Manager</h3>
+<b class="prompt">Command</b>
+<p><code>certmgr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>View, import, export and delete the current user's digital certificates (used for websites, email signing, Wi-Fi/VPN authentication). <code>certlm.msc</code> manages the computer's certificates.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Local Users and Groups</h3>
+<b class="prompt">Command</b>
+<p><code>lusrmgr.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Create and manage local accounts and groups, reset local passwords, add users to Administrators. Not in Home editions.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Performance Monitor</h3>
+<b class="prompt">Command</b>
+<p><code>perfmon.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Detailed counters (hundreds of metrics) logged over time with data collector sets, for baselines and diagnosing intermittent performance problems.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Group Policy Editor</h3>
+<b class="prompt">Command</b>
+<p><code>gpedit.msc</code></p>
+<b class="prompt">Use it to</b>
+<p>Set local policies: password rules, restricting Control Panel, USB storage, Windows Update behaviour. Not in Home editions. Domain policies are managed on the server with the Group Policy Management Console.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-3">Additional tools</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Tool</th><th>Command</th><th>Use it to</th></tr></thead>
 <tbody>
@@ -163,14 +217,16 @@
 <tr><td data-l="Tool">Disk Defragment (Optimize Drives)</td><td data-l="Command"><code>dfrgui.exe</code></td><td data-l="Use">Defragment HDDs (rearranges file pieces to be contiguous so the heads move less); sends TRIM to SSDs instead. Runs weekly on a schedule by default.</td></tr>
 <tr><td data-l="Tool">Registry Editor</td><td data-l="Command"><code>regedit.exe</code></td><td data-l="Use">Edit the registry, Windows' database of settings. Main hives: HKEY_LOCAL_MACHINE (computer-wide) and HKEY_CURRENT_USER (the signed-in user). Back up (export) the key before changing anything; a bad edit can stop Windows booting.</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> Disabling a startup program is done in Task Manager on Windows 10/11, not msconfig. msconfig is for boot options and services.</div>
+<div class="trap"><b>Common mistake.</b> Disabling a startup program is done in Task Manager on Windows 10/11, not msconfig. msconfig is for boot options and services.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>An app froze yesterday but runs normally now. Where would you start looking for evidence?</summary>
+<p>Check the Application log in Event Viewer near the reported time. Task Manager shows the current process state, so the earlier fault may already be gone.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-4"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.4</summary><p class="goal">Official wording: given a scenario, use Microsoft Windows operating system features and tools.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-4"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-3.html">← 1.3 Windows editions</a><a rel="next" href="../learn/c2-1-5.html">1.5 Windows command-line tools →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-3.html">← 1.3 Windows editions</a><a rel="next" href="../learn/c2-1-5.html">1.5 Windows command-line tools →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which tool shows the Windows logs needed to investigate why a service failed at startup?","o":["Event Viewer (eventvwr.msc)","Disk Management (diskmgmt.msc)","Certificate Manager (certmgr.msc)","Disk Cleanup (cleanmgr.exe)"],"a":0,"e":"Event Viewer's System log records service, driver and hardware events, including service start failures.","topic":"c2-1-4"},{"q":"A user's PC takes several minutes to become usable after login. Where should the technician first look on Windows 11?","o":["Task Manager's Startup apps tab","msconfig's Startup tab","Device Manager","regedit"],"a":0,"e":"Since Windows 8, startup programs are managed in Task Manager (or Settings → Apps → Startup). msconfig now points there.","topic":"c2-1-4"},{"q":"Which Windows console is used to initialize a new drive and assign a drive letter?","o":["Disk Management","Event Viewer","Task Scheduler","Services"],"a":0,"e":"Disk Management handles disks, partitions, volumes, and drive letters. Event Viewer is for logs and Services manages background services.","topic":"c2-1-4"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which tool shows the Windows logs needed to investigate why a service failed at startup?","o":["Event Viewer (eventvwr.msc)","Disk Management (diskmgmt.msc)","Certificate Manager (certmgr.msc)","Disk Cleanup (cleanmgr.exe)"],"a":0,"e":"Event Viewer's System log records service, driver and hardware events, including service start failures.","topic":"c2-1-4"},{"q":"A user's PC takes several minutes to become usable after login. Where should the technician first look on Windows 11?","o":["Task Manager's Startup apps tab","msconfig's Startup tab","Device Manager","regedit"],"a":0,"e":"Since Windows 8, startup programs are managed in Task Manager (or Settings → Apps → Startup). msconfig now points there.","topic":"c2-1-4"},{"q":"Which Windows console is used to initialize a new drive and assign a drive letter?","o":["Disk Management","Event Viewer","Task Scheduler","Services"],"a":0,"e":"Disk Management handles disks, partitions, volumes, and drive letters. Event Viewer is for logs and Services manages background services.","topic":"c2-1-4"},{"q":"A backup utility must run every weekday at 18:00. Which Windows tool lets you define that trigger?","o":["Task Scheduler","Device Manager","Resource Monitor","Disk Cleanup"],"a":0,"e":"Task Scheduler launches an action when a time or event trigger occurs.","topic":"c2-1-4"},{"q":"A newly attached printer shows a warning symbol. Where can you inspect its hardware status and driver details?","o":["Task Scheduler","Device Manager","Resource Monitor","Disk Cleanup"],"a":1,"e":"Device Manager lists hardware by category and exposes status, error codes and driver controls.","topic":"c2-1-4"},{"q":"Which Windows tool can show exactly which files individual processes are reading or writing right now?","o":["Task Scheduler","Device Manager","Resource Monitor","Disk Cleanup"],"a":2,"e":"Resource Monitor’s Disk tab links active file paths and disk traffic to specific processes.","topic":"c2-1-4"}]}</script>
 </body>
 </html>

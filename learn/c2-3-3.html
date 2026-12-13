@@ -117,26 +117,44 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d3.html">3.0 Software troubleshooting</a></li><li aria-current="page">3.3</li></ol></nav><section class="obj" id="c2-3-3">
 <h1><span class="n">3.3</span> Mobile OS and application security problems</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application security issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Treat unusual battery use, data use and permissions as clues. Compare them with recent installs, account alerts and normal behaviour before deciding what happened.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Security concerns</a><a href="#part-2">Symptoms of a compromised mobile device</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Group mobile warning signs by where they appear</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Device</b><span>Unfamiliar apps or unexpected profiles</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Network</b><span>Unexplained spikes in data use</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Account</b><span>Unexpected sign-ins or activity</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Security concerns</h2>
-<div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-permissions.webp" aria-label="Open full-size screenshot. An Android 4.3 app installation screen listing requested permissions" title="Open full-size screenshot"><img width="584" height="920" loading="lazy" decoding="async" alt="An Android 4.3 app installation screen listing requested permissions" src="../assets/visuals/android-permissions.webp"></a><figcaption>Example from Android 4.3. Review whether an app&#x27;s requested permissions fit its purpose.<small><a href="https://commons.wikimedia.org/wiki/File:Android_App_Permissions.png">Android Open Source Project and ViperSnake151</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Concern</th><th>Why it matters</th></tr></thead>
-<tbody>
-<tr><td data-l="Concern">Application source / unofficial app stores</td><td data-l="Why">Official stores review apps for malware (imperfectly). Sideloading APKs on Android or using third-party stores bypasses that review and is the main way mobile malware gets in.</td></tr>
-<tr><td data-l="Concern">Developer mode</td><td data-l="Why">Android Developer options and USB debugging allow apps to be installed and the device to be controlled over USB. Leaving them on in daily use increases risk; MDM can block them.</td></tr>
-<tr><td data-l="Concern">Root access / jailbreak</td><td data-l="Why">Rooting (Android) or jailbreaking (iOS) removes the OS's built-in restrictions and sandboxing to give full control. Malware then gets full control too, OS updates may break or be blocked, warranty may be void, and banking and corporate apps often refuse to run. MDM flags rooted/jailbroken devices as non-compliant.</td></tr>
-<tr><td data-l="Concern">Unauthorized / malicious application</td><td data-l="Why">Apps that request far more permissions than they need (a flashlight app asking for contacts and SMS), or that steal data.</td></tr>
-<tr><td data-l="Concern">Application spoofing</td><td data-l="Why">A fake app imitating a real one (same name and icon as a bank or popular app) to steal credentials or install malware.</td></tr>
-</tbody></table></div>
+<h2 id="part-1">Security concerns</h2>
 
-<h2>Symptoms of a compromised mobile device</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>Application source / unofficial app stores</h3>
+<p>Official stores review apps for malware (imperfectly). Sideloading APKs on Android or using third-party stores bypasses that review and is the main way mobile malware gets in.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Developer mode</h3>
+<p>Android Developer options and USB debugging allow apps to be installed and the device to be controlled over USB. Leaving them on in daily use increases risk; MDM can block them.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Root access / jailbreak</h3>
+<p>Rooting (Android) or jailbreaking (iOS) removes the OS's built-in restrictions and sandboxing to give full control. Malware then gets full control too, OS updates may break or be blocked, warranty may be void, and banking and corporate apps often refuse to run. MDM flags rooted/jailbroken devices as non-compliant.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Unauthorized / malicious application</h3>
+<p>Apps that request far more permissions than they need (a flashlight app asking for contacts and SMS), or that steal data.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-permissions.webp" aria-label="Enlarge Android app permissions" title="Open full size"><img width="584" height="920" loading="lazy" decoding="async" alt="An Android 4.3 app installation screen listing requested permissions" src="../assets/visuals/android-permissions.webp"></a><figcaption><strong>Android app permissions</strong>Example from Android 4.3. Review whether an app&#x27;s requested permissions fit its purpose.<small><a href="https://commons.wikimedia.org/wiki/File:Android_App_Permissions.png">Android Open Source Project and ViperSnake151</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Application spoofing</h3>
+<p>A fake app imitating a real one (same name and icon as a bank or popular app) to steal credentials or install malware.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">Symptoms of a compromised mobile device</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Symptom</th><th>What it suggests</th></tr></thead>
 <tbody>
@@ -150,13 +168,15 @@
 <tr><td data-l="Symptom">Leaked personal files / data</td><td data-l="Suggests">Spyware or a compromised account; photos or messages appear elsewhere.</td></tr>
 </tbody></table></div>
 <p><b>Response:</b> disconnect from networks if data is being stolen, uninstall suspicious apps (boot Android to Safe Mode if they won't uninstall, and revoke their device admin rights), remove unknown configuration profiles, update the OS, run a mobile anti-malware scan, change passwords for accounts used on the device (from a different, clean device), and factory reset if the problem persists. Then restore only from a backup taken before the infection.</p>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A torch app requests contacts and microphone access. Why is this worth questioning?</summary>
+<p>Those permissions have no clear connection to controlling the light. Decline unnecessary access and check the app’s source and purpose.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-3-3"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 3.3</summary><p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application security issues.</p></details><label class="done"><input type="checkbox" data-learn="c2-3-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-2.html">← 3.2 Mobile OS and application problems</a><a rel="next" href="../learn/c2-3-4.html">3.4 PC security problems →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-2.html">← 3.2 Mobile OS and application problems</a><a rel="next" href="../learn/c2-3-4.html">3.4 PC security problems →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A user installed a game from a website instead of the official store. Now the phone shows many ads even outside apps. What is the most likely cause?","o":["Adware from the sideloaded app","A failing digitizer","Rotation lock","An expired SIM"],"a":0,"e":"Apps from unofficial sources bypass store review and commonly bundle adware or malware.","topic":"c2-3-3"},{"q":"Why do corporate apps often refuse to run on a jailbroken or rooted phone?","o":["Removing OS restrictions breaks the security sandbox, so the device can't be trusted","Jailbroken phones can't connect to Wi-Fi","Rooted phones lack NFC","Jailbreaking deletes the corporate certificate automatically"],"a":0,"e":"Root access/jailbreaking disables built-in protections, so malware could gain full control; MDM flags such devices as non-compliant.","topic":"c2-3-3"},{"q":"A phone suddenly reaches its data limit early each month and runs hot, though the user's habits haven't changed. What should be suspected?","o":["Malware sending data in the background","A worn screen protector","Rotation lock","A full SD card"],"a":0,"e":"High network traffic, data-limit notifications and overheating together suggest malware.","topic":"c2-3-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A user installed a game from a website instead of the official store. Now the phone shows many ads even outside apps. What is the most likely cause?","o":["Adware from the sideloaded app","A failing digitizer","Rotation lock","An expired SIM"],"a":0,"e":"Apps from unofficial sources bypass store review and commonly bundle adware or malware.","topic":"c2-3-3"},{"q":"Why do corporate apps often refuse to run on a jailbroken or rooted phone?","o":["Removing OS restrictions breaks the security sandbox, so the device can't be trusted","Jailbroken phones can't connect to Wi-Fi","Rooted phones lack NFC","Jailbreaking deletes the corporate certificate automatically"],"a":0,"e":"Root access/jailbreaking disables built-in protections, so malware could gain full control; MDM flags such devices as non-compliant.","topic":"c2-3-3"},{"q":"A phone suddenly reaches its data limit early each month and runs hot, though the user's habits haven't changed. What should be suspected?","o":["Malware sending data in the background","A worn screen protector","Rotation lock","A full SD card"],"a":0,"e":"High network traffic, data-limit notifications and overheating together suggest malware.","topic":"c2-3-3"},{"q":"A calculator asks to access a user’s contacts and microphone. What should the user do before granting access?","o":["Review app permissions","Verify the publisher","Report unfamiliar account activity","Change display brightness"],"a":0,"e":"The requested resources are unrelated to basic calculation. Review and decline permissions that lack a clear purpose.","topic":"c2-3-3"},{"q":"Two store listings use almost identical names and icons for a banking app. What check helps identify the genuine one?","o":["Review app permissions","Verify the publisher","Report unfamiliar account activity","Change display brightness"],"a":1,"e":"Compare the listed publisher and official store link with the bank’s verified information.","topic":"c2-3-3"},{"q":"A managed phone displays a successful sign-in alert from an unknown device. What should the user do promptly?","o":["Review app permissions","Verify the publisher","Report unfamiliar account activity","Change display brightness"],"a":2,"e":"Unexpected successful access is an account security concern and should be reported through a trusted channel.","topic":"c2-3-3"}]}</script>
 </body>
 </html>

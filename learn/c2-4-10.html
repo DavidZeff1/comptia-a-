@@ -117,19 +117,18 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d4.html">4.0 Operational procedures</a></li><li aria-current="page">4.10</li></ol></nav><section class="obj" id="c2-4-10">
 <h1><span class="n">4.10</span> Artificial intelligence basics</h1>
-
-<p class="goal">Official wording: explain basic concepts related to artificial intelligence (AI).</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Treat AI output as a draft. Decide which data the tool may receive and how you will verify the result before it affects users.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Application integration</a><a href="#part-2">Policy</a><a href="#part-3">Limitations</a><a href="#part-4">Private vs public AI</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Review an AI-assisted IT task</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Choose a task</b><span>Use an approved tool and permitted data</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Generate</b><span>Review the suggested output</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Verify</b><span>Check facts or test changes safely</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:85.7143%"></span><span class="study-node-text"><b>Make the decision</b><span>Apply human judgment before use</span></span></li></ol></figure>
 <div class="lesson-content">
 <p>Generative AI tools (chat assistants, coding assistants, image generators) produce new text, code or images by predicting likely output from patterns learned in their training data. They are useful for drafting, summarising, explaining errors and writing scripts, but they don't check facts the way a person would. The exam focuses on using them safely at work.</p>
 
-<h2>Application integration</h2>
+<h2 id="part-1">Application integration</h2>
 <p>AI is increasingly built into the tools people already use: Microsoft 365 Copilot in Word, Excel, Outlook and Teams; Gemini in Google Workspace; AI features in help desk ticketing systems that summarise tickets and suggest answers; AI in security tools that flag unusual behaviour. Integrated AI can usually see whatever data the user can see, so permissions on files and mailboxes matter even more.</p>
 
-<h2>Policy</h2>
+<h2 id="part-2">Policy</h2>
 <p>Organisations need an AI policy covering <b>appropriate use</b>: which tools are approved, what tasks they may be used for, what data may never be entered (customer PII, passwords, source code, confidential plans), and that a human must review output before it is used or sent. <b>Plagiarism</b>: presenting AI-generated work as your own original work, or output that reproduces copyrighted material, can breach academic rules, company policy or copyright. Disclose AI use where required.</p>
 
-<h2>Limitations</h2>
+<h2 id="part-3">Limitations</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Limitation</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -138,7 +137,7 @@
 <tr><td data-l="Limitation">Accuracy</td><td data-l="Meaning">Output may be outdated (training data has a cutoff), incomplete or subtly wrong. Verify facts, test scripts in a sandbox before running them on production systems.</td></tr>
 </tbody></table></div>
 
-<h2>Private vs public AI</h2>
+<h2 id="part-4">Private vs public AI</h2>
 <div class="scroll"><table>
 <thead><tr><th></th><th>Public AI</th><th>Private AI</th></tr></thead>
 <tbody>
@@ -147,14 +146,16 @@
 <tr><td>Data source</td><td>Trained on public data; may use your prompts to train future models depending on settings</td><td>Can be connected to (grounded in) the organisation's own documents so answers reflect internal information</td></tr>
 <tr><td>Data privacy</td><td>Entering PII or confidential data may breach privacy laws and NDAs</td><td>Suitable for internal data within policy; vendors typically commit not to train on customer data</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> A user pastes customer records into a free public chatbot to summarise them. That is a data privacy violation regardless of whether the output was useful. The answer involves policy, using an approved private tool, and reporting it under the data-handling procedure.</div>
+<div class="trap"><b>Common mistake.</b> A user pastes customer records into a free public chatbot to summarise them. That is a data privacy violation regardless of whether the output was useful. The answer involves policy, using an approved private tool, and reporting it under the data-handling procedure.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A chatbot summarises a ticket as resolved, but the last message says the user is still testing. Which record should you trust?</summary>
+<p>Check the original conversation. The summary turned a pending test into a conclusion. Keep the ticket open until the result is confirmed.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-4-10"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 4.10</summary><p class="goal">Official wording: explain basic concepts related to artificial intelligence (AI).</p></details><label class="done"><input type="checkbox" data-learn="c2-4-10"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-9.html">← 4.9 Remote access technologies</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-4-9.html">← 4.9 Remote access technologies</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"An AI chatbot confidently cites a Windows command switch that doesn't exist. What is this limitation called?","o":["Hallucination","Bias","Plagiarism","Multitenancy"],"a":0,"e":"Hallucinations are confident but false outputs. Verify AI output and test scripts before use.","topic":"c2-4-10"},{"q":"An employee pastes customer records into a free public AI chatbot to summarise them. What is the main concern?","o":["Data privacy: confidential data has been sent to a service outside the company's control","The summary may be too short","The chatbot will slow the network","It violates the EULA of the PC's operating system"],"a":0,"e":"Public AI services process and may retain prompts. Sensitive data belongs only in approved private AI tools, per policy.","topic":"c2-4-10"},{"q":"An AI assistant proposes a troubleshooting command that could change system settings. What should the technician do first?","o":["Verify the command in trusted documentation and test it safely","Run it immediately on every affected computer","Assume the suggested syntax is correct","Send the system's confidential logs to a public chatbot"],"a":0,"e":"AI output can contain invented commands or incorrect parameters. Verify the syntax and side effects before applying changes.","topic":"c2-4-10"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"An AI chatbot confidently cites a Windows command switch that doesn't exist. What is this limitation called?","o":["Hallucination","Bias","Plagiarism","Multitenancy"],"a":0,"e":"Hallucinations are confident but false outputs. Verify AI output and test scripts before use.","topic":"c2-4-10"},{"q":"An employee pastes customer records into a free public AI chatbot to summarise them. What is the main concern?","o":["Data privacy: confidential data has been sent to a service outside the company's control","The summary may be too short","The chatbot will slow the network","It violates the EULA of the PC's operating system"],"a":0,"e":"Public AI services process and may retain prompts. Sensitive data belongs only in approved private AI tools, per policy.","topic":"c2-4-10"},{"q":"An AI assistant proposes a troubleshooting command that could change system settings. What should the technician do first?","o":["Verify the command in trusted documentation and test it safely","Run it immediately on every affected computer","Assume the suggested syntax is correct","Send the system's confidential logs to a public chatbot"],"a":0,"e":"AI output can contain invented commands or incorrect parameters. Verify the syntax and side effects before applying changes.","topic":"c2-4-10"},{"q":"An AI sorting tool consistently gives less accurate results for a particular group of users. What concern should be investigated?","o":["Bias","A usage policy","Human review","Automatic publication"],"a":0,"e":"Systematic differences in outcomes can indicate bias in the data or model and warrant evaluation.","topic":"c2-4-10"},{"q":"Which organisational document should an employee check to learn which AI tools and data types are permitted?","o":["Bias","A usage policy","Human review","Automatic publication"],"a":1,"e":"The organisation’s usage policy defines approved services, acceptable inputs and restrictions.","topic":"c2-4-10"},{"q":"An AI draft states that the user confirmed a fix. Which safeguard compares this claim with the original ticket before closure?","o":["Bias","A usage policy","Human review","Automatic publication"],"a":2,"e":"A person should compare important details with the source and correct unsupported claims.","topic":"c2-4-10"}]}</script>
 </body>
 </html>

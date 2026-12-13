@@ -117,19 +117,23 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.7</li></ol></nav><section class="obj" id="c1-3-7">
 <h1><span class="n">3.7</span> Deploying multifunction devices and printers</h1>
-
-<p class="goal">Official wording: given a scenario, deploy and configure multifunction devices/printers and settings.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Treat printing and scanning as separate jobs. Printing sends a document to the device. Scanning sends a file from the device to a destination.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Unboxing and location</a><a href="#part-2">Drivers: PCL vs PostScript</a><a href="#part-3">Firmware and connectivity</a><a href="#part-4">Sharing</a><a href="#part-5">Configuration settings</a><a href="#part-6">Security</a><a href="#part-7">Network scan services and scanners</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Put a shared printer into service</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Set up</b><span>Remove packing and load supplies</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Connect</b><span>Join the intended network</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Configure</b><span>Install the driver and set permissions</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Verify</b><span>Print and scan a test page</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="526" loading="lazy" decoding="async" alt="A multifunction printer with an upper document feeder and lower paper tray" src="../assets/visuals/multifunction.webp"><figcaption>A multifunction printer with document feeder and paper tray.<small><a href="https://commons.wikimedia.org/wiki/File:Imprimante_multifonction_A3_Brother.jpg">Brother France</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 <p>A multifunction device (MFD or MFP) combines printer, scanner, copier and often fax in one networked box. Deploying one well is mostly about placement, drivers and security.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/multifunction.webp" aria-label="Enlarge Multifunction printer" title="Open full size"><img width="780" height="526" loading="lazy" decoding="async" alt="A multifunction printer with an upper document feeder and lower paper tray" src="../assets/visuals/multifunction.webp"></a><figcaption><strong>Multifunction printer</strong>A multifunction printer with document feeder and paper tray.<small><a href="https://commons.wikimedia.org/wiki/File:Imprimante_multifonction_A3_Brother.jpg">Brother France</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
 
-<h2>Unboxing and location</h2>
-<p>Read the setup guide. Remove all packing tape and transport locks (laser printers often have orange tabs or a locked toner cartridge). Let a printer that has been in a cold truck warm to room temperature before powering it on, so condensation doesn't form inside. Choose a spot with a stable surface, ventilation, nearby power (not on the same UPS as servers, because laser printers draw large current spikes) and a network jack, away from direct sunlight and moisture, and in a supervised area if it prints confidential documents. Large MFDs are heavy enough to need two people.</p>
+<h2 id="part-1">Unboxing and location</h2>
+<ol class="steps">
+<li>Choose a stable, ventilated location with network access and suitable power. Consider who can see confidential pages in the output tray.</li>
+<li>Check the handling guide before lifting. Large multifunction devices may need a team lift.</li>
+<li>Remove packing tape and transport locks. Let cold equipment reach room temperature before powering it on to avoid condensation.</li>
+<li>Check the printer’s peak power requirements. A laser fuser can overload a shared UPS.</li>
+</ol>
 
-<h2>Drivers: PCL vs PostScript</h2>
+<h2 id="part-2">Drivers: PCL vs PostScript</h2>
 <p>The driver translates what an application wants to print into a language the printer understands. Use the right driver for the OS (and for 32-bit vs 64-bit or ARM).</p>
 <div class="scroll"><table>
 <thead><tr><th></th><th>PCL (Printer Command Language)</th><th>PostScript</th></tr></thead>
@@ -138,15 +142,15 @@
 <tr><td>How it works</td><td>Relies partly on the printer's built-in fonts and capabilities; output can vary slightly between printers</td><td>Describes the whole page mathematically, so it prints identically on any PostScript printer</td></tr>
 <tr><td>Best for</td><td>Fast everyday office printing</td><td>Graphic design, publishing, Mac environments, precise layouts</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> Pages full of random symbols and characters (garbled print) usually mean the wrong or corrupted driver. See objective <a href="../learn/c1-5-6.html">5.6</a>.</div>
+<div class="trap"><b>Common mistake.</b> Pages full of random symbols and characters (garbled print) usually mean the wrong or corrupted driver. See objective <a href="../learn/c1-5-6.html">5.6</a>.</div>
 
-<h2>Firmware and connectivity</h2>
+<h2 id="part-3">Firmware and connectivity</h2>
 <p>Update firmware after installation and regularly afterwards; it fixes bugs and security holes. Connectivity options: <b>USB</b> (one directly attached computer), <b>Ethernet</b> (best for shared office printers; give it a static IP or DHCP reservation so clients don't lose it), and <b>wireless</b> (Wi-Fi infrastructure mode, Wi-Fi Direct for direct device connection, Bluetooth on small printers; AirPrint and Mopria for phones).</p>
 
-<h2>Sharing</h2>
+<h2 id="part-4">Sharing</h2>
 <p><b>Printer share</b>: a Windows PC with a locally attached printer shares it; the PC must stay on and becomes the bottleneck. <b>Print server</b>: a dedicated server (or the printer's own built-in server) manages queues, drivers and permissions for many clients. Clients connect by IP, by hostname, or via <code>\\server\printer</code>.</p>
 
-<h2>Configuration settings</h2>
+<h2 id="part-5">Configuration settings</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -156,7 +160,7 @@
 <tr><td data-l="Setting">Quality</td><td data-l="Meaning">Resolution in DPI (dots per inch, such as 600 or 1200), draft or toner-save mode, colour or greyscale.</td></tr>
 </tbody></table></div>
 
-<h2>Security</h2>
+<h2 id="part-6">Security</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Feature</th><th>What it protects against</th></tr></thead>
 <tbody>
@@ -167,19 +171,22 @@
 </tbody></table></div>
 <p>MFDs also store scanned and printed images on an internal drive. Encrypt and wipe it, and destroy or wipe it before the device is returned at the end of a lease.</p>
 
-<h2>Network scan services and scanners</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="452" height="540" loading="lazy" decoding="async" alt="A flatbed scanner with its lid raised above the glass platen" src="../assets/visuals/flatbed-scanner.webp"><figcaption>The glass platen supports individual pages, bound material, and fragile documents.<small><a href="https://commons.wikimedia.org/wiki/File:Scanner.view.750pix.jpg">Adrian Pingstone and Boffy b</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="453" height="540" loading="lazy" decoding="async" alt="A Fujitsu sheet-fed document scanner" src="../assets/visuals/document-feeder.webp"><figcaption>A sheet-fed scanner pulls loose pages through its scanning mechanism.<small><a href="https://commons.wikimedia.org/wiki/File:Dokumentenscanner.jpg">Clemens Pfeiffer</a> · <a href="https://creativecommons.org/licenses/by/1.0/">CC BY 1.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-7">Network scan services and scanners</h2>
+
 <p>Scan to <b>email</b> (needs SMTP server settings on the MFD), scan to <b>SMB</b> folder (needs a share path and credentials with write permission), and scan to <b>cloud services</b> (OneDrive, Google Drive, SharePoint through built-in connectors). The <b>ADF</b> (automatic document feeder) pulls a stack of pages through automatically, and can scan both sides with a duplexing ADF. The <b>flatbed</b> is the glass surface for single pages, books, photos and anything fragile or odd-sized.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/flatbed-scanner.webp" aria-label="Enlarge Flatbed scanner" title="Open full size"><img width="452" height="540" loading="lazy" decoding="async" alt="A flatbed scanner with its lid raised above the glass platen" src="../assets/visuals/flatbed-scanner.webp"></a><figcaption><strong>Flatbed scanner</strong>The glass platen supports individual pages, bound material, and fragile documents.<small><a href="https://commons.wikimedia.org/wiki/File:Scanner.view.750pix.jpg">Adrian Pingstone and Boffy b</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/document-feeder.webp" aria-label="Enlarge Document feeder" title="Open full size"><img width="453" height="540" loading="lazy" decoding="async" alt="A Fujitsu sheet-fed document scanner" src="../assets/visuals/document-feeder.webp"></a><figcaption><strong>Document feeder</strong>A sheet-fed scanner pulls loose pages through its scanning mechanism.<small><a href="https://commons.wikimedia.org/wiki/File:Dokumentenscanner.jpg">Clemens Pfeiffer</a> · <a href="https://creativecommons.org/licenses/by/1.0/">CC BY 1.0</a></small></figcaption></figure>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-7"> I know this objective</label>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>An office can print but scan-to-folder fails. Why might reinstalling the printer driver have little effect?</summary>
+<p>The scanner writes to a network share using its own connection and credentials. Check the share path and write permission for that account.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.7</summary><p class="goal">Official wording: given a scenario, deploy and configure multifunction devices/printers and settings.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-7"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-6.html">← 3.6 Power supplies</a><a rel="next" href="../learn/c1-3-8.html">3.8 Printer types and maintenance →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-6.html">← 3.6 Power supplies</a><a rel="next" href="../learn/c1-3-8.html">3.8 Printer types and maintenance →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Pages from a network printer show random symbols and garbage characters. What is the most likely cause?","o":["Wrong or corrupt printer driver","Low toner","Failed fuser","Worn pickup roller"],"a":0,"e":"Garbled print means the printer is receiving data in a language it doesn't understand, usually from the wrong or corrupt driver.","topic":"c1-3-7"},{"q":"Which MFP security feature holds a print job until the user authenticates at the device?","o":["Secured prints","Audit logs","Duplex printing","PostScript"],"a":0,"e":"Secured (pull) printing releases the job only after the user badges in or enters a PIN, so confidential pages don't sit in the tray.","topic":"c1-3-7"},{"q":"A multifunction device should send scanned invoices directly to a shared Windows folder. Which feature should be configured?","o":["Scan to SMB folder","Duplex printing","Secure job release","Print spooling"],"a":0,"e":"Scan to SMB sends scans to a shared folder. The device needs the correct network path and permission to write there.","topic":"c1-3-7"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Pages from a network printer show random symbols and garbage characters. What is the most likely cause?","o":["Wrong or corrupt printer driver","Low toner","Failed fuser","Worn pickup roller"],"a":0,"e":"Garbled print means the printer is receiving data in a language it doesn't understand, usually from the wrong or corrupt driver.","topic":"c1-3-7"},{"q":"Which MFP security feature holds a print job until the user authenticates at the device?","o":["Secured prints","Audit logs","Duplex printing","PostScript"],"a":0,"e":"Secured (pull) printing releases the job only after the user badges in or enters a PIN, so confidential pages don't sit in the tray.","topic":"c1-3-7"},{"q":"A multifunction device should send scanned invoices directly to a shared Windows folder. Which feature should be configured?","o":["Scan to SMB folder","Duplex printing","Secure job release","Print spooling"],"a":0,"e":"Scan to SMB sends scans to a shared folder. The device needs the correct network path and permission to write there.","topic":"c1-3-7"},{"q":"A department wants each sheet to carry two pages, one on each side. Which setting should it enable?","o":["Duplex printing","Automatic document feeder","Flatbed scanner","Collation"],"a":0,"e":"Duplex printing uses both sides of the paper.","topic":"c1-3-7"},{"q":"A user wants to scan 40 loose pages unattended. Which component should handle the stack?","o":["Duplex printing","Automatic document feeder","Flatbed scanner","Collation"],"a":1,"e":"An ADF pulls pages through the scanner in sequence.","topic":"c1-3-7"},{"q":"Which part should a librarian use to scan a bound book without removing its pages?","o":["Duplex printing","Automatic document feeder","Flatbed scanner","Collation"],"a":2,"e":"The flat glass surface supports bound or fragile originals.","topic":"c1-3-7"}]}</script>
 </body>
 </html>

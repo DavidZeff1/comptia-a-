@@ -117,18 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.2</li></ol></nav><section class="obj" id="c1-3-2">
 <h1><span class="n">3.2</span> Cables and connectors</h1>
-
-<p class="goal">Official wording: summarize basic cable types and their connectors, features, and purposes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Identify a connector by its outline, contacts and locking mechanism. Then check what signal it supports. Several cables can share the same shape.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Copper network cable categories</a><a href="#part-2">T568A and T568B</a><a href="#part-3">Other copper cable features</a><a href="#part-4">Fibre optic</a><a href="#part-5">Peripheral, video and drive cables</a><a href="#part-6">Connector types</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 7 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Recognize connectors by shape</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:0.0000%"></span><span class="study-node-text"><b>RJ45</b><span>Eight contacts and a locking tab</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>HDMI</b><span>Broad, tapered video plug</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:57.1429%"></span><span class="study-node-text"><b>USB-C</b><span>Small, reversible oval</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:71.4286%"></span><span class="study-node-text"><b>LC fiber</b><span>Small fiber plug with a latch</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="A clear RJ45 plug showing its eight contacts and locking clip" src="../assets/visuals/rj45.webp"><figcaption>RJ45 plug with contacts and locking clip.<small><a href="https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg">Hatschepsut</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="Close-up of the tapered metal end of a standard HDMI plug" src="../assets/visuals/hdmi-plug.webp"><figcaption>HDMI Type A plug. Both lower corners taper inward.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="780" height="438" loading="lazy" decoding="async" alt="A USB-C cable plug beside a USB-C port" src="../assets/visuals/usb-c.webp"><figcaption>USB-C plug and receptacle.<small><a href="https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp">Wikideas1</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="621" height="600" loading="lazy" decoding="async" alt="Smaller LC fiber connector beside a larger SC fiber connector" src="../assets/visuals/lc-sc.webp"><figcaption>LC on the left and SC on the right. Compare the connector size and latch.<small><a href="https://commons.wikimedia.org/wiki/File:Lc-sc-fiber-connectors.jpg">Poil</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 
-<h2>Copper network cable categories</h2>
+<h2 id="part-1">Copper network cable categories</h2>
 <p>Twisted-pair Ethernet cable has four pairs of wires. Twisting each pair cancels out interference picked up along the run. Higher categories have tighter twists and better insulation, so they carry faster signals. The maximum run length for all of these is 100 metres.</p>
 <div class="scroll"><table>
 <thead><tr><th>Category</th><th>Max speed</th><th>Notes</th></tr></thead>
@@ -141,13 +134,12 @@
 <tr><td>Cat 8</td><td>25–40 Gbps up to 30 m</td><td>Data centre runs between switches and servers</td></tr>
 </tbody></table></div>
 
-<h2>T568A and T568B</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="405" height="540" loading="lazy" decoding="async" alt="An Ethernet wall jack with T568A and T568B wire-color labels" src="../assets/visuals/labeled-network-jack.webp"><figcaption>The jack shows both T568A and T568B termination markings.<small><a href="https://commons.wikimedia.org/wiki/File:Commercial_RJ45_wall_socket_internals.jpg">2pem</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="524" loading="lazy" decoding="async" alt="A clear Ethernet plug before it is crimped to a cable" src="../assets/visuals/ethernet-plug-before-crimp.webp"><figcaption>Before crimping, the metal contacts of the modular plug are raised and the wire channels are visible.<small><a href="https://commons.wikimedia.org/wiki/File:Uncrimped_rj-45_connector_close-up.jpg">Mike1024</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="A magnified view of an Ethernet plug with its contacts and wires visible" src="../assets/visuals/crimped-ethernet-macro.webp"><figcaption>The contacts in a crimped plug pierce the wire insulation to make electrical contact.<small><a href="https://commons.wikimedia.org/wiki/File:Cat_5e_RJ45.jpg">Crispin Cooper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
+<h2 id="part-2">T568A and T568B</h2>
+
 <p>These are the two standard orders for the eight wires inside an RJ45 connector. B is far more common in the US. Use the same standard on both ends to make a straight-through cable (PC to switch). Use A on one end and B on the other to make a crossover cable, which swaps the transmit and receive pairs. Modern ports detect and fix this automatically (Auto-MDI-X), so crossover cables are rarely needed.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/labeled-network-jack.webp" aria-label="Enlarge T568A and T568B labels" title="Open full size"><img width="405" height="540" loading="lazy" decoding="async" alt="An Ethernet wall jack with T568A and T568B wire-color labels" src="../assets/visuals/labeled-network-jack.webp"></a><figcaption><strong>T568A and T568B labels</strong>The jack shows both T568A and T568B termination markings.<small><a href="https://commons.wikimedia.org/wiki/File:Commercial_RJ45_wall_socket_internals.jpg">2pem</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
 <tbody>
@@ -155,29 +147,46 @@
 <tr><td>T568B</td><td>White/orange</td><td>Orange</td><td>White/green</td><td>Blue</td><td>White/blue</td><td>Green</td><td>White/brown</td><td>Brown</td></tr>
 </tbody></table></div>
 <p>The only difference is that the orange and green pairs swap places.</p>
-
-<h2>Other copper cable features</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="680" height="453" loading="lazy" decoding="async" alt="Coax cable ending in a threaded F connector with a protruding center conductor" src="../assets/visuals/f-connector.webp"><figcaption>Threaded F connector used with coaxial cable.<small><a href="https://commons.wikimedia.org/wiki/File:F_Connector_Side.jpg">© Colin / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="465" loading="lazy" decoding="async" alt="The layers of stripped RG-6 coaxial cable" src="../assets/visuals/coax-cutaway.webp"><figcaption>RG-6 cutaway showing the center conductor, insulation, shield, and outer jacket.<small><a href="https://commons.wikimedia.org/wiki/File:RG-6_coaxial_cable.png">Ronibd0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ethernet-plug-before-crimp.webp" aria-label="Enlarge Before crimping" title="Open full size"><img width="700" height="524" loading="lazy" decoding="async" alt="A clear Ethernet plug before it is crimped to a cable" src="../assets/visuals/ethernet-plug-before-crimp.webp"></a><figcaption><strong>Before crimping</strong>Before crimping, the metal contacts of the modular plug are raised and the wire channels are visible.<small><a href="https://commons.wikimedia.org/wiki/File:Uncrimped_rj-45_connector_close-up.jpg">Mike1024</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/crimped-ethernet-macro.webp" aria-label="Enlarge Crimped contacts" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="A magnified view of an Ethernet plug with its contacts and wires visible" src="../assets/visuals/crimped-ethernet-macro.webp"></a><figcaption><strong>Crimped contacts</strong>The contacts in a crimped plug pierce the wire insulation to make electrical contact.<small><a href="https://commons.wikimedia.org/wiki/File:Cat_5e_RJ45.jpg">Crispin Cooper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Type</th><th>What it means</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">UTP (unshielded twisted pair)</td><td data-l="Means">Standard office cable. Relies on the twists alone to reject interference. Cheap and flexible.</td></tr>
-<tr><td data-l="Type">STP (shielded twisted pair)</td><td data-l="Means">Adds foil or braided shielding. Used near electrical noise: motors, factory equipment, fluorescent lights, lift shafts. The shield must be grounded to work.</td></tr>
-<tr><td data-l="Type">Direct burial</td><td data-l="Means">Waterproof, UV-resistant, often gel-filled cable that can be buried in the ground without conduit, for example to an outbuilding.</td></tr>
-<tr><td data-l="Type">Coaxial</td><td data-l="Means">One copper core inside insulation, a braided shield and a jacket. Used for cable TV and cable internet with F-type connectors. Common types RG-6 (cable TV/internet) and RG-59 (older, CCTV).</td></tr>
-<tr><td data-l="Type">Plenum-rated</td><td data-l="Means">The plenum is the air-handling space above a drop ceiling or below a raised floor. Ordinary PVC cable gives off toxic smoke when it burns, and that smoke would be blown through the building. Plenum cable has a fire-resistant, low-smoke jacket (FEP or low-smoke PVC). Fire codes require it in those spaces. Riser-rated cable is for vertical runs between floors.</td></tr>
-</tbody></table></div>
 
-<h2>Fibre optic</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="621" height="600" loading="lazy" decoding="async" alt="Smaller LC fiber connector beside a larger SC fiber connector" src="../assets/visuals/lc-sc.webp"><figcaption>LC on the left and SC on the right. Compare the connector size and latch.<small><a href="https://commons.wikimedia.org/wiki/File:Lc-sc-fiber-connectors.jpg">Poil</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="416" loading="lazy" decoding="async" alt="An ST fiber connector with a round metal body and bayonet mount" src="../assets/visuals/st-fiber.webp"><figcaption>ST fiber connector with a twist-lock body.<small><a href="https://commons.wikimedia.org/wiki/File:ST_connector.jpg">Yannick Trottier</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="698" height="540" loading="lazy" decoding="async" alt="A green SC-APC fiber connector on an optical cable" src="../assets/visuals/green-sc-apc.webp"><figcaption>The green housing commonly identifies an APC connector with an angled end face.<small><a href="https://commons.wikimedia.org/wiki/File:SC-APC_fiber_optic_cable.jpg">Alexceltare2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="228" loading="lazy" decoding="async" alt="Light visible where an optical fiber is bent" src="../assets/visuals/fiber-bend-loss.webp"><figcaption>Tight bends can cause light to escape the fiber and weaken the received signal.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_fiber_with_bend_losses.jpg">Christophe Finot</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<h2 id="part-3">Other copper cable features</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>UTP (unshielded twisted pair)</h3>
+<p>Standard office cable. Relies on the twists alone to reject interference. Cheap and flexible.</p>
 </div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>STP (shielded twisted pair)</h3>
+<p>Adds foil or braided shielding. Used near electrical noise: motors, factory equipment, fluorescent lights, lift shafts. The shield must be grounded to work.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Direct burial</h3>
+<p>Waterproof, UV-resistant, often gel-filled cable that can be buried in the ground without conduit, for example to an outbuilding.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Coaxial</h3>
+<p>One copper core inside insulation, a braided shield and a jacket. Used for cable TV and cable internet with F-type connectors. Common types RG-6 (cable TV/internet) and RG-59 (older, CCTV).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/coax-cutaway.webp" aria-label="Enlarge Coaxial cable layers" title="Open full size"><img width="700" height="465" loading="lazy" decoding="async" alt="The layers of stripped RG-6 coaxial cable" src="../assets/visuals/coax-cutaway.webp"></a><figcaption><strong>Coaxial cable layers</strong>RG-6 cutaway showing the center conductor, insulation, shield, and outer jacket.<small><a href="https://commons.wikimedia.org/wiki/File:RG-6_coaxial_cable.png">Ronibd0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Plenum-rated</h3>
+<p>The plenum is the air-handling space above a drop ceiling or below a raised floor. Ordinary PVC cable gives off toxic smoke when it burns, and that smoke would be blown through the building. Plenum cable has a fire-resistant, low-smoke jacket (FEP or low-smoke PVC). Fire codes require it in those spaces. Riser-rated cable is for vertical runs between floors.</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-4">Fibre optic</h2>
+
 <div class="scroll"><table>
 <thead><tr><th></th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead>
 <tbody>
@@ -188,78 +197,233 @@
 <tr><td>Jacket colour (usual)</td><td>Yellow</td><td>Orange or aqua</td></tr>
 </tbody></table></div>
 <p>Fibre carries light, not electricity, so it is immune to electromagnetic interference, can't be tapped by picking up emissions, and is safe between buildings with different electrical grounds.</p>
-
-<h2>Peripheral, video and drive cables</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="Close-up of the tapered metal end of a standard HDMI plug" src="../assets/visuals/hdmi-plug.webp"><figcaption>HDMI Type A plug. Both lower corners taper inward.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="261" loading="lazy" decoding="async" alt="Front view of a DisplayPort plug with one beveled corner" src="../assets/visuals/displayport.webp"><figcaption>DisplayPort plug. Look for the single beveled corner.<small><a href="https://commons.wikimedia.org/wiki/File:DisplayPort_connector-male-front_PNr%C2%B00442.jpg">D-Kuru / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/at/">CC BY-SA 3.0 AT</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="349" loading="lazy" decoding="async" alt="A DVI-D receptacle with a grid of contacts and a flat blade slot" src="../assets/visuals/dvi.webp"><figcaption>DVI-D receptacle. Look for the pin grid and flat slot beside it.<small><a href="https://commons.wikimedia.org/wiki/File:DVI_D.jpg">Rumczeis</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="425" loading="lazy" decoding="async" alt="VGA plug with three rows of five pins and two retaining screws" src="../assets/visuals/vga.webp"><figcaption>VGA plug with 15 pins in three rows.<small><a href="https://commons.wikimedia.org/wiki/File:D_Sub_15pin.jpg">George Shuklin</a> · Public domain</small></figcaption></figure>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Cable</th><th>Key facts</th></tr></thead>
-<tbody>
-<tr><td data-l="Cable">USB 2.0</td><td data-l="Facts">480 Mbps (Hi-Speed). Black or white port inside. Max cable about 5 m.</td></tr>
-<tr><td data-l="Cable">USB 3.0 / 3.1 Gen 1 / 3.2 Gen 1</td><td data-l="Facts">5 Gbps (SuperSpeed). Usually a blue port. USB 3.2 Gen 2 is 10 Gbps; Gen 2x2 is 20 Gbps; USB4 is 40 Gbps (80 Gbps in v2).</td></tr>
-<tr><td data-l="Cable">Serial</td><td data-l="Facts">Old RS-232 standard using a DB9 connector. Still used as a console cable to configure switches and routers, often through a USB-to-serial adapter.</td></tr>
-<tr><td data-l="Cable">Thunderbolt</td><td data-l="Facts">Intel/Apple high-speed interface. Thunderbolt 1 and 2 used the Mini DisplayPort connector; Thunderbolt 3, 4 and 5 use USB-C. Thunderbolt 3/4: 40 Gbps; Thunderbolt 5: 80 Gbps (120 Gbps boost). Carries PCIe data, DisplayPort video and power; devices can be daisy-chained.</td></tr>
-<tr><td data-l="Cable">HDMI</td><td data-l="Facts">Digital video <i>and audio</i> in one cable. Standard on TVs, monitors, projectors. HDMI 2.0 handles 4K at 60 Hz; HDMI 2.1 handles 4K at 120 Hz and 8K.</td></tr>
-<tr><td data-l="Cable">DisplayPort</td><td data-l="Facts">Digital video and audio, mainly on PCs and monitors. Supports daisy-chaining several monitors (MST). One corner of the connector is cut off. Mini DisplayPort is the small version.</td></tr>
-<tr><td data-l="Cable">DVI</td><td data-l="Facts">Older digital video, no audio. DVI-D digital only, DVI-A analog only, DVI-I both. Single-link vs dual-link (dual-link needed for high resolutions or refresh rates).</td></tr>
-<tr><td data-l="Cable">VGA</td><td data-l="Facts">Analog video only, blue 15-pin DE-15 connector in three rows. Image quality drops at high resolutions and with long cables. Found on old projectors.</td></tr>
-<tr><td data-l="Cable">USB-C (video)</td><td data-l="Facts">Carries DisplayPort video through "DisplayPort Alternate Mode" or Thunderbolt. Only works if the port supports it, often marked with a DP or lightning-bolt logo.</td></tr>
-<tr><td data-l="Cable">SATA</td><td data-l="Facts">Internal drive data cable, 7-pin, L-shaped connector. SATA III is 6 Gbps. Separate 15-pin SATA power cable from the PSU.</td></tr>
-<tr><td data-l="Cable">eSATA</td><td data-l="Facts">External SATA: same speed, shielded, different connector, no power (eSATAp added power). Largely replaced by USB 3 and Thunderbolt.</td></tr>
-</tbody></table></div>
-
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="Standard HDMI and Mini HDMI plugs photographed together" src="../assets/visuals/hdmi-size-comparison.webp"><figcaption>Standard HDMI Type A and smaller Mini HDMI Type C.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI_and_Mini_HDMI_connector_compared.jpg">www.hdmi-experte.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="Several DVI plugs lined up to compare their pins" src="../assets/visuals/dvi-plug-types.webp"><figcaption>The pins around the flat blade help identify DVI varieties that carry analog video.<small><a href="https://commons.wikimedia.org/wiki/File:DVI_plug_types_HS1.jpg">Hayden Schiff</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="368" loading="lazy" decoding="async" alt="A laptop port labeled eSATA with a USB combination opening" src="../assets/visuals/powered-esata.webp"><figcaption>An eSATAp combination port, an older connection for external SATA devices.<small><a href="https://commons.wikimedia.org/wiki/File:Esatap_port.JPG">Ruggero Turra</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/fiber-bend-loss.webp" aria-label="Enlarge Fibre bend loss" title="Open full size"><img width="700" height="228" loading="lazy" decoding="async" alt="Light visible where an optical fiber is bent" src="../assets/visuals/fiber-bend-loss.webp"></a><figcaption><strong>Fibre bend loss</strong>Tight bends can cause light to escape the fiber and weaken the received signal.<small><a href="https://commons.wikimedia.org/wiki/File:Optical_fiber_with_bend_losses.jpg">Christophe Finot</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
 </div>
 
-<h2>Connector types</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="585" loading="lazy" decoding="async" alt="A clear RJ45 plug showing its eight contacts and locking clip" src="../assets/visuals/rj45.webp"><figcaption>RJ45 plug with contacts and locking clip.<small><a href="https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg">Hatschepsut</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="444" loading="lazy" decoding="async" alt="A clear RJ11 telephone plug with two metal contacts in six positions" src="../assets/visuals/rj11.webp"><figcaption>RJ11 telephone plug with two contacts in a six-position housing.<small><a href="https://commons.wikimedia.org/wiki/File:6P2C_RJ-11.jpg">Aeroid</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="780" height="438" loading="lazy" decoding="async" alt="A USB-C cable plug beside a USB-C port" src="../assets/visuals/usb-c.webp"><figcaption>USB-C plug and receptacle.<small><a href="https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp">Wikideas1</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="679" height="600" loading="lazy" decoding="async" alt="A white four-pin drive power connector with colored wires" src="../assets/visuals/molex.webp"><figcaption>Legacy four-pin drive power connector, commonly called Molex.<small><a href="https://commons.wikimedia.org/wiki/File:PC_4_pin_large_power_connector.jpg">Rosco</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></small></figcaption></figure>
+<h2 id="part-5">Peripheral, video and drive cables</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>USB 2.0</h3>
+<p>480 Mbps (Hi-Speed). Black or white port inside. Max cable about 5 m.</p>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Connector</th><th>Used for</th><th>How to recognise it</th></tr></thead>
-<tbody>
-<tr><td data-l="Connector">RJ11</td><td data-l="Used for">Telephone lines, DSL</td><td data-l="Looks">Small, 6 positions, usually 2 or 4 wires</td></tr>
-<tr><td data-l="Connector">RJ45</td><td data-l="Used for">Ethernet</td><td data-l="Looks">Wider, 8 positions, 8 wires</td></tr>
-<tr><td data-l="Connector">F-type</td><td data-l="Used for">Coaxial: cable TV and cable modems</td><td data-l="Looks">Threaded screw-on connector with the copper core as the pin</td></tr>
-<tr><td data-l="Connector">ST (straight tip)</td><td data-l="Used for">Fibre</td><td data-l="Looks">Round, bayonet twist-lock ("stick and twist")</td></tr>
-<tr><td data-l="Connector">SC (subscriber connector)</td><td data-l="Used for">Fibre</td><td data-l="Looks">Square, push-pull snap ("stick and click")</td></tr>
-<tr><td data-l="Connector">LC (Lucent connector)</td><td data-l="Used for">Fibre, the most common in modern equipment</td><td data-l="Looks">Small square, about half the size of SC, often paired as a duplex ("little connector")</td></tr>
-<tr><td data-l="Connector">Punchdown block</td><td data-l="Used for">Terminating many twisted-pair wires: 66 block (old telephone) and 110 block (data, patch panels)</td><td data-l="Looks">Rows of metal slots where wires are pushed in with a punchdown tool</td></tr>
-<tr><td data-l="Connector">Micro-USB / Mini-USB / USB-C</td><td data-l="Used for">Mobile devices and peripherals</td><td data-l="Looks">See objective 1.2</td></tr>
-<tr><td data-l="Connector">Molex</td><td data-l="Used for">Old 4-pin power connector for drives and fans, 5 V and 12 V</td><td data-l="Looks">White plastic, 4 round pins in a row</td></tr>
-<tr><td data-l="Connector">Lightning</td><td data-l="Used for">Older Apple mobile devices</td><td data-l="Looks">Small 8-pin reversible</td></tr>
-<tr><td data-l="Connector">DB9</td><td data-l="Used for">Serial (RS-232) and console connections</td><td data-l="Looks">D-shaped, 9 pins in two rows</td></tr>
-</tbody></table></div>
-<div class="study-photos">
-<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="A 110 punch-down block with insulated wires terminated in rows" src="../assets/visuals/punch-block.webp"><figcaption>A 110 punch-down block terminates individual twisted-pair wires.<small><a href="https://commons.wikimedia.org/wiki/File:110-punch-block-IDC-0a.jpg">Adamantios</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="330" loading="lazy" decoding="async" alt="Different connector modules built to fit keystone faceplates" src="../assets/visuals/keystone-modules.webp"><figcaption>Keystone describes the snap-in mounting format. Different modules can provide different connectors.<small><a href="https://commons.wikimedia.org/wiki/File:Assortment_of_keystone_modules.jpg">Dmeranda</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A nine-pin DE-9 serial plug with two rows of pins" src="../assets/visuals/serial-de9.webp"><figcaption>A DE-9 connector is commonly used for older RS-232 serial connections.<small><a href="https://commons.wikimedia.org/wiki/File:Serial_interface_--_DE-9_plug.jpg">Daniel Beardsmore</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="686" height="540" loading="lazy" decoding="async" alt="An Apple Mini DisplayPort connector" src="../assets/visuals/mini-displayport.webp"><figcaption>Mini DisplayPort is smaller than full-size DisplayPort. Thunderbolt 1 and 2 use this connector shape.<small><a href="https://commons.wikimedia.org/wiki/File:Mini_displayport.jpg">Palthrow</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
 </div>
+<div class="concept">
+<div class="explanation"><h3>USB 3.0 / 3.1 Gen 1 / 3.2 Gen 1</h3>
+<p>5 Gbps (SuperSpeed). Usually a blue port. USB 3.2 Gen 2 is 10 Gbps; Gen 2x2 is 20 Gbps; USB4 is 40 Gbps (80 Gbps in v2).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-three-type-b.webp" aria-label="Enlarge USB 3 Type B" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB 3 Standard-B cable plug showing its stacked connector shape" src="../assets/visuals/usb-three-type-b.webp"></a><figcaption><strong>USB 3 Type B</strong>USB 3 Standard-B adds a second section above the original Type-B shape.<small><a href="https://commons.wikimedia.org/wiki/File:USB_3.0-Stecker_Typ_B.jpg">Winfried Gaenssler</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Serial</h3>
+<p>Old RS-232 standard using a DB9 connector. Still used as a console cable to configure switches and routers, often through a USB-to-serial adapter.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/serial-console-cable.webp" aria-label="Enlarge Serial console cable" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="Light blue Cisco console cable with modular and DE-9 serial connectors" src="../assets/visuals/serial-console-cable.webp"></a><figcaption><strong>Serial console cable</strong>This older console cable connects a computer’s serial port to a network device’s console port for local management.<small><a href="https://commons.wikimedia.org/wiki/File:CiscoConsoleCable.jpg">Pries</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Thunderbolt</h3>
+<p>Intel/Apple high-speed interface. Thunderbolt 1 and 2 used the Mini DisplayPort connector; Thunderbolt 3, 4 and 5 use USB-C. Thunderbolt 3/4: 40 Gbps; Thunderbolt 5: 80 Gbps (120 Gbps boost). Carries PCIe data, DisplayPort video and power; devices can be daisy-chained.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>HDMI</h3>
+<p>Digital video <i>and audio</i> in one cable. Standard on TVs, monitors, projectors. HDMI 2.0 handles 4K at 60 Hz; HDMI 2.1 handles 4K at 120 Hz and 8K.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hdmi-plug.webp" aria-label="Enlarge HDMI Type A" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="Close-up of the tapered metal end of a standard HDMI plug" src="../assets/visuals/hdmi-plug.webp"></a><figcaption><strong>HDMI Type A</strong>HDMI Type A plug. Both lower corners taper inward.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hdmi-size-comparison.webp" aria-label="Enlarge Standard and Mini HDMI" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="Standard HDMI and Mini HDMI plugs photographed together" src="../assets/visuals/hdmi-size-comparison.webp"></a><figcaption><strong>Standard and Mini HDMI</strong>Standard HDMI Type A and smaller Mini HDMI Type C.<small><a href="https://commons.wikimedia.org/wiki/File:HDMI_and_Mini_HDMI_connector_compared.jpg">www.hdmi-experte.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DisplayPort</h3>
+<p>Digital video and audio, mainly on PCs and monitors. Supports daisy-chaining several monitors (MST). One corner of the connector is cut off. Mini DisplayPort is the small version.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/displayport.webp" aria-label="Enlarge DisplayPort" title="Open full size"><img width="680" height="261" loading="lazy" decoding="async" alt="Front view of a DisplayPort plug with one beveled corner" src="../assets/visuals/displayport.webp"></a><figcaption><strong>DisplayPort</strong>DisplayPort plug. Look for the single beveled corner.<small><a href="https://commons.wikimedia.org/wiki/File:DisplayPort_connector-male-front_PNr%C2%B00442.jpg">D-Kuru / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/at/">CC BY-SA 3.0 AT</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/mini-displayport.webp" aria-label="Enlarge Mini DisplayPort" title="Open full size"><img width="686" height="540" loading="lazy" decoding="async" alt="An Apple Mini DisplayPort connector" src="../assets/visuals/mini-displayport.webp"></a><figcaption><strong>Mini DisplayPort</strong>Mini DisplayPort is smaller than full-size DisplayPort. Thunderbolt 1 and 2 use this connector shape.<small><a href="https://commons.wikimedia.org/wiki/File:Mini_displayport.jpg">Palthrow</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DVI</h3>
+<p>Older digital video, no audio. DVI-D digital only, DVI-A analog only, DVI-I both. Single-link vs dual-link (dual-link needed for high resolutions or refresh rates).</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dvi.webp" aria-label="Enlarge DVI-D port" title="Open full size"><img width="680" height="349" loading="lazy" decoding="async" alt="A DVI-D receptacle with a grid of contacts and a flat blade slot" src="../assets/visuals/dvi.webp"></a><figcaption><strong>DVI-D port</strong>DVI-D receptacle. Look for the pin grid and flat slot beside it.<small><a href="https://commons.wikimedia.org/wiki/File:DVI_D.jpg">Rumczeis</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dvi-plug-types.webp" aria-label="Enlarge DVI pin layouts" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="Several DVI plugs lined up to compare their pins" src="../assets/visuals/dvi-plug-types.webp"></a><figcaption><strong>DVI pin layouts</strong>The pins around the flat blade help identify DVI varieties that carry analog video.<small><a href="https://commons.wikimedia.org/wiki/File:DVI_plug_types_HS1.jpg">Hayden Schiff</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>VGA</h3>
+<p>Analog video only, blue 15-pin DE-15 connector in three rows. Image quality drops at high resolutions and with long cables. Found on old projectors.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/vga.webp" aria-label="Enlarge VGA" title="Open full size"><img width="680" height="425" loading="lazy" decoding="async" alt="VGA plug with three rows of five pins and two retaining screws" src="../assets/visuals/vga.webp"></a><figcaption><strong>VGA</strong>VGA plug with 15 pins in three rows.<small><a href="https://commons.wikimedia.org/wiki/File:D_Sub_15pin.jpg">George Shuklin</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>USB-C (video)</h3>
+<p>Carries DisplayPort video through "DisplayPort Alternate Mode" or Thunderbolt. Only works if the port supports it, often marked with a DP or lightning-bolt logo.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-c.webp" aria-label="Enlarge USB-C" title="Open full size"><img width="780" height="438" loading="lazy" decoding="async" alt="A USB-C cable plug beside a USB-C port" src="../assets/visuals/usb-c.webp"></a><figcaption><strong>USB-C</strong>USB-C plug and receptacle.<small><a href="https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp">Wikideas1</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SATA</h3>
+<p>Internal drive data cable, 7-pin, L-shaped connector. SATA III is 6 Gbps. Separate 15-pin SATA power cable from the PSU.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>eSATA</h3>
+<p>External SATA: same speed, shielded, different connector, no power (eSATAp added power). Largely replaced by USB 3 and Thunderbolt.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/powered-esata.webp" aria-label="Enlarge Powered eSATA" title="Open full size"><img width="700" height="368" loading="lazy" decoding="async" alt="A laptop port labeled eSATA with a USB combination opening" src="../assets/visuals/powered-esata.webp"></a><figcaption><strong>Powered eSATA</strong>An eSATAp combination port, an older connection for external SATA devices.<small><a href="https://commons.wikimedia.org/wiki/File:Esatap_port.JPG">Ruggero Turra</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<h2 id="part-6">Connector types</h2>
+
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>RJ11</h3>
+<b class="prompt">Used for</b>
+<p>Telephone lines, DSL</p>
+<b class="prompt">How to recognise it</b>
+<p>Small, 6 positions, usually 2 or 4 wires</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/rj11.webp" aria-label="Enlarge RJ11 plug" title="Open full size"><img width="680" height="444" loading="lazy" decoding="async" alt="A clear RJ11 telephone plug with two metal contacts in six positions" src="../assets/visuals/rj11.webp"></a><figcaption><strong>RJ11 plug</strong>RJ11 telephone plug with two contacts in a six-position housing.<small><a href="https://commons.wikimedia.org/wiki/File:6P2C_RJ-11.jpg">Aeroid</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>RJ45</h3>
+<b class="prompt">Used for</b>
+<p>Ethernet</p>
+<b class="prompt">How to recognise it</b>
+<p>Wider, 8 positions, 8 wires</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/rj45.webp" aria-label="Enlarge RJ45 plug" title="Open full size"><img width="780" height="585" loading="lazy" decoding="async" alt="A clear RJ45 plug showing its eight contacts and locking clip" src="../assets/visuals/rj45.webp"></a><figcaption><strong>RJ45 plug</strong>RJ45 plug with contacts and locking clip.<small><a href="https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg">Hatschepsut</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>F-type</h3>
+<b class="prompt">Used for</b>
+<p>Coaxial: cable TV and cable modems</p>
+<b class="prompt">How to recognise it</b>
+<p>Threaded screw-on connector with the copper core as the pin</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/f-connector.webp" aria-label="Enlarge F connector" title="Open full size"><img width="680" height="453" loading="lazy" decoding="async" alt="Coax cable ending in a threaded F connector with a protruding center conductor" src="../assets/visuals/f-connector.webp"></a><figcaption><strong>F connector</strong>Threaded F connector used with coaxial cable.<small><a href="https://commons.wikimedia.org/wiki/File:F_Connector_Side.jpg">© Colin / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>ST (straight tip)</h3>
+<b class="prompt">Used for</b>
+<p>Fibre</p>
+<b class="prompt">How to recognise it</b>
+<p>Round, bayonet twist-lock ("stick and twist")</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/st-fiber.webp" aria-label="Enlarge ST connector" title="Open full size"><img width="680" height="416" loading="lazy" decoding="async" alt="An ST fiber connector with a round metal body and bayonet mount" src="../assets/visuals/st-fiber.webp"></a><figcaption><strong>ST connector</strong>ST fiber connector with a twist-lock body.<small><a href="https://commons.wikimedia.org/wiki/File:ST_connector.jpg">Yannick Trottier</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SC (subscriber connector)</h3>
+<b class="prompt">Used for</b>
+<p>Fibre</p>
+<b class="prompt">How to recognise it</b>
+<p>Square, push-pull snap ("stick and click")</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/green-sc-apc.webp" aria-label="Enlarge SC/APC" title="Open full size"><img width="698" height="540" loading="lazy" decoding="async" alt="A green SC-APC fiber connector on an optical cable" src="../assets/visuals/green-sc-apc.webp"></a><figcaption><strong>SC/APC</strong>The green housing commonly identifies an APC connector with an angled end face.<small><a href="https://commons.wikimedia.org/wiki/File:SC-APC_fiber_optic_cable.jpg">Alexceltare2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>LC (Lucent connector)</h3>
+<b class="prompt">Used for</b>
+<p>Fibre, the most common in modern equipment</p>
+<b class="prompt">How to recognise it</b>
+<p>Small square, about half the size of SC, often paired as a duplex ("little connector")</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lc-sc.webp" aria-label="Enlarge LC and SC connectors" title="Open full size"><img width="621" height="600" loading="lazy" decoding="async" alt="Smaller LC fiber connector beside a larger SC fiber connector" src="../assets/visuals/lc-sc.webp"></a><figcaption><strong>LC and SC connectors</strong>LC on the left and SC on the right. Compare the connector size and latch.<small><a href="https://commons.wikimedia.org/wiki/File:Lc-sc-fiber-connectors.jpg">Poil</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Punchdown block</h3>
+<b class="prompt">Used for</b>
+<p>Terminating many twisted-pair wires: 66 block (old telephone) and 110 block (data, patch panels)</p>
+<b class="prompt">How to recognise it</b>
+<p>Rows of metal slots where wires are pushed in with a punchdown tool</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/punch-block.webp" aria-label="Enlarge 110 punchdown block" title="Open full size"><img width="670" height="503" loading="lazy" decoding="async" alt="A 110 punch-down block with insulated wires terminated in rows" src="../assets/visuals/punch-block.webp"></a><figcaption><strong>110 punchdown block</strong>A 110 punch-down block terminates individual twisted-pair wires.<small><a href="https://commons.wikimedia.org/wiki/File:110-punch-block-IDC-0a.jpg">Adamantios</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/keystone-modules.webp" aria-label="Enlarge Keystone modules" title="Open full size"><img width="700" height="330" loading="lazy" decoding="async" alt="Different connector modules built to fit keystone faceplates" src="../assets/visuals/keystone-modules.webp"></a><figcaption><strong>Keystone modules</strong>Keystone describes the snap-in mounting format. Different modules can provide different connectors.<small><a href="https://commons.wikimedia.org/wiki/File:Assortment_of_keystone_modules.jpg">Dmeranda</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Micro-USB / Mini-USB / USB-C</h3>
+<b class="prompt">Used for</b>
+<p>Mobile devices and peripherals</p>
+<b class="prompt">How to recognise it</b>
+<p>See objective 1.2</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Molex</h3>
+<b class="prompt">Used for</b>
+<p>Old 4-pin power connector for drives and fans, 5 V and 12 V</p>
+<b class="prompt">How to recognise it</b>
+<p>White plastic, 4 round pins in a row</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/molex.webp" aria-label="Enlarge Molex power" title="Open full size"><img width="679" height="600" loading="lazy" decoding="async" alt="A white four-pin drive power connector with colored wires" src="../assets/visuals/molex.webp"></a><figcaption><strong>Molex power</strong>Legacy four-pin drive power connector, commonly called Molex.<small><a href="https://commons.wikimedia.org/wiki/File:PC_4_pin_large_power_connector.jpg">Rosco</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Lightning</h3>
+<b class="prompt">Used for</b>
+<p>Older Apple mobile devices</p>
+<b class="prompt">How to recognise it</b>
+<p>Small 8-pin reversible</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DB9</h3>
+<b class="prompt">Used for</b>
+<p>Serial (RS-232) and console connections</p>
+<b class="prompt">How to recognise it</b>
+<p>D-shaped, 9 pins in two rows</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/serial-de9.webp" aria-label="Enlarge DE-9 serial port" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A nine-pin DE-9 serial plug with two rows of pins" src="../assets/visuals/serial-de9.webp"></a><figcaption><strong>DE-9 serial port</strong>A DE-9 connector is commonly used for older RS-232 serial connections.<small><a href="https://commons.wikimedia.org/wiki/File:Serial_interface_--_DE-9_plug.jpg">Daniel Beardsmore</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+</div>
+
 <p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
 <div class="study-photos">
-<figure class="study-photo"><img width="700" height="467" loading="lazy" decoding="async" alt="A USB-A Ethernet adapter with an RJ45 socket" src="../assets/visuals/usb-ethernet-adapter.webp"><figcaption>A USB Ethernet adapter adds a wired network connection to a computer.<small><a href="https://commons.wikimedia.org/wiki/File:TP-Link_UE300_ethernet_USB_adapter_HS1.jpg">Hayden Schiff</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB to RS-232 adapter with a nine-pin serial connection" src="../assets/visuals/usb-serial-adapter.webp"><figcaption>A USB-to-serial adapter lets a USB-equipped computer communicate with a compatible RS-232 device.<small><a href="https://commons.wikimedia.org/wiki/File:RS-232_to_USB_Serial_Adapter.jpg">Markus Bärlocher</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB 3 Standard-B cable plug showing its stacked connector shape" src="../assets/visuals/usb-three-type-b.webp"><figcaption>USB 3 Standard-B adds a second section above the original Type-B shape.<small><a href="https://commons.wikimedia.org/wiki/File:USB_3.0-Stecker_Typ_B.jpg">Winfried Gaenssler</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Light blue Cisco console cable with modular and DE-9 serial connectors" src="../assets/visuals/serial-console-cable.webp"><figcaption>This older console cable connects a computer’s serial port to a network device’s console port for local management.<small><a href="https://commons.wikimedia.org/wiki/File:CiscoConsoleCable.jpg">Pries</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-ethernet-adapter.webp" aria-label="Enlarge USB Ethernet adapter" title="Open full size"><img width="700" height="467" loading="lazy" decoding="async" alt="A USB-A Ethernet adapter with an RJ45 socket" src="../assets/visuals/usb-ethernet-adapter.webp"></a><figcaption><strong>USB Ethernet adapter</strong>A USB Ethernet adapter adds a wired network connection to a computer.<small><a href="https://commons.wikimedia.org/wiki/File:TP-Link_UE300_ethernet_USB_adapter_HS1.jpg">Hayden Schiff</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/usb-serial-adapter.webp" aria-label="Enlarge USB serial adapter" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB to RS-232 adapter with a nine-pin serial connection" src="../assets/visuals/usb-serial-adapter.webp"></a><figcaption><strong>USB serial adapter</strong>A USB-to-serial adapter lets a USB-equipped computer communicate with a compatible RS-232 device.<small><a href="https://commons.wikimedia.org/wiki/File:RS-232_to_USB_Serial_Adapter.jpg">Markus Bärlocher</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
 </div>
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Two display plugs look similar. One has a single clipped corner and the other tapers on both sides. Which is which?</summary>
+<p>A full-size DisplayPort plug has one bevelled corner. A standard HDMI Type A plug tapers on both lower corners. Compare those edges before looking at the cables.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-2"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 3.2</summary><p class="goal">Official wording: summarize basic cable types and their connectors, features, and purposes.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-2"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">4 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-1.html">← 3.1 Display types and attributes</a><a rel="next" href="../learn/c1-3-3.html">3.3 RAM →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">7 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-1.html">← 3.1 Display types and attributes</a><a rel="next" href="../learn/c1-3-3.html">3.3 RAM →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which cable must be used in the air-handling space above a drop ceiling?","o":["Plenum-rated cable","Direct burial cable","STP cable","Riser-rated cable"],"a":0,"e":"Plenum spaces circulate air through the building. Plenum-rated jackets resist fire and produce little toxic smoke, as fire codes require.","topic":"c1-3-2"},{"q":"Which fibre connector is small, square and the most common in modern equipment?","o":["LC","ST","SC","F-type"],"a":0,"e":"LC (Lucent connector) is small and square, often in duplex pairs. ST is round twist-lock, SC is larger square push-pull, F-type is coaxial.","topic":"c1-3-2"},{"q":"What is the only difference between the T568A and T568B wiring standards?","o":["The orange and green pairs swap positions","The blue and brown pairs swap positions","T568B uses only four wires","T568A is for fibre"],"a":0,"e":"The two standards swap the orange and green pairs. Same standard on both ends gives a straight-through cable; one of each gives a crossover.","topic":"c1-3-2"},{"q":"Which video connector carries digital video and audio and is standard on TVs and projectors?","o":["HDMI","VGA","DVI-D","DB9"],"a":0,"e":"HDMI carries both digital video and audio. VGA is analog video only; DVI carries no audio; DB9 is serial.","topic":"c1-3-2"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which cable must be used in the air-handling space above a drop ceiling?","o":["Plenum-rated cable","Direct burial cable","STP cable","Riser-rated cable"],"a":0,"e":"Plenum spaces circulate air through the building. Plenum-rated jackets resist fire and produce little toxic smoke, as fire codes require.","topic":"c1-3-2"},{"q":"Which fibre connector is small, square and the most common in modern equipment?","o":["LC","ST","SC","F-type"],"a":0,"e":"LC (Lucent connector) is small and square, often in duplex pairs. ST is round twist-lock, SC is larger square push-pull, F-type is coaxial.","topic":"c1-3-2"},{"q":"What is the only difference between the T568A and T568B wiring standards?","o":["The orange and green pairs swap positions","The blue and brown pairs swap positions","T568B uses only four wires","T568A is for fibre"],"a":0,"e":"The two standards swap the orange and green pairs. Same standard on both ends gives a straight-through cable; one of each gives a crossover.","topic":"c1-3-2"},{"q":"Which video connector carries digital video and audio and is standard on TVs and projectors?","o":["HDMI","VGA","DVI-D","DB9"],"a":0,"e":"HDMI carries both digital video and audio. VGA is analog video only; DVI carries no audio; DB9 is serial.","topic":"c1-3-2"},{"q":"Which fibre connector uses a round body with a bayonet twist lock?","o":["ST","F-type","VGA","SC"],"a":0,"e":"ST uses a twist-lock coupling. SC uses a rectangular push-pull body.","topic":"c1-3-2"},{"q":"A coaxial internet cable screws onto a modem. Which connector does it most likely use?","o":["ST","F-type","VGA","SC"],"a":1,"e":"The threaded F connector is common on cable modems and television coax.","topic":"c1-3-2"},{"q":"A projector input has three rows of five pins and carries analogue video. What is it?","o":["ST","F-type","VGA","SC"],"a":2,"e":"A VGA connection uses a 15-pin connector with three rows.","topic":"c1-3-2"}]}</script>
 </body>
 </html>

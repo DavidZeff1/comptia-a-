@@ -117,45 +117,135 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d5.html">5.0 Hardware and network troubleshooting</a></li><li aria-current="page">5.2</li></ol></nav><section class="obj" id="c1-5-2">
 <h1><span class="n">5.2</span> Drives and RAID</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot drive and RAID issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Protect the data before testing a failing drive. Then check which layer can still see it, from the controller to the operating system.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">LED status indicators</a><a href="#part-2">Grinding noise</a><a href="#part-3">Clicking sounds</a><a href="#part-4">Bootable device not found</a><a href="#part-5">Data loss / corruption</a><a href="#part-6">RAID failure</a><a href="#part-7">S.M.A.R.T. failure</a><a href="#part-8">Extended read/write times</a><a href="#part-9">Low IOPS</a><a href="#part-10">Missing drives in OS</a><a href="#part-11">Array missing</a><a href="#part-12">Audible alarms</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Protect the data when a drive starts failing</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Spot warning signs</b><span>SMART errors or unusual noises</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Protect the data</b><span>Back up readable data if safe</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:42.8571%;--icon-y:100.0000%"></span><span class="study-node-text"><b>Replace the drive</b><span>Follow the array or system procedure</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:0.0000%"></span><span class="study-node-text"><b>Verify</b><span>Check the rebuild or restore</span></span></li></ol></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="508" loading="lazy" decoding="async" alt="An opened hard drive exposing the circular platter and actuator arm" src="../assets/visuals/hard-drive.webp"><figcaption>The platter and actuator arm inside a mechanical hard drive.<small><a href="https://commons.wikimedia.org/wiki/File:Harddisk_opened.png">Erwan velu</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="680" height="510" loading="lazy" decoding="async" alt="A Synology NAS enclosure beside a removable drive tray" src="../assets/visuals/nas-bays.webp"><figcaption>A network-attached storage enclosure with a removable drive tray.<small><a href="https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
+<h2>Drive and array symptoms</h2>
 <p>Before touching a failing drive, think about the data. A drive that is clicking or reporting S.M.A.R.T. errors may die at any moment, so the first action is to back up what can be copied, not to run long repair scans that stress it.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">LED status indicators</td><td data-l="Cause">Drive bays and RAID enclosures show health by LED: green or blue is normal/activity, amber or red means failed or predicted failure, flashing may mean rebuilding.</td><td data-l="Do">Identify the drive with the amber LED and replace it. Check the controller software to confirm before pulling anything.</td></tr>
-<tr><td data-l="Symptom">Grinding noise</td><td data-l="Cause">Physical damage in an HDD: the head touching platters or bearing failure.</td><td data-l="Do">Stop using it, back up immediately if possible, replace. Professional data recovery if no backup exists.</td></tr>
-<tr><td data-l="Symptom">Clicking sounds</td><td data-l="Cause">"Click of death": the HDD's head repeatedly failing to read and resetting.</td><td data-l="Do">Same as grinding: back up now, replace.</td></tr>
-<tr><td data-l="Symptom">Bootable device not found</td><td data-l="Cause">Wrong boot order (a USB stick plugged in), loose or failed data/power cable, drive failed, damaged boot sector or partition table, UEFI/legacy mode mismatch.</td><td data-l="Do">Remove media, check boot order in UEFI, reseat cables, check if the drive appears in firmware, repair boot with Windows Recovery Environment.</td></tr>
-<tr><td data-l="Symptom">Data loss / corruption</td><td data-l="Cause">Bad sectors, sudden power loss, failing drive, malware, improper removal of USB drives.</td><td data-l="Do">Restore from backup, run <code>chkdsk /r</code> (Windows) or <code>fsck</code> (Linux), replace the drive if errors keep returning.</td></tr>
-<tr><td data-l="Symptom">RAID failure</td><td data-l="Cause">More drives failed than the level tolerates, controller failure, or a drive failed during a rebuild.</td><td data-l="Do">Replace the failed drive and let the array rebuild. If the array is lost, restore from backup. Use drives from different batches so they don't all fail together.</td></tr>
-<tr><td data-l="Symptom">S.M.A.R.T. failure</td><td data-l="Cause">The drive's own self-monitoring (reallocated sectors, pending sectors, read errors, wear level on SSDs) predicts failure soon.</td><td data-l="Do">Back up and replace proactively. Don't wait for it to die.</td></tr>
-<tr><td data-l="Symptom">Extended read/write times</td><td data-l="Cause">HDD with bad sectors being retried, heavy fragmentation on an HDD, nearly full SSD, failing drive, RAID rebuilding in the background.</td><td data-l="Do">Check S.M.A.R.T., free up space, defragment HDDs (never routinely defragment SSDs; Windows sends TRIM to them instead).</td></tr>
-<tr><td data-l="Symptom">Low IOPS</td><td data-l="Cause">Input/output operations per second is lower than expected: a slow HDD where an SSD is needed, degraded RAID, wrong controller mode (IDE instead of AHCI), controller cache disabled.</td><td data-l="Do">Use SSDs for busy workloads; fix the array; set AHCI/RAID mode correctly.</td></tr>
-<tr><td data-l="Symptom">Missing drives in OS</td><td data-l="Cause">New drive not initialised or partitioned, no drive letter assigned, disconnected cable, SATA port disabled (an M.2 drive sharing its lanes), missing storage driver (common when installing Windows on RAID or NVMe).</td><td data-l="Do">Open Disk Management: initialise, create a volume, assign a letter. Check UEFI to see if the drive is detected at all. Load the storage driver during setup.</td></tr>
-<tr><td data-l="Symptom">Array missing</td><td data-l="Cause">RAID controller failure, controller reset to defaults (RAID mode switched to AHCI in UEFI), missing RAID driver after an OS reinstall.</td><td data-l="Do">Check controller settings and the RAID utility; import the foreign configuration; install the driver. Never initialise the array, which erases it.</td></tr>
-<tr><td data-l="Symptom">Audible alarms</td><td data-l="Cause">Hardware RAID controllers and NAS units beep when an array is degraded or a drive has failed.</td><td data-l="Do">Check the management console, identify and replace the failed drive, then silence the alarm.</td></tr>
-</tbody></table></div>
-<div class="study-photos">
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A hot-swap drive bay from a rack server" src="../assets/visuals/hot-swap-drive-bay.webp"><figcaption>Server hot-swap bays accept compatible drives or carriers from the front.<small><a href="https://commons.wikimedia.org/wiki/File:FSC_Primergy_TX200_S2_0012.JPG">Mixabest</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB flash drive bent at the plug while inserted into a laptop" src="../assets/visuals/bent-usb-flash-drive.webp"><figcaption>A protruding USB device can put stress on its plug when it is bumped.<small><a href="https://commons.wikimedia.org/wiki/File:Bent_USB_stick.jpg">ExerceoTech</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">LED status indicators</h3>
+<b class="prompt">Likely cause</b>
+<p>Drive bays and RAID enclosures show health by LED: green or blue is normal/activity, amber or red means failed or predicted failure, flashing may mean rebuilding.</p>
+<b class="prompt">First checks</b>
+<p>Identify the drive with the amber LED and replace it. Check the controller software to confirm before pulling anything.</p>
 </div>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/drive-error-log.webp" aria-label="Open full-size screenshot. An example drive error log displayed in GSmartControl" title="Open full-size screenshot"><img width="1059" height="647" loading="lazy" decoding="async" alt="An example drive error log displayed in GSmartControl" src="../assets/visuals/drive-error-log.webp"></a><figcaption>A S.M.A.R.T. tool can display recorded drive errors alongside health information.<small><a href="https://commons.wikimedia.org/wiki/File:GSmartControl_error_log.png">Toniperis</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hot-swap-drive-bay.webp" aria-label="Enlarge Hot-swap bay" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A hot-swap drive bay from a rack server" src="../assets/visuals/hot-swap-drive-bay.webp"></a><figcaption><strong>Hot-swap bay</strong>Server hot-swap bays accept compatible drives or carriers from the front.<small><a href="https://commons.wikimedia.org/wiki/File:FSC_Primergy_TX200_S2_0012.JPG">Mixabest</a> · Public domain</small></figcaption></figure>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-5-2"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Grinding noise</h3>
+<b class="prompt">Likely cause</b>
+<p>Physical damage in an HDD: the head touching platters or bearing failure.</p>
+<b class="prompt">First checks</b>
+<p>Stop using it, back up immediately if possible, replace. Professional data recovery if no backup exists.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Clicking sounds</h3>
+<b class="prompt">Likely cause</b>
+<p>"Click of death": the HDD's head repeatedly failing to read and resetting.</p>
+<b class="prompt">First checks</b>
+<p>Same as grinding: back up now, replace.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/hard-drive.webp" aria-label="Enlarge Hard disk drive" title="Open full size"><img width="780" height="508" loading="lazy" decoding="async" alt="An opened hard drive exposing the circular platter and actuator arm" src="../assets/visuals/hard-drive.webp"></a><figcaption><strong>Hard disk drive</strong>The platter and actuator arm inside a mechanical hard drive.<small><a href="https://commons.wikimedia.org/wiki/File:Harddisk_opened.png">Erwan velu</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Bootable device not found</h3>
+<b class="prompt">Likely cause</b>
+<p>Wrong boot order (a USB stick plugged in), loose or failed data/power cable, drive failed, damaged boot sector or partition table, UEFI/legacy mode mismatch.</p>
+<b class="prompt">First checks</b>
+<p>Remove media, check boot order in UEFI, reseat cables, check if the drive appears in firmware, repair boot with Windows Recovery Environment.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Data loss / corruption</h3>
+<b class="prompt">Likely cause</b>
+<p>Bad sectors, sudden power loss, failing drive, malware, improper removal of USB drives.</p>
+<b class="prompt">First checks</b>
+<p>Restore from backup, run <code>chkdsk /r</code> (Windows) or <code>fsck</code> (Linux), replace the drive if errors keep returning.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">RAID failure</h3>
+<b class="prompt">Likely cause</b>
+<p>More drives failed than the level tolerates, controller failure, or a drive failed during a rebuild.</p>
+<b class="prompt">First checks</b>
+<p>Replace the failed drive and let the array rebuild. If the array is lost, restore from backup. Use drives from different batches so they don't all fail together.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/nas-bays.webp" aria-label="Enlarge NAS drive bays" title="Open full size"><img width="680" height="510" loading="lazy" decoding="async" alt="A Synology NAS enclosure beside a removable drive tray" src="../assets/visuals/nas-bays.webp"></a><figcaption><strong>NAS drive bays</strong>A network-attached storage enclosure with a removable drive tray.<small><a href="https://commons.wikimedia.org/wiki/File:Synology_NAS_and_Drive_Bay_%2853839597700%29.jpg">Tony Webster</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">S.M.A.R.T. failure</h3>
+<b class="prompt">Likely cause</b>
+<p>The drive's own self-monitoring (reallocated sectors, pending sectors, read errors, wear level on SSDs) predicts failure soon.</p>
+<b class="prompt">First checks</b>
+<p>Back up and replace proactively. Don't wait for it to die.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/drive-error-log.webp" aria-label="Enlarge S.M.A.R.T. error log" title="Open full size"><img width="1059" height="647" loading="lazy" decoding="async" alt="An example drive error log displayed in GSmartControl" src="../assets/visuals/drive-error-log.webp"></a><figcaption><strong>S.M.A.R.T. error log</strong>A S.M.A.R.T. tool can display recorded drive errors alongside health information.<small><a href="https://commons.wikimedia.org/wiki/File:GSmartControl_error_log.png">Toniperis</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Extended read/write times</h3>
+<b class="prompt">Likely cause</b>
+<p>HDD with bad sectors being retried, heavy fragmentation on an HDD, nearly full SSD, failing drive, RAID rebuilding in the background.</p>
+<b class="prompt">First checks</b>
+<p>Check S.M.A.R.T., free up space, defragment HDDs (never routinely defragment SSDs; Windows sends TRIM to them instead).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Low IOPS</h3>
+<b class="prompt">Likely cause</b>
+<p>Input/output operations per second is lower than expected: a slow HDD where an SSD is needed, degraded RAID, wrong controller mode (IDE instead of AHCI), controller cache disabled.</p>
+<b class="prompt">First checks</b>
+<p>Use SSDs for busy workloads; fix the array; set AHCI/RAID mode correctly.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Missing drives in OS</h3>
+<b class="prompt">Likely cause</b>
+<p>New drive not initialised or partitioned, no drive letter assigned, disconnected cable, SATA port disabled (an M.2 drive sharing its lanes), missing storage driver (common when installing Windows on RAID or NVMe).</p>
+<b class="prompt">First checks</b>
+<p>Open Disk Management: initialise, create a volume, assign a letter. Check UEFI to see if the drive is detected at all. Load the storage driver during setup.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/bent-usb-flash-drive.webp" aria-label="Enlarge Damaged USB plug" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="A USB flash drive bent at the plug while inserted into a laptop" src="../assets/visuals/bent-usb-flash-drive.webp"></a><figcaption><strong>Damaged USB plug</strong>A protruding USB device can put stress on its plug when it is bumped.<small><a href="https://commons.wikimedia.org/wiki/File:Bent_USB_stick.jpg">ExerceoTech</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-11">Array missing</h3>
+<b class="prompt">Likely cause</b>
+<p>RAID controller failure, controller reset to defaults (RAID mode switched to AHCI in UEFI), missing RAID driver after an OS reinstall.</p>
+<b class="prompt">First checks</b>
+<p>Check controller settings and the RAID utility; import the foreign configuration; install the driver. Never initialise the array, which erases it.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-12">Audible alarms</h3>
+<b class="prompt">Likely cause</b>
+<p>Hardware RAID controllers and NAS units beep when an array is degraded or a drive has failed.</p>
+<b class="prompt">First checks</b>
+<p>Check the management console, identify and replace the failed drive, then silence the alarm.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A disk appears in firmware and Disk Management but its healthy data volume is missing from File Explorer. What would you inspect?</summary>
+<p>Check whether the volume has a drive letter. The lower layers already recognise it, so formatting the volume would risk its data unnecessarily.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 5.2</summary><p class="goal">Official wording: given a scenario, troubleshoot drive and RAID issues.</p></details><label class="done"><input type="checkbox" data-learn="c1-5-2"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-1.html">← 5.1 Motherboards, RAM, CPUs and power</a><a rel="next" href="../learn/c1-5-3.html">5.3 Video, projector and display →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-5-1.html">← 5.1 Motherboards, RAM, CPUs and power</a><a rel="next" href="../learn/c1-5-3.html">5.3 Video, projector and display →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A hard drive makes a repeated clicking sound and S.M.A.R.T. reports errors. What should be done first?","o":["Back up the data immediately","Run chkdsk /r several times","Defragment the drive","Reformat the drive"],"a":0,"e":"Clicking and S.M.A.R.T. errors predict imminent failure. Copy data off now; long scans stress the dying drive.","topic":"c1-5-2"},{"q":"After reinstalling Windows, a server's RAID array no longer appears. The disks are fine. What is the most likely fix?","o":["Install the RAID controller driver","Initialise the disks in Disk Management","Convert the disks to dynamic","Replace all drives"],"a":0,"e":"Without the controller driver, the OS can't see the array. Never initialise the disks, which would erase the array.","topic":"c1-5-2"},{"q":"A new hard drive is installed but doesn't appear in File Explorer. It does appear in UEFI. What should be done?","o":["Initialise it, create a volume and assign a drive letter in Disk Management","Replace the SATA cable","Update the BIOS","Enable Secure Boot"],"a":0,"e":"A new disk must be initialised (MBR/GPT), partitioned and formatted before Windows shows it with a drive letter.","topic":"c1-5-2"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A hard drive makes a repeated clicking sound and S.M.A.R.T. reports errors. What should be done first?","o":["Back up the data immediately","Run chkdsk /r several times","Defragment the drive","Reformat the drive"],"a":0,"e":"Clicking and S.M.A.R.T. errors predict imminent failure. Copy data off now; long scans stress the dying drive.","topic":"c1-5-2"},{"q":"After reinstalling Windows, a server's RAID array no longer appears. The disks are fine. What is the most likely fix?","o":["Install the RAID controller driver","Initialise the disks in Disk Management","Convert the disks to dynamic","Replace all drives"],"a":0,"e":"Without the controller driver, the OS can't see the array. Never initialise the disks, which would erase the array.","topic":"c1-5-2"},{"q":"A new hard drive is installed but doesn't appear in File Explorer. It does appear in UEFI. What should be done?","o":["Initialise it, create a volume and assign a drive letter in Disk Management","Replace the SATA cable","Update the BIOS","Enable Secure Boot"],"a":0,"e":"A new disk must be initialised (MBR/GPT), partitioned and formatted before Windows shows it with a drive letter.","topic":"c1-5-2"},{"q":"A healthy Windows data volume appears in Disk Management without a letter and is absent from Explorer. What explains this?","o":["A missing drive letter","A degraded array","Boot order","A failing display"],"a":0,"e":"A normal local volume needs a drive letter or a mounted folder for convenient file access.","topic":"c1-5-2"},{"q":"One member of a mirrored pair failed, but the volume remains online using the other member. What is its state?","o":["A missing drive letter","A degraded array","Boot order","A failing display"],"a":1,"e":"The array still serves data but has lost its normal redundancy.","topic":"c1-5-2"},{"q":"After a firmware reset the PC tries to start from an empty USB drive. Which firmware setting should you review?","o":["A missing drive letter","A degraded array","Boot order","A failing display"],"a":2,"e":"The boot priority determines which available device firmware attempts first.","topic":"c1-5-2"}]}</script>
 </body>
 </html>

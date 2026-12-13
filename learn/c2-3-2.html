@@ -117,38 +117,126 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d3.html">3.0 Software troubleshooting</a></li><li aria-current="page">3.2</li></ol></nav><section class="obj" id="c2-3-2">
 <h1><span class="n">3.2</span> Mobile OS and application problems</h1>
-
-<p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application issues.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Test the scope of the failure. Check one app, then shared services and available resources, before considering device-wide recovery.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Application fails to launch</a><a href="#part-2">Application fails to close / crashes</a><a href="#part-3">Application fails to update</a><a href="#part-4">Application fails to install</a><a href="#part-5">Slow to respond</a><a href="#part-6">OS fails to update</a><a href="#part-7">Battery life issues</a><a href="#part-8">Random reboots</a><a href="#part-9">Connectivity issues: Bluetooth</a><a href="#part-10">Connectivity issues: Wi-Fi</a><a href="#part-11">Connectivity issues: NFC</a><a href="#part-12">Screen does not autorotate</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-flow"><figcaption>Work from the failing app outward</figcaption><ol class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:85.7143%"></span><span class="study-node-text"><b>One app fails</b><span>Reopen it and check for updates</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Check resources</b><span>Review storage and permissions</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Restart device</b><span>Retest other apps and services</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Back up first</b><span>Use a reset only if needed</span></span></li></ol></figure>
 <div class="lesson-content">
+<h2>App and device symptoms</h2>
 <p>The usual order of fixes on a phone or tablet: close and reopen the app, restart the device, update the app and the OS, clear the app's cache/data (Android) or offload and reinstall the app (iOS), reset network settings, and finally factory reset after backing up.</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Symptom</th><th>Likely causes</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td data-l="Symptom">Application fails to launch</td><td data-l="Causes">Corrupt app data, app not compatible with OS version, OS needs updating, low storage or memory.</td><td data-l="Do">Restart, update app and OS, clear cache (Android: Settings → Apps → Storage), reinstall.</td></tr>
-<tr><td data-l="Symptom">Application fails to close / crashes</td><td data-l="Causes">App bug, corrupt data, low memory.</td><td data-l="Do">Force stop (Android) or swipe it away in the app switcher (iOS), restart the device, update or reinstall the app.</td></tr>
-<tr><td data-l="Symptom">Application fails to update</td><td data-l="Causes">No storage, poor connection, store account or payment problem, OS too old for the new version, auto-update limited to Wi-Fi.</td><td data-l="Do">Free storage, connect to Wi-Fi, sign out and back into the store, update the OS.</td></tr>
-<tr><td data-l="Symptom">Application fails to install</td><td data-l="Causes">Insufficient storage, incompatible device or OS version, MDM restrictions, region restrictions.</td><td data-l="Do">Free space, check compatibility, check MDM policy.</td></tr>
-<tr><td data-l="Symptom">Slow to respond</td><td data-l="Causes">Too many apps running, low storage, old OS, worn battery throttling the CPU, overheating.</td><td data-l="Do">Close apps, restart, free storage, update, check battery health.</td></tr>
-<tr><td data-l="Symptom">OS fails to update</td><td data-l="Causes">Not enough storage, low battery (updates require charge or charging), poor connection, device no longer supported.</td><td data-l="Do">Free space, charge, use Wi-Fi, or update via a computer (Finder/iTunes for iPhone).</td></tr>
-<tr><td data-l="Symptom">Battery life issues</td><td data-l="Causes">Screen brightness, apps running in the background, weak signal (radio works harder), location services, worn battery, malware.</td><td data-l="Do">Check battery usage by app, restrict background activity, lower brightness, turn off unused radios, check battery health.</td></tr>
-<tr><td data-l="Symptom">Random reboots</td><td data-l="Causes">Faulty app, OS bug, overheating, failing battery, hardware fault.</td><td data-l="Do">Update OS and apps, remove recently installed apps, Safe Mode (Android) to test, check battery, factory reset.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: Bluetooth</td><td data-l="Causes">Device not in pairing mode, too far away, too many paired devices, old pairing record.</td><td data-l="Do">Toggle Bluetooth, forget and re-pair the device, restart both devices.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: Wi-Fi</td><td data-l="Causes">Wrong password, saved network profile out of date, airplane mode, router problem, MAC randomisation blocked by filtering.</td><td data-l="Do">Toggle Wi-Fi, forget and rejoin, restart the router, reset network settings.</td></tr>
-<tr><td data-l="Symptom">Connectivity issues: NFC</td><td data-l="Causes">NFC turned off, phone case too thick, not held close enough, default payment app not set.</td><td data-l="Do">Enable NFC, remove the case, hold within a few cm, set the default wallet app.</td></tr>
-<tr><td data-l="Symptom">Screen does not autorotate</td><td data-l="Causes">Rotation lock turned on (the most common cause), the app doesn't support rotation (many home screens don't), faulty accelerometer/gyroscope.</td><td data-l="Do">Turn off rotation lock in the control centre or quick settings; test in another app; recalibrate or repair the sensor.</td></tr>
-</tbody></table></div>
 <div class="study-photos">
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-power-saving.webp" aria-label="Open full-size screenshot. An Android notification reporting that power saving mode is enabled" title="Open full-size screenshot"><img width="517" height="920" loading="lazy" decoding="async" alt="An Android notification reporting that power saving mode is enabled" src="../assets/visuals/android-power-saving.webp"></a><figcaption>Power saving mode can limit background activity. A notification or battery settings screen can show when it is active.<small><a href="https://commons.wikimedia.org/wiki/File:Android_Screenshot_Menu_Power_saving_mode_enabled.png">Soluvo</a> · Public domain</small></figcaption></figure>
-<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-recovery-menu.webp" aria-label="Open full-size screenshot. Phone displaying the Android system recovery menu" title="Open full-size screenshot"><img width="1280" height="715" loading="lazy" decoding="async" alt="Phone displaying the Android system recovery menu" src="../assets/visuals/android-recovery-menu.webp"></a><figcaption>Android recovery can offer reboot and factory reset in the same menu. The exact options vary by device.<small><a href="https://commons.wikimedia.org/wiki/File:Android_System_Recovery.jpg">VampishBowl</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-recovery-menu.webp" aria-label="Enlarge Android recovery" title="Open full size"><img width="1280" height="715" loading="lazy" decoding="async" alt="Phone displaying the Android system recovery menu" src="../assets/visuals/android-recovery-menu.webp"></a><figcaption><strong>Android recovery</strong>Android recovery can offer reboot and factory reset in the same menu. The exact options vary by device.<small><a href="https://commons.wikimedia.org/wiki/File:Android_System_Recovery.jpg">VampishBowl</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3 id="part-1">Application fails to launch</h3>
+<b class="prompt">Likely causes</b>
+<p>Corrupt app data, app not compatible with OS version, OS needs updating, low storage or memory.</p>
+<b class="prompt">First checks</b>
+<p>Restart, update app and OS, clear cache (Android: Settings → Apps → Storage), reinstall.</p>
 </div>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-3-2"> I know this objective</label>
+<div class="concept">
+<div class="explanation"><h3 id="part-2">Application fails to close / crashes</h3>
+<b class="prompt">Likely causes</b>
+<p>App bug, corrupt data, low memory.</p>
+<b class="prompt">First checks</b>
+<p>Force stop (Android) or swipe it away in the app switcher (iOS), restart the device, update or reinstall the app.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-3">Application fails to update</h3>
+<b class="prompt">Likely causes</b>
+<p>No storage, poor connection, store account or payment problem, OS too old for the new version, auto-update limited to Wi-Fi.</p>
+<b class="prompt">First checks</b>
+<p>Free storage, connect to Wi-Fi, sign out and back into the store, update the OS.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-4">Application fails to install</h3>
+<b class="prompt">Likely causes</b>
+<p>Insufficient storage, incompatible device or OS version, MDM restrictions, region restrictions.</p>
+<b class="prompt">First checks</b>
+<p>Free space, check compatibility, check MDM policy.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-5">Slow to respond</h3>
+<b class="prompt">Likely causes</b>
+<p>Too many apps running, low storage, old OS, worn battery throttling the CPU, overheating.</p>
+<b class="prompt">First checks</b>
+<p>Close apps, restart, free storage, update, check battery health.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-6">OS fails to update</h3>
+<b class="prompt">Likely causes</b>
+<p>Not enough storage, low battery (updates require charge or charging), poor connection, device no longer supported.</p>
+<b class="prompt">First checks</b>
+<p>Free space, charge, use Wi-Fi, or update via a computer (Finder/iTunes for iPhone).</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-7">Battery life issues</h3>
+<b class="prompt">Likely causes</b>
+<p>Screen brightness, apps running in the background, weak signal (radio works harder), location services, worn battery, malware.</p>
+<b class="prompt">First checks</b>
+<p>Check battery usage by app, restrict background activity, lower brightness, turn off unused radios, check battery health.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo study-screenshot"><a class="study-image-zoom" href="../assets/visuals/android-power-saving.webp" aria-label="Enlarge Power saving mode" title="Open full size"><img width="517" height="920" loading="lazy" decoding="async" alt="An Android notification reporting that power saving mode is enabled" src="../assets/visuals/android-power-saving.webp"></a><figcaption><strong>Power saving mode</strong>Power saving mode can limit background activity. A notification or battery settings screen can show when it is active.<small><a href="https://commons.wikimedia.org/wiki/File:Android_Screenshot_Menu_Power_saving_mode_enabled.png">Soluvo</a> · Public domain</small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-8">Random reboots</h3>
+<b class="prompt">Likely causes</b>
+<p>Faulty app, OS bug, overheating, failing battery, hardware fault.</p>
+<b class="prompt">First checks</b>
+<p>Update OS and apps, remove recently installed apps, Safe Mode (Android) to test, check battery, factory reset.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-9">Connectivity issues: Bluetooth</h3>
+<b class="prompt">Likely causes</b>
+<p>Device not in pairing mode, too far away, too many paired devices, old pairing record.</p>
+<b class="prompt">First checks</b>
+<p>Toggle Bluetooth, forget and re-pair the device, restart both devices.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-10">Connectivity issues: Wi-Fi</h3>
+<b class="prompt">Likely causes</b>
+<p>Wrong password, saved network profile out of date, airplane mode, router problem, MAC randomisation blocked by filtering.</p>
+<b class="prompt">First checks</b>
+<p>Toggle Wi-Fi, forget and rejoin, restart the router, reset network settings.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-11">Connectivity issues: NFC</h3>
+<b class="prompt">Likely causes</b>
+<p>NFC turned off, phone case too thick, not held close enough, default payment app not set.</p>
+<b class="prompt">First checks</b>
+<p>Enable NFC, remove the case, hold within a few cm, set the default wallet app.</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3 id="part-12">Screen does not autorotate</h3>
+<b class="prompt">Likely causes</b>
+<p>Rotation lock turned on (the most common cause), the app doesn't support rotation (many home screens don't), faulty accelerometer/gyroscope.</p>
+<b class="prompt">First checks</b>
+<p>Turn off rotation lock in the control centre or quick settings; test in another app; recalibrate or repair the sensor.</p>
+</div>
+</div>
+</div>
+
+
+<details class="recall" id="recall"><summary><b>Check your understanding</b>One app cannot take photos, but the built-in camera works. Which check comes first?</summary>
+<p>Review camera permission for that app. A successful camera test makes a device-wide hardware failure less likely.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.2</summary><p class="goal">Official wording: given a scenario, troubleshoot common mobile OS and application issues.</p></details><label class="done"><input type="checkbox" data-learn="c2-3-2"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-1.html">← 3.1 Windows OS problems</a><a rel="next" href="../learn/c2-3-3.html">3.3 Mobile OS and application security problems →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-3-1.html">← 3.1 Windows OS problems</a><a rel="next" href="../learn/c2-3-3.html">3.3 Mobile OS and application security problems →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A phone screen doesn't rotate when the device is turned sideways in the photos app. What is the most likely cause?","o":["Rotation lock is enabled","The accelerometer has failed","The OS is out of date","Low battery"],"a":0,"e":"Rotation lock is the most common cause. Check it before suspecting the sensor.","topic":"c2-3-2"},{"q":"An Android app keeps crashing after an update. What is a good first step?","o":["Clear the app's cache and data, or force stop and reopen it","Factory reset the phone","Root the phone","Replace the battery"],"a":0,"e":"Clearing cache/data or force-stopping fixes many app problems without affecting the rest of the device.","topic":"c2-3-2"},{"q":"A phone can't install an OS update. It has plenty of storage and Wi-Fi. What should be checked next?","o":["Battery charge or whether it's plugged in","Rotation lock","NFC settings","Bluetooth pairing"],"a":0,"e":"Mobile OS updates typically require a minimum battery charge or connection to power.","topic":"c2-3-2"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A phone screen doesn't rotate when the device is turned sideways in the photos app. What is the most likely cause?","o":["Rotation lock is enabled","The accelerometer has failed","The OS is out of date","Low battery"],"a":0,"e":"Rotation lock is the most common cause. Check it before suspecting the sensor.","topic":"c2-3-2"},{"q":"An Android app keeps crashing after an update. What is a good first step?","o":["Clear the app's cache and data, or force stop and reopen it","Factory reset the phone","Root the phone","Replace the battery"],"a":0,"e":"Clearing cache/data or force-stopping fixes many app problems without affecting the rest of the device.","topic":"c2-3-2"},{"q":"A phone can't install an OS update. It has plenty of storage and Wi-Fi. What should be checked next?","o":["Battery charge or whether it's plugged in","Rotation lock","NFC settings","Bluetooth pairing"],"a":0,"e":"Mobile OS updates typically require a minimum battery charge or connection to power.","topic":"c2-3-2"},{"q":"Several apps cannot install updates and the phone reports almost no free space. What resource needs attention?","o":["Available storage","Bluetooth pairing","Background activity restrictions","Screen rotation lock"],"a":0,"e":"Updates need working space for downloads and installation files.","topic":"c2-3-2"},{"q":"A phone plays audio through its own speakers but a previously paired headset no longer connects after the headset was reset. What should you review?","o":["Available storage","Bluetooth pairing","Background activity restrictions","Screen rotation lock"],"a":1,"e":"Resetting the headset can clear its pairing information. Check the stored connection and pair again if needed.","topic":"c2-3-2"},{"q":"Messages arrive only when the user opens the app after enabling battery saver. Which setting could explain this?","o":["Available storage","Bluetooth pairing","Background activity restrictions","Screen rotation lock"],"a":2,"e":"Power management can limit background sync and delay notifications until an app becomes active.","topic":"c2-3-2"}]}</script>
 </body>
 </html>

@@ -117,61 +117,114 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.3</li></ol></nav><section class="obj" id="c1-3-3">
 <h1><span class="n">3.3</span> RAM</h1>
-
-<p class="goal">Official wording: compare and contrast RAM characteristics.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Check the module size, DDR generation and board limits before comparing speed. Slot placement determines which memory channels are active.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Form factors</a><a href="#part-2">DDR generations</a><a href="#part-3">ECC vs non-ECC</a><a href="#part-4">Channel configurations</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Desktop versus laptop memory</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:42.8571%"></span><span class="study-node-text"><b>DIMM</b><span>Long module common in desktops</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>SO-DIMM</b><span>Shorter module common in laptops</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="364" loading="lazy" decoding="async" alt="A full-size DDR2 DIMM and shorter DDR2 SO-DIMM side by side" src="../assets/visuals/ram.webp"><figcaption>Full-size DIMM and shorter SO-DIMM, shown in DDR2.<small><a href="https://commons.wikimedia.org/wiki/File:DDR2_DIMM_SODIMM_Comparison.jpg">SaltyCruton</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 <p>RAM holds the programs and data the CPU is using right now. It is volatile, meaning it loses everything when power is cut. Too little RAM forces the OS to move data out to the much slower page file on disk, which is why adding RAM often fixes a sluggish computer.</p>
 
-<h2>Form factors</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A compact DDR5 laptop SO-DIMM viewed from the front" src="../assets/visuals/ddr5-laptop-module.webp"><figcaption>A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.<small><a href="https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
-<div class="scroll"><table>
-<thead><tr><th>Form factor</th><th>Where</th><th>Pins (DDR4 / DDR5)</th></tr></thead>
-<tbody>
-<tr><td>DIMM (dual in-line memory module)</td><td>Desktops and servers, about 13 cm long</td><td>288 / 288</td></tr>
-<tr><td>SODIMM (small outline DIMM)</td><td>Laptops, small PCs, about 7 cm long</td><td>260 / 262</td></tr>
-</tbody></table></div>
+<h2 id="part-1">Form factors</h2>
 
-<h2>DDR generations</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="670" height="318" loading="lazy" decoding="async" alt="DDR and DDR2 memory modules aligned to show the offset between the notches" src="../assets/visuals/ram-notches.webp"><figcaption>DDR at the top and DDR2 below. The notch positions distinguish the two generations.<small><a href="https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg">Jérôme Blum (Wagner51)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="268" loading="lazy" decoding="async" alt="A DDR4 desktop memory module showing its edge contacts and notch" src="../assets/visuals/ddr4-module.webp"><figcaption>A desktop DDR4 DIMM. The notch lines up with a key in the matching slot.<small><a href="https://commons.wikimedia.org/wiki/File:RAM_Module_%28SDRAM-DDR4%29.jpg">ElooKoN</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="348" loading="lazy" decoding="async" alt="A full-size DDR5 memory module photographed with a scale" src="../assets/visuals/ddr5-dimm.webp"><figcaption>A DDR5 DIMM. Use the board specifications and the module&#x27;s notch to check compatibility.<small><a href="https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_%28with_scale%29_IMGP6298_smial_wp.jpg">Rainer Knäpper</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
-<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A Samsung memory chip soldered to a Motorola Xoom circuit board" src="../assets/visuals/soldered-memory.webp"><figcaption>This tablet&#x27;s memory chip is soldered to the board without a removable memory slot.<small><a href="https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>DIMM (dual in-line memory module)</h3>
+<b class="prompt">Where</b>
+<p>Desktops and servers, about 13 cm long</p>
+<b class="prompt">Pins (DDR4 / DDR5)</b>
+<p>288 / 288</p>
 </div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ram.webp" aria-label="Enlarge DIMM and SO-DIMM" title="Open full size"><img width="780" height="364" loading="lazy" decoding="async" alt="A full-size DDR2 DIMM and shorter DDR2 SO-DIMM side by side" src="../assets/visuals/ram.webp"></a><figcaption><strong>DIMM and SO-DIMM</strong>Full-size DIMM and shorter SO-DIMM, shown in DDR2.<small><a href="https://commons.wikimedia.org/wiki/File:DDR2_DIMM_SODIMM_Comparison.jpg">SaltyCruton</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>SODIMM (small outline DIMM)</h3>
+<b class="prompt">Where</b>
+<p>Laptops, small PCs, about 7 cm long</p>
+<b class="prompt">Pins (DDR4 / DDR5)</b>
+<p>260 / 262</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ddr5-laptop-module.webp" aria-label="Enlarge DDR5 SO-DIMM" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A compact DDR5 laptop SO-DIMM viewed from the front" src="../assets/visuals/ddr5-laptop-module.webp"></a><figcaption><strong>DDR5 SO-DIMM</strong>A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.<small><a href="https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Soldered memory</h3>
+<p>Look for memory chips fixed directly to the board. On a system with no upgrade slot, the installed capacity is normally permanent.</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/soldered-memory.webp" aria-label="Enlarge Soldered memory" title="Open full size"><img width="540" height="540" loading="lazy" decoding="async" alt="A Samsung memory chip soldered to a Motorola Xoom circuit board" src="../assets/visuals/soldered-memory.webp"></a><figcaption><strong>Soldered memory</strong>This tablet&#x27;s memory chip is soldered to the board without a removable memory slot.<small><a href="https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">DDR generations</h2>
+
 <p>DDR (double data rate) transfers data on both the rising and falling edge of the clock signal, doubling throughput. Each generation is faster and uses less voltage. Generations are <b>not interchangeable</b>: the notch in a different place stops you inserting the wrong one, and a motherboard supports only one generation.</p>
-<div class="scroll"><table>
-<thead><tr><th>Generation</th><th>Voltage</th><th>Typical speeds</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>DDR3</td><td>1.5 V (1.35 V for DDR3L)</td><td>800–2133 MT/s</td><td>240-pin DIMM</td></tr>
-<tr><td>DDR4</td><td>1.2 V</td><td>2133–3200 MT/s (more with overclocking)</td><td>288-pin DIMM</td></tr>
-<tr><td>DDR5</td><td>1.1 V</td><td>4800–8000+ MT/s</td><td>288-pin but notched differently; two 32-bit channels per stick; on-module power management and on-die ECC</td></tr>
-</tbody></table></div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ram-notches.webp" aria-label="Enlarge DDR key positions" title="Open full size"><img width="670" height="318" loading="lazy" decoding="async" alt="DDR and DDR2 memory modules aligned to show the offset between the notches" src="../assets/visuals/ram-notches.webp"></a><figcaption><strong>DDR key positions</strong>DDR at the top and DDR2 below. The notch positions distinguish the two generations.<small><a href="https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg">Jérôme Blum (Wagner51)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+</div>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>DDR3</h3>
+<b class="prompt">Voltage</b>
+<p>1.5 V (1.35 V for DDR3L)</p>
+<b class="prompt">Typical speeds</b>
+<p>800–2133 MT/s</p>
+<b class="prompt">Notes</b>
+<p>240-pin DIMM</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DDR4</h3>
+<b class="prompt">Voltage</b>
+<p>1.2 V</p>
+<b class="prompt">Typical speeds</b>
+<p>2133–3200 MT/s (more with overclocking)</p>
+<b class="prompt">Notes</b>
+<p>288-pin DIMM</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ddr4-module.webp" aria-label="Enlarge DDR4 DIMM" title="Open full size"><img width="700" height="268" loading="lazy" decoding="async" alt="A DDR4 desktop memory module showing its edge contacts and notch" src="../assets/visuals/ddr4-module.webp"></a><figcaption><strong>DDR4 DIMM</strong>A desktop DDR4 DIMM. The notch lines up with a key in the matching slot.<small><a href="https://commons.wikimedia.org/wiki/File:RAM_Module_%28SDRAM-DDR4%29.jpg">ElooKoN</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>DDR5</h3>
+<b class="prompt">Voltage</b>
+<p>1.1 V</p>
+<b class="prompt">Typical speeds</b>
+<p>4800–8000+ MT/s</p>
+<b class="prompt">Notes</b>
+<p>288-pin but notched differently; two 32-bit channels per stick; on-module power management and on-die ECC</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ddr5-dimm.webp" aria-label="Enlarge DDR5 DIMM" title="Open full size"><img width="700" height="348" loading="lazy" decoding="async" alt="A full-size DDR5 memory module photographed with a scale" src="../assets/visuals/ddr5-dimm.webp"></a><figcaption><strong>DDR5 DIMM</strong>A DDR5 DIMM. Use the board specifications and the module&#x27;s notch to check compatibility.<small><a href="https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_%28with_scale%29_IMGP6298_smial_wp.jpg">Rainer Knäpper</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
+</div>
+</div>
+</div>
+
 <p>A label such as DDR4-3200 or PC4-25600 describes the same module: 3,200 million transfers per second × 8 bytes = 25,600 MB/s. If modules of different speeds are mixed, all of them run at the speed of the slowest.</p>
 <p>CAS latency (CL) is the number of clock cycles the RAM waits before returning data. Lower is faster at the same clock speed.</p>
 
-<h2>ECC vs non-ECC</h2>
+<h2 id="part-3">ECC vs non-ECC</h2>
 <p>ECC (error-correcting code) memory stores extra check bits so it can detect and fix single-bit errors on the fly. Servers and workstations use it because a flipped bit can corrupt a database or crash a long calculation. ECC needs a CPU and motherboard that support it, costs more, and is slightly slower. Consumer desktops and laptops use non-ECC. You generally cannot mix ECC and non-ECC modules. Registered (buffered) ECC is a further server variant that adds a register chip so the board can hold more modules.</p>
 
-<h2>Channel configurations</h2>
-<div class="study-photos">
-<figure class="study-photo"><img width="670" height="277" loading="lazy" decoding="async" alt="Four unoccupied DIMM slots with retaining latches on a motherboard" src="../assets/visuals/dimm-slots.webp"><figcaption>DIMM slots hold memory modules. Follow the board manual when choosing a slot for each module.<small><a href="https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg">Project Kei</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Memory modules seated in motherboard sockets" src="../assets/visuals/ram-seated.webp"><figcaption>Installed DIMMs sit straight in their slots and are held by the slot latches.<small><a href="https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG">Chrihern</a> · Public domain</small></figcaption></figure>
-</div>
+<h2 id="part-4">Channel configurations</h2>
+
 <p>The memory controller in the CPU talks to RAM over channels. Each channel is a separate path, so two channels deliver roughly twice the bandwidth of one. Install matching modules in matching slots (usually colour-coded, or slots 2 and 4 per the manual) to enable dual channel. One 16 GB stick runs single channel; two 8 GB sticks in the right slots run dual channel and are faster. Workstation and server platforms offer quad, six-channel and eight-channel memory.</p>
-<div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/dimm-slots.webp" aria-label="Enlarge DIMM slots" title="Open full size"><img width="670" height="277" loading="lazy" decoding="async" alt="Four unoccupied DIMM slots with retaining latches on a motherboard" src="../assets/visuals/dimm-slots.webp"></a><figcaption><strong>DIMM slots</strong>DIMM slots hold memory modules. Follow the board manual when choosing a slot for each module.<small><a href="https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg">Project Kei</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ram-seated.webp" aria-label="Enlarge Seated DIMMs" title="Open full size"><img width="700" height="525" loading="lazy" decoding="async" alt="Memory modules seated in motherboard sockets" src="../assets/visuals/ram-seated.webp"></a><figcaption><strong>Seated DIMMs</strong>Installed DIMMs sit straight in their slots and are held by the slot latches.<small><a href="https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG">Chrihern</a> · Public domain</small></figcaption></figure>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-3"> I know this objective</label>
+<div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Two identical modules are installed but the system reports one active channel. What would you check?</summary>
+<p>Find the two-module layout in the board manual. Both modules may sit on one channel. Many boards call for A2 and B2 first.</p></details>
+</div>
+<details class="exam-goal"><summary>Exam objective 3.3</summary><p class="goal">Official wording: compare and contrast RAM characteristics.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-3"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-2.html">← 3.2 Cables and connectors</a><a rel="next" href="../learn/c1-3-4.html">3.4 Storage devices and RAID →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-2.html">← 3.2 Cables and connectors</a><a rel="next" href="../learn/c1-3-4.html">3.4 Storage devices and RAID →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"A server needs RAM that can detect and correct single-bit errors. Which type should be purchased?","o":["ECC","Non-ECC","SODIMM","DDR3L"],"a":0,"e":"ECC (error-correcting code) memory adds check bits to detect and fix single-bit errors. It needs a CPU and board that support it.","topic":"c1-3-3"},{"q":"A user installs one 16 GB DDR5 module. Performance would improve most by doing what?","o":["Using two matching 8 GB modules in the correct paired slots for dual channel","Installing one more module of DDR4","Moving the module to the slot nearest the CPU","Enabling XMP on a single module"],"a":0,"e":"Two matching modules in paired slots run in dual-channel mode, roughly doubling memory bandwidth. DDR4 won't fit a DDR5 board.","topic":"c1-3-3"},{"q":"A technician has a DDR4 desktop DIMM and a motherboard that accepts only DDR5. Why should they use a different module?","o":["The generation, notch position, and electrical interface are different","The module needs a faster CPU first","The module must be booted once in single-channel mode","The module will work after changing the file system"],"a":0,"e":"DDR generations have distinct electrical interfaces and physical keying. Use a memory type supported by the motherboard.","topic":"c1-3-3"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"A server needs RAM that can detect and correct single-bit errors. Which type should be purchased?","o":["ECC","Non-ECC","SODIMM","DDR3L"],"a":0,"e":"ECC (error-correcting code) memory adds check bits to detect and fix single-bit errors. It needs a CPU and board that support it.","topic":"c1-3-3"},{"q":"A user installs one 16 GB DDR5 module. Performance would improve most by doing what?","o":["Using two matching 8 GB modules in the correct paired slots for dual channel","Installing one more module of DDR4","Moving the module to the slot nearest the CPU","Enabling XMP on a single module"],"a":0,"e":"Two matching modules in paired slots run in dual-channel mode, roughly doubling memory bandwidth. DDR4 won't fit a DDR5 board.","topic":"c1-3-3"},{"q":"A technician has a DDR4 desktop DIMM and a motherboard that accepts only DDR5. Why should they use a different module?","o":["The generation, notch position, and electrical interface are different","The module needs a faster CPU first","The module must be booted once in single-channel mode","The module will work after changing the file system"],"a":0,"e":"DDR generations have distinct electrical interfaces and physical keying. Use a memory type supported by the motherboard.","topic":"c1-3-3"},{"q":"A board has two memory slots and supports 8 GB per slot. What is its maximum installed capacity?","o":["16 GB","4 GB","8 GB","32 GB"],"a":0,"e":"Two slots multiplied by 8 GB each give a 16 GB limit.","topic":"c1-3-3"},{"q":"A module labelled DDR4-3200 is installed at its rated speed. What does 3200 describe?","o":["Transfer rate in MT/s","Capacity in MB","Clock speed in GHz","Number of connector pins"],"a":0,"e":"The number gives millions of transfers per second. Double data rate memory transfers on both clock edges.","topic":"c1-3-3"},{"q":"What does a lower CAS latency mean when two compatible modules run at the same transfer rate?","o":["Fewer clock cycles before data is returned after a column read request","More physical channels","A higher memory capacity","Support for an additional DDR generation"],"a":0,"e":"CAS latency counts clock cycles. At the same clock speed, fewer cycles mean less delay for that operation.","topic":"c1-3-3"}]}</script>
 </body>
 </html>

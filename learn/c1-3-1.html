@@ -117,39 +117,86 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.1</li></ol></nav><section class="obj" id="c1-3-1">
 <h1><span class="n">3.1</span> Display types and attributes</h1>
-
-<p class="goal">Official wording: compare and contrast display components and attributes.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Start with the light source. Then compare how many pixels fit on the screen, how often the image refreshes and how colours look from an angle.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Panel types</a><a href="#part-2">Other display components</a><a href="#part-3">Attributes</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>How two common displays create an image</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:100.0000%;--icon-y:42.8571%"></span><span class="study-node-text"><b>LCD</b><span>Liquid crystals filter a backlight</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:85.7143%"></span><span class="study-node-text"><b>OLED</b><span>Each pixel emits its own light</span></span></li></ul></figure>
-<div class="study-photos">
-<figure class="study-photo"><img width="780" height="520" loading="lazy" decoding="async" alt="Magnified rows of red, green and blue LCD subpixels" src="../assets/visuals/subpixels.webp"><figcaption>A close-up of red, green and blue LCD subpixels.<small><a href="https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg">Politelyinsulting</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="520" height="520" loading="lazy" decoding="async" alt="A magnified subpixel pattern from an LG OLED panel" src="../assets/visuals/oled-subpixels.webp"><figcaption>OLED subpixels emit their own light. Their arrangement varies by panel.<small><a href="https://commons.wikimedia.org/wiki/File:OLED_SUBPIXELS.jpg">TECH EDU</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-</div>
 <div class="lesson-content">
 <p>An LCD screen does not make its own light. A backlight shines through a layer of liquid crystals that twist to block or pass light, and colour filters make each pixel red, green or blue. OLED is different: every pixel is its own tiny light. Almost every display question comes back to that difference.</p>
-
-<h2>Panel types</h2>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Type</th><th>Strengths</th><th>Weaknesses</th><th>Best for</th></tr></thead>
-<tbody>
-<tr><td data-l="Type">LCD: TN (twisted nematic)</td><td data-l="Strengths">Fastest response time, cheapest</td><td data-l="Weak">Poor viewing angles (colours shift when viewed from the side), weakest colour</td><td data-l="Best for">Competitive gaming, budget monitors</td></tr>
-<tr><td data-l="Type">LCD: IPS (in-plane switching)</td><td data-l="Strengths">Best colour accuracy and widest viewing angles of the LCDs</td><td data-l="Weak">Higher cost, "IPS glow" in dark scenes, slightly slower than TN</td><td data-l="Best for">Photo and video editing, general office use</td></tr>
-<tr><td data-l="Type">LCD: VA (vertical alignment)</td><td data-l="Strengths">Best contrast and deepest blacks of the LCDs</td><td data-l="Weak">Slower response can cause smearing in fast motion; viewing angles between TN and IPS</td><td data-l="Best for">Movies, general use</td></tr>
-<tr><td data-l="Type">OLED (organic LED)</td><td data-l="Strengths">Each pixel lights itself and turns fully off: perfect black, infinite contrast, very fast, thin, flexible</td><td data-l="Weak">Burn-in from static images (taskbars, logos), lower peak brightness, cost</td><td data-l="Best for">Phones, premium laptops and TVs</td></tr>
-<tr><td data-l="Type">Mini-LED</td><td data-l="Strengths">An LCD with thousands of tiny LEDs in the backlight, grouped into dimming zones, so dark parts of the picture really are dark; very bright, no burn-in</td><td data-l="Weak">Some "blooming" (halo) around bright objects on black; cost</td><td data-l="Best for">HDR content, high-end laptops and TVs</td></tr>
-</tbody></table></div>
-
-<h2>Other display components</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="670" height="424" loading="lazy" decoding="async" alt="A partially disassembled LCD display photographed through a microscope" src="../assets/visuals/lcd-layers.webp"><figcaption>A close-up of a partially disassembled LCD panel.<small><a href="https://commons.wikimedia.org/wiki/File:LCD_display.jpg">Sdk16420</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
-<figure class="study-photo"><img width="700" height="79" loading="lazy" decoding="async" alt="A narrow circuit board used to drive a CCFL backlight" src="../assets/visuals/ccfl-backlight-inverter.webp"><figcaption>An older CCFL inverter supplies the power needed by a fluorescent backlight.<small><a href="https://commons.wikimedia.org/wiki/File:CCFL_Inverter.jpg">Neotesla</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/subpixels.webp" aria-label="Enlarge LCD subpixels" title="Open full size"><img width="780" height="520" loading="lazy" decoding="async" alt="Magnified rows of red, green and blue LCD subpixels" src="../assets/visuals/subpixels.webp"></a><figcaption><strong>LCD subpixels</strong>A close-up of red, green and blue LCD subpixels.<small><a href="https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg">Politelyinsulting</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/lcd-layers.webp" aria-label="Enlarge LCD panel layers" title="Open full size"><img width="670" height="424" loading="lazy" decoding="async" alt="A partially disassembled LCD display photographed through a microscope" src="../assets/visuals/lcd-layers.webp"></a><figcaption><strong>LCD panel layers</strong>A close-up of a partially disassembled LCD panel.<small><a href="https://commons.wikimedia.org/wiki/File:LCD_display.jpg">Sdk16420</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
+
+<h2 id="part-1">Panel types</h2>
+<div class="concepts">
+<div class="concept">
+<div class="explanation"><h3>LCD: TN (twisted nematic)</h3>
+<b class="prompt">Strengths</b>
+<p>Fastest response time, cheapest</p>
+<b class="prompt">Weaknesses</b>
+<p>Poor viewing angles (colours shift when viewed from the side), weakest colour</p>
+<b class="prompt">Best for</b>
+<p>Competitive gaming, budget monitors</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>LCD: IPS (in-plane switching)</h3>
+<b class="prompt">Strengths</b>
+<p>Best colour accuracy and widest viewing angles of the LCDs</p>
+<b class="prompt">Weaknesses</b>
+<p>Higher cost, "IPS glow" in dark scenes, slightly slower than TN</p>
+<b class="prompt">Best for</b>
+<p>Photo and video editing, general office use</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>LCD: VA (vertical alignment)</h3>
+<b class="prompt">Strengths</b>
+<p>Best contrast and deepest blacks of the LCDs</p>
+<b class="prompt">Weaknesses</b>
+<p>Slower response can cause smearing in fast motion; viewing angles between TN and IPS</p>
+<b class="prompt">Best for</b>
+<p>Movies, general use</p>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>OLED (organic LED)</h3>
+<b class="prompt">Strengths</b>
+<p>Each pixel lights itself and turns fully off: perfect black, infinite contrast, very fast, thin, flexible</p>
+<b class="prompt">Weaknesses</b>
+<p>Burn-in from static images (taskbars, logos), lower peak brightness, cost</p>
+<b class="prompt">Best for</b>
+<p>Phones, premium laptops and TVs</p>
+</div>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/oled-subpixels.webp" aria-label="Enlarge OLED subpixels" title="Open full size"><img width="520" height="520" loading="lazy" decoding="async" alt="A magnified subpixel pattern from an LG OLED panel" src="../assets/visuals/oled-subpixels.webp"></a><figcaption><strong>OLED subpixels</strong>OLED subpixels emit their own light. Their arrangement varies by panel.<small><a href="https://commons.wikimedia.org/wiki/File:OLED_SUBPIXELS.jpg">TECH EDU</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+</div>
+<div class="concept">
+<div class="explanation"><h3>Mini-LED</h3>
+<b class="prompt">Strengths</b>
+<p>An LCD with thousands of tiny LEDs in the backlight, grouped into dimming zones, so dark parts of the picture really are dark; very bright, no burn-in</p>
+<b class="prompt">Weaknesses</b>
+<p>Some "blooming" (halo) around bright objects on black; cost</p>
+<b class="prompt">Best for</b>
+<p>HDR content, high-end laptops and TVs</p>
+</div>
+</div>
+</div>
+
+<h2 id="part-2">Other display components</h2>
+
 <p><b>Touch screen / digitizer.</b> The digitizer is the transparent layer over the display that senses touch and converts it into coordinates. It is separate from the display panel itself, so a phone can show a perfect image but ignore touches (digitizer fault), or respond to touch with a black screen (display fault). Most current devices use capacitive digitizers that sense the electrical charge of a finger.</p>
 <p><b>Inverter.</b> Older LCDs used CCFL (cold cathode fluorescent lamp) backlights, which need high-voltage AC. The inverter board converts the laptop's DC power into that AC. A failed inverter or CCFL gives a very dim image that you can just see with a flashlight shone on the screen. LED-backlit screens don't need an inverter, which is why the fault is now uncommon.</p>
-
-<h2>Attributes</h2>
 <div class="study-photos">
-<figure class="study-photo"><img width="360" height="540" loading="lazy" decoding="async" alt="The back of a monitor attached to a VESA mounting arm" src="../assets/visuals/vesa-bracket.webp"><figcaption>A VESA bracket attaches to a matching pattern of mounting points on the monitor.<small><a href="https://commons.wikimedia.org/wiki/File:Samsung_monitor_with_VESA_mount.jpg">Espen Klem</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/ccfl-backlight-inverter.webp" aria-label="Enlarge CCFL inverter" title="Open full size"><img width="700" height="79" loading="lazy" decoding="async" alt="A narrow circuit board used to drive a CCFL backlight" src="../assets/visuals/ccfl-backlight-inverter.webp"></a><figcaption><strong>CCFL inverter</strong>An older CCFL inverter supplies the power needed by a fluorescent backlight.<small><a href="https://commons.wikimedia.org/wiki/File:CCFL_Inverter.jpg">Neotesla</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
 </div>
+
+<h2 id="part-3">Attributes</h2>
+<p><b>VESA mounting</b> describes the hole pattern on the display. Match the bracket to that pattern and the weight of the screen.</p>
+<div class="study-photos">
+<figure class="study-photo"><a class="study-image-zoom" href="../assets/visuals/vesa-bracket.webp" aria-label="Enlarge VESA mount" title="Open full size"><img width="360" height="540" loading="lazy" decoding="async" alt="The back of a monitor attached to a VESA mounting arm" src="../assets/visuals/vesa-bracket.webp"></a><figcaption><strong>VESA mount</strong>A VESA bracket attaches to a matching pattern of mounting points on the monitor.<small><a href="https://commons.wikimedia.org/wiki/File:Samsung_monitor_with_VESA_mount.jpg">Espen Klem</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure>
+</div>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Attribute</th><th>Meaning</th><th>Example numbers</th></tr></thead>
 <tbody>
@@ -158,14 +205,16 @@
 <tr><td data-l="Attribute">Refresh rate</td><td data-l="Meaning">How many times per second the screen redraws, in hertz. Higher feels smoother. Needs a cable and GPU that can deliver it.</td><td data-l="Numbers">60 Hz office, 120–144 Hz phones and laptops, 240 Hz+ gaming</td></tr>
 <tr><td data-l="Attribute">Colour gamut</td><td data-l="Meaning">The range of colours the panel can show, given as a percentage of a standard colour space.</td><td data-l="Numbers">100% sRGB for web work; DCI-P3 for video; Adobe RGB for print</td></tr>
 </tbody></table></div>
-<div class="trap"><b>Trap.</b> A 144 Hz monitor stuck at 60 Hz: check the cable (an old HDMI version or a single-link DVI cable may not support it) and the refresh rate setting in Windows display settings.</div>
+<div class="trap"><b>Common mistake.</b> A 144 Hz monitor stuck at 60 Hz: check the cable (an old HDMI version or a single-link DVI cable may not support it) and the refresh rate setting in Windows display settings.</div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>Two monitors have 1920 × 1080 pixels. Why does small text look sharper on the smaller one at the same distance?</summary>
+<p>The same pixels occupy less space. The smaller panel has more pixels per inch, so the edges of letters look finer.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c1-3-1"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 3.1</summary><p class="goal">Official wording: compare and contrast display components and attributes.</p></details><label class="done"><input type="checkbox" data-learn="c1-3-1"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-8.html">← 2.8 Networking tools</a><a rel="next" href="../learn/c1-3-2.html">3.2 Cables and connectors →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-8.html">← 2.8 Networking tools</a><a rel="next" href="../learn/c1-3-2.html">3.2 Cables and connectors →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"Which display panel type offers the best colour accuracy and widest viewing angles among LCDs?","o":["IPS","TN","VA","CCFL"],"a":0,"e":"IPS panels have the best colour and viewing angles of the LCD types. TN is fastest and cheapest; VA has the best contrast.","topic":"c1-3-1"},{"q":"A laptop display is extremely dim but the image is faintly visible with a flashlight. The laptop uses an older CCFL backlight. Which part most likely failed?","o":["The inverter or backlight","The digitizer","The GPU","The display cable's audio lines"],"a":0,"e":"An image visible only with a flashlight means the panel works but there's no backlight. On CCFL screens the inverter (or the lamp) is the usual cause.","topic":"c1-3-1"},{"q":"Which display technology produces light at each pixel without a separate backlight?","o":["OLED","IPS LCD","TN LCD","VA LCD"],"a":0,"e":"OLED pixels emit their own light. IPS, TN, and VA are LCD panel types that use a backlight.","topic":"c1-3-1"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which display panel type offers the best colour accuracy and widest viewing angles among LCDs?","o":["IPS","TN","VA","CCFL"],"a":0,"e":"IPS panels have the best colour and viewing angles of the LCD types. TN is fastest and cheapest; VA has the best contrast.","topic":"c1-3-1"},{"q":"A laptop display is extremely dim but the image is faintly visible with a flashlight. The laptop uses an older CCFL backlight. Which part most likely failed?","o":["The inverter or backlight","The digitizer","The GPU","The display cable's audio lines"],"a":0,"e":"An image visible only with a flashlight means the panel works but there's no backlight. On CCFL screens the inverter (or the lamp) is the usual cause.","topic":"c1-3-1"},{"q":"Which display technology produces light at each pixel without a separate backlight?","o":["OLED","IPS LCD","TN LCD","VA LCD"],"a":0,"e":"OLED pixels emit their own light. IPS, TN, and VA are LCD panel types that use a backlight.","topic":"c1-3-1"},{"q":"A display changes from 60 Hz to 120 Hz at the same resolution. Which attribute doubled?","o":["Refresh rate","Pixel density","Colour gamut","Aspect ratio"],"a":0,"e":"Hertz measures refresh cycles per second. The panel can refresh twice as often.","topic":"c1-3-1"},{"q":"Which attribute increases when a 27-inch panel is replaced by a 21-inch panel with the same pixel dimensions?","o":["Refresh rate","Pixel density","Colour gamut","Aspect ratio"],"a":1,"e":"The same number of pixels occupies fewer inches, raising the pixels per inch.","topic":"c1-3-1"},{"q":"A designer needs a panel that covers a particular range of printable colours. Which specification matters most?","o":["Refresh rate","Pixel density","Colour gamut","Aspect ratio"],"a":2,"e":"The gamut describes the set of colours the display can reproduce.","topic":"c1-3-1"}]}</script>
 </body>
 </html>

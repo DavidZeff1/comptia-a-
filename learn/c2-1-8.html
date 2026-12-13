@@ -117,12 +117,11 @@
 <article class="view">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 2</li><li><a href="../learn/c2d1.html">1.0 Operating systems</a></li><li aria-current="page">1.8</li></ol></nav><section class="obj" id="c2-1-8">
 <h1><span class="n">1.8</span> macOS</h1>
-
-<p class="goal">Official wording: explain common features and tools of the macOS/desktop operating system.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<p class="overview">Choose the Mac tool by its job. Finder browses files, Spotlight searches, Activity Monitor shows running processes and Disk Utility manages volumes.</p><div class="lesson-actions"><details class="outline"><summary>In this lesson</summary><nav aria-label="Lesson sections"><a href="#part-1">Installing and removing applications</a><a href="#part-2">System folders</a><a href="#part-3">Apple ID and corporate restrictions</a><a href="#part-4">Best practices</a><a href="#part-5">System Preferences (System Settings)</a><a href="#part-6">Features</a><a href="#part-7">Tools</a></nav></details><a href="#recall">Recall exercise</a><a href="#quiz">Quiz · 6 questions</a></div>
 <figure class="study-visual study-compare"><figcaption>Recognize common macOS tools</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Finder</b><span>Browse files and folders</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Spotlight</b><span>Search and open apps or files</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>Disk Utility</b><span>Manage and repair volumes</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:14.2857%"></span><span class="study-node-text"><b>Time Machine</b><span>Back up and recover files</span></span></li></ul></figure>
 <div class="lesson-content">
 
-<h2>Installing and removing applications</h2>
+<h2 id="part-1">Installing and removing applications</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>What it is</th></tr></thead>
 <tbody>
@@ -134,7 +133,7 @@
 </tbody></table></div>
 <p>Gatekeeper blocks apps that aren't from the App Store or an identified (notarised) developer. To open one deliberately: right-click → Open, or System Settings → Privacy &amp; Security → Open Anyway.</p>
 
-<h2>System folders</h2>
+<h2 id="part-2">System folders</h2>
 <div class="scroll"><table class="plain">
 <tbody>
 <tr><td><code>/Applications</code></td><td>Apps for all users</td></tr>
@@ -144,10 +143,10 @@
 <tr><td><code>/Users/username/Library</code> (~/Library)</td><td>One user's app preferences, caches and support files. Hidden by default. Deleting an app's folder here resets its settings.</td></tr>
 </tbody></table></div>
 
-<h2>Apple ID and corporate restrictions</h2>
+<h2 id="part-3">Apple ID and corporate restrictions</h2>
 <p>The Apple ID (Apple Account) signs in to the App Store, iCloud, iMessage and FaceTime and links the Mac to Find My. In companies, Macs are enrolled in MDM (often through Apple Business Manager) so IT can manage them, and policies may restrict personal Apple IDs, iCloud Drive sync of work files, or App Store access. Managed Apple IDs are owned by the organisation.</p>
 
-<h2>Best practices</h2>
+<h2 id="part-4">Best practices</h2>
 <ul>
 <li><b>Backups:</b> Time Machine to an external drive or network storage; automatic hourly snapshots.</li>
 <li><b>Antivirus:</b> macOS includes XProtect (built-in malware signatures) and Gatekeeper; businesses often add an endpoint security product, because Macs do get malware.</li>
@@ -155,10 +154,10 @@
 <li><b>Rapid Security Response (RSR):</b> small urgent security fixes Apple can push between full updates, without a full OS update; they may need only a quick restart and can be removed. Apple has since folded this into "Background Security Improvements" in newer versions, but the exam uses the RSR name.</li>
 </ul>
 
-<h2>System Preferences (System Settings)</h2>
+<h2 id="part-5">System Preferences (System Settings)</h2>
 <p>Renamed System Settings in macOS Ventura (2022). The objective's panes: <b>Displays</b> (resolution, arrangement, Night Shift, external monitors), <b>Network</b> (Wi-Fi, Ethernet, VPN, DNS, proxies, service order), <b>Printers &amp; Scanners</b> (add printers; AirPrint printers appear automatically), <b>Privacy</b> (Privacy &amp; Security: per-app access to camera, microphone, files, screen recording, Full Disk Access), <b>Accessibility</b> (VoiceOver, Zoom, display and pointer aids), <b>Time Machine</b> (backup destination and options).</p>
 
-<h2>Features</h2>
+<h2 id="part-6">Features</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
 <tbody>
@@ -173,7 +172,7 @@
 <tr><td data-l="Feature">Continuity</td><td data-l="Does">Features that make Apple devices work together when signed in to the same Apple ID: Handoff (start on iPhone, continue on Mac), Universal Clipboard, AirDrop, Sidecar (iPad as second screen), iPhone calls and texts on the Mac, Continuity Camera.</td></tr>
 </tbody></table></div>
 
-<h2>Tools</h2>
+<h2 id="part-7">Tools</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
 <tbody>
@@ -182,13 +181,15 @@
 <tr><td data-l="Tool">Terminal</td><td data-l="Does">The command-line app. Runs zsh by default and accepts Unix commands (ls, cd, sudo and the Linux commands in 1.9).</td></tr>
 <tr><td data-l="Tool">Force Quit</td><td data-l="Does">Closes a frozen app. Command+Option+Esc or Apple menu → Force Quit. The Mac equivalent of ending a task in Task Manager. Activity Monitor is the closer equivalent of Task Manager.</td></tr>
 </tbody></table></div>
+<details class="recall" id="recall"><summary><b>Check your understanding</b>A Mac responds normally, but one app stops responding. Why try Force Quit before restarting?</summary>
+<p>Force Quit targets the affected app. Other programs can stay open, though unsaved work in the frozen app may be lost.</p></details>
 </div>
-<label class="done"><input type="checkbox" data-learn="c2-1-8"> I know this objective</label>
+<details class="exam-goal"><summary>Exam objective 1.8</summary><p class="goal">Official wording: explain common features and tools of the macOS/desktop operating system.</p></details><label class="done"><input type="checkbox" data-learn="c2-1-8"> I know this objective</label>
 </section>
-<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-7.html">← 1.7 Windows networking on a client</a><a rel="next" href="../learn/c2-1-9.html">1.9 Linux →</a></nav>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">6 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c2-1-7.html">← 1.7 Windows networking on a client</a><a rel="next" href="../learn/c2-1-9.html">1.9 Linux →</a></nav>
 </article>
   </main>
 </div>
-<script id="page-data" type="application/json">{"questions":[{"q":"On macOS, which feature provides full-disk encryption of the startup drive?","o":["FileVault","Keychain","Time Machine","Gatekeeper"],"a":0,"e":"FileVault is macOS full-disk encryption, the equivalent of BitLocker. Keychain stores passwords.","topic":"c2-1-8"},{"q":"A Mac app is frozen and won't respond. Which keyboard shortcut opens Force Quit?","o":["Command+Option+Esc","Ctrl+Alt+Del","Command+Space","Ctrl+Shift+Esc"],"a":0,"e":"Command+Option+Esc opens Force Quit on macOS. Command+Space opens Spotlight; Ctrl+Shift+Esc is Task Manager on Windows.","topic":"c2-1-8"},{"q":"A Mac user deleted a document yesterday and had configured automatic backups. Which built-in tool can retrieve an older copy?","o":["Time Machine","Disk Utility","Spotlight","Activity Monitor"],"a":0,"e":"Time Machine creates backups and lets a user restore a file from a previous snapshot.","topic":"c2-1-8"}]}</script>
+<script id="page-data" type="application/json">{"questions":[{"q":"On macOS, which feature provides full-disk encryption of the startup drive?","o":["FileVault","Keychain","Time Machine","Gatekeeper"],"a":0,"e":"FileVault is macOS full-disk encryption, the equivalent of BitLocker. Keychain stores passwords.","topic":"c2-1-8"},{"q":"A Mac app is frozen and won't respond. Which keyboard shortcut opens Force Quit?","o":["Command+Option+Esc","Ctrl+Alt+Del","Command+Space","Ctrl+Shift+Esc"],"a":0,"e":"Command+Option+Esc opens Force Quit on macOS. Command+Space opens Spotlight; Ctrl+Shift+Esc is Task Manager on Windows.","topic":"c2-1-8"},{"q":"A Mac user deleted a document yesterday and had configured automatic backups. Which built-in tool can retrieve an older copy?","o":["Time Machine","Disk Utility","Spotlight","Activity Monitor"],"a":0,"e":"Time Machine creates backups and lets a user restore a file from a previous snapshot.","topic":"c2-1-8"},{"q":"Which macOS search feature opens with Command–Space by default and can launch an app by name?","o":["Spotlight","Activity Monitor","Disk Utility","Finder"],"a":0,"e":"Spotlight searches indexed content and applications from a single search field.","topic":"c2-1-8"},{"q":"Which Mac tool shows per-process CPU and memory use when a fan runs continuously?","o":["Spotlight","Activity Monitor","Disk Utility","Finder"],"a":1,"e":"Activity Monitor shows running processes and their resource use.","topic":"c2-1-8"},{"q":"Which built-in Mac utility provides First Aid for checking a volume’s file system?","o":["Spotlight","Activity Monitor","Disk Utility","Finder"],"a":2,"e":"Disk Utility manages disks and volumes and includes First Aid for file-system checks.","topic":"c2-1-8"}]}</script>
 </body>
 </html>
