@@ -220,7 +220,7 @@
       ["cpu", "4+4-pin EPS", "CPU power"],
       ["monitor", "PCIe power", "Graphics card power"]
     ],
-    "photos": ["power-supply", "modular-psu", "atx-board-power"]
+    "photos": ["power-supply", "modular-psu", "atx-board-power", "pcie-power-plug"]
   },
   "c1-3-7": {
     "title": "Put a shared printer into service",
@@ -326,7 +326,7 @@
       ["file-text", "Looks correct", "Check the client queue, driver or network"],
       ["wrench", "Shows the fault", "Check supplies, paper path or print engine"]
     ],
-    "photos": ["multifunction", "paper-jam"]
+    "photos": ["multifunction", "paper-jam", "open-printer"]
   },
   "c2-1-1": {
     "title": "Choose a file system for the intended device",

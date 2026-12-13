@@ -21,6 +21,7 @@
 <tr><td data-l="Symptom">Inaccurate system date/time</td><td data-l="Causes">Dead CMOS battery (CR2032), so the clock resets every time power is removed. Also causes lost BIOS settings.</td><td data-l="Do">Replace the CMOS battery, then reset the time and BIOS settings. Configure NTP time sync.</td></tr>
 </tbody></table></div>
 <div class="tip"><b>Exam tip.</b> The clock resetting to a date years in the past after every shutdown is always the CMOS battery.</div>
+<!--PHOTOS:memory-test-errors-->
 </section>
 
 <section class="obj" id="c1-5-2">
@@ -43,6 +44,7 @@
 <tr><td data-l="Symptom">Array missing</td><td data-l="Cause">RAID controller failure, controller reset to defaults (RAID mode switched to AHCI in UEFI), missing RAID driver after an OS reinstall.</td><td data-l="Do">Check controller settings and the RAID utility; import the foreign configuration; install the driver. Never initialise the array, which erases it.</td></tr>
 <tr><td data-l="Symptom">Audible alarms</td><td data-l="Cause">Hardware RAID controllers and NAS units beep when an array is degraded or a drive has failed.</td><td data-l="Do">Check the management console, identify and replace the failed drive, then silence the alarm.</td></tr>
 </tbody></table></div>
+<!--PHOTOS:drive-error-log-->
 </section>
 
 <section class="obj" id="c1-5-3">
@@ -65,6 +67,7 @@
 <tr><td data-l="Symptom">Sizing issues</td><td data-l="Cause">Wrong resolution or scaling, overscan on TVs cutting off the edges, wrong aspect ratio setting.</td><td data-l="Do">Set the native resolution and correct scaling; turn off overscan or set "just scan" on the TV.</td></tr>
 <tr><td data-l="Symptom">Distorted image</td><td data-l="Cause">Keystone effect: a projector angled up or down produces a trapezoid image. Also wrong resolution or aspect ratio, damaged cable, failing GPU (artifacts, coloured blocks).</td><td data-l="Do">Use the projector's keystone correction or level it; fix resolution; test with another GPU.</td></tr>
 </tbody></table></div>
+<!--PHOTOS:dead-lcd-pixel-->
 </section>
 
 <section class="obj" id="c1-5-4">
@@ -109,6 +112,7 @@
 <tr><td data-l="Symptom">Intermittent internet connectivity</td><td data-l="Cause">ISP outage, failing modem or router, overheating router, DHCP lease problems, IP address conflict.</td><td data-l="Do">Check whether all devices are affected, power-cycle modem then router, check the ISP status, update router firmware.</td></tr>
 </tbody></table></div>
 <div class="trap"><b>Trap.</b> "Can ping 8.8.8.8 but can't open websites" is DNS, not the gateway, cable or DHCP.</div>
+<!--PHOTOS:switch-indicators-->
 </section>
 
 <section class="obj" id="c1-5-6">

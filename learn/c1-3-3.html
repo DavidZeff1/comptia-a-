@@ -127,6 +127,9 @@
 <p>RAM holds the programs and data the CPU is using right now. It is volatile, meaning it loses everything when power is cut. Too little RAM forces the OS to move data out to the much slower page file on disk, which is why adding RAM often fixes a sluggish computer.</p>
 
 <h2>Form factors</h2>
+<div class="study-photos">
+<figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A compact DDR5 laptop SO-DIMM viewed from the front" src="../assets/visuals/ddr5-laptop-module.webp"><figcaption>A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.<small><a href="https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg">ITEagle Europe / Sebastiaan Broekhoven</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
 <div class="scroll"><table>
 <thead><tr><th>Form factor</th><th>Where</th><th>Pins (DDR4 / DDR5)</th></tr></thead>
 <tbody>
@@ -137,6 +140,7 @@
 <h2>DDR generations</h2>
 <div class="study-photos">
 <figure class="study-photo"><img width="670" height="318" loading="lazy" decoding="async" alt="DDR and DDR2 memory modules aligned to show the offset between the notches" src="../assets/visuals/ram-notches.webp"><figcaption>DDR at the top and DDR2 below. The notch positions distinguish the two generations.<small><a href="https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg">Jérôme Blum (Wagner51)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><img width="700" height="268" loading="lazy" decoding="async" alt="A DDR4 desktop memory module showing its edge contacts and notch" src="../assets/visuals/ddr4-module.webp"><figcaption>A desktop DDR4 DIMM. The notch lines up with a key in the matching slot.<small><a href="https://commons.wikimedia.org/wiki/File:RAM_Module_%28SDRAM-DDR4%29.jpg">ElooKoN</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 <figure class="study-photo"><img width="700" height="348" loading="lazy" decoding="async" alt="A full-size DDR5 memory module photographed with a scale" src="../assets/visuals/ddr5-dimm.webp"><figcaption>A DDR5 DIMM. Use the board specifications and the module&#x27;s notch to check compatibility.<small><a href="https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_%28with_scale%29_IMGP6298_smial_wp.jpg">Rainer Knäpper</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License</a></small></figcaption></figure>
 <figure class="study-photo"><img width="540" height="540" loading="lazy" decoding="async" alt="A Samsung memory chip soldered to a Motorola Xoom circuit board" src="../assets/visuals/soldered-memory.webp"><figcaption>This tablet&#x27;s memory chip is soldered to the board without a removable memory slot.<small><a href="https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Samsung_K4P4G154EC-FGC1_on_main_board-0122.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
 </div>
@@ -157,6 +161,7 @@
 <h2>Channel configurations</h2>
 <div class="study-photos">
 <figure class="study-photo"><img width="670" height="277" loading="lazy" decoding="async" alt="Four unoccupied DIMM slots with retaining latches on a motherboard" src="../assets/visuals/dimm-slots.webp"><figcaption>DIMM slots hold memory modules. Follow the board manual when choosing a slot for each module.<small><a href="https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg">Project Kei</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+<figure class="study-photo"><img width="700" height="525" loading="lazy" decoding="async" alt="Memory modules seated in motherboard sockets" src="../assets/visuals/ram-seated.webp"><figcaption>Installed DIMMs sit straight in their slots and are held by the slot latches.<small><a href="https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG">Chrihern</a> · Public domain</small></figcaption></figure>
 </div>
 <p>The memory controller in the CPU talks to RAM over channels. Each channel is a separate path, so two channels deliver roughly twice the bandwidth of one. Install matching modules in matching slots (usually colour-coded, or slots 2 and 4 per the manual) to enable dual channel. One 16 GB stick runs single channel; two 8 GB sticks in the right slots run dual channel and are faster. Workstation and server platforms offer quad, six-channel and eight-channel memory.</p>
 <div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>

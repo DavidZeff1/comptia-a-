@@ -1430,5 +1430,372 @@
     "caption": "An example of image persistence on an IPS LCD. A residual image can fade after the display content changes.",
     "width": 700,
     "height": 467
+  },
+  "pcie-slots": {
+    "source": "https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg",
+    "author": "snickerdo",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Short and long PCI Express slots and legacy PCI slots on a motherboard",
+    "caption": "Compare the shorter PCIe slots with the long graphics-card slots and the legacy PCI slots.",
+    "width": 700,
+    "height": 475
+  },
+  "cpu-in-socket": {
+    "source": "https://commons.wikimedia.org/wiki/File:Procesador_instalado_%28installed_in_socket%29.jpg",
+    "author": "sargue",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "A processor seated in a motherboard socket",
+    "caption": "A processor seated in its socket before a cooler is fitted.",
+    "width": 700,
+    "height": 525
+  },
+  "pcie-power-plug": {
+    "source": "https://commons.wikimedia.org/wiki/File:PCIe_6%2B2_connector.jpg",
+    "author": "Cybercobra",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A PCIe power plug split into six-pin and two-pin pieces",
+    "caption": "A 6+2-pin PCIe power lead can supply a graphics card with a six-pin or eight-pin socket.",
+    "width": 700,
+    "height": 387
+  },
+  "ddr4-module": {
+    "source": "https://commons.wikimedia.org/wiki/File:RAM_Module_%28SDRAM-DDR4%29.jpg",
+    "author": "ElooKoN",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A DDR4 desktop memory module showing its edge contacts and notch",
+    "caption": "A desktop DDR4 DIMM. The notch lines up with a key in the matching slot.",
+    "width": 700,
+    "height": 268
+  },
+  "ddr5-laptop-module": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg",
+    "author": "ITEagle Europe / Sebastiaan Broekhoven",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A compact DDR5 laptop SO-DIMM viewed from the front",
+    "caption": "A DDR5 SO-DIMM for compatible laptops. Compare its length and notch with a desktop DIMM.",
+    "width": 540,
+    "height": 540
+  },
+  "emmc-chip": {
+    "source": "https://commons.wikimedia.org/wiki/File:EMMC.jpg",
+    "author": "Toniperis",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Samsung eMMC storage chip",
+    "caption": "eMMC combines flash storage and its controller in a chip that can be soldered to a device board.",
+    "width": 700,
+    "height": 399
+  },
+  "msata-card": {
+    "source": "https://commons.wikimedia.org/wiki/File:MSATA_SSD.jpg",
+    "author": "Useranonymoususer",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A small mSATA solid-state drive card",
+    "caption": "An mSATA SSD is an older compact SATA form factor.",
+    "width": 262,
+    "height": 540
+  },
+  "powered-esata": {
+    "source": "https://commons.wikimedia.org/wiki/File:Esatap_port.JPG",
+    "author": "Ruggero Turra",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A laptop port labeled eSATA with a USB combination opening",
+    "caption": "An eSATAp combination port, an older connection for external SATA devices.",
+    "width": 700,
+    "height": 368
+  },
+  "u2-ssd": {
+    "source": "https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD%2C_U.2_%28SFF-8639%29_form-factor.jpg",
+    "author": "Dmitry Nosachev",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A U.2 enterprise NVMe drive with its connector visible",
+    "caption": "An enterprise U.2 SSD. NVMe can be used with several physical form factors.",
+    "width": 700,
+    "height": 401
+  },
+  "hdmi-size-comparison": {
+    "source": "https://commons.wikimedia.org/wiki/File:HDMI_and_Mini_HDMI_connector_compared.jpg",
+    "author": "www.hdmi-experte.com",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Standard HDMI and Mini HDMI plugs photographed together",
+    "caption": "Standard HDMI Type A and smaller Mini HDMI Type C.",
+    "width": 700,
+    "height": 467
+  },
+  "labeled-network-jack": {
+    "source": "https://commons.wikimedia.org/wiki/File:Commercial_RJ45_wall_socket_internals.jpg",
+    "author": "2pem",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An Ethernet wall jack with T568A and T568B wire-color labels",
+    "caption": "The jack shows both T568A and T568B termination markings.",
+    "width": 405,
+    "height": 540
+  },
+  "fiber-distribution-panel": {
+    "source": "https://commons.wikimedia.org/wiki/File:Optical_fibre_distribution_mess_in_France_patch_panel.jpg",
+    "author": "InfosReseaux",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "A fiber distribution panel containing many patch leads",
+    "caption": "A fiber distribution panel brings optical connections together at a patching point.",
+    "width": 405,
+    "height": 540
+  },
+  "coax-cutaway": {
+    "source": "https://commons.wikimedia.org/wiki/File:RG-6_coaxial_cable.png",
+    "author": "Ronibd0",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "The layers of stripped RG-6 coaxial cable",
+    "caption": "RG-6 cutaway showing the center conductor, insulation, shield, and outer jacket.",
+    "width": 700,
+    "height": 465
+  },
+  "sfp-network-card": {
+    "source": "https://commons.wikimedia.org/wiki/File:Qle3442-cu_10gbe_nic.jpg",
+    "author": "Dmitry Nosachev",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A PCIe Ethernet adapter with two SFP+ ports",
+    "caption": "An add-in network adapter with sockets for compatible SFP+ modules or direct-attach cables.",
+    "width": 700,
+    "height": 418
+  },
+  "desktop-rear-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_ports.JPG",
+    "author": "The High Fin Sperm Whale",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Rear connections on a desktop computer",
+    "caption": "The back panel groups common connections such as display, USB, Ethernet, and audio.",
+    "width": 700,
+    "height": 203
+  },
+  "ccfl-backlight-inverter": {
+    "source": "https://commons.wikimedia.org/wiki/File:CCFL_Inverter.jpg",
+    "author": "Neotesla",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A narrow circuit board used to drive a CCFL backlight",
+    "caption": "An older CCFL inverter supplies the power needed by a fluorescent backlight.",
+    "width": 700,
+    "height": 79
+  },
+  "open-printer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Brother_HL-1050_03.jpg",
+    "author": "Hubert Berberich",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A Brother laser printer with its paper input and output trays extended",
+    "caption": "Paper enters through the input tray and exits into the output tray. These are starting points for locating a jam.",
+    "width": 700,
+    "height": 525
+  },
+  "switch-indicators": {
+    "source": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Lit port indicators on switches mounted in a network rack",
+    "caption": "Switch port LEDs can show link or activity. The exact meaning depends on the model.",
+    "width": 700,
+    "height": 467
+  },
+  "multimeter-test": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hands_test_a_small_battery_with_multimeter_probes_at_a_workbench.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Hands using probes from a multimeter on a small battery",
+    "caption": "A multimeter can measure the voltage across a low-voltage battery.",
+    "width": 700,
+    "height": 467
+  },
+  "clogged-laptop-heatsink": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_overheating_due_to_dust-clogged_internal_heatsinks_in_2.5_year_old_laptop.jpg",
+    "author": "Dale Mahalko",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Dust and lint blocking a laptop heatsink",
+    "caption": "Lint between the fan and heatsink can restrict airflow in a laptop.",
+    "width": 700,
+    "height": 525
+  },
+  "dead-lcd-pixel": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lcd_display_dead_pixel.jpg",
+    "author": "Selçuk Oral",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Magnified LCD subpixels with a dark spot near the center",
+    "caption": "The dark spot near the center shows a display defect that stays in one position.",
+    "width": 540,
+    "height": 540
+  },
+  "equipment-asset-tag": {
+    "source": "https://commons.wikimedia.org/wiki/File:Asset-label.jpg",
+    "author": "Aminnooor",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Numbered equipment inventory stickers on sheets",
+    "caption": "Each numbered asset tag can link a physical device to its inventory record.",
+    "width": 700,
+    "height": 467
+  },
+  "desktop-interior": {
+    "source": "https://commons.wikimedia.org/wiki/File:Componentes_de_la_torre_de_un_ordenador.jpg",
+    "author": "Lucia 265878",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A desktop computer with its side panel off and internal components visible",
+    "caption": "An opened tower shows where the motherboard, cooling, drives, and power supply fit.",
+    "width": 556,
+    "height": 540
+  },
+  "fiber-bend-loss": {
+    "source": "https://commons.wikimedia.org/wiki/File:Optical_fiber_with_bend_losses.jpg",
+    "author": "Christophe Finot",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Light visible where an optical fiber is bent",
+    "caption": "Tight bends can cause light to escape the fiber and weaken the received signal.",
+    "width": 700,
+    "height": 228
+  },
+  "ram-seated": {
+    "source": "https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG",
+    "author": "Chrihern",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Memory modules seated in motherboard sockets",
+    "caption": "Installed DIMMs sit straight in their slots and are held by the slot latches.",
+    "width": 700,
+    "height": 525
+  },
+  "three-pin-fan": {
+    "source": "https://commons.wikimedia.org/wiki/File:Three-pin_connector_on_a_computer_fan.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A three-pin computer fan plug at the end of its lead",
+    "caption": "A three-pin fan plug carries power, ground, and a speed-sensing signal.",
+    "width": 700,
+    "height": 525
+  },
+  "ethernet-wall-outlet": {
+    "source": "https://commons.wikimedia.org/wiki/File:CAT-5E-Wall_Outlet.jpg",
+    "author": "GLec",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An Ethernet wall outlet faceplate",
+    "caption": "Devices connect to structured cabling through Ethernet wall outlets.",
+    "width": 590,
+    "height": 540
+  },
+  "vesa-bracket": {
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_monitor_with_VESA_mount.jpg",
+    "author": "Espen Klem",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "The back of a monitor attached to a VESA mounting arm",
+    "caption": "A VESA bracket attaches to a matching pattern of mounting points on the monitor.",
+    "width": 360,
+    "height": 540
+  },
+  "usb-card-reader": {
+    "source": "https://commons.wikimedia.org/wiki/File:Usbcardreader.png",
+    "author": "Alexander Jones",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "An external USB reader with multiple slots for different memory cards",
+    "caption": "A multi-format card reader connects removable memory cards to a computer over USB.",
+    "width": 590,
+    "height": 540
+  },
+  "grub-boot-menu": {
+    "source": "https://commons.wikimedia.org/wiki/File:GRUB_screenshot.png",
+    "author": "GNU GRUB contributors and SF007",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "A GNU GRUB boot menu listing Ubuntu startup choices",
+    "caption": "GRUB lets you choose an operating system or recovery entry at startup.",
+    "width": 580,
+    "height": 320,
+    "kind": "screenshot"
+  },
+  "drive-error-log": {
+    "source": "https://commons.wikimedia.org/wiki/File:GSmartControl_error_log.png",
+    "author": "Toniperis",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An example drive error log displayed in GSmartControl",
+    "caption": "A S.M.A.R.T. tool can display recorded drive errors alongside health information.",
+    "width": 1059,
+    "height": 647,
+    "kind": "screenshot"
+  },
+  "certificate-warning": {
+    "source": "https://commons.wikimedia.org/wiki/File:Self-signed_certificate_warning_on_Firefox_89_screenshot.png",
+    "author": "Mozilla contributors and VulcanSphere",
+    "license": "MPL 2.0",
+    "license_url": "https://www.mozilla.org/en-US/MPL/2.0/",
+    "alt": "Firefox 89 warning about a site's self-signed certificate",
+    "caption": "Example from Firefox 89. The browser could not establish trust in the certificate shown here.",
+    "width": 948,
+    "height": 638,
+    "kind": "screenshot"
+  },
+  "system-monitor": {
+    "source": "https://commons.wikimedia.org/wiki/File:GNOME_System_Monitor_3.32_screenshot.png",
+    "author": "The GNOME Project and VulcanSphere",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "GNOME System Monitor showing CPU, memory, and network graphs",
+    "caption": "GNOME System Monitor plots CPU load, memory use, and network activity.",
+    "width": 1178,
+    "height": 613,
+    "kind": "screenshot"
+  },
+  "linux-disks": {
+    "source": "https://commons.wikimedia.org/wiki/File:GNOME_Disks_3.32_screenshot.png",
+    "author": "The GNOME Project and VulcanSphere",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "GNOME Disks displaying storage devices and the partitions on a selected disk",
+    "caption": "GNOME Disks shows physical drives and their volumes in a graphical interface.",
+    "width": 1280,
+    "height": 587,
+    "kind": "screenshot"
+  },
+  "antivirus-results": {
+    "source": "https://commons.wikimedia.org/wiki/File:ClamTk_5.27.png",
+    "author": "Dave Mauroni",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "A ClamTk scan result listing two possible threats",
+    "caption": "An antivirus scan report lists each finding and shows which action, if any, was taken.",
+    "width": 1189,
+    "height": 657,
+    "kind": "screenshot"
+  },
+  "memory-test-errors": {
+    "source": "https://commons.wikimedia.org/wiki/File:Memtest86%2B_memory_errors.png",
+    "author": "wdwd",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A Memtest86+ screen showing reported memory test errors",
+    "caption": "Reported memory errors give the technician evidence to investigate RAM, memory settings, and motherboard slots.",
+    "width": 1024,
+    "height": 572,
+    "kind": "screenshot"
   }
 }

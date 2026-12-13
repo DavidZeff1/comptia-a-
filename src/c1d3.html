@@ -17,11 +17,12 @@
 </tbody></table></div>
 
 <h3>Other display components</h3>
-<!--PHOTOS:lcd-layers-->
+<!--PHOTOS:lcd-layers,ccfl-backlight-inverter-->
 <p><b>Touch screen / digitizer.</b> The digitizer is the transparent layer over the display that senses touch and converts it into coordinates. It is separate from the display panel itself, so a phone can show a perfect image but ignore touches (digitizer fault), or respond to touch with a black screen (display fault). Most current devices use capacitive digitizers that sense the electrical charge of a finger.</p>
 <p><b>Inverter.</b> Older LCDs used CCFL (cold cathode fluorescent lamp) backlights, which need high-voltage AC. The inverter board converts the laptop's DC power into that AC. A failed inverter or CCFL gives a very dim image that you can just see with a flashlight shone on the screen. LED-backlit screens don't need an inverter, which is why the fault is now uncommon.</p>
 
 <h3>Attributes</h3>
+<!--PHOTOS:vesa-bracket-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Attribute</th><th>Meaning</th><th>Example numbers</th></tr></thead>
 <tbody>
@@ -51,6 +52,7 @@
 </tbody></table></div>
 
 <h3>T568A and T568B</h3>
+<!--PHOTOS:labeled-network-jack-->
 <p>These are the two standard orders for the eight wires inside an RJ45 connector. B is far more common in the US. Use the same standard on both ends to make a straight-through cable (PC to switch). Use A on one end and B on the other to make a crossover cable, which swaps the transmit and receive pairs. Modern ports detect and fix this automatically (Auto-MDI-X), so crossover cables are rarely needed.</p>
 <div class="scroll"><table>
 <thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
@@ -61,7 +63,7 @@
 <p>The only difference is that the orange and green pairs swap places.</p>
 
 <h3>Other copper cable features</h3>
-<!--PHOTOS:f-connector-->
+<!--PHOTOS:f-connector,coax-cutaway-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>What it means</th></tr></thead>
 <tbody>
@@ -73,7 +75,7 @@
 </tbody></table></div>
 
 <h3>Fibre optic</h3>
-<!--PHOTOS:lc-sc,st-fiber-->
+<!--PHOTOS:lc-sc,st-fiber,fiber-bend-loss-->
 <div class="scroll"><table>
 <thead><tr><th></th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead>
 <tbody>
@@ -103,6 +105,8 @@
 <tr><td data-l="Cable">eSATA</td><td data-l="Facts">External SATA: same speed, shielded, different connector, no power (eSATAp added power). Largely replaced by USB 3 and Thunderbolt.</td></tr>
 </tbody></table></div>
 
+<!--PHOTOS:hdmi-size-comparison,powered-esata-->
+
 <h3>Connector types</h3>
 <!--PHOTOS:rj45,rj11,usb-c,molex-->
 <div class="scroll"><table class="stack">
@@ -130,6 +134,7 @@
 <p>RAM holds the programs and data the CPU is using right now. It is volatile, meaning it loses everything when power is cut. Too little RAM forces the OS to move data out to the much slower page file on disk, which is why adding RAM often fixes a sluggish computer.</p>
 
 <h3>Form factors</h3>
+<!--PHOTOS:ddr5-laptop-module-->
 <div class="scroll"><table>
 <thead><tr><th>Form factor</th><th>Where</th><th>Pins (DDR4 / DDR5)</th></tr></thead>
 <tbody>
@@ -138,7 +143,7 @@
 </tbody></table></div>
 
 <h3>DDR generations</h3>
-<!--PHOTOS:ram-notches,ddr5-dimm,soldered-memory-->
+<!--PHOTOS:ram-notches,ddr4-module,ddr5-dimm,soldered-memory-->
 <p>DDR (double data rate) transfers data on both the rising and falling edge of the clock signal, doubling throughput. Each generation is faster and uses less voltage. Generations are <b>not interchangeable</b>: the notch in a different place stops you inserting the wrong one, and a motherboard supports only one generation.</p>
 <div class="scroll"><table>
 <thead><tr><th>Generation</th><th>Voltage</th><th>Typical speeds</th><th>Notes</th></tr></thead>
@@ -154,7 +159,7 @@
 <p>ECC (error-correcting code) memory stores extra check bits so it can detect and fix single-bit errors on the fly. Servers and workstations use it because a flipped bit can corrupt a database or crash a long calculation. ECC needs a CPU and motherboard that support it, costs more, and is slightly slower. Consumer desktops and laptops use non-ECC. You generally cannot mix ECC and non-ECC modules. Registered (buffered) ECC is a further server variant that adds a register chip so the board can hold more modules.</p>
 
 <h3>Channel configurations</h3>
-<!--PHOTOS:dimm-slots-->
+<!--PHOTOS:dimm-slots,ram-seated-->
 <p>The memory controller in the CPU talks to RAM over channels. Each channel is a separate path, so two channels deliver roughly twice the bandwidth of one. Install matching modules in matching slots (usually colour-coded, or slots 2 and 4 per the manual) to enable dual channel. One 16 GB stick runs single channel; two 8 GB sticks in the right slots run dual channel and are faster. Workstation and server platforms offer quad, six-channel and eight-channel memory.</p>
 <div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>
 </section>
@@ -188,7 +193,7 @@
 </tbody></table></div>
 
 <h3>SSD form factors</h3>
-<!--PHOTOS:ssd-enclosure,nvme-mounted-->
+<!--PHOTOS:ssd-enclosure,nvme-mounted,msata-card,u2-ssd-->
 <p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
 <p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
 <div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
@@ -219,7 +224,7 @@
 <div class="tip"><b>Picking a level.</b> Fastest with no protection: 0. Simplest protection with two disks: 1. Most usable space with single-disk protection: 5. Survive two failures: 6. Best performance and protection, budget allows half the space: 10.</div>
 
 <h3>Removable and optical storage</h3>
-<!--PHOTOS:usb-flash-drive,memory-cards,optical-drive-->
+<!--PHOTOS:usb-flash-drive,memory-cards,usb-card-reader,optical-drive-->
 <p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
 </section>
 
@@ -228,7 +233,7 @@
 <p class="goal">Official wording: given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.</p>
 
 <h3>Motherboard form factors</h3>
-<!--PHOTOS:mini-itx-board-->
+<!--PHOTOS:mini-itx-board,desktop-interior-->
 <p>The form factor fixes the board's size, mounting-hole positions and rear I/O cut-out, so it decides which case and power supply fit.</p>
 <div class="scroll"><table>
 <thead><tr><th>Form factor</th><th>Size</th><th>Expansion slots</th><th>Use</th></tr></thead>
@@ -239,6 +244,7 @@
 </tbody></table></div>
 
 <h3>Motherboard connectors</h3>
+<!--PHOTOS:pcie-slots,desktop-rear-ports-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Connector</th><th>What it is for</th></tr></thead>
 <tbody>
@@ -252,7 +258,7 @@
 </tbody></table></div>
 
 <h3>CPU compatibility</h3>
-<!--PHOTOS:cpu-socket,pga-processor,lga-processor-->
+<!--PHOTOS:cpu-socket,pga-processor,lga-processor,cpu-in-socket-->
 <p>A CPU fits only a motherboard with the matching socket <i>and</i> a chipset/BIOS that supports it. AMD and Intel sockets are never interchangeable.</p>
 <div class="scroll"><table>
 <thead><tr><th>Vendor</th><th>Socket style</th><th>Recent desktop sockets</th></tr></thead>
@@ -295,11 +301,11 @@
 <p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
 
 <h3>Expansion cards</h3>
-<!--PHOTOS:graphics-card,ethernet-nic-->
+<!--PHOTOS:graphics-card,ethernet-nic,sfp-network-card-->
 <p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
 
 <h3>Cooling</h3>
-<!--PHOTOS:cpu-cooler,thermal-paste,dusty-fan-->
+<!--PHOTOS:cpu-cooler,thermal-paste,dusty-fan,three-pin-fan-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Part</th><th>What to know</th></tr></thead>
 <tbody>

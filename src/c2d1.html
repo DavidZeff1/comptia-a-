@@ -452,6 +452,7 @@
 <p>The first character is the file type: <code>-</code> file, <code>d</code> directory, <code>l</code> link. Symbolic form also works: <code>chmod u+x script.sh</code> adds execute for the owner; <code>chmod o-w file</code> removes write from others.</p>
 
 <h3>Filesystem management</h3>
+<!--PHOTOS:linux-disks-->
 <p><code>fsck</code> checks and repairs a Linux file system, like chkdsk. Run it on an unmounted file system. <code>mount</code> attaches a file system (a USB drive, a partition, a network share) to a directory so it can be used: <code>sudo mount /dev/sdb1 /mnt/usb</code>. <code>umount</code> detaches it. Linux has no drive letters; everything appears under the single tree starting at <code>/</code>.</p>
 
 <h3>Administrative</h3>
@@ -480,6 +481,7 @@
 </tbody></table></div>
 
 <h3>Informational</h3>
+<!--PHOTOS:system-monitor-->
 <div class="scroll"><table class="plain">
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
@@ -506,6 +508,7 @@
 </tbody></table></div>
 
 <h3>OS components</h3>
+<!--PHOTOS:grub-boot-menu-->
 <p>The <b>kernel</b> is the core of the OS: it manages the CPU, memory, devices and drivers, and every program talks to hardware through it. Linux technically refers to just the kernel. The <b>bootloader</b> (GRUB2 on most distributions) runs after the firmware, shows the boot menu, and loads the kernel into memory. <b>systemd</b> is the first process the kernel starts (process ID 1) on most modern distributions; it starts and manages services and logging. Manage services with <code>systemctl</code>: <code>sudo systemctl restart sshd</code>, <code>systemctl status sshd</code>, <code>sudo systemctl enable sshd</code> (start at boot).</p>
 </section>
 
