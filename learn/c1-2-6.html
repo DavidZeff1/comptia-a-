@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2.6 Configuring SOHO networks and IP addressing | CompTIA A+</title>
+<meta name="description" content="Study for the CompTIA A+ V15 exams with illustrated lessons and quizzes for every objective.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/study.js" defer></script>
+</head>
+<body data-root="../" data-page="c1-2-6">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <button id="menu" type="button" aria-controls="side" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span id="menu-label">Contents</span></button>
+  <a class="brand" href="../index.html">A+ study guide</a>
+</header>
+<button id="nav-scrim" type="button" tabindex="-1" aria-label="Close contents" hidden></button>
+<div class="shell">
+  <nav id="side" aria-label="Contents">
+    <label for="q" class="note">Search every objective</label>
+    <input id="q" type="search" placeholder="e.g. RAID 5, port 389, chmod" autocomplete="off">
+    <ul id="results" aria-label="Search results"></ul>
+    <ul class="nav" id="nav">
+<li><a href="../index.html" data-route="home">Start here</a></li>
+<li><a href="../practice.html" data-route="exam">Practice sets</a></li>
+<li><a href="../ports.html" data-route="ports">Ports drill</a></li>
+<li><a href="../acronyms.html" data-route="acronyms">Acronyms</a></li>
+<li class="grp">Core 1 (220-1201)</li>
+<li><details data-domain="c1d1"><summary><span>1.0 Mobile devices</span><small data-progress>0/3</small></summary><ul class="sub"><li><a href="../learn/c1d1.html" data-route="c1d1">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-1-1.html" data-route="c1-1-1" data-objective="c1-1-1">1.1 Laptop hardware and replacement</a></li>
+<li><a href="../learn/c1-1-2.html" data-route="c1-1-2" data-objective="c1-1-2">1.2 Mobile accessories and connection methods</a></li>
+<li><a href="../learn/c1-1-3.html" data-route="c1-1-3" data-objective="c1-1-3">1.3 Mobile network connectivity and app support</a></li>
+</ul></details></li>
+<li><details data-domain="c1d2" class="active-domain" open><summary><span>2.0 Networking</span><small data-progress>0/8</small></summary><ul class="sub"><li><a href="../learn/c1d2.html" data-route="c1d2">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-2-1.html" data-route="c1-2-1" data-objective="c1-2-1">2.1 TCP and UDP ports and protocols</a></li>
+<li><a href="../learn/c1-2-2.html" data-route="c1-2-2" data-objective="c1-2-2">2.2 Wireless networking technologies</a></li>
+<li><a href="../learn/c1-2-3.html" data-route="c1-2-3" data-objective="c1-2-3">2.3 Services provided by networked hosts</a></li>
+<li><a href="../learn/c1-2-4.html" data-route="c1-2-4" data-objective="c1-2-4">2.4 Network configuration concepts</a></li>
+<li><a href="../learn/c1-2-5.html" data-route="c1-2-5" data-objective="c1-2-5">2.5 Networking hardware</a></li>
+<li><a href="../learn/c1-2-6.html" data-route="c1-2-6" data-objective="c1-2-6" aria-current="page">2.6 Configuring SOHO networks and IP addressing</a></li>
+<li><a href="../learn/c1-2-7.html" data-route="c1-2-7" data-objective="c1-2-7">2.7 Internet connection types and network types</a></li>
+<li><a href="../learn/c1-2-8.html" data-route="c1-2-8" data-objective="c1-2-8">2.8 Networking tools</a></li>
+</ul></details></li>
+<li><details data-domain="c1d3"><summary><span>3.0 Hardware</span><small data-progress>0/8</small></summary><ul class="sub"><li><a href="../learn/c1d3.html" data-route="c1d3">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-3-1.html" data-route="c1-3-1" data-objective="c1-3-1">3.1 Display types and attributes</a></li>
+<li><a href="../learn/c1-3-2.html" data-route="c1-3-2" data-objective="c1-3-2">3.2 Cables and connectors</a></li>
+<li><a href="../learn/c1-3-3.html" data-route="c1-3-3" data-objective="c1-3-3">3.3 RAM</a></li>
+<li><a href="../learn/c1-3-4.html" data-route="c1-3-4" data-objective="c1-3-4">3.4 Storage devices and RAID</a></li>
+<li><a href="../learn/c1-3-5.html" data-route="c1-3-5" data-objective="c1-3-5">3.5 Motherboards, CPUs, firmware and expansion cards</a></li>
+<li><a href="../learn/c1-3-6.html" data-route="c1-3-6" data-objective="c1-3-6">3.6 Power supplies</a></li>
+<li><a href="../learn/c1-3-7.html" data-route="c1-3-7" data-objective="c1-3-7">3.7 Deploying multifunction devices and printers</a></li>
+<li><a href="../learn/c1-3-8.html" data-route="c1-3-8" data-objective="c1-3-8">3.8 Printer types and maintenance</a></li>
+</ul></details></li>
+<li><details data-domain="c1d4"><summary><span>4.0 Virtualization and cloud computing</span><small data-progress>0/2</small></summary><ul class="sub"><li><a href="../learn/c1d4.html" data-route="c1d4">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-4-1.html" data-route="c1-4-1" data-objective="c1-4-1">4.1 Virtualization</a></li>
+<li><a href="../learn/c1-4-2.html" data-route="c1-4-2" data-objective="c1-4-2">4.2 Cloud computing</a></li>
+</ul></details></li>
+<li><details data-domain="c1d5"><summary><span>5.0 Hardware and network troubleshooting</span><small data-progress>0/6</small></summary><ul class="sub"><li><a href="../learn/c1d5.html" data-route="c1d5">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-5-1.html" data-route="c1-5-1" data-objective="c1-5-1">5.1 Motherboards, RAM, CPUs and power</a></li>
+<li><a href="../learn/c1-5-2.html" data-route="c1-5-2" data-objective="c1-5-2">5.2 Drives and RAID</a></li>
+<li><a href="../learn/c1-5-3.html" data-route="c1-5-3" data-objective="c1-5-3">5.3 Video, projector and display</a></li>
+<li><a href="../learn/c1-5-4.html" data-route="c1-5-4" data-objective="c1-5-4">5.4 Mobile device hardware issues</a></li>
+<li><a href="../learn/c1-5-5.html" data-route="c1-5-5" data-objective="c1-5-5">5.5 Network issues</a></li>
+<li><a href="../learn/c1-5-6.html" data-route="c1-5-6" data-objective="c1-5-6">5.6 Printer issues</a></li>
+</ul></details></li>
+<li class="grp">Core 2 (220-1202)</li>
+<li><details data-domain="c2d1"><summary><span>1.0 Operating systems</span><small data-progress>0/11</small></summary><ul class="sub"><li><a href="../learn/c2d1.html" data-route="c2d1">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-1-1.html" data-route="c2-1-1" data-objective="c2-1-1">1.1 Operating system types and file systems</a></li>
+<li><a href="../learn/c2-1-2.html" data-route="c2-1-2" data-objective="c2-1-2">1.2 OS installations and upgrades</a></li>
+<li><a href="../learn/c2-1-3.html" data-route="c2-1-3" data-objective="c2-1-3">1.3 Windows editions</a></li>
+<li><a href="../learn/c2-1-4.html" data-route="c2-1-4" data-objective="c2-1-4">1.4 Windows tools and MMC snap-ins</a></li>
+<li><a href="../learn/c2-1-5.html" data-route="c2-1-5" data-objective="c2-1-5">1.5 Windows command-line tools</a></li>
+<li><a href="../learn/c2-1-6.html" data-route="c2-1-6" data-objective="c2-1-6">1.6 Windows settings and Control Panel</a></li>
+<li><a href="../learn/c2-1-7.html" data-route="c2-1-7" data-objective="c2-1-7">1.7 Windows networking on a client</a></li>
+<li><a href="../learn/c2-1-8.html" data-route="c2-1-8" data-objective="c2-1-8">1.8 macOS</a></li>
+<li><a href="../learn/c2-1-9.html" data-route="c2-1-9" data-objective="c2-1-9">1.9 Linux</a></li>
+<li><a href="../learn/c2-1-10.html" data-route="c2-1-10" data-objective="c2-1-10">1.10 Installing applications</a></li>
+<li><a href="../learn/c2-1-11.html" data-route="c2-1-11" data-objective="c2-1-11">1.11 Cloud-based productivity tools</a></li>
+</ul></details></li>
+<li><details data-domain="c2d2"><summary><span>2.0 Security</span><small data-progress>0/11</small></summary><ul class="sub"><li><a href="../learn/c2d2.html" data-route="c2d2">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-2-1.html" data-route="c2-2-1" data-objective="c2-2-1">2.1 Security measures and their purposes</a></li>
+<li><a href="../learn/c2-2-2.html" data-route="c2-2-2" data-objective="c2-2-2">2.2 Windows OS security settings</a></li>
+<li><a href="../learn/c2-2-3.html" data-route="c2-2-3" data-objective="c2-2-3">2.3 Wireless security protocols and authentication</a></li>
+<li><a href="../learn/c2-2-4.html" data-route="c2-2-4" data-objective="c2-2-4">2.4 Malware and how to fight it</a></li>
+<li><a href="../learn/c2-2-5.html" data-route="c2-2-5" data-objective="c2-2-5">2.5 Social engineering, threats and vulnerabilities</a></li>
+<li><a href="../learn/c2-2-6.html" data-route="c2-2-6" data-objective="c2-2-6">2.6 SOHO malware removal procedure</a></li>
+<li><a href="../learn/c2-2-7.html" data-route="c2-2-7" data-objective="c2-2-7">2.7 Workstation hardening</a></li>
+<li><a href="../learn/c2-2-8.html" data-route="c2-2-8" data-objective="c2-2-8">2.8 Securing mobile devices</a></li>
+<li><a href="../learn/c2-2-9.html" data-route="c2-2-9" data-objective="c2-2-9">2.9 Data destruction and disposal</a></li>
+<li><a href="../learn/c2-2-10.html" data-route="c2-2-10" data-objective="c2-2-10">2.10 Securing SOHO networks</a></li>
+<li><a href="../learn/c2-2-11.html" data-route="c2-2-11" data-objective="c2-2-11">2.11 Browser security</a></li>
+</ul></details></li>
+<li><details data-domain="c2d3"><summary><span>3.0 Software troubleshooting</span><small data-progress>0/4</small></summary><ul class="sub"><li><a href="../learn/c2d3.html" data-route="c2d3">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-3-1.html" data-route="c2-3-1" data-objective="c2-3-1">3.1 Windows OS problems</a></li>
+<li><a href="../learn/c2-3-2.html" data-route="c2-3-2" data-objective="c2-3-2">3.2 Mobile OS and application problems</a></li>
+<li><a href="../learn/c2-3-3.html" data-route="c2-3-3" data-objective="c2-3-3">3.3 Mobile OS and application security problems</a></li>
+<li><a href="../learn/c2-3-4.html" data-route="c2-3-4" data-objective="c2-3-4">3.4 PC security problems</a></li>
+</ul></details></li>
+<li><details data-domain="c2d4"><summary><span>4.0 Operational procedures</span><small data-progress>0/10</small></summary><ul class="sub"><li><a href="../learn/c2d4.html" data-route="c2d4">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-4-1.html" data-route="c2-4-1" data-objective="c2-4-1">4.1 Documentation and support systems</a></li>
+<li><a href="../learn/c2-4-2.html" data-route="c2-4-2" data-objective="c2-4-2">4.2 Change management</a></li>
+<li><a href="../learn/c2-4-3.html" data-route="c2-4-3" data-objective="c2-4-3">4.3 Backup and recovery</a></li>
+<li><a href="../learn/c2-4-4.html" data-route="c2-4-4" data-objective="c2-4-4">4.4 Safety procedures</a></li>
+<li><a href="../learn/c2-4-5.html" data-route="c2-4-5" data-objective="c2-4-5">4.5 Environmental impacts and controls</a></li>
+<li><a href="../learn/c2-4-6.html" data-route="c2-4-6" data-objective="c2-4-6">4.6 Prohibited content, privacy, licensing and policy</a></li>
+<li><a href="../learn/c2-4-7.html" data-route="c2-4-7" data-objective="c2-4-7">4.7 Communication and professionalism</a></li>
+<li><a href="../learn/c2-4-8.html" data-route="c2-4-8" data-objective="c2-4-8">4.8 Scripting basics</a></li>
+<li><a href="../learn/c2-4-9.html" data-route="c2-4-9" data-objective="c2-4-9">4.9 Remote access technologies</a></li>
+<li><a href="../learn/c2-4-10.html" data-route="c2-4-10" data-objective="c2-4-10">4.10 Artificial intelligence basics</a></li>
+</ul></details></li>
+    </ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<article class="view">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d2.html">2.0 Networking</a></li><li aria-current="page">2.6</li></ol></nav><section class="obj" id="c1-2-6">
+<h1><span class="n">2.6</span> Configuring SOHO networks and IP addressing</h1>
+
+<p class="goal">Official wording: given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<figure class="study-visual study-compare"><figcaption>Where each network setting comes in</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:42.8571%"></span><span class="study-node-text"><b>Host address</b><span>Identifies the device</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:0.0000%;--icon-y:57.1429%"></span><span class="study-node-text"><b>Subnet mask</b><span>Determines what is local</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:14.2857%;--icon-y:71.4286%"></span><span class="study-node-text"><b>Default gateway</b><span>Forwards off-subnet traffic</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:71.4286%;--icon-y:28.5714%"></span><span class="study-node-text"><b>DNS server</b><span>Resolves hostnames</span></span></li></ul></figure>
+<div class="study-photos">
+<figure class="study-photo"><img width="780" height="434" loading="lazy" decoding="async" alt="Rear panel of a broadband router showing its connections" src="../assets/visuals/router.webp"><figcaption>Rear ports on a broadband router.<small><a href="https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg">FelipeTD~enwiki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<div class="lesson-content">
+
+<h2>IPv4 in one screen</h2>
+<p>An IPv4 address is 32 bits written as four decimal numbers from 0 to 255 (for example 192.168.1.25). The <b>subnet mask</b> says which part of the address identifies the network and which part identifies the host. With mask 255.255.255.0 (written /24 in CIDR, meaning the first 24 bits are network), 192.168.1.25 is host 25 on network 192.168.1.0. Two devices can talk directly only if they are on the same network; otherwise traffic goes to the <b>default gateway</b>, which is the router's address on the local network.</p>
+<div class="fig"><svg viewBox="0 0 640 120" role="img" aria-label="192.168.1.25 with mask 255.255.255.0: first three octets are the network, last octet is the host">
+<rect x="10" y="20" width="450" height="44" rx="6" fill="var(--acc2)"/><rect x="465" y="20" width="160" height="44" rx="6" fill="var(--soft)" stroke="var(--line)"/>
+<text x="235" y="48" text-anchor="middle" style="font-weight:600;font-size:20px">192 . 168 . 1</text><text x="545" y="48" text-anchor="middle" style="font-weight:600;font-size:20px">25</text>
+<text x="235" y="88">Network portion (mask 255.255.255)</text><text x="465" y="88">Host portion (mask .0)</text>
+<text x="235" y="110" text-anchor="middle" style="fill:var(--muted)">/24 = 24 network bits</text></svg></div>
+
+<h2>Private, public, APIPA and other special addresses</h2>
+<div class="scroll"><table>
+<thead><tr><th>Range</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>10.0.0.0 – 10.255.255.255 (10.0.0.0/8)</td><td>Private</td><td>Large company networks</td></tr>
+<tr><td>172.16.0.0 – 172.31.255.255 (172.16.0.0/12)</td><td>Private</td><td>Note it stops at 172.31, not 172.255</td></tr>
+<tr><td>192.168.0.0 – 192.168.255.255 (192.168.0.0/16)</td><td>Private</td><td>Almost every home router</td></tr>
+<tr><td>169.254.0.0 – 169.254.255.255</td><td>APIPA</td><td>Windows assigns itself one of these when it asked for DHCP and got no answer. It can talk only to other APIPA hosts on the same segment and has no internet.</td></tr>
+<tr><td>127.0.0.1 (127.0.0.0/8)</td><td>Loopback</td><td>The computer itself. <code>ping 127.0.0.1</code> tests the TCP/IP stack.</td></tr>
+<tr><td>Anything else (roughly)</td><td>Public</td><td>Routable on the internet, assigned by your ISP</td></tr>
+</tbody></table></div>
+<p>Private addresses are not routed on the internet. The SOHO router uses <b>NAT</b> (network address translation) to swap every private address for its one public address on the way out, and back again on the way in. That is why a whole household shares one public IP.</p>
+<div class="tip"><b>The most tested fact here.</b> A 169.254.x.x address means the DHCP server could not be reached. Check the cable or Wi-Fi connection, the DHCP server, and then run <code>ipconfig /release</code> and <code>ipconfig /renew</code>.</div>
+
+<h2>Old address classes</h2>
+<p>Classful addressing is obsolete but still explains default masks.</p>
+<div class="scroll"><table>
+<thead><tr><th>Class</th><th>First octet</th><th>Default mask</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>1–126</td><td>255.0.0.0 (/8)</td></tr>
+<tr><td>B</td><td>128–191</td><td>255.255.0.0 (/16)</td></tr>
+<tr><td>C</td><td>192–223</td><td>255.255.255.0 (/24)</td></tr>
+<tr><td>D</td><td>224–239</td><td>Multicast</td></tr>
+<tr><td>E</td><td>240–255</td><td>Experimental</td></tr>
+</tbody></table></div>
+
+<h2>IPv6</h2>
+<p>IPv6 addresses are 128 bits, written as eight groups of four hexadecimal digits separated by colons: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Two shortening rules: drop leading zeros in any group (<code>0db8</code> → <code>db8</code>), and replace one run of all-zero groups with <code>::</code>, once only. So the address becomes <code>2001:db8::ff00:42:8329</code>. Addresses starting <code>fe80::</code> are link-local (the IPv6 equivalent of APIPA, but always present). <code>::1</code> is loopback. IPv6 has no broadcast, no need for NAT, and can configure itself with SLAAC (stateless address autoconfiguration) as well as DHCPv6.</p>
+
+<h2>Static vs dynamic</h2>
+<p><b>Dynamic</b> addressing (DHCP) suits laptops and phones that move around and anything where manual work doesn't scale. <b>Static</b> addressing, typed in by hand, suits devices whose address must never change: routers, servers, printers, network storage. A static device needs four values entered correctly: IP address, subnet mask, default gateway, DNS server. One wrong value gives a specific symptom: wrong gateway means local works but internet fails; wrong DNS means IP addresses work but names don't.</p>
+
+<h2>Setting up a SOHO router</h2>
+<ol class="steps">
+<li>Connect the router's WAN port to the modem or ONT, and a computer to a LAN port.</li>
+<li>Log in to the admin page (often 192.168.0.1 or 192.168.1.1) and change the default admin password first.</li>
+<li>Update the firmware.</li>
+<li>Set the SSID and WPA3 (or WPA2-AES) with a strong passphrase. Set up a separate guest network.</li>
+<li>Check the DHCP scope, add reservations for printers, and use static IPs outside the scope where needed.</li>
+<li>Disable WPS and UPnP unless needed; configure port forwarding only for services that must be reachable from outside.</li>
+</ol>
+<p>The security side of these settings is covered in Core 2 objective <a href="../learn/c2-2-10.html">2.10</a>.</p>
+</div>
+<label class="done"><input type="checkbox" data-learn="c1-2-6"> I know this objective</label>
+</section>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-2-5.html">← 2.5 Networking hardware</a><a rel="next" href="../learn/c1-2-7.html">2.7 Internet connection types and network types →</a></nav>
+</article>
+  </main>
+</div>
+<script id="page-data" type="application/json">{"questions":[{"q":"A workstation shows the IP address 169.254.12.7. What does this indicate?","o":["The computer could not reach a DHCP server","The computer has a valid private address from the router","DNS is misconfigured","The computer is using IPv6"],"a":0,"e":"169.254.x.x is APIPA: Windows assigns itself one when DHCP gets no answer. It has no internet access.","topic":"c1-2-6"},{"q":"What is the shortened form of 2001:0db8:0000:0000:0000:0000:1428:57ab?","o":["2001:db8::1428:57ab","2001:db8:0:1428:57ab","2001::db8::1428:57ab","2001:0db8::0:1428:57ab:0"],"a":0,"e":"Drop leading zeros in each group (0db8 → db8) and replace one run of all-zero groups with ::. The :: may appear only once.","topic":"c1-2-6"},{"q":"A PC can reach devices on its own subnet but cannot reach other networks. Its address and subnet mask are correct. Which setting should you verify first?","o":["Default gateway","MAC address","DNS suffix","DHCP lease length"],"a":0,"e":"The default gateway forwards packets destined for other networks. Local-subnet traffic can work without a gateway.","topic":"c1-2-6"}]}</script>
+</body>
+</html>

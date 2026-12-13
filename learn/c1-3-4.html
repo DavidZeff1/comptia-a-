@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3.4 Storage devices and RAID | CompTIA A+</title>
+<meta name="description" content="Study for the CompTIA A+ V15 exams with illustrated lessons and quizzes for every objective.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/study.js" defer></script>
+</head>
+<body data-root="../" data-page="c1-3-4">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <button id="menu" type="button" aria-controls="side" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span id="menu-label">Contents</span></button>
+  <a class="brand" href="../index.html">A+ study guide</a>
+</header>
+<button id="nav-scrim" type="button" tabindex="-1" aria-label="Close contents" hidden></button>
+<div class="shell">
+  <nav id="side" aria-label="Contents">
+    <label for="q" class="note">Search every objective</label>
+    <input id="q" type="search" placeholder="e.g. RAID 5, port 389, chmod" autocomplete="off">
+    <ul id="results" aria-label="Search results"></ul>
+    <ul class="nav" id="nav">
+<li><a href="../index.html" data-route="home">Start here</a></li>
+<li><a href="../practice.html" data-route="exam">Practice sets</a></li>
+<li><a href="../ports.html" data-route="ports">Ports drill</a></li>
+<li><a href="../acronyms.html" data-route="acronyms">Acronyms</a></li>
+<li class="grp">Core 1 (220-1201)</li>
+<li><details data-domain="c1d1"><summary><span>1.0 Mobile devices</span><small data-progress>0/3</small></summary><ul class="sub"><li><a href="../learn/c1d1.html" data-route="c1d1">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-1-1.html" data-route="c1-1-1" data-objective="c1-1-1">1.1 Laptop hardware and replacement</a></li>
+<li><a href="../learn/c1-1-2.html" data-route="c1-1-2" data-objective="c1-1-2">1.2 Mobile accessories and connection methods</a></li>
+<li><a href="../learn/c1-1-3.html" data-route="c1-1-3" data-objective="c1-1-3">1.3 Mobile network connectivity and app support</a></li>
+</ul></details></li>
+<li><details data-domain="c1d2"><summary><span>2.0 Networking</span><small data-progress>0/8</small></summary><ul class="sub"><li><a href="../learn/c1d2.html" data-route="c1d2">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-2-1.html" data-route="c1-2-1" data-objective="c1-2-1">2.1 TCP and UDP ports and protocols</a></li>
+<li><a href="../learn/c1-2-2.html" data-route="c1-2-2" data-objective="c1-2-2">2.2 Wireless networking technologies</a></li>
+<li><a href="../learn/c1-2-3.html" data-route="c1-2-3" data-objective="c1-2-3">2.3 Services provided by networked hosts</a></li>
+<li><a href="../learn/c1-2-4.html" data-route="c1-2-4" data-objective="c1-2-4">2.4 Network configuration concepts</a></li>
+<li><a href="../learn/c1-2-5.html" data-route="c1-2-5" data-objective="c1-2-5">2.5 Networking hardware</a></li>
+<li><a href="../learn/c1-2-6.html" data-route="c1-2-6" data-objective="c1-2-6">2.6 Configuring SOHO networks and IP addressing</a></li>
+<li><a href="../learn/c1-2-7.html" data-route="c1-2-7" data-objective="c1-2-7">2.7 Internet connection types and network types</a></li>
+<li><a href="../learn/c1-2-8.html" data-route="c1-2-8" data-objective="c1-2-8">2.8 Networking tools</a></li>
+</ul></details></li>
+<li><details data-domain="c1d3" class="active-domain" open><summary><span>3.0 Hardware</span><small data-progress>0/8</small></summary><ul class="sub"><li><a href="../learn/c1d3.html" data-route="c1d3">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-3-1.html" data-route="c1-3-1" data-objective="c1-3-1">3.1 Display types and attributes</a></li>
+<li><a href="../learn/c1-3-2.html" data-route="c1-3-2" data-objective="c1-3-2">3.2 Cables and connectors</a></li>
+<li><a href="../learn/c1-3-3.html" data-route="c1-3-3" data-objective="c1-3-3">3.3 RAM</a></li>
+<li><a href="../learn/c1-3-4.html" data-route="c1-3-4" data-objective="c1-3-4" aria-current="page">3.4 Storage devices and RAID</a></li>
+<li><a href="../learn/c1-3-5.html" data-route="c1-3-5" data-objective="c1-3-5">3.5 Motherboards, CPUs, firmware and expansion cards</a></li>
+<li><a href="../learn/c1-3-6.html" data-route="c1-3-6" data-objective="c1-3-6">3.6 Power supplies</a></li>
+<li><a href="../learn/c1-3-7.html" data-route="c1-3-7" data-objective="c1-3-7">3.7 Deploying multifunction devices and printers</a></li>
+<li><a href="../learn/c1-3-8.html" data-route="c1-3-8" data-objective="c1-3-8">3.8 Printer types and maintenance</a></li>
+</ul></details></li>
+<li><details data-domain="c1d4"><summary><span>4.0 Virtualization and cloud computing</span><small data-progress>0/2</small></summary><ul class="sub"><li><a href="../learn/c1d4.html" data-route="c1d4">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-4-1.html" data-route="c1-4-1" data-objective="c1-4-1">4.1 Virtualization</a></li>
+<li><a href="../learn/c1-4-2.html" data-route="c1-4-2" data-objective="c1-4-2">4.2 Cloud computing</a></li>
+</ul></details></li>
+<li><details data-domain="c1d5"><summary><span>5.0 Hardware and network troubleshooting</span><small data-progress>0/6</small></summary><ul class="sub"><li><a href="../learn/c1d5.html" data-route="c1d5">Overview and domain quiz</a></li>
+<li><a href="../learn/c1-5-1.html" data-route="c1-5-1" data-objective="c1-5-1">5.1 Motherboards, RAM, CPUs and power</a></li>
+<li><a href="../learn/c1-5-2.html" data-route="c1-5-2" data-objective="c1-5-2">5.2 Drives and RAID</a></li>
+<li><a href="../learn/c1-5-3.html" data-route="c1-5-3" data-objective="c1-5-3">5.3 Video, projector and display</a></li>
+<li><a href="../learn/c1-5-4.html" data-route="c1-5-4" data-objective="c1-5-4">5.4 Mobile device hardware issues</a></li>
+<li><a href="../learn/c1-5-5.html" data-route="c1-5-5" data-objective="c1-5-5">5.5 Network issues</a></li>
+<li><a href="../learn/c1-5-6.html" data-route="c1-5-6" data-objective="c1-5-6">5.6 Printer issues</a></li>
+</ul></details></li>
+<li class="grp">Core 2 (220-1202)</li>
+<li><details data-domain="c2d1"><summary><span>1.0 Operating systems</span><small data-progress>0/11</small></summary><ul class="sub"><li><a href="../learn/c2d1.html" data-route="c2d1">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-1-1.html" data-route="c2-1-1" data-objective="c2-1-1">1.1 Operating system types and file systems</a></li>
+<li><a href="../learn/c2-1-2.html" data-route="c2-1-2" data-objective="c2-1-2">1.2 OS installations and upgrades</a></li>
+<li><a href="../learn/c2-1-3.html" data-route="c2-1-3" data-objective="c2-1-3">1.3 Windows editions</a></li>
+<li><a href="../learn/c2-1-4.html" data-route="c2-1-4" data-objective="c2-1-4">1.4 Windows tools and MMC snap-ins</a></li>
+<li><a href="../learn/c2-1-5.html" data-route="c2-1-5" data-objective="c2-1-5">1.5 Windows command-line tools</a></li>
+<li><a href="../learn/c2-1-6.html" data-route="c2-1-6" data-objective="c2-1-6">1.6 Windows settings and Control Panel</a></li>
+<li><a href="../learn/c2-1-7.html" data-route="c2-1-7" data-objective="c2-1-7">1.7 Windows networking on a client</a></li>
+<li><a href="../learn/c2-1-8.html" data-route="c2-1-8" data-objective="c2-1-8">1.8 macOS</a></li>
+<li><a href="../learn/c2-1-9.html" data-route="c2-1-9" data-objective="c2-1-9">1.9 Linux</a></li>
+<li><a href="../learn/c2-1-10.html" data-route="c2-1-10" data-objective="c2-1-10">1.10 Installing applications</a></li>
+<li><a href="../learn/c2-1-11.html" data-route="c2-1-11" data-objective="c2-1-11">1.11 Cloud-based productivity tools</a></li>
+</ul></details></li>
+<li><details data-domain="c2d2"><summary><span>2.0 Security</span><small data-progress>0/11</small></summary><ul class="sub"><li><a href="../learn/c2d2.html" data-route="c2d2">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-2-1.html" data-route="c2-2-1" data-objective="c2-2-1">2.1 Security measures and their purposes</a></li>
+<li><a href="../learn/c2-2-2.html" data-route="c2-2-2" data-objective="c2-2-2">2.2 Windows OS security settings</a></li>
+<li><a href="../learn/c2-2-3.html" data-route="c2-2-3" data-objective="c2-2-3">2.3 Wireless security protocols and authentication</a></li>
+<li><a href="../learn/c2-2-4.html" data-route="c2-2-4" data-objective="c2-2-4">2.4 Malware and how to fight it</a></li>
+<li><a href="../learn/c2-2-5.html" data-route="c2-2-5" data-objective="c2-2-5">2.5 Social engineering, threats and vulnerabilities</a></li>
+<li><a href="../learn/c2-2-6.html" data-route="c2-2-6" data-objective="c2-2-6">2.6 SOHO malware removal procedure</a></li>
+<li><a href="../learn/c2-2-7.html" data-route="c2-2-7" data-objective="c2-2-7">2.7 Workstation hardening</a></li>
+<li><a href="../learn/c2-2-8.html" data-route="c2-2-8" data-objective="c2-2-8">2.8 Securing mobile devices</a></li>
+<li><a href="../learn/c2-2-9.html" data-route="c2-2-9" data-objective="c2-2-9">2.9 Data destruction and disposal</a></li>
+<li><a href="../learn/c2-2-10.html" data-route="c2-2-10" data-objective="c2-2-10">2.10 Securing SOHO networks</a></li>
+<li><a href="../learn/c2-2-11.html" data-route="c2-2-11" data-objective="c2-2-11">2.11 Browser security</a></li>
+</ul></details></li>
+<li><details data-domain="c2d3"><summary><span>3.0 Software troubleshooting</span><small data-progress>0/4</small></summary><ul class="sub"><li><a href="../learn/c2d3.html" data-route="c2d3">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-3-1.html" data-route="c2-3-1" data-objective="c2-3-1">3.1 Windows OS problems</a></li>
+<li><a href="../learn/c2-3-2.html" data-route="c2-3-2" data-objective="c2-3-2">3.2 Mobile OS and application problems</a></li>
+<li><a href="../learn/c2-3-3.html" data-route="c2-3-3" data-objective="c2-3-3">3.3 Mobile OS and application security problems</a></li>
+<li><a href="../learn/c2-3-4.html" data-route="c2-3-4" data-objective="c2-3-4">3.4 PC security problems</a></li>
+</ul></details></li>
+<li><details data-domain="c2d4"><summary><span>4.0 Operational procedures</span><small data-progress>0/10</small></summary><ul class="sub"><li><a href="../learn/c2d4.html" data-route="c2d4">Overview and domain quiz</a></li>
+<li><a href="../learn/c2-4-1.html" data-route="c2-4-1" data-objective="c2-4-1">4.1 Documentation and support systems</a></li>
+<li><a href="../learn/c2-4-2.html" data-route="c2-4-2" data-objective="c2-4-2">4.2 Change management</a></li>
+<li><a href="../learn/c2-4-3.html" data-route="c2-4-3" data-objective="c2-4-3">4.3 Backup and recovery</a></li>
+<li><a href="../learn/c2-4-4.html" data-route="c2-4-4" data-objective="c2-4-4">4.4 Safety procedures</a></li>
+<li><a href="../learn/c2-4-5.html" data-route="c2-4-5" data-objective="c2-4-5">4.5 Environmental impacts and controls</a></li>
+<li><a href="../learn/c2-4-6.html" data-route="c2-4-6" data-objective="c2-4-6">4.6 Prohibited content, privacy, licensing and policy</a></li>
+<li><a href="../learn/c2-4-7.html" data-route="c2-4-7" data-objective="c2-4-7">4.7 Communication and professionalism</a></li>
+<li><a href="../learn/c2-4-8.html" data-route="c2-4-8" data-objective="c2-4-8">4.8 Scripting basics</a></li>
+<li><a href="../learn/c2-4-9.html" data-route="c2-4-9" data-objective="c2-4-9">4.9 Remote access technologies</a></li>
+<li><a href="../learn/c2-4-10.html" data-route="c2-4-10" data-objective="c2-4-10">4.10 Artificial intelligence basics</a></li>
+</ul></details></li>
+    </ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<article class="view">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li>Core 1</li><li><a href="../learn/c1d3.html">3.0 Hardware</a></li><li aria-current="page">3.4</li></ol></nav><section class="obj" id="c1-3-4">
+<h1><span class="n">3.4</span> Storage devices and RAID</h1>
+
+<p class="goal">Official wording: compare and contrast storage devices.</p><div class="lesson-actions"><a href="#quiz">Jump to quiz</a></div>
+<figure class="study-visual study-compare"><figcaption>Striping, mirroring and parity</figcaption><ul class="study-nodes" role="list"><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:42.8571%"></span><span class="study-node-text"><b>RAID 0</b><span>Striped data, no redundancy</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:28.5714%;--icon-y:14.2857%"></span><span class="study-node-text"><b>RAID 1</b><span>Mirrored copies</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:57.1429%;--icon-y:14.2857%"></span><span class="study-node-text"><b>RAID 5</b><span>Striping with single distributed parity</span></span></li><li class="study-node"><span class="study-icon" aria-hidden="true" style="--icon-x:85.7143%;--icon-y:28.5714%"></span><span class="study-node-text"><b>RAID 10</b><span>Striping across mirrored pairs</span></span></li></ul></figure>
+<div class="study-photos">
+<figure class="study-photo"><img width="780" height="508" loading="lazy" decoding="async" alt="An opened hard drive exposing the circular platter and actuator arm" src="../assets/visuals/hard-drive.webp"><figcaption>The platter and actuator arm inside a mechanical hard drive.<small><a href="https://commons.wikimedia.org/wiki/File:Harddisk_opened.png">Erwan velu</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure>
+<figure class="study-photo"><img width="516" height="650" loading="lazy" decoding="async" alt="M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches" src="../assets/visuals/m2.webp"><figcaption>M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.<small><a href="https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png">ガラパリ</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<div class="lesson-content">
+
+<h2>Hard disk drives (HDD)</h2>
+<div class="study-photos">
+<figure class="study-photo"><img width="680" height="454" loading="lazy" decoding="async" alt="A drive with narrow SATA data and wide SATA power connectors" src="../assets/visuals/sata-connectors.webp"><figcaption>SATA uses separate connectors for data and power. The power connector is wider.<small><a href="https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg">Bubba73</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
+<div class="scroll"><table>
+<thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>5,400 RPM</td><td>Laptops, low-power external drives. Quiet, cool, slower.</td></tr>
+<tr><td>7,200 RPM</td><td>Desktops. The standard performance drive.</td></tr>
+<tr><td>10,000 and 15,000 RPM</td><td>Servers (SAS). Faster access, louder, hotter, smaller capacities. Largely replaced by SSDs.</td></tr>
+</tbody></table></div>
+<p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
+
+<h2>Solid-state drives (SSD)</h2>
+<div class="study-photos">
+<figure class="study-photo"><img width="670" height="447" loading="lazy" decoding="async" alt="An opened 2.5-inch SATA SSD with its circuit board exposed" src="../assets/visuals/sata-ssd-open.webp"><figcaption>Inside a 2.5-inch SATA SSD. The circuit board carries flash memory and the controller.<small><a href="https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_case_opened-40580.jpg">© Raimond Spekking / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
+<tbody>
+<tr><td data-l="Interface">SATA</td><td data-l="Speed">Up to about 550 MB/s (6 Gbps link)</td><td data-l="Know">Same interface as HDDs. 2.5-inch or M.2 SATA form. The bottleneck is the SATA link, not the flash.</td></tr>
+<tr><td data-l="Interface">PCIe</td><td data-l="Speed">Depends on generation and lanes</td><td data-l="Know">The high-speed expansion bus. NVMe drives run over PCIe lanes, typically four (x4).</td></tr>
+<tr><td data-l="Interface">NVMe (Non-Volatile Memory Express)</td><td data-l="Speed">About 3,500 MB/s (PCIe 3.0 x4), 7,000 MB/s (4.0), 12,000+ MB/s (5.0)</td><td data-l="Know">The protocol designed for flash over PCIe, with far deeper command queues than SATA's AHCI. Usually in M.2 form; also U.2 and add-in cards.</td></tr>
+<tr><td data-l="Interface">SAS (Serial Attached SCSI)</td><td data-l="Speed">12 or 24 Gbps link</td><td data-l="Know">Enterprise/server interface for HDDs and SSDs. Dual-ported for redundancy. SAS controllers can also run SATA drives, but not the other way round.</td></tr>
+</tbody></table></div>
+
+<h2>SSD form factors</h2>
+<div class="study-photos">
+<figure class="study-photo"><img width="680" height="493" loading="lazy" decoding="async" alt="An M.2 SATA SSD installed in a board next to a 2.5-inch enclosure" src="../assets/visuals/ssd-enclosure.webp"><figcaption>An adapter lets this M.2 SATA SSD fit a 2.5-inch drive bay.<small><a href="https://commons.wikimedia.org/wiki/File:Dual_SSD_SATA_adapter_with_Samsung_860_EVO_SSD_and_2.5-inch_enclosure.jpg">Siarhei Besarab</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
+<p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
+<div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
+
+<h2>RAID</h2>
+<p>RAID combines several disks into one logical volume to get speed, redundancy, or both. Redundancy protects against a drive failing; it is <b>not a backup</b>, because deleting a file, ransomware or corruption is copied to every disk instantly.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Level</th><th>How it works</th><th>Min drives</th><th>Survives</th><th>Usable space</th></tr></thead>
+<tbody>
+<tr><td data-l="Level">RAID 0 (striping)</td><td data-l="How">Data split across disks in stripes; both disks work at once</td><td data-l="Min">2</td><td data-l="Survives">No failures. One disk dies, everything is lost.</td><td data-l="Space">100% (2 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 1 (mirroring)</td><td data-l="How">Identical copy on each disk</td><td data-l="Min">2</td><td data-l="Survives">One disk</td><td data-l="Space">50% (2 × 1 TB = 1 TB)</td></tr>
+<tr><td data-l="Level">RAID 5 (striping with parity)</td><td data-l="How">Data and parity information spread across all disks. Parity lets the array calculate any one missing disk's contents.</td><td data-l="Min">3</td><td data-l="Survives">One disk</td><td data-l="Space">Total minus one disk (3 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 6 (double parity)</td><td data-l="How">Like RAID 5 with two sets of parity</td><td data-l="Min">4</td><td data-l="Survives">Two disks</td><td data-l="Space">Total minus two disks (4 × 1 TB = 2 TB)</td></tr>
+<tr><td data-l="Level">RAID 10 (1+0)</td><td data-l="How">Mirrored pairs, then striped across the pairs</td><td data-l="Min">4</td><td data-l="Survives">One disk per mirrored pair (at least one, up to half the disks)</td><td data-l="Space">50% (4 × 1 TB = 2 TB)</td></tr>
+</tbody></table></div>
+<div class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="RAID 0 splits blocks A1 A2 across two disks; RAID 1 copies A to both; RAID 5 rotates parity across three disks">
+<text x="10" y="18" style="font-weight:600">RAID 0</text><text x="225" y="18" style="font-weight:600">RAID 1</text><text x="440" y="18" style="font-weight:600">RAID 5</text>
+<g fill="var(--acc2)" stroke="var(--line)">
+<rect x="10" y="28" width="85" height="130" rx="8"/><rect x="105" y="28" width="85" height="130" rx="8"/>
+<rect x="225" y="28" width="85" height="130" rx="8"/><rect x="320" y="28" width="85" height="130" rx="8"/>
+<rect x="440" y="28" width="60" height="130" rx="8"/><rect x="507" y="28" width="60" height="130" rx="8"/><rect x="574" y="28" width="60" height="130" rx="8"/></g>
+<g text-anchor="middle"><text x="52" y="62">A1</text><text x="147" y="62">A2</text><text x="52" y="94">B1</text><text x="147" y="94">B2</text><text x="52" y="126">C1</text><text x="147" y="126">C2</text>
+<text x="267" y="62">A</text><text x="362" y="62">A</text><text x="267" y="94">B</text><text x="362" y="94">B</text><text x="267" y="126">C</text><text x="362" y="126">C</text>
+<text x="470" y="62">A1</text><text x="537" y="62">A2</text><text x="604" y="62" style="fill:var(--acc);font-weight:600">Ap</text>
+<text x="470" y="94">B1</text><text x="537" y="94" style="fill:var(--acc);font-weight:600">Bp</text><text x="604" y="94">B2</text>
+<text x="470" y="126" style="fill:var(--acc);font-weight:600">Cp</text><text x="537" y="126">C1</text><text x="604" y="126">C2</text></g></svg></div>
+<p class="note">"p" marks parity blocks. In RAID 5 parity rotates across the disks so no single disk becomes a bottleneck.</p>
+<div class="tip"><b>Picking a level.</b> Fastest with no protection: 0. Simplest protection with two disks: 1. Most usable space with single-disk protection: 5. Survive two failures: 6. Best performance and protection, budget allows half the space: 10.</div>
+
+<h2>Removable and optical storage</h2>
+<div class="study-photos">
+<figure class="study-photo"><img width="386" height="520" loading="lazy" decoding="async" alt="A USB flash drive with its protective cap removed" src="../assets/visuals/usb-flash-drive.webp"><figcaption>A USB flash drive stores files in flash memory and connects through USB.<small><a href="https://commons.wikimedia.org/wiki/File:USB_flash_drive.jpg">Dori</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><img width="670" height="298" loading="lazy" decoding="async" alt="Different removable memory card formats arranged by size" src="../assets/visuals/memory-cards.webp"><figcaption>Memory cards use different shapes and sizes. The slot or adapter must match the card.<small><a href="https://commons.wikimedia.org/wiki/File:Memory-card-comparison.jpg">Evan-Amos</a> · Public domain</small></figcaption></figure>
+<figure class="study-photo"><img width="670" height="503" loading="lazy" decoding="async" alt="An internal optical drive with the upper cover removed and a disc inside" src="../assets/visuals/optical-drive.webp"><figcaption>Inside an optical drive. The mechanism spins the disc while the laser reads it.<small><a href="https://commons.wikimedia.org/wiki/File:DVD_drive_operations.JPG">WDKeeper</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</div>
+<p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
+</div>
+<label class="done"><input type="checkbox" data-learn="c1-3-4"> I know this objective</label>
+</section>
+<section class="quiz" id="quiz" aria-labelledby="quiz-title"><div class="qbar"><h2 id="quiz-title">Lesson quiz</h2><div class="quiz-tools"><span class="score" role="status"></span><button class="btn alt" type="button" data-reset-quiz>Try again</button></div></div><p class="note">3 questions with explanations.</p><div class="qs"></div></section><nav class="pn" aria-label="Adjacent lessons"><a rel="prev" href="../learn/c1-3-3.html">← 3.3 RAM</a><a rel="next" href="../learn/c1-3-5.html">3.5 Motherboards, CPUs, firmware and expansion cards →</a></nav>
+</article>
+  </main>
+</div>
+<script id="page-data" type="application/json">{"questions":[{"q":"Which RAID level needs at least three drives and survives one drive failure using parity?","o":["RAID 5","RAID 0","RAID 1","RAID 10"],"a":0,"e":"RAID 5 stripes data with parity across 3+ drives and tolerates one failure. RAID 6 needs 4+ and tolerates two.","topic":"c1-3-4"},{"q":"Four 2 TB drives are configured as RAID 10. How much usable space is there?","o":["4 TB","2 TB","6 TB","8 TB"],"a":0,"e":"RAID 10 mirrors pairs then stripes them, so usable space is half the total: 8 TB ÷ 2 = 4 TB.","topic":"c1-3-4"},{"q":"A new M.2 SATA SSD fits the slot but isn't detected. What is the most likely reason?","o":["The M.2 slot supports NVMe only","The drive needs a SATA power cable","The drive must be formatted FAT32 first","M.2 drives require RAID mode"],"a":0,"e":"M.2 slots may support SATA, NVMe or both. A SATA M.2 drive in an NVMe-only slot can fit physically but won't be detected.","topic":"c1-3-4"}]}</script>
+</body>
+</html>
