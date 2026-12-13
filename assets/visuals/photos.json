@@ -548,5 +548,445 @@
     "caption": "Motherboard power sockets. The long 24-pin socket serves the board and the smaller sockets serve the CPU.",
     "width": 680,
     "height": 505
+  },
+  "ceiling-ap": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ubiquiti_Unifi_AP.jpg",
+    "author": "L3u",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A round Ubiquiti wireless access point",
+    "caption": "A wireless access point bridges Wi-Fi clients onto a wired network.",
+    "width": 670,
+    "height": 503
+  },
+  "contactless-terminal": {
+    "source": "https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg",
+    "author": "SirRuddy",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Front and internal views of a contactless card reader",
+    "caption": "The contactless symbol marks the tap area on the reader.",
+    "width": 670,
+    "height": 503
+  },
+  "bluetooth-adapter": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB_Bluetooth-Dongle.jpg",
+    "author": "VSchagow",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A compact Bluetooth USB adapter with a Type-A plug",
+    "caption": "A Bluetooth dongle adds Bluetooth connectivity through USB.",
+    "width": 670,
+    "height": 445
+  },
+  "bluetooth-headset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bluetooth_headset.jpg",
+    "author": "Ed g2s",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A small Bluetooth earpiece with a hook that fits over the ear",
+    "caption": "A mono Bluetooth headset for hands-free calls.",
+    "width": 670,
+    "height": 433
+  },
+  "cell-site": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cellsite.jpg",
+    "author": "Kguirnela",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": "A cellular site with antenna panels mounted on a tower",
+    "caption": "A cellular site uses panel antennas to reach devices in its coverage area.",
+    "width": 390,
+    "height": 520
+  },
+  "satellite-terminal": {
+    "source": "https://commons.wikimedia.org/wiki/File:Antenne_Starlink.jpg",
+    "author": "AdamLynnMcGill007",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A Starlink user antenna installed outdoors",
+    "caption": "A satellite internet user terminal.",
+    "width": 670,
+    "height": 503
+  },
+  "cable-modem": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cable.modem.arp.500pix.jpg",
+    "author": "Adrian Pingstone",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A Motorola SurfBoard cable modem",
+    "caption": "A DOCSIS cable modem connects the cable company's coax network to your equipment.",
+    "width": 349,
+    "height": 520
+  },
+  "dsl-filter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Filtre_ADSL_sur_prise_t%C3%A9l%C3%A9phonique_fran%C3%A7aise.jpg",
+    "author": "Nbrouard",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An ADSL filter between a telephone plug and a French wall jack",
+    "caption": "An ADSL filter keeps the DSL signal out of a phone connected to the same line.",
+    "width": 670,
+    "height": 503
+  },
+  "optical-terminal": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_inside.jpeg",
+    "author": "Zuzu",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "The inside of an installed Tellabs optical network terminal",
+    "caption": "An optical network terminal ends the provider's incoming fiber connection.",
+    "width": 670,
+    "height": 503
+  },
+  "punch-block": {
+    "source": "https://commons.wikimedia.org/wiki/File:110-punch-block-IDC-0a.jpg",
+    "author": "Adamantios",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A 110 punch-down block with insulated wires terminated in rows",
+    "caption": "A 110 punch-down block terminates individual twisted-pair wires.",
+    "width": 670,
+    "height": 503
+  },
+  "ethernet-nic": {
+    "source": "https://commons.wikimedia.org/wiki/File:An_Intel_82574L_Gigabit_Ethernet_NIC%2C_PCI_Express_x1_card.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "PCI Express x1 network adapter with an Ethernet jack on the bracket",
+    "caption": "A wired Ethernet network card with a PCIe x1 edge connector.",
+    "width": 670,
+    "height": 503
+  },
+  "tone-probe": {
+    "source": "https://commons.wikimedia.org/wiki/File:FLUKE_networks_IntelliTone_Pro_200.JPG",
+    "author": "Dmitry G",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A Fluke IntelliTone network cable toner and handheld probe",
+    "caption": "A toner sends a signal and the probe helps locate the matching cable.",
+    "width": 670,
+    "height": 503
+  },
+  "fiber-meter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Optical_power_meter.jpg",
+    "author": "Shyamal",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A handheld optical power meter with a screen and covered port",
+    "caption": "An optical power meter measures the light reaching the end of a fiber link.",
+    "width": 389,
+    "height": 520
+  },
+  "server-rack": {
+    "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+    "author": "Abigor",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Several servers mounted in a rack",
+    "caption": "Rack-mounted servers can host network services and virtual machines.",
+    "width": 346,
+    "height": 520
+  },
+  "single-board-computer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg",
+    "author": "Laserlicht / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Raspberry Pi 4 single-board computer viewed from above",
+    "caption": "A Raspberry Pi is a compact computer that can run an embedded or IoT workload.",
+    "width": 670,
+    "height": 447
+  },
+  "sata-ssd-open": {
+    "source": "https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_case_opened-40580.jpg",
+    "author": "© Raimond Spekking / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An opened 2.5-inch SATA SSD with its circuit board exposed",
+    "caption": "Inside a 2.5-inch SATA SSD. The circuit board carries flash memory and the controller.",
+    "width": 670,
+    "height": 447
+  },
+  "usb-flash-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB_flash_drive.jpg",
+    "author": "Dori",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A USB flash drive with its protective cap removed",
+    "caption": "A USB flash drive stores files in flash memory and connects through USB.",
+    "width": 386,
+    "height": 520
+  },
+  "memory-cards": {
+    "source": "https://commons.wikimedia.org/wiki/File:Memory-card-comparison.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Different removable memory card formats arranged by size",
+    "caption": "Memory cards use different shapes and sizes. The slot or adapter must match the card.",
+    "width": 670,
+    "height": 298
+  },
+  "optical-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:DVD_drive_operations.JPG",
+    "author": "WDKeeper",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An internal optical drive with the upper cover removed and a disc inside",
+    "caption": "Inside an optical drive. The mechanism spins the disc while the laser reads it.",
+    "width": 670,
+    "height": 503
+  },
+  "backup-tape": {
+    "source": "https://commons.wikimedia.org/wiki/File:Magnetic-tape_data_storage.jpg",
+    "author": "Mister rf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Several magnetic tape formats including a blue LTO cartridge at top left",
+    "caption": "An LTO Ultrium cartridge (top left) beside other magnetic tape formats. LTO is used for some backups and archives.",
+    "width": 670,
+    "height": 512
+  },
+  "ram-notches": {
+    "source": "https://commons.wikimedia.org/wiki/File:Notch_position_between_DDR_and_DDR2.jpg",
+    "author": "Jérôme Blum (Wagner51)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "DDR and DDR2 memory modules aligned to show the offset between the notches",
+    "caption": "DDR at the top and DDR2 below. The notch positions distinguish the two generations.",
+    "width": 670,
+    "height": 318
+  },
+  "dimm-slots": {
+    "source": "https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg",
+    "author": "Project Kei",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Four unoccupied DIMM slots with retaining latches on a motherboard",
+    "caption": "DIMM slots hold memory modules. Follow the board manual when choosing a slot for each module.",
+    "width": 670,
+    "height": 277
+  },
+  "cmos-battery": {
+    "source": "https://commons.wikimedia.org/wiki/File:CR2032_in_mainboard.jpg",
+    "author": "Lukas A, CZE",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A CR2032 coin-cell battery installed in a motherboard holder",
+    "caption": "The motherboard coin cell keeps the real-time clock powered when the system is off.",
+    "width": 670,
+    "height": 503
+  },
+  "thermal-paste": {
+    "source": "https://commons.wikimedia.org/wiki/File:Thermal_CompoundApplying.JPG",
+    "author": "Jyothis",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Thermal compound applied to the top of a processor",
+    "caption": "Thermal compound fills small gaps where the processor meets the heatsink.",
+    "width": 670,
+    "height": 503
+  },
+  "modular-psu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg",
+    "author": "Project Kei",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A modular ATX power supply with cables plugged into its socket panel",
+    "caption": "A fully modular supply lets you attach the cable sets the system needs.",
+    "width": 670,
+    "height": 479
+  },
+  "failed-capacitors": {
+    "source": "https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg",
+    "author": "Gms",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Motherboard capacitors with bulging tops",
+    "caption": "Bulging or leaking capacitors are a visible sign of motherboard damage.",
+    "width": 670,
+    "height": 503
+  },
+  "cracked-phone": {
+    "source": "https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg",
+    "author": "Sygmoral",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A smartphone with visibly cracked front glass",
+    "caption": "A cracked smartphone screen is a physical hardware fault.",
+    "width": 670,
+    "height": 447
+  },
+  "toner-cartridge": {
+    "source": "https://commons.wikimedia.org/wiki/File:Toner_Cartridge.jpg",
+    "author": "FairToner",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A laser printer toner cartridge outside the printer",
+    "caption": "A laser printer toner cartridge holds powdered toner.",
+    "width": 520,
+    "height": 520
+  },
+  "impact-ribbon": {
+    "source": "https://commons.wikimedia.org/wiki/File:Farbband_ERC-38.JPG",
+    "author": "MikroLogika",
+    "license": "CC BY-SA 3.0 DE",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "alt": "A close-up of ink ribbon inside an opened impact printer cartridge",
+    "caption": "An impact printer’s pins press the inked ribbon against the paper.",
+    "width": 670,
+    "height": 503
+  },
+  "lcd-layers": {
+    "source": "https://commons.wikimedia.org/wiki/File:LCD_display.jpg",
+    "author": "Sdk16420",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A partially disassembled LCD display photographed through a microscope",
+    "caption": "A close-up of a partially disassembled LCD panel.",
+    "width": 670,
+    "height": 424
+  },
+  "oled-subpixels": {
+    "source": "https://commons.wikimedia.org/wiki/File:OLED_SUBPIXELS.jpg",
+    "author": "TECH EDU",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A magnified subpixel pattern from an LG OLED panel",
+    "caption": "OLED subpixels emit their own light. Their arrangement varies by panel.",
+    "width": 520,
+    "height": 520
+  },
+  "projector-ports": {
+    "source": "https://commons.wikimedia.org/wiki/File:Optoma_HD65_-_Rear.jpg",
+    "author": "William Hook",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "The rear of a projector with several video inputs",
+    "caption": "An older projector with both analog and digital inputs. Match the cable to the selected input.",
+    "width": 670,
+    "height": 447
+  },
+  "fingerprint-reader": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fingerprint_reader.jpg",
+    "author": "thomy_pc",
+    "license": "Copyrighted free use",
+    "license_url": null,
+    "alt": "A fingerprint scanner integrated into a tablet PC",
+    "caption": "An integrated fingerprint reader provides a biometric factor.",
+    "width": 348,
+    "height": 520
+  },
+  "tpm-module": {
+    "source": "https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg",
+    "author": "FxJ",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A Trusted Platform Module attached to a motherboard",
+    "caption": "A discrete TPM is a hardware component that protects cryptographic keys.",
+    "width": 613,
+    "height": 520
+  },
+  "damaged-platter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Shattered%21_-_Destroyed_HDD.jpg",
+    "author": "Simon Yeo",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "An opened hard drive with a shattered platter",
+    "caption": "Fragments of a damaged hard-drive platter.",
+    "width": 670,
+    "height": 444
+  },
+  "barcode-scanner": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honeywell_4600g-8665.jpg",
+    "author": "© Raimond Spekking / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A handheld Honeywell barcode scanner",
+    "caption": "A barcode scanner reads asset tags so equipment can be matched to inventory records.",
+    "width": 670,
+    "height": 501
+  },
+  "portable-backup-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg",
+    "author": "Sam Frazier",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A portable external hard drive with a USB connection",
+    "caption": "A USB external drive can hold a local backup copy.",
+    "width": 670,
+    "height": 377
+  },
+  "esd-bench": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_Maintenance_Work_Area.jpg",
+    "author": "Giorgio Malvone",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A laptop repair bench with an ESD mat, wrist strap, and screwdriver",
+    "caption": "A repair station with a mat and wrist strap for electrostatic discharge control.",
+    "width": 670,
+    "height": 376
+  },
+  "surge-protector": {
+    "source": "https://commons.wikimedia.org/wiki/File:Surge_pro.JPG",
+    "author": "Hiya111",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A surge-protected power strip with multiple outlets",
+    "caption": "A surge protector limits brief voltage spikes. A UPS supplies battery power during an outage.",
+    "width": 670,
+    "height": 503
+  },
+  "temp-humidity-meter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hygro-termo-lufft_hg.jpg",
+    "author": "Hannes Grobe",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": "A combined thermometer and hygrometer",
+    "caption": "A thermometer-hygrometer measures temperature and humidity around equipment.",
+    "width": 484,
+    "height": 520
+  },
+  "ethernet-switch": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_Switch_%28Front_View%29.jpg",
+    "author": "CCDBarcodeScanner",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A compact Linksys Ethernet switch with front indicator lights",
+    "caption": "The row of indicator lights shows the status of the switch ports.",
+    "width": 670,
+    "height": 503
+  },
+  "sim-sizes": {
+    "source": "https://commons.wikimedia.org/wiki/File:Micro_SIM_and_Nano_SIM_card_and_trays.jpg",
+    "author": "Tony Webster",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Micro and Nano SIM cards beside their phone trays",
+    "caption": "A Micro SIM and a Nano SIM with their trays. The physical card size must match the slot.",
+    "width": 520,
+    "height": 520
+  },
+  "usb-dock": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_dock_-_back.jpg",
+    "author": "Basfluax",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Rear panel of a USB-C dock showing several peripheral and display ports",
+    "caption": "A USB-C dock gives a laptop more peripheral and display connections through one host cable.",
+    "width": 670,
+    "height": 503
+  },
+  "fuser-assembly": {
+    "source": "https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_fuser_assembly-9003.jpg",
+    "author": "© Raimond Spekking / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A fuser assembly removed from a Xerox laser printer",
+    "caption": "A laser printer fuser uses heat and pressure to bond toner to the page.",
+    "width": 670,
+    "height": 389
   }
 }

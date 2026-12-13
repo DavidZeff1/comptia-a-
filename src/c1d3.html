@@ -17,6 +17,7 @@
 </tbody></table></div>
 
 <h3>Other display components</h3>
+<!--PHOTOS:lcd-layers-->
 <p><b>Touch screen / digitizer.</b> The digitizer is the transparent layer over the display that senses touch and converts it into coordinates. It is separate from the display panel itself, so a phone can show a perfect image but ignore touches (digitizer fault), or respond to touch with a black screen (display fault). Most current devices use capacitive digitizers that sense the electrical charge of a finger.</p>
 <p><b>Inverter.</b> Older LCDs used CCFL (cold cathode fluorescent lamp) backlights, which need high-voltage AC. The inverter board converts the laptop's DC power into that AC. A failed inverter or CCFL gives a very dim image that you can just see with a flashlight shone on the screen. LED-backlit screens don't need an inverter, which is why the fault is now uncommon.</p>
 
@@ -60,6 +61,7 @@
 <p>The only difference is that the orange and green pairs swap places.</p>
 
 <h3>Other copper cable features</h3>
+<!--PHOTOS:f-connector-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>What it means</th></tr></thead>
 <tbody>
@@ -118,6 +120,7 @@
 <tr><td data-l="Connector">Lightning</td><td data-l="Used for">Older Apple mobile devices</td><td data-l="Looks">Small 8-pin reversible</td></tr>
 <tr><td data-l="Connector">DB9</td><td data-l="Used for">Serial (RS-232) and console connections</td><td data-l="Looks">D-shaped, 9 pins in two rows</td></tr>
 </tbody></table></div>
+<!--PHOTOS:punch-block-->
 <p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
 </section>
 
@@ -135,6 +138,7 @@
 </tbody></table></div>
 
 <h3>DDR generations</h3>
+<!--PHOTOS:ram-notches-->
 <p>DDR (double data rate) transfers data on both the rising and falling edge of the clock signal, doubling throughput. Each generation is faster and uses less voltage. Generations are <b>not interchangeable</b>: the notch in a different place stops you inserting the wrong one, and a motherboard supports only one generation.</p>
 <div class="scroll"><table>
 <thead><tr><th>Generation</th><th>Voltage</th><th>Typical speeds</th><th>Notes</th></tr></thead>
@@ -150,6 +154,7 @@
 <p>ECC (error-correcting code) memory stores extra check bits so it can detect and fix single-bit errors on the fly. Servers and workstations use it because a flipped bit can corrupt a database or crash a long calculation. ECC needs a CPU and motherboard that support it, costs more, and is slightly slower. Consumer desktops and laptops use non-ECC. You generally cannot mix ECC and non-ECC modules. Registered (buffered) ECC is a further server variant that adds a register chip so the board can hold more modules.</p>
 
 <h3>Channel configurations</h3>
+<!--PHOTOS:dimm-slots-->
 <p>The memory controller in the CPU talks to RAM over channels. Each channel is a separate path, so two channels deliver roughly twice the bandwidth of one. Install matching modules in matching slots (usually colour-coded, or slots 2 and 4 per the manual) to enable dual channel. One 16 GB stick runs single channel; two 8 GB sticks in the right slots run dual channel and are faster. Workstation and server platforms offer quad, six-channel and eight-channel memory.</p>
 <div class="tip"><b>Exam tip.</b> A new PC "shows only half its RAM" or runs slowly after an upgrade: check that modules are in the correct paired slots, are fully seated, and are the same type. A 32-bit OS can only use about 4 GB of RAM no matter how much is installed.</div>
 </section>
@@ -171,6 +176,7 @@
 <p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
 
 <h3>Solid-state drives (SSD)</h3>
+<!--PHOTOS:sata-ssd-open-->
 <p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
@@ -213,6 +219,7 @@
 <div class="tip"><b>Picking a level.</b> Fastest with no protection: 0. Simplest protection with two disks: 1. Most usable space with single-disk protection: 5. Survive two failures: 6. Best performance and protection, budget allows half the space: 10.</div>
 
 <h3>Removable and optical storage</h3>
+<!--PHOTOS:usb-flash-drive,memory-cards,optical-drive-->
 <p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
 </section>
 
@@ -266,6 +273,7 @@
 </tbody></table></div>
 
 <h3>BIOS/UEFI settings</h3>
+<!--PHOTOS:cmos-battery-->
 <p>Firmware is the code stored on a chip on the motherboard that runs before the operating system. It tests hardware (POST), then finds and starts a bootloader. <b>UEFI</b> replaced the old BIOS: it supports drives over 2 TB (GPT), a graphical mouse-driven interface, faster boot, networking, and Secure Boot. Settings are stored in non-volatile memory; on older boards a CMOS battery (CR2032 coin cell) keeps settings and the clock alive.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -282,14 +290,15 @@
 </tbody></table></div>
 
 <h3>Encryption hardware</h3>
+<!--PHOTOS:tpm-module-->
 <p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
 
 <h3>Expansion cards</h3>
-<!--PHOTOS:graphics-card-->
+<!--PHOTOS:graphics-card,ethernet-nic-->
 <p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
 
 <h3>Cooling</h3>
-<!--PHOTOS:cpu-cooler,dusty-fan-->
+<!--PHOTOS:cpu-cooler,thermal-paste,dusty-fan-->
 <div class="scroll"><table class="stack">
 <thead><tr><th>Part</th><th>What to know</th></tr></thead>
 <tbody>
@@ -374,7 +383,7 @@
 <p class="goal">Official wording: given a scenario, perform appropriate printer maintenance.</p>
 
 <h3>Laser printers</h3>
-<!--PHOTOS:laser-printer,laser-open,laser-drum-->
+<!--PHOTOS:laser-printer,laser-open,toner-cartridge,laser-drum-->
 <p>A laser printer builds the page as an electrostatic image on a drum, attracts toner powder to it, transfers the toner to paper, and melts it on with heat. The full imaging process is worth knowing because print defects map onto specific steps:</p>
 <ol class="steps">
 <li><b>Processing</b>: the page is rendered into a bitmap image in the printer's memory.</li>
@@ -385,6 +394,7 @@
 <li><b>Fusing</b>: the fuser's heat and pressure rollers melt the toner into the paper (about 180–200 °C).</li>
 <li><b>Cleaning</b>: a blade wipes leftover toner off the drum, and the charge is removed, ready for the next page.</li>
 </ol>
+<!--PHOTOS:fuser-assembly-->
 <p><b>Maintenance:</b></p>
 <ul>
 <li><b>Replace toner</b> when prompted or when prints fade. Many cartridges include the drum, so a new cartridge also fixes drum defects.</li>
@@ -404,7 +414,7 @@
 <p><b>Maintenance:</b> replace the paper roll (the coated side must face the heating element; if the print is blank, the roll is probably in backwards), clean the heating element with isopropyl alcohol, and remove dust and debris.</p>
 
 <h3>Impact printers</h3>
-<!--PHOTOS:impact-printer,dot-paper-->
+<!--PHOTOS:impact-printer,impact-ribbon,dot-paper-->
 <p>Impact (dot matrix) printers strike an inked <b>ribbon</b> against the paper with pins in the <b>printhead</b>. They are loud and slow, but they are the only type that can print through <b>multipart (carbon or carbonless) forms</b>, which is why warehouses, banks and auto shops still use them. Paper is usually continuous tractor-feed with holes along the edges.</p>
 <p><b>Maintenance:</b> replace the ribbon when print gets light, replace the printhead when dots are missing (it gets very hot, so let it cool), replace paper and keep the tractor feed aligned.</p>
 <div class="tip"><b>Which printer?</b> Multipart forms: impact. Receipts and labels without consumables other than paper: thermal. High-volume office text: laser. Cheap photo-quality colour at low volume: inkjet.</div>
