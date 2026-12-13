@@ -1,0 +1,172 @@
+{
+  "laptop": {
+    "source": "https://commons.wikimedia.org/wiki/File:Disassembled_laptop.jpg",
+    "author": "Tulumnes",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An opened laptop with internal components and casing visible",
+    "caption": "An example laptop with the case open.",
+    "width": 487,
+    "height": 650
+  },
+  "usb-c": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_connector_and_receptacle.webp",
+    "author": "Wikideas1",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A USB-C cable plug beside a USB-C port",
+    "caption": "USB-C plug and receptacle.",
+    "width": 780,
+    "height": 438
+  },
+  "switches": {
+    "source": "https://commons.wikimedia.org/wiki/File:Network_switches.jpg",
+    "author": "ShakataGaNai",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Two switches with rows of Ethernet ports",
+    "caption": "Ethernet switches with multiple ports.",
+    "width": 780,
+    "height": 519
+  },
+  "hdmi": {
+    "source": "https://commons.wikimedia.org/wiki/File:HDMI_Kabel.jpg",
+    "author": "Brützlschnätz",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An HDMI cable with tapered metal plugs",
+    "caption": "Standard HDMI cable.",
+    "width": 487,
+    "height": 650
+  },
+  "m2": {
+    "source": "https://commons.wikimedia.org/wiki/File:M2_SATA_M2_NVMe_compare.png",
+    "author": "ガラパリ",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "M.2 SATA SSD on the left and M.2 NVMe SSD on the right, with different edge notches",
+    "caption": "M.2 SATA (left) and M.2 NVMe (right). Check the slot specifications for protocol support.",
+    "width": 516,
+    "height": 650
+  },
+  "motherboard": {
+    "source": "https://commons.wikimedia.org/wiki/File:Atx_computer_motherboard_with_cpu_and_fan.jpg",
+    "author": "Leon Brooks",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "An ATX motherboard with CPU fan, memory connectors and expansion slots",
+    "caption": "An ATX motherboard with CPU cooling and expansion slots.",
+    "width": 780,
+    "height": 585
+  },
+  "multifunction": {
+    "source": "https://commons.wikimedia.org/wiki/File:Imprimante_multifonction_A3_Brother.jpg",
+    "author": "Brother France",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A multifunction printer with an upper document feeder and lower paper tray",
+    "caption": "A multifunction printer with document feeder and paper tray.",
+    "width": 780,
+    "height": 526
+  },
+  "laser-drum": {
+    "source": "https://commons.wikimedia.org/wiki/File:LaserPrinter-Writing.jpg",
+    "author": "DMahalko",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A diagram showing how a laser and scanning mirror expose a photosensitive drum",
+    "caption": "A laser printer imaging assembly and drum.",
+    "width": 763,
+    "height": 650
+  },
+  "thermal-head": {
+    "source": "https://commons.wikimedia.org/wiki/File:Thermal_printhead.jpg",
+    "author": "Gravis",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A close-up of a thermal printer's printhead",
+    "caption": "Thermal printhead that heats the paper or ribbon.",
+    "width": 780,
+    "height": 440
+  },
+  "hard-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:Harddisk_opened.png",
+    "author": "Erwan velu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An opened hard drive exposing the circular platter and actuator arm",
+    "caption": "The platter and actuator arm inside a mechanical hard drive.",
+    "width": 780,
+    "height": 508
+  },
+  "router": {
+    "source": "https://commons.wikimedia.org/wiki/File:Enrutador_banda_ancha_conexiones.jpeg",
+    "author": "FelipeTD~enwiki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Rear panel of a broadband router showing its connections",
+    "caption": "Rear ports on a broadband router.",
+    "width": 780,
+    "height": 434
+  },
+  "network-tools": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cable_stripper%2C_cable_tester_%28RJ45%2C_RJ11%29%2C_LSA-Tool_and_crimping_tool.jpg",
+    "author": "www.heimnetzwerke.net",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "A cable stripper, cable tester, punch-down tool and crimper arranged together",
+    "caption": "Cable stripper, cable tester, punch-down tool and crimper.",
+    "width": 780,
+    "height": 585
+  },
+  "subpixels": {
+    "source": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg",
+    "author": "Politelyinsulting",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Magnified rows of red, green and blue LCD subpixels",
+    "caption": "A close-up of red, green and blue LCD subpixels.",
+    "width": 780,
+    "height": 520
+  },
+  "rj45": {
+    "source": "https://commons.wikimedia.org/wiki/File:RJ-45_plug.jpg",
+    "author": "Hatschepsut",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A clear RJ45 plug showing its eight contacts and locking clip",
+    "caption": "RJ45 plug with contacts and locking clip.",
+    "width": 780,
+    "height": 585
+  },
+  "ram": {
+    "source": "https://commons.wikimedia.org/wiki/File:DDR2_DIMM_SODIMM_Comparison.jpg",
+    "author": "SaltyCruton",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A full-size DDR2 DIMM and shorter DDR2 SO-DIMM side by side",
+    "caption": "Full-size DIMM and shorter SO-DIMM, shown in DDR2.",
+    "width": 780,
+    "height": 364
+  },
+  "power-supply": {
+    "source": "https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg",
+    "author": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An ATX power supply with cooling fan and output cables",
+    "caption": "An ATX power supply with attached cables.",
+    "width": 780,
+    "height": 554
+  },
+  "esd": {
+    "source": "https://commons.wikimedia.org/wiki/File:ESD_Monitor_Station_connected_to_Wrist_Strap.jpg",
+    "author": "Encik Tekateki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An ESD monitoring station connected to a wrist strap",
+    "caption": "An ESD monitoring station connected to a wrist strap.",
+    "width": 780,
+    "height": 585
+  }
+}

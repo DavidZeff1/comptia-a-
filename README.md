@@ -6,7 +6,8 @@ Open `index.html` in a browser. Everything is in that one file.
 
 ## Features
 
-- Every objective explained in plain English, with tables and exam traps
+- Every objective explained in plain English, with a diagram, tables and exam traps
+- Hardware photos to help you recognize components, connectors and tools
 - Exam blueprint drawn at true domain weights, with progress tracking (saved in your browser)
 - Search across all objectives
 - Ports drill and the full acronym list
@@ -27,3 +28,6 @@ python3 build.py
 ```
 
 Question format: `[{"q": "question", "o": ["option", "option", ...], "a": index_of_correct_option, "e": "explanation"}]`
+
+
+Study diagrams live in [src/visuals.json](src/visuals.json). To change one, edit its title, layout or labeled nodes and run the same build. Photos in [assets/visuals/](assets/visuals/) are optimized for offline use. [Photo credits](assets/visuals/photos.json) link to the originals and licenses. The diagram icon sprite uses [Lucide](https://lucide.dev/) ([license](assets/visuals/LUCIDE-LICENSE.txt)).

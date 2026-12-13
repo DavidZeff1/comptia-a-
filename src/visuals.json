@@ -1,0 +1,682 @@
+{
+  "home-intro": {
+    "title": "Two exams, two skill sets",
+    "layout": "compare",
+    "items": [
+      ["laptop", "Core 1 · 220-1201", "Devices, networking, hardware and cloud"],
+      ["settings", "Core 2 · 220-1202", "Operating systems, security and IT support"]
+    ],
+    "photos": ["laptop", "network-tools"]
+  },
+  "home-method": {
+    "title": "The six-step troubleshooting method",
+    "layout": "flow",
+    "items": [
+      ["search", "Identify", "Gather symptoms"],
+      ["lightbulb", "Theorize", "Start with likely causes"],
+      ["flask-conical", "Test", "Check the theory"],
+      ["wrench", "Fix", "Plan and implement"],
+      ["circle-check", "Verify", "Test the whole system"],
+      ["clipboard-list", "Document", "Record the outcome"]
+    ]
+  },
+  "exam-intro": {
+    "title": "Practice and review",
+    "layout": "flow",
+    "items": [
+      ["clipboard-list", "Choose a set", "One domain or a mixed set"],
+      ["circle-check", "Answer", "Commit to a choice"],
+      ["book-open", "Review", "Read the explanation"]
+    ]
+  },
+  "ports-intro": {
+    "title": "Read a connection by its destination port",
+    "layout": "compare",
+    "items": [
+      ["terminal", "22 · SSH", "Secure command-line access"],
+      ["globe", "443 · HTTPS", "Encrypted web traffic"],
+      ["server", "53 · DNS", "Name resolution over UDP or TCP"]
+    ]
+  },
+  "acronyms-intro": {
+    "title": "Common abbreviations in context",
+    "layout": "compare",
+    "items": [
+      ["network", "DHCP", "Leases network settings"],
+      ["cpu", "POST", "Checks hardware at startup"],
+      ["shield-check", "MFA", "Combines distinct factors"]
+    ]
+  },
+  "c1-1-1": {
+    "title": "Find the parts inside a laptop",
+    "layout": "compare",
+    "items": [
+      ["battery-charging", "Battery", "Flat pack under the palm rest"],
+      ["memory-stick", "SO-DIMM", "Short, replaceable memory module"],
+      ["hard-drive", "M.2 SSD", "Small board secured at one end"],
+      ["wifi", "Wi-Fi card", "Tiny antenna leads run into the lid"]
+    ],
+    "photos": ["laptop"]
+  },
+  "c1-1-2": {
+    "title": "Match the connection to the accessory",
+    "layout": "compare",
+    "items": [
+      ["cable", "USB-C", "Reversible plug for wired accessories"],
+      ["headphones", "Bluetooth", "Short-range links such as headsets"],
+      ["smartphone", "NFC", "Tap-range badges and payments"],
+      ["monitor", "Dock", "One connection for several peripherals"]
+    ],
+    "photos": ["usb-c"]
+  },
+  "c1-1-3": {
+    "title": "Pair a Bluetooth accessory",
+    "layout": "flow",
+    "items": [
+      ["bluetooth", "Enable Bluetooth", "Turn it on at the host"],
+      ["headphones", "Pairing mode", "Make the accessory discoverable"],
+      ["smartphone", "Select the device", "Confirm the code if asked"],
+      ["circle-check", "Verify", "Test the accessory in its app"]
+    ]
+  },
+  "c1-2-1": {
+    "title": "TCP and UDP move data differently",
+    "layout": "compare",
+    "items": [
+      ["refresh-cw", "TCP", "Acknowledgements, ordering and retransmission"],
+      ["send", "UDP", "Datagrams without a delivery guarantee"]
+    ]
+  },
+  "c1-2-2": {
+    "title": "Wi-Fi bands and their trade-offs",
+    "layout": "compare",
+    "items": [
+      ["radio", "2.4 GHz", "Longer reach, more congestion"],
+      ["wifi", "5 GHz", "More channel choices, shorter reach"],
+      ["zap", "6 GHz", "More clean spectrum, compatible devices only"]
+    ]
+  },
+  "c1-2-3": {
+    "title": "What networked hosts provide",
+    "layout": "branch",
+    "items": [
+      ["laptop", "Client", "Asks other hosts for services"],
+      ["server", "DHCP", "Leases an address and settings"],
+      ["globe", "DNS", "Resolves names"],
+      ["folder", "File server", "Provides shared storage"]
+    ]
+  },
+  "c1-2-4": {
+    "title": "How a client requests a DHCP lease",
+    "layout": "flow",
+    "items": [
+      ["radio", "Discover", "Client looks for DHCP servers"],
+      ["server", "Offer", "Server proposes a lease"],
+      ["send", "Request", "Client asks for the chosen offer"],
+      ["circle-check", "Acknowledge", "Server confirms the lease"]
+    ]
+  },
+  "c1-2-5": {
+    "title": "Follow a connection through a small network",
+    "layout": "flow",
+    "items": [
+      ["globe", "ISP", "Provides internet service"],
+      ["router", "Router", "Moves traffic between networks"],
+      ["network", "Switch", "Forwards frames on the LAN"],
+      ["wifi", "Access point", "Bridges Wi-Fi devices onto the LAN"]
+    ],
+    "photos": ["switches", "router"]
+  },
+  "c1-2-6": {
+    "title": "Where each network setting comes in",
+    "layout": "compare",
+    "items": [
+      ["laptop", "Host address", "Identifies the device"],
+      ["network", "Subnet mask", "Determines what is local"],
+      ["router", "Default gateway", "Forwards off-subnet traffic"],
+      ["globe", "DNS server", "Resolves hostnames"]
+    ],
+    "photos": ["router"]
+  },
+  "c1-2-7": {
+    "title": "Four ways the internet reaches a building",
+    "layout": "compare",
+    "items": [
+      ["cable", "Cable", "Carries signals over coax"],
+      ["zap", "Fiber", "Sends light through optical fiber"],
+      ["radio", "Cellular", "Uses a nearby cellular tower"],
+      ["satellite", "Satellite", "Connects via a spacecraft"]
+    ]
+  },
+  "c1-2-8": {
+    "title": "Use the tool that matches the job",
+    "layout": "compare",
+    "items": [
+      ["scan-line", "Cable tester", "Checks wiring continuity and pairs"],
+      ["wrench", "Crimper", "Attaches a modular plug"],
+      ["radio", "Tone and probe", "Traces a cable run"],
+      ["activity", "Wi-Fi analyzer", "Shows signal and channel overlap"]
+    ],
+    "photos": ["network-tools"]
+  },
+  "c1-3-1": {
+    "title": "How two common displays create an image",
+    "layout": "compare",
+    "items": [
+      ["monitor", "LCD", "Liquid crystals filter a backlight"],
+      ["sun", "OLED", "Each pixel emits its own light"]
+    ],
+    "photos": ["subpixels"]
+  },
+  "c1-3-2": {
+    "title": "Recognize connectors by shape",
+    "layout": "compare",
+    "items": [
+      ["cable", "RJ45", "Eight contacts and a locking tab"],
+      ["monitor", "HDMI", "Broad, tapered video plug"],
+      ["plug", "USB-C", "Small, reversible oval"],
+      ["scan-line", "LC fiber", "Small fiber plug with a latch"]
+    ],
+    "photos": ["rj45", "hdmi", "usb-c"]
+  },
+  "c1-3-3": {
+    "title": "Desktop versus laptop memory",
+    "layout": "compare",
+    "items": [
+      ["memory-stick", "DIMM", "Long module common in desktops"],
+      ["laptop", "SO-DIMM", "Shorter module common in laptops"]
+    ],
+    "photos": ["ram"]
+  },
+  "c1-3-4": {
+    "title": "Striping, mirroring and parity",
+    "layout": "compare",
+    "items": [
+      ["layers", "RAID 0", "Striped data, no redundancy"],
+      ["copy", "RAID 1", "Mirrored copies"],
+      ["database", "RAID 5", "Striping with single distributed parity"],
+      ["hard-drive", "RAID 10", "Striping across mirrored pairs"]
+    ],
+    "photos": ["hard-drive", "m2"]
+  },
+  "c1-3-5": {
+    "title": "Locate the major motherboard connections",
+    "layout": "branch",
+    "items": [
+      ["circuit-board", "Motherboard", "Connects the system components"],
+      ["cpu", "CPU socket", "Accepts a compatible processor"],
+      ["memory-stick", "DIMM slots", "Connect system memory"],
+      ["plug", "PCIe slots", "Connect expansion cards"]
+    ],
+    "photos": ["motherboard"]
+  },
+  "c1-3-6": {
+    "title": "A desktop power supply feeds separate components",
+    "layout": "branch",
+    "items": [
+      ["zap", "Power supply", "Converts AC input to DC outputs"],
+      ["circuit-board", "24-pin ATX", "Main motherboard power"],
+      ["cpu", "4+4-pin EPS", "CPU power"],
+      ["monitor", "PCIe power", "Graphics card power"]
+    ],
+    "photos": ["power-supply"]
+  },
+  "c1-3-7": {
+    "title": "Put a shared printer into service",
+    "layout": "flow",
+    "items": [
+      ["printer", "Set up", "Remove packing and load supplies"],
+      ["network", "Connect", "Join the intended network"],
+      ["settings", "Configure", "Install the driver and set permissions"],
+      ["circle-check", "Verify", "Print and scan a test page"]
+    ],
+    "photos": ["multifunction"]
+  },
+  "c1-3-8": {
+    "title": "The seven stages of laser printing",
+    "layout": "flow",
+    "items": [
+      ["file-text", "Process", "Render the page"],
+      ["zap", "Charge", "Charge the drum"],
+      ["sun", "Expose", "Use the laser to form the image"],
+      ["layers", "Develop", "Attract toner to the drum"],
+      ["copy", "Transfer", "Move toner to paper"],
+      ["flame", "Fuse", "Bond toner with heat and pressure"],
+      ["sparkles", "Clean", "Remove leftover toner"]
+    ],
+    "photos": ["laser-drum", "thermal-head"]
+  },
+  "c1-4-1": {
+    "title": "A virtual machine runs on a separate layer",
+    "layout": "stack",
+    "items": [
+      ["monitor", "Guest systems", "Each VM has its own operating system"],
+      ["layers", "Hypervisor", "Allocates CPU, memory and storage"],
+      ["cpu", "Host hardware", "Supplies the physical resources"]
+    ]
+  },
+  "c1-4-2": {
+    "title": "What a cloud customer manages",
+    "layout": "compare",
+    "items": [
+      ["server", "IaaS", "You manage the OS and applications"],
+      ["layers", "PaaS", "You manage the application and its data"],
+      ["cloud", "SaaS", "You use and configure the hosted app"]
+    ]
+  },
+  "c1-5-1": {
+    "title": "Where startup stops helps isolate the fault",
+    "layout": "branch",
+    "items": [
+      ["power", "Press power", "Observe power indicators, POST and boot"],
+      ["zap", "No power", "Check outlet, cable and PSU"],
+      ["memory-stick", "No POST", "Check diagnostic codes and RAM seating"],
+      ["hard-drive", "POST passes", "Check boot device and boot order"]
+    ],
+    "photos": ["power-supply"]
+  },
+  "c1-5-2": {
+    "title": "Protect the data when a drive starts failing",
+    "layout": "flow",
+    "items": [
+      ["activity", "Spot warning signs", "SMART errors or unusual noises"],
+      ["hard-drive", "Protect the data", "Back up readable data if safe"],
+      ["wrench", "Replace the drive", "Follow the array or system procedure"],
+      ["circle-check", "Verify", "Check the rebuild or restore"]
+    ],
+    "photos": ["hard-drive"]
+  },
+  "c1-5-3": {
+    "title": "Trace a blank screen from display to source",
+    "layout": "flow",
+    "items": [
+      ["power", "Display power", "Check the power light"],
+      ["monitor", "Input setting", "Select the right source"],
+      ["cable", "Cable and port", "Try known-good parts"],
+      ["laptop", "Video output", "Check the computer or GPU"]
+    ],
+    "photos": ["hdmi"]
+  },
+  "c1-5-4": {
+    "title": "Separate typical mobile hardware symptoms",
+    "layout": "compare",
+    "items": [
+      ["battery-charging", "Rapid drain", "Check battery health and usage"],
+      ["smartphone", "No touch response", "Check screen condition and digitizer"],
+      ["flame", "Overheating", "Inspect cooling, workload and charging"]
+    ]
+  },
+  "c1-5-5": {
+    "title": "Test a network from nearest to farthest",
+    "layout": "flow",
+    "items": [
+      ["cable", "Link", "Check cable or Wi-Fi association"],
+      ["settings", "IP settings", "Check address, mask and gateway"],
+      ["router", "Gateway", "Test local network reachability"],
+      ["globe", "DNS and internet", "Compare name lookups and IP reachability"]
+    ],
+    "photos": ["rj45"]
+  },
+  "c1-5-6": {
+    "title": "Use a test page to narrow down a printer fault",
+    "layout": "branch",
+    "items": [
+      ["printer", "Print the internal test page", "Generate it on the printer"],
+      ["file-text", "Looks correct", "Check the client queue, driver or network"],
+      ["wrench", "Shows the fault", "Check supplies, paper path or print engine"]
+    ],
+    "photos": ["multifunction"]
+  },
+  "c2-1-1": {
+    "title": "Choose a file system for the intended device",
+    "layout": "compare",
+    "items": [
+      ["monitor", "NTFS", "Typical Windows system drive with permissions"],
+      ["laptop", "APFS", "Typical modern macOS system drive"],
+      ["terminal", "ext4", "Common Linux file system"],
+      ["hard-drive", "exFAT", "Removable drives shared across platforms"]
+    ]
+  },
+  "c2-1-2": {
+    "title": "Choose an installation path",
+    "layout": "compare",
+    "items": [
+      ["refresh-cw", "In-place upgrade", "Keeps supported files, apps and settings"],
+      ["hard-drive", "Clean install", "Starts fresh after backing up needed data"],
+      ["copy", "Image deployment", "Applies a prepared system image"]
+    ]
+  },
+  "c2-1-3": {
+    "title": "Where Windows editions differ",
+    "layout": "compare",
+    "items": [
+      ["monitor", "Home", "Personal-use baseline"],
+      ["settings", "Pro", "Adds domain join and Group Policy support"],
+      ["server", "Enterprise", "Adds enterprise deployment and controls"]
+    ]
+  },
+  "c2-1-4": {
+    "title": "Pick the Windows tool by symptom",
+    "layout": "compare",
+    "items": [
+      ["activity", "Task Manager", "Processes and resource use"],
+      ["clipboard-list", "Event Viewer", "Errors and event history"],
+      ["hard-drive", "Disk Management", "Partitions and volumes"],
+      ["settings", "Device Manager", "Hardware and drivers"]
+    ]
+  },
+  "c2-1-5": {
+    "title": "A command-line path for network diagnosis",
+    "layout": "flow",
+    "items": [
+      ["terminal", "ipconfig", "Read the local IP configuration"],
+      ["activity", "ping", "Test basic reachability"],
+      ["network", "tracert", "See the route and responding hops"],
+      ["globe", "nslookup", "Test name resolution"]
+    ]
+  },
+  "c2-1-6": {
+    "title": "Where to look for a Windows setting",
+    "layout": "compare",
+    "items": [
+      ["settings", "Settings", "Common account, display and update options"],
+      ["sliders-horizontal", "Control Panel", "Classic applets such as Power Options"],
+      ["wrench", "Administrative tools", "Events, disks and service management"]
+    ]
+  },
+  "c2-1-7": {
+    "title": "Access a shared Windows folder",
+    "layout": "flow",
+    "items": [
+      ["laptop", "Get connected", "Join the network or remote VPN"],
+      ["globe", "Find the server", "Resolve the name or use its address"],
+      ["folder", "Open a UNC path", "Use the server and share name"],
+      ["key-round", "Authenticate", "Share and file permissions apply"]
+    ]
+  },
+  "c2-1-8": {
+    "title": "Recognize common macOS tools",
+    "layout": "compare",
+    "items": [
+      ["folder", "Finder", "Browse files and folders"],
+      ["search", "Spotlight", "Search and open apps or files"],
+      ["hard-drive", "Disk Utility", "Manage and repair volumes"],
+      ["clock", "Time Machine", "Back up and recover files"]
+    ]
+  },
+  "c2-1-9": {
+    "title": "Read Linux permission groups",
+    "layout": "compare",
+    "items": [
+      ["user-round", "Owner", "First permission triplet"],
+      ["users-round", "Group", "Second permission triplet"],
+      ["globe", "Others", "Third permission triplet"]
+    ]
+  },
+  "c2-1-10": {
+    "title": "Install an application after checking its requirements",
+    "layout": "flow",
+    "items": [
+      ["clipboard-list", "Check fit", "Review CPU, OS and storage requirements"],
+      ["shield-check", "Get the installer", "Use a trusted distribution source"],
+      ["settings", "Install", "Apply the required permissions and options"],
+      ["circle-check", "Validate", "Launch and test the application"]
+    ]
+  },
+  "c2-1-11": {
+    "title": "A cloud workspace keeps services under one account",
+    "layout": "branch",
+    "items": [
+      ["cloud", "Sign in", "Use the organization account and MFA"],
+      ["file-text", "Create", "Edit shared documents"],
+      ["users-round", "Collaborate", "Set roles and share with teammates"],
+      ["refresh-cw", "Sync", "Keep approved files available across devices"]
+    ]
+  },
+  "c2-2-1": {
+    "title": "Three layers protect a workstation",
+    "layout": "stack",
+    "items": [
+      ["key-round", "Physical access", "Locks, badges and secured rooms"],
+      ["user-round", "Identity", "User accounts and MFA"],
+      ["shield-check", "Device and data", "Permissions, encryption and monitoring"]
+    ]
+  },
+  "c2-2-2": {
+    "title": "Access to a shared Windows file passes multiple checks",
+    "layout": "stack",
+    "items": [
+      ["user-round", "Sign in", "Windows verifies the account"],
+      ["folder", "Share permissions", "Apply when accessing over the network"],
+      ["lock-keyhole", "NTFS permissions", "Apply to the file or folder itself"]
+    ]
+  },
+  "c2-2-3": {
+    "title": "Two ways to authenticate to Wi-Fi",
+    "layout": "compare",
+    "items": [
+      ["key-round", "Personal", "Shared passphrase for the Wi-Fi network"],
+      ["server", "Enterprise", "802.1X and an authentication server"]
+    ]
+  },
+  "c2-2-4": {
+    "title": "Malware categories by behavior",
+    "layout": "compare",
+    "items": [
+      ["refresh-cw", "Worm", "Spreads on its own"],
+      ["lock-keyhole", "Ransomware", "Locks data or threatens its release"],
+      ["eye", "Spyware", "Collects information covertly"],
+      ["package", "Trojan", "Disguises itself as legitimate software"]
+    ]
+  },
+  "c2-2-5": {
+    "title": "Interrupt a suspicious request",
+    "layout": "flow",
+    "items": [
+      ["mail", "Receive", "The message creates urgency"],
+      ["search", "Inspect", "Recognize the unexpected request"],
+      ["phone", "Verify", "Use a known contact channel"],
+      ["flag", "Report", "Send it to the appropriate team"]
+    ]
+  },
+  "c2-2-6": {
+    "title": "The seven-step SOHO malware procedure",
+    "layout": "flow",
+    "items": [
+      ["search", "Verify", "Confirm symptoms"],
+      ["wifi-off", "Quarantine", "Disconnect the device"],
+      ["clock", "Disable restore", "Windows Home exam procedure"],
+      ["wrench", "Remediate", "Update, scan and remove"],
+      ["refresh-cw", "Update", "Schedule scans and run updates"],
+      ["hard-drive", "Restore point", "Re-enable restore and make a clean point"],
+      ["users-round", "Educate", "Explain how to avoid recurrence"]
+    ]
+  },
+  "c2-2-7": {
+    "title": "Harden a workstation at several layers",
+    "layout": "stack",
+    "items": [
+      ["cpu", "Firmware", "Use appropriate UEFI controls"],
+      ["settings", "Operating system", "Patch and disable unused services"],
+      ["user-round", "Accounts", "Use least privilege and strong authentication"],
+      ["lock-keyhole", "Storage", "Encrypt data at rest"]
+    ]
+  },
+  "c2-2-8": {
+    "title": "Mobile device management applies organization policies",
+    "layout": "branch",
+    "items": [
+      ["server", "MDM", "Centralizes device configuration"],
+      ["smartphone", "Enforce", "Require locks and approved settings"],
+      ["shield-check", "Check", "Evaluate device compliance"],
+      ["trash-2", "Respond", "Lock or wipe a managed device if needed"]
+    ]
+  },
+  "c2-2-9": {
+    "title": "Choose a sanitization method for the drive's next use",
+    "layout": "branch",
+    "items": [
+      ["hard-drive", "Assess the drive", "Consider media type and required assurance"],
+      ["refresh-cw", "Reuse", "Use an approved clear or purge method"],
+      ["trash-2", "Dispose", "Destroy when required and record disposal"]
+    ]
+  },
+  "c2-2-10": {
+    "title": "Secure the SOHO network in layers",
+    "layout": "stack",
+    "items": [
+      ["router", "Router admin", "Change default credentials and update firmware"],
+      ["wifi", "Wireless access", "Use strong encryption and a strong passphrase"],
+      ["network", "Network separation", "Keep guest or IoT devices separate"]
+    ],
+    "photos": ["router"]
+  },
+  "c2-2-11": {
+    "title": "Three browser protections",
+    "layout": "compare",
+    "items": [
+      ["lock-keyhole", "HTTPS and certificates", "Verify the connection and server identity"],
+      ["package", "Extensions", "Install only trusted, necessary add-ons"],
+      ["refresh-cw", "Updates", "Apply browser security fixes"]
+    ]
+  },
+  "c2-3-1": {
+    "title": "Move from lighter fixes to deeper recovery",
+    "layout": "flow",
+    "items": [
+      ["search", "Observe", "Collect symptoms and recent changes"],
+      ["power", "Restart and retest", "Check whether the fault repeats"],
+      ["wrench", "Use recovery tools", "Try targeted repairs or Safe Mode"],
+      ["hard-drive", "Restore or reinstall", "Protect data before wider repair"]
+    ]
+  },
+  "c2-3-2": {
+    "title": "Work from the failing app outward",
+    "layout": "flow",
+    "items": [
+      ["smartphone", "One app fails", "Reopen it and check for updates"],
+      ["settings", "Check resources", "Review storage and permissions"],
+      ["refresh-cw", "Restart device", "Retest other apps and services"],
+      ["hard-drive", "Back up first", "Use a reset only if needed"]
+    ]
+  },
+  "c2-3-3": {
+    "title": "Group mobile warning signs by where they appear",
+    "layout": "compare",
+    "items": [
+      ["smartphone", "Device", "Unfamiliar apps or unexpected profiles"],
+      ["activity", "Network", "Unexplained spikes in data use"],
+      ["user-round", "Account", "Unexpected sign-ins or activity"]
+    ]
+  },
+  "c2-3-4": {
+    "title": "Separate browser symptoms from device-wide signs",
+    "layout": "branch",
+    "items": [
+      ["search", "Unexpected behavior", "Check where the symptom occurs"],
+      ["globe", "Browser only", "Review settings and extensions"],
+      ["shield-check", "Across the PC", "Escalate and check endpoint security"]
+    ]
+  },
+  "c2-4-1": {
+    "title": "The life of a support ticket",
+    "layout": "flow",
+    "items": [
+      ["clipboard-list", "Log", "Capture the symptom and affected asset"],
+      ["flag", "Prioritize", "Assess impact and urgency"],
+      ["wrench", "Resolve", "Record actions and results"],
+      ["circle-check", "Close", "Confirm resolution and document it"]
+    ]
+  },
+  "c2-4-2": {
+    "title": "A normal change from request to closure",
+    "layout": "flow",
+    "items": [
+      ["file-text", "Propose", "Record scope, risk and rollback"],
+      ["flask-conical", "Test", "Validate in a sandbox"],
+      ["circle-check", "Approve", "Get the required review"],
+      ["wrench", "Implement", "Use the maintenance window"],
+      ["clipboard-list", "Verify", "Confirm acceptance or roll back"]
+    ]
+  },
+  "c2-4-3": {
+    "title": "What to restore after a Thursday failure",
+    "layout": "compare",
+    "items": [
+      ["database", "Full", "Restore the latest full backup alone"],
+      ["layers", "Incremental", "Sunday full + Monday + Tuesday + Wednesday"],
+      ["copy", "Differential", "Sunday full + Wednesday differential"]
+    ]
+  },
+  "c2-4-4": {
+    "title": "Match workplace precautions to the hazard",
+    "layout": "compare",
+    "items": [
+      ["zap", "Static discharge", "Use a grounded ESD mat and strap"],
+      ["plug", "Electrical shock", "Disconnect power before service"],
+      ["cable", "Trip hazards", "Route cables clear of walkways"],
+      ["package", "Heavy equipment", "Use safe lifting or get help"]
+    ],
+    "photos": ["esd"]
+  },
+  "c2-4-5": {
+    "title": "Protect equipment from its environment",
+    "layout": "compare",
+    "items": [
+      ["flame", "Heat", "Keep airflow paths clear"],
+      ["droplet", "Humidity", "Avoid condensation and static-prone extremes"],
+      ["zap", "Power loss", "Use a properly sized UPS"],
+      ["trash-2", "E-waste", "Follow approved disposal procedures"]
+    ]
+  },
+  "c2-4-6": {
+    "title": "Handle a policy incident without losing evidence",
+    "layout": "flow",
+    "items": [
+      ["flag", "Identify", "Recognize the issue"],
+      ["phone", "Escalate", "Notify the designated contact"],
+      ["lock-keyhole", "Preserve", "Protect evidence and document custody"],
+      ["clipboard-list", "Document", "Follow policy and record actions"]
+    ]
+  },
+  "c2-4-7": {
+    "title": "Guide a user through a support call",
+    "layout": "flow",
+    "items": [
+      ["headphones", "Listen", "Let the user describe the issue"],
+      ["search", "Clarify", "Confirm the symptom and impact"],
+      ["wrench", "Work the issue", "Explain actions in plain language"],
+      ["circle-check", "Follow up", "Confirm resolution and next steps"]
+    ]
+  },
+  "c2-4-8": {
+    "title": "A safe scripting workflow",
+    "layout": "flow",
+    "items": [
+      ["file-code", "Define", "Specify inputs and intended changes"],
+      ["flask-conical", "Test", "Use a safe environment and sample data"],
+      ["play", "Run", "Use the needed permissions"],
+      ["clipboard-list", "Review", "Check logs and errors"]
+    ]
+  },
+  "c2-4-9": {
+    "title": "Choose a remote support method",
+    "layout": "compare",
+    "items": [
+      ["monitor", "RDP", "Windows remote desktop session"],
+      ["terminal", "SSH", "Encrypted command-line connection"],
+      ["headphones", "Quick Assist", "User-approved remote assistance"],
+      ["network", "VPN", "Secure path into a remote network"]
+    ]
+  },
+  "c2-4-10": {
+    "title": "Review an AI-assisted IT task",
+    "layout": "flow",
+    "items": [
+      ["file-text", "Choose a task", "Use an approved tool and permitted data"],
+      ["sparkles", "Generate", "Review the suggested output"],
+      ["search", "Verify", "Check facts or test changes safely"],
+      ["user-round", "Make the decision", "Apply human judgment before use"]
+    ]
+  }
+}

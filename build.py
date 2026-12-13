@@ -1,4 +1,6 @@
-import json, glob, os, re
+import json, os, re
+
+from visuals import add_visuals
 root = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(root, "template.html"), encoding="utf-8").read()
 order = ["c1d1", "c1d2", "c1d3", "c1d4", "c1d5", "c2d1", "c2d2", "c2d3", "c2d4"]
@@ -22,6 +24,7 @@ for line in open(os.path.join(root, "acronyms.txt"), encoding="utf-8"):
     if "|" in line:
         a, b = line.split("|", 1)
         acr.append([a.strip(), b.strip()])
+t, content = add_visuals(t, content)
 t = t.replace("<!--CONTENT-->", content).replace("/*QUIZ*/", json.dumps(quiz, ensure_ascii=False)).replace("/*ACR*/", json.dumps(acr, ensure_ascii=False))
 open(os.path.join(root, "index.html"), "w", encoding="utf-8").write(t)
 ids = re.findall(r'<section class="obj" id="([^"]+)"', content)
