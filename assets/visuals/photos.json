@@ -2099,5 +2099,303 @@
     "caption": "Before crimping, the metal contacts of the modular plug are raised and the wire channels are visible.",
     "width": 700,
     "height": 524
+  },
+  "android-power-saving": {
+    "source": "https://commons.wikimedia.org/wiki/File:Android_Screenshot_Menu_Power_saving_mode_enabled.png",
+    "author": "Soluvo",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "An Android notification reporting that power saving mode is enabled",
+    "caption": "Power saving mode can limit background activity. A notification or battery settings screen can show when it is active.",
+    "width": 517,
+    "height": 920,
+    "kind": "screenshot"
+  },
+  "android-enhanced-open": {
+    "source": "https://commons.wikimedia.org/wiki/File:Android-WiFi-Security-Enhanced-Open.jpg",
+    "author": "BlauerBaum",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Android Wi-Fi connection details showing Enhanced Open under Security",
+    "caption": "Enhanced Open encrypts a compatible Wi-Fi link without requiring a shared passphrase.",
+    "width": 1024,
+    "height": 290,
+    "kind": "screenshot"
+  },
+  "workstation-firewall": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gufw-005.png",
+    "author": "Astur",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "The Gufw graphical firewall interface on Linux",
+    "caption": "A host firewall can apply rules to traffic on an individual workstation.",
+    "width": 533,
+    "height": 524,
+    "kind": "screenshot"
+  },
+  "flatpak-install": {
+    "source": "https://commons.wikimedia.org/wiki/File:Flatpak_install_screenshot.png",
+    "author": "Flatpak Team and VulcanSphere",
+    "license": "LGPL-2.1-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+    "alt": "A terminal showing the installation of an application with Flatpak",
+    "caption": "Flatpak is one way to install an application and its runtime on a Linux system.",
+    "width": 961,
+    "height": 466,
+    "kind": "screenshot"
+  },
+  "ventoy-boot-menu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ventoy-1.0.png",
+    "author": "Fedkad",
+    "license": "GPL-3.0",
+    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "alt": "A Ventoy boot menu listing several image files",
+    "caption": "Ventoy can present several bootable installer or recovery images from a single USB drive.",
+    "width": 1024,
+    "height": 768,
+    "kind": "screenshot"
+  },
+  "grsync-backup": {
+    "source": "https://commons.wikimedia.org/wiki/File:Grsync_captura_de_pantalla.png",
+    "author": "Grsync contributors",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "Grsync showing source and destination fields for a file copy",
+    "caption": "Grsync gives rsync a graphical interface for choosing what to copy and where it should go.",
+    "width": 462,
+    "height": 563,
+    "kind": "screenshot"
+  },
+  "glpi-helpdesk": {
+    "source": "https://commons.wikimedia.org/wiki/File:Glpi_screenshot.png",
+    "author": "Boubou du 40",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "French-language GLPI dashboard with category links in a sidebar",
+    "caption": "GLPI is an example of a service desk system for support requests and equipment records.",
+    "width": 1136,
+    "height": 769,
+    "kind": "screenshot"
+  },
+  "password-vault-settings": {
+    "source": "https://commons.wikimedia.org/wiki/File:KeePassXC_2.7.10_database_encryption_advanced_settings_screenshot.webp",
+    "author": "KeePassXC Team",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "KeePassXC showing encryption settings for a password database",
+    "caption": "KeePassXC stores credentials in a vault protected by the database encryption settings.",
+    "width": 798,
+    "height": 547,
+    "kind": "screenshot"
+  },
+  "infrared-thermometer": {
+    "source": "https://commons.wikimedia.org/wiki/File:IR_Thermometer.jpg",
+    "author": "Apricotgrapejam",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "A handheld infrared thermometer",
+    "caption": "An infrared thermometer reads surface temperature from a distance.",
+    "width": 405,
+    "height": 540
+  },
+  "laptop-cooling-modules": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_CPU_cooling_assemblies_%28FRU_04W0435%29_with_Toshiba_and_Delta_fans.jpg",
+    "author": "Siarhei V",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Two laptop cooling modules with centrifugal fans and copper heat pipes",
+    "caption": "A compact laptop cooling assembly uses a heat pipe, a fin stack, and a fan.",
+    "width": 418,
+    "height": 540
+  },
+  "gpu-output-bracket": {
+    "source": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg",
+    "author": "Nick Stathas",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A graphics card bracket with DisplayPort, HDMI, and DVI output sockets",
+    "caption": "One graphics card bracket can offer multiple display connector types.",
+    "width": 700,
+    "height": 272
+  },
+  "external-ide-enclosure": {
+    "source": "https://commons.wikimedia.org/wiki/File:Usb_firewire_hard_disk_enclosure.jpg",
+    "author": "boffy_b",
+    "license": "Copyrighted free use",
+    "license_url": null,
+    "alt": "An open external drive enclosure showing an older IDE hard drive and its bridge board",
+    "caption": "This older external enclosure bridges an internal IDE drive to external USB or FireWire connections.",
+    "width": 700,
+    "height": 529
+  },
+  "micro-sd-adapter-open": {
+    "source": "https://commons.wikimedia.org/wiki/File:Micro_sd_adapter_opened.jpg",
+    "author": "Laserlicht",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An opened microSD-to-SD adapter and its contacts",
+    "caption": "A microSD adapter routes the small card's contacts to the full-size SD contact pattern.",
+    "width": 700,
+    "height": 528
+  },
+  "sas-sata-side-by-side": {
+    "source": "https://commons.wikimedia.org/wiki/File:SASvsSATA_Connector.JPG",
+    "author": "Gmelander",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "SAS and SATA drive connectors photographed for comparison",
+    "caption": "The SAS and SATA connector profiles differ at the join between the data and power areas.",
+    "width": 700,
+    "height": 163
+  },
+  "blu-ray-drive-front": {
+    "source": "https://commons.wikimedia.org/wiki/File:Blu-ray_Disc_logo_on_LG_WH14NS40.jpg",
+    "author": "Hobart",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "The faceplate of an internal optical drive with a Blu-ray Disc logo",
+    "caption": "The front label can help identify a Blu-ray optical drive.",
+    "width": 700,
+    "height": 285
+  },
+  "cleaning-pc-vents": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gas_Duster_blowing_in_PC.jpg",
+    "author": "drb400atx",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A gas duster aimed into an open computer case",
+    "caption": "An example of clearing dust from a computer case with a gas duster.",
+    "width": 405,
+    "height": 540
+  },
+  "bent-usb-flash-drive": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bent_USB_stick.jpg",
+    "author": "ExerceoTech",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A USB flash drive bent at the plug while inserted into a laptop",
+    "caption": "A protruding USB device can put stress on its plug when it is bumped.",
+    "width": 700,
+    "height": 525
+  },
+  "tower-case-fans": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fans_from_computer_case_-_front_and_back_-_2018-05-22.jpg",
+    "author": "Bretwa",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Front and rear views of case fans for a desktop computer",
+    "caption": "Case fans move air through the chassis. Front and rear views show how the frame supports the motor.",
+    "width": 360,
+    "height": 540
+  },
+  "laser-transfer-belt": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hp2600n_-_003_%282550811826%29.jpg",
+    "author": "Windell Oskay",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "An opened color laser printer with toner cartridges and a transfer belt visible",
+    "caption": "The transfer belt is exposed when this laser printer's front door is open.",
+    "width": 700,
+    "height": 525
+  },
+  "laptop-display-cabling": {
+    "source": "https://commons.wikimedia.org/wiki/File:LX20_laptop.jpg",
+    "author": "tony_duell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "An open laptop undergoing reassembly with its cables alongside the screen",
+    "caption": "An internal display cable links the screen assembly to the main board.",
+    "width": 700,
+    "height": 525
+  },
+  "wifi-antenna-leads": {
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg",
+    "author": "Daniel Aleksandersen",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "An exposed laptop Wi-Fi module with antenna leads clipped to it",
+    "caption": "The thin coaxial leads connect the laptop's Wi-Fi card to its antennas.",
+    "width": 700,
+    "height": 394
+  },
+  "usb-three-type-b": {
+    "source": "https://commons.wikimedia.org/wiki/File:USB_3.0-Stecker_Typ_B.jpg",
+    "author": "Winfried Gaenssler",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A USB 3 Standard-B cable plug showing its stacked connector shape",
+    "caption": "USB 3 Standard-B adds a second section above the original Type-B shape.",
+    "width": 700,
+    "height": 525
+  },
+  "audio-jacks": {
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_mike%2C_audio_out%2C_and_audio_in_jacks.jpg",
+    "author": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Pink, green, and blue audio jacks on a PC rear panel",
+    "caption": "On many PCs, pink marks microphone input, green marks audio output, and blue marks line input.",
+    "width": 700,
+    "height": 311
+  },
+  "hot-swap-drive-bay": {
+    "source": "https://commons.wikimedia.org/wiki/File:FSC_Primergy_TX200_S2_0012.JPG",
+    "author": "Mixabest",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A hot-swap drive bay from a rack server",
+    "caption": "Server hot-swap bays accept compatible drives or carriers from the front.",
+    "width": 700,
+    "height": 525
+  },
+  "lto-library": {
+    "source": "https://commons.wikimedia.org/wiki/File:Spectra_T950_library_-_inside.jpg",
+    "author": "ChrisDag",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "LTO tape cartridges arranged inside a tape library",
+    "caption": "A tape library stores many cartridges and can load them into tape drives automatically.",
+    "width": 700,
+    "height": 525
+  },
+  "gpu-power-16-pin": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nvidia_12VHPWR_adapter%2C_output_side.jpg",
+    "author": "Benlisquare",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "The 16-pin output of an Nvidia 12VHPWR graphics power adapter",
+    "caption": "A 12VHPWR connector combines twelve power and ground pins with four smaller signal pins.",
+    "width": 700,
+    "height": 525
+  },
+  "punchdown-bits": {
+    "source": "https://commons.wikimedia.org/wiki/File:110%2666Bits.JPG",
+    "author": "Gmelander",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Close-ups of punch-down tool bits for 110 and 66 blocks",
+    "caption": "A punch-down tool uses a bit matched to the termination block.",
+    "width": 536,
+    "height": 540
+  },
+  "m2-heatsink-board": {
+    "source": "https://commons.wikimedia.org/wiki/File:Astaroth-_Build_in_Progress.jpg",
+    "author": "bwDraco",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "A motherboard build with its M.2 slot covered by a heatsink",
+    "caption": "Some motherboards place a removable heatsink over an installed M.2 drive.",
+    "width": 360,
+    "height": 540
+  },
+  "ups-battery-bank": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ups_batteries.jpg",
+    "author": "Lgate74",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": "Multiple batteries in a data center UPS installation",
+    "caption": "A large UPS can draw on a bank of batteries during a power interruption.",
+    "width": 357,
+    "height": 540
   }
 }

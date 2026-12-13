@@ -126,7 +126,7 @@
 </tbody></table></div>
 <!--PHOTOS:punch-block,keystone-modules,serial-de9,mini-displayport-->
 <p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
-<!--PHOTOS:usb-ethernet-adapter,usb-serial-adapter-->
+<!--PHOTOS:usb-ethernet-adapter,usb-serial-adapter,usb-three-type-b-->
 </section>
 
 <section class="obj" id="c1-3-3">
@@ -170,7 +170,7 @@
 <p class="goal">Official wording: compare and contrast storage devices.</p>
 
 <h3>Hard disk drives (HDD)</h3>
-<!--PHOTOS:sata-connectors,sata-data-lead,sata-drive-dock-->
+<!--PHOTOS:sata-connectors,sata-data-lead,sata-drive-dock,external-ide-enclosure-->
 <p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
 <div class="scroll"><table>
 <thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
@@ -182,7 +182,7 @@
 <p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
 
 <h3>Solid-state drives (SSD)</h3>
-<!--PHOTOS:sata-ssd-open,sas-drive-interface-->
+<!--PHOTOS:sata-ssd-open,sas-drive-interface,sas-sata-side-by-side-->
 <p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
@@ -198,6 +198,8 @@
 <p><b>M.2</b> is a small card that plugs straight into the motherboard. Sizes are written as width and length in millimetres: 2280 means 22 mm wide, 80 mm long (the most common), with 2230, 2242 and 22110 also used. M.2 slots and cards are <b>keyed</b>: an M key slot supports PCIe x4 (NVMe and often SATA); a B key slot supports SATA or PCIe x2; B+M key cards fit both. An M.2 slot may support SATA only, NVMe only, or both, so check the manual. On many boards, using an M.2 SATA drive disables one or two SATA ports.</p>
 <p><b>mSATA</b> is an older, smaller SATA card that looks like a Mini PCIe card. It appears in older laptops and was replaced by M.2.</p>
 <div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
+
+<!--PHOTOS:m2-heatsink-board-->
 
 <h3>RAID</h3>
 <!--PHOTOS:raid-controller-->
@@ -228,7 +230,7 @@
 <h3>Removable and optical storage</h3>
 <!--PHOTOS:usb-flash-drive,memory-cards,usb-card-reader,optical-drive-->
 <p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
-<!--PHOTOS:optical-drive-mechanism-->
+<!--PHOTOS:optical-drive-mechanism,blu-ray-drive-front,micro-sd-adapter-open-->
 </section>
 
 <section class="obj" id="c1-3-5">
@@ -304,7 +306,7 @@
 <p><b>TPM</b> is a chip (or firmware module) on the motherboard that securely generates and stores encryption keys and measures the boot process. BitLocker stores its key in the TPM, so the drive unlocks only in the original computer with an unmodified boot chain. Windows 11 requires TPM 2.0. An <b>HSM</b> (hardware security module) is a separate, tamper-resistant device (a network appliance or PCIe card) that stores and uses keys for many systems at once: certificate authorities, payment systems, cloud key vaults.</p>
 
 <h3>Expansion cards</h3>
-<!--PHOTOS:graphics-card,ethernet-nic,sfp-network-card-->
+<!--PHOTOS:graphics-card,gpu-output-bracket,ethernet-nic,sfp-network-card-->
 <p><b>Sound card</b>: better audio quality, more channels and inputs than onboard audio. <b>Video card</b> (GPU): needed for gaming, 3D, video work and extra monitors; check PCIe slot, case length, and PSU wattage and connectors (6-pin, 8-pin, 12VHPWR/12V-2x6). <b>Capture card</b>: records or streams video from an external source such as a game console or camera. <b>NIC</b>: adds faster (2.5/10 Gbps), additional, fibre or Wi-Fi networking. Install by powering off, using ESD protection, seating the card in the slot, securing the bracket screw, connecting any power, then installing drivers.</p>
 
 <h3>Cooling</h3>
@@ -317,7 +319,7 @@
 <tr><td data-l="Part">Thermal paste / pads</td><td data-l="Know">Fill the microscopic air gaps between the CPU and heat sink, because air conducts heat badly. Apply a pea-sized amount; replace it whenever the cooler is removed. Pads are used on memory chips and VRMs.</td></tr>
 <tr><td data-l="Part">Liquid cooling</td><td data-l="Know">A pump moves coolant from a block on the CPU to a radiator with fans. All-in-one (AIO) sealed units are common. Moves heat more effectively and quietly for high-power CPUs, but adds the risk of leaks and pump failure.</td></tr>
 </tbody></table></div>
-<!--PHOTOS:graphics-thermal-pads,liquid-cpu-cooler-->
+<!--PHOTOS:graphics-thermal-pads,liquid-cpu-cooler,tower-case-fans-->
 </section>
 
 <section class="obj" id="c1-3-6">
@@ -337,7 +339,7 @@
 </tbody></table></div>
 <div class="tip"><b>Worked example.</b> A PC with a 125 W CPU, a 285 W graphics card and about 75 W for everything else draws roughly 485 W. Add 25% headroom and the right answer is a PSU of about 600–650 W, not 500 W.</div>
 <div class="trap"><b>Safety.</b> Never open a PSU. Its capacitors hold a dangerous charge even when unplugged. A faulty PSU is replaced, not repaired.</div>
-<!--PHOTOS:atx-main-connector-->
+<!--PHOTOS:atx-main-connector,gpu-power-16-pin-->
 </section>
 
 <section class="obj" id="c1-3-7">
@@ -407,7 +409,7 @@
 <li><b>Fusing</b>: the fuser's heat and pressure rollers melt the toner into the paper (about 180–200 °C).</li>
 <li><b>Cleaning</b>: a blade wipes leftover toner off the drum, and the charge is removed, ready for the next page.</li>
 </ol>
-<!--PHOTOS:fuser-assembly,toner-bottle-->
+<!--PHOTOS:fuser-assembly,toner-bottle,laser-transfer-belt-->
 <p><b>Maintenance:</b></p>
 <ul>
 <li><b>Replace toner</b> when prompted or when prints fade. Many cartridges include the drum, so a new cartridge also fixes drum defects.</li>
