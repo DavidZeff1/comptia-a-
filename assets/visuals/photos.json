@@ -1797,5 +1797,307 @@
     "width": 1024,
     "height": 572,
     "kind": "screenshot"
+  },
+  "magsafe-connector": {
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_MagSafe_2_Connector.jpg",
+    "author": "Rorschach",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An Apple MagSafe 2 magnetic power plug showing its contacts",
+    "caption": "MagSafe 2 is a magnetic laptop charging connector.",
+    "width": 700,
+    "height": 525
+  },
+  "dvi-plug-types": {
+    "source": "https://commons.wikimedia.org/wiki/File:DVI_plug_types_HS1.jpg",
+    "author": "Hayden Schiff",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Several DVI plugs lined up to compare their pins",
+    "caption": "The pins around the flat blade help identify DVI varieties that carry analog video.",
+    "width": 700,
+    "height": 467
+  },
+  "mesh-wifi": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mesh_wifi_jun_2023.jpg",
+    "author": "EEIM",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "One black mesh Wi-Fi node on a tabletop",
+    "caption": "A mesh Wi-Fi node can work with other nodes to extend wireless coverage.",
+    "width": 700,
+    "height": 525
+  },
+  "graphics-thermal-pads": {
+    "source": "https://commons.wikimedia.org/wiki/File:GPU_and_VRAM_Cooler.jpg",
+    "author": "Nick Stathas",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A removed graphics cooler showing thermal contact areas",
+    "caption": "Thermal pads bridge gaps between a heatsink and components such as graphics memory.",
+    "width": 359,
+    "height": 540
+  },
+  "inkjet-printhead": {
+    "source": "https://commons.wikimedia.org/wiki/File:Druckkopf.jpg",
+    "author": "Hans-Jürgen Räth",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "Inkjet cartridges and printhead components shown side by side",
+    "caption": "The printhead deposits ink through tiny nozzles. Clogged nozzles can leave gaps in a print.",
+    "width": 661,
+    "height": 540
+  },
+  "sas-drive-interface": {
+    "source": "https://commons.wikimedia.org/wiki/File:SFF-8482.jpg",
+    "author": "Nosachevd",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A close-up of an SFF-8482 SAS drive connector",
+    "caption": "SFF-8482 is a combined connector used on SAS drives.",
+    "width": 700,
+    "height": 394
+  },
+  "raid-controller": {
+    "source": "https://commons.wikimedia.org/wiki/File:Adaptec_3152-8i.jpg",
+    "author": "Dmitry Nosachev",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An Adaptec PCIe RAID controller card",
+    "caption": "A hardware RAID controller connects drives and manages the array.",
+    "width": 700,
+    "height": 492
+  },
+  "laptop-ac-adapter": {
+    "source": "https://commons.wikimedia.org/wiki/File:93laptopACadapter.jpg",
+    "author": "Vaky z",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A laptop AC power adapter with input and output leads",
+    "caption": "An external laptop adapter converts mains AC to the DC power required by the laptop.",
+    "width": 700,
+    "height": 525
+  },
+  "oled-burn-in": {
+    "source": "https://commons.wikimedia.org/wiki/File:Screen_burn_in_in_Amoled.png",
+    "author": "Gannu03",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "An AMOLED display with yellow discoloration along its lower edge",
+    "caption": "This AMOLED display shows visible damage along the bottom edge.",
+    "width": 428,
+    "height": 540
+  },
+  "phone-sim-ejector": {
+    "source": "https://commons.wikimedia.org/wiki/File:iPhone_sim_slot.jpg",
+    "author": "Calerusnak",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "An iPhone SIM tray partly ejected next to its eject tool",
+    "caption": "A removable SIM tray holds the SIM card in the phone.",
+    "width": 700,
+    "height": 525
+  },
+  "vm-storage-wizard": {
+    "source": "https://commons.wikimedia.org/wiki/File:Virt-manager_3.2.0_create_new_VM_screenshot.png",
+    "author": "Red Hat and VulcanSphere",
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "alt": "A Virtual Machine Manager wizard for creating a virtual machine",
+    "caption": "Virt-manager guides you through setting up a VM before installing the guest operating system.",
+    "width": 504,
+    "height": 529,
+    "kind": "screenshot"
+  },
+  "windows-crash-screen": {
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_screen_of_death_windows.jpg",
+    "author": "Microrao",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A photographed Windows blue stop screen with diagnostic text",
+    "caption": "A Windows stop screen can show a stop code and diagnostic details.",
+    "width": 700,
+    "height": 525
+  },
+  "usb-ethernet-adapter": {
+    "source": "https://commons.wikimedia.org/wiki/File:TP-Link_UE300_ethernet_USB_adapter_HS1.jpg",
+    "author": "Hayden Schiff",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "A USB-A Ethernet adapter with an RJ45 socket",
+    "caption": "A USB Ethernet adapter adds a wired network connection to a computer.",
+    "width": 700,
+    "height": 467
+  },
+  "sata-data-lead": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sata_cable.JPG",
+    "author": "greekwikipedian",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A red SATA data cable with keyed ends",
+    "caption": "The narrow, keyed SATA data cable connects a drive to the motherboard.",
+    "width": 700,
+    "height": 525
+  },
+  "laptop-battery-cells": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lithiumion-laptop-battery-internals.jpg",
+    "author": "Lead holder",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A laptop battery pack opened to show cells and control electronics",
+    "caption": "A laptop battery pack contains cells and protection electronics inside its housing.",
+    "width": 700,
+    "height": 215
+  },
+  "mechanical-dock": {
+    "source": "https://commons.wikimedia.org/wiki/File:ThinkPad_Ultra_docking_station.JPG",
+    "author": "Paowee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A ThinkPad docking station with a mechanical laptop connector",
+    "caption": "This dock connects to a matching laptop docking port.",
+    "width": 700,
+    "height": 353
+  },
+  "projector-lamp-module": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sony_VPL-HS1_-_projector_lamp-92409.jpg",
+    "author": "© Raimond Spekking / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A removed Sony projector lamp module",
+    "caption": "Some projectors use a replaceable lamp module. Its shape and connector depend on the projector model.",
+    "width": 540,
+    "height": 540
+  },
+  "printer-pressure-roller": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pressure_Roller_fitted_%28CBM501L_Strip_Printer%29.jpg",
+    "author": "tony_duell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "A pressure roller fitted inside a strip printer",
+    "caption": "A pressure roller holds the paper against the printing mechanism as it moves through the printer.",
+    "width": 700,
+    "height": 525
+  },
+  "fiber-splicer": {
+    "source": "https://commons.wikimedia.org/wiki/File:INNOSPLICER.jpg",
+    "author": "Hasan unsal 18",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A fiber-optic fusion splicer",
+    "caption": "A fusion splicer aligns fiber ends and joins them to form a permanent link.",
+    "width": 500,
+    "height": 540
+  },
+  "optical-drive-mechanism": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sony_CRX310S-Internal-PC-DVD-Drive-Opened.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A Sony internal optical drive with its disc tray extended",
+    "caption": "The extended tray provides access for loading a disc into the drive.",
+    "width": 700,
+    "height": 481
+  },
+  "green-sc-apc": {
+    "source": "https://commons.wikimedia.org/wiki/File:SC-APC_fiber_optic_cable.jpg",
+    "author": "Alexceltare2",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A green SC-APC fiber connector on an optical cable",
+    "caption": "The green housing commonly identifies an APC connector with an angled end face.",
+    "width": 698,
+    "height": 540
+  },
+  "crimped-ethernet-macro": {
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_5e_RJ45.jpg",
+    "author": "Crispin Cooper",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A magnified view of an Ethernet plug with its contacts and wires visible",
+    "caption": "The contacts in a crimped plug pierce the wire insulation to make electrical contact.",
+    "width": 700,
+    "height": 467
+  },
+  "toner-bottle": {
+    "source": "https://commons.wikimedia.org/wiki/File:Toner.jpg",
+    "author": "Asterion",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/",
+    "alt": "A bottle of colored toner powder",
+    "caption": "Toner is a powder used by a laser print engine.",
+    "width": 700,
+    "height": 525
+  },
+  "bluetooth-keyboard": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_wireless_Bluetooth_Keyboard_-_XTBT01_20070817.jpg",
+    "author": "Leonard Low",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "A Dell wireless Bluetooth keyboard",
+    "caption": "A Bluetooth keyboard pairs with a compatible host without a wired connection.",
+    "width": 700,
+    "height": 463
+  },
+  "usb-serial-adapter": {
+    "source": "https://commons.wikimedia.org/wiki/File:RS-232_to_USB_Serial_Adapter.jpg",
+    "author": "Markus Bärlocher",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "A USB to RS-232 adapter with a nine-pin serial connection",
+    "caption": "A USB-to-serial adapter lets a USB-equipped computer communicate with a compatible RS-232 device.",
+    "width": 700,
+    "height": 525
+  },
+  "uefi-boot-entries": {
+    "source": "https://commons.wikimedia.org/wiki/File:Arch_Linux_UEFI_loader_screenshot.png",
+    "author": "Arch Linux and systemd-boot developers / VulcanSphere",
+    "license": "LGPL-2.1-or-later",
+    "license_url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+    "alt": "An Arch Linux UEFI boot menu with selectable entries",
+    "caption": "A boot manager lists boot entries that can be selected when the computer starts.",
+    "width": 648,
+    "height": 423,
+    "kind": "screenshot"
+  },
+  "liquid-cpu-cooler": {
+    "source": "https://commons.wikimedia.org/wiki/File:H115i_liquid_cooler.jpg",
+    "author": "BrandonXLF",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A closed-loop CPU liquid cooler with tubes and radiator",
+    "caption": "A closed-loop cooler moves heat from the CPU to a radiator where fans move air across the fins.",
+    "width": 700,
+    "height": 444
+  },
+  "active-stylus": {
+    "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Pen_1776.jpg",
+    "author": "1-Byte",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "A Microsoft Surface Pen with its tip and buttons visible",
+    "caption": "A compatible active stylus can support pressure-sensitive input on a digitizer.",
+    "width": 700,
+    "height": 432
+  },
+  "atx-main-connector": {
+    "source": "https://commons.wikimedia.org/wiki/File:24-pin_ATX_power_plug_from_a_Seasonic_PSU_20131105.jpg",
+    "author": "Dsimic",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "A 24-pin ATX motherboard power plug",
+    "caption": "The 24-pin ATX plug provides main power to the motherboard.",
+    "width": 700,
+    "height": 519
+  },
+  "ethernet-plug-before-crimp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Uncrimped_rj-45_connector_close-up.jpg",
+    "author": "Mike1024",
+    "license": "Public domain",
+    "license_url": null,
+    "alt": "A clear Ethernet plug before it is crimped to a cable",
+    "caption": "Before crimping, the metal contacts of the modular plug are raised and the wire channels are visible.",
+    "width": 700,
+    "height": 524
   }
 }

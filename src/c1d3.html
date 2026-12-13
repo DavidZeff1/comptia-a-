@@ -52,7 +52,7 @@
 </tbody></table></div>
 
 <h3>T568A and T568B</h3>
-<!--PHOTOS:labeled-network-jack-->
+<!--PHOTOS:labeled-network-jack,ethernet-plug-before-crimp,crimped-ethernet-macro-->
 <p>These are the two standard orders for the eight wires inside an RJ45 connector. B is far more common in the US. Use the same standard on both ends to make a straight-through cable (PC to switch). Use A on one end and B on the other to make a crossover cable, which swaps the transmit and receive pairs. Modern ports detect and fix this automatically (Auto-MDI-X), so crossover cables are rarely needed.</p>
 <div class="scroll"><table>
 <thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
@@ -75,7 +75,7 @@
 </tbody></table></div>
 
 <h3>Fibre optic</h3>
-<!--PHOTOS:lc-sc,st-fiber,fiber-bend-loss-->
+<!--PHOTOS:lc-sc,st-fiber,green-sc-apc,fiber-bend-loss-->
 <div class="scroll"><table>
 <thead><tr><th></th><th>Single-mode (SMF)</th><th>Multimode (MMF)</th></tr></thead>
 <tbody>
@@ -105,7 +105,7 @@
 <tr><td data-l="Cable">eSATA</td><td data-l="Facts">External SATA: same speed, shielded, different connector, no power (eSATAp added power). Largely replaced by USB 3 and Thunderbolt.</td></tr>
 </tbody></table></div>
 
-<!--PHOTOS:hdmi-size-comparison,powered-esata-->
+<!--PHOTOS:hdmi-size-comparison,dvi-plug-types,powered-esata-->
 
 <h3>Connector types</h3>
 <!--PHOTOS:rj45,rj11,usb-c,molex-->
@@ -126,6 +126,7 @@
 </tbody></table></div>
 <!--PHOTOS:punch-block,keystone-modules,serial-de9,mini-displayport-->
 <p><b>Adapters</b> convert one connector type to another: USB-C to HDMI, DisplayPort to HDMI, DVI to VGA, USB to Ethernet, USB to serial, SATA to USB. An adapter converting digital to analog (such as HDMI to VGA) needs active electronics. Adapters cannot add capability that the source lacks: a USB-C port without video support will not output video through a USB-C to HDMI adapter.</p>
+<!--PHOTOS:usb-ethernet-adapter,usb-serial-adapter-->
 </section>
 
 <section class="obj" id="c1-3-3">
@@ -169,7 +170,7 @@
 <p class="goal">Official wording: compare and contrast storage devices.</p>
 
 <h3>Hard disk drives (HDD)</h3>
-<!--PHOTOS:sata-connectors,sata-drive-dock-->
+<!--PHOTOS:sata-connectors,sata-data-lead,sata-drive-dock-->
 <p>An HDD stores data magnetically on spinning platters, read by heads on a moving arm. Because the head has to physically move and wait for the right spot to spin under it, HDDs are much slower than SSDs, especially for random access. They are cheaper per terabyte, so they remain the choice for bulk storage and backups.</p>
 <div class="scroll"><table>
 <thead><tr><th>Spindle speed</th><th>Typical use</th></tr></thead>
@@ -181,7 +182,7 @@
 <p>Form factors: <b>3.5-inch</b> for desktops and NAS units; <b>2.5-inch</b> for laptops (and SSDs in the same shape).</p>
 
 <h3>Solid-state drives (SSD)</h3>
-<!--PHOTOS:sata-ssd-open-->
+<!--PHOTOS:sata-ssd-open,sas-drive-interface-->
 <p>SSDs store data in flash memory chips with no moving parts: faster, silent, shock-resistant and lower power. Their speed depends mostly on the interface they use.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Interface</th><th>Speed (approx.)</th><th>What to know</th></tr></thead>
@@ -199,6 +200,7 @@
 <div class="trap"><b>Trap.</b> An M.2 SATA drive in an NVMe-only slot will physically fit (if B+M keyed) but won't be detected. "The drive fits but doesn't show up" points at the slot's supported protocol.</div>
 
 <h3>RAID</h3>
+<!--PHOTOS:raid-controller-->
 <p>RAID combines several disks into one logical volume to get speed, redundancy, or both. Redundancy protects against a drive failing; it is <b>not a backup</b>, because deleting a file, ransomware or corruption is copied to every disk instantly.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Level</th><th>How it works</th><th>Min drives</th><th>Survives</th><th>Usable space</th></tr></thead>
@@ -226,6 +228,7 @@
 <h3>Removable and optical storage</h3>
 <!--PHOTOS:usb-flash-drive,memory-cards,usb-card-reader,optical-drive-->
 <p><b>Flash drives</b> (USB sticks) and <b>memory cards</b> (SD, microSD, CompactFlash, CFexpress) use the same flash memory as SSDs. SD card capacity classes: SD up to 2 GB, SDHC up to 32 GB (FAT32), SDXC up to 2 TB (exFAT), SDUC up to 128 TB. Speed is marked by class (Class 10, U1, U3, V30 for video). <b>Optical drives</b> read discs with a laser: CD about 700 MB, DVD 4.7 GB (single layer) or 8.5 GB (dual layer), Blu-ray 25 GB per layer. They are now mainly used for legacy software and archival.</p>
+<!--PHOTOS:optical-drive-mechanism-->
 </section>
 
 <section class="obj" id="c1-3-5">
@@ -314,6 +317,7 @@
 <tr><td data-l="Part">Thermal paste / pads</td><td data-l="Know">Fill the microscopic air gaps between the CPU and heat sink, because air conducts heat badly. Apply a pea-sized amount; replace it whenever the cooler is removed. Pads are used on memory chips and VRMs.</td></tr>
 <tr><td data-l="Part">Liquid cooling</td><td data-l="Know">A pump moves coolant from a block on the CPU to a radiator with fans. All-in-one (AIO) sealed units are common. Moves heat more effectively and quietly for high-power CPUs, but adds the risk of leaks and pump failure.</td></tr>
 </tbody></table></div>
+<!--PHOTOS:graphics-thermal-pads,liquid-cpu-cooler-->
 </section>
 
 <section class="obj" id="c1-3-6">
@@ -333,6 +337,7 @@
 </tbody></table></div>
 <div class="tip"><b>Worked example.</b> A PC with a 125 W CPU, a 285 W graphics card and about 75 W for everything else draws roughly 485 W. Add 25% headroom and the right answer is a PSU of about 600–650 W, not 500 W.</div>
 <div class="trap"><b>Safety.</b> Never open a PSU. Its capacitors hold a dangerous charge even when unplugged. A faulty PSU is replaced, not repaired.</div>
+<!--PHOTOS:atx-main-connector-->
 </section>
 
 <section class="obj" id="c1-3-7">
@@ -402,7 +407,7 @@
 <li><b>Fusing</b>: the fuser's heat and pressure rollers melt the toner into the paper (about 180–200 °C).</li>
 <li><b>Cleaning</b>: a blade wipes leftover toner off the drum, and the charge is removed, ready for the next page.</li>
 </ol>
-<!--PHOTOS:fuser-assembly-->
+<!--PHOTOS:fuser-assembly,toner-bottle-->
 <p><b>Maintenance:</b></p>
 <ul>
 <li><b>Replace toner</b> when prompted or when prints fade. Many cartridges include the drum, so a new cartridge also fixes drum defects.</li>
@@ -412,7 +417,7 @@
 </ul>
 
 <h3>Inkjet printers</h3>
-<!--PHOTOS:ink-cartridge-->
+<!--PHOTOS:ink-cartridge,inkjet-printhead-->
 <p>Inkjets spray tiny drops of liquid ink through nozzles in the <b>printhead</b>. The printhead may be part of each <b>ink cartridge</b> or fixed in the printer. The carriage moves the head across the page on a belt, and <b>rollers</b> and the <b>feeder</b> pull paper through.</p>
 <p><b>Maintenance:</b> run the <b>printhead cleaning</b> utility when lines or colours are missing (ink dries and clogs nozzles if a printer sits unused); <b>replace cartridges</b>; <b>calibrate</b> (align the printhead) after replacing cartridges or when lines are jagged; <b>clear jams</b> by following the paper path and pulling gently in the direction of travel.</p>
 
